@@ -53,7 +53,14 @@ function heranca2() {
     escolhas: { apagar: G.flags.c10Escolha || null, beijo: !!G.flags.c10Beijo, cancao: !!G.flags.c10Cancao, lumeHeart: G.flags.lumeHeart2 || 0, ritaViuRosto: !!G.flags.ritaViuRosto, vila: !!G.flags.vilaSemente },
     magia: { elems: Gm.elems || [], forms: Gm.forms || [], mods: Gm.mods || [], fus: Object.keys(Gm.fus || {}).filter(k => Gm.fus[k]) },
     pilares: Object.keys((G.flags && G.flags.pil) || {}), lembrancas: lemb, cobres: G.cobres || 0,
-    flags: G.flags };
+    flags: G.flags,
+    // v123: ficha completa do grupo para a T3 converter em ATQ físico/mágico, DEF física/mágica, TENACIDADE, VELOCIDADE e
+    // DESTREZA (bíblia: ATRIBUTOS DA T3), mais o que o jogador juntou e a base (cômodos, o 31, o coreto).
+    grupo: (typeof grupoAtual === 'function' ? grupoAtual() : []).map(m => ({ id: m.id, nome: m.name, lv: (typeof nvDe === 'function' ? nvDe(m.id).lv : null), mhp: m.mhp, mmp: m.mmp, atk: m.atk, mag: m.mag, def: m.def, mdef: m.mdef, spd: m.spd, runas: m.runas || [], techs: (m.techs || []).map(t => t.id || t.nm || t) })),
+    equip: G.eq || {}, itens: G.items || {}, materiais: G.mat || {},
+    base: { comodos: ['dormitorio', 'alaNova', 'forja', 'treino'].concat(G.flags.c4Fim ? ['enfermaria', 'garagem', 'onibus31'] : []).concat(G.flags.coretoVeio ? ['coreto'] : []),
+      almas31: G.flags.c4Fim ? ['ozorio', 'musgo', 'ofelia', 'madamePavio', 'cidaGata', 'neide'] : [], marlene: (G.her && G.her.esc && G.her.esc.marlene) || null, valdirHumano: !!G.flags.valdirHumano },
+    cantigas: Object.keys((G.flags && G.flags.cant) || {}) };
 }
 function codigoHeranca2() { return 'RCB-H2.' + btoa(unescape(encodeURIComponent(JSON.stringify(heranca2())))); }
 { const _svH = save2; save2 = function () { _svH(); if (G.flags && G.flags.c10Fim) { try { localStorage.setItem('renasci_heranca2', JSON.stringify(heranca2())); } catch (e) { } } }; }
