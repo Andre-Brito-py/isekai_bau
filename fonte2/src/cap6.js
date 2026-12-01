@@ -87,6 +87,8 @@ const guardaSpr6 = (t, d) => { const f = guardaRealArt(Math.floor(t / 14) % 2); 
       { t: 'sign', x: VP.refDoor[0], y: VP.refDoor[1] - 1, h: 20, talk: falaRefeitorio },
       { t: 'sign', x: VP.relogioPe[0], y: VP.relogioPe[1], h: 30, talk: falaRelogio },
       { t: 'sign', x: VP.varalPega[0], y: VP.varalPega[1], h: 20, talk: pegarCasacos },
+      // v126: o varal só respondia num tile invisível do meio; agora qualquer pedaço embaixo dos dois varais pega os casacos
+      ...[13, 14, 15, 17, 18, 19].map(x => ({ t: 'sign', x, y: VP.varalPega[1], h: 20, talk: pegarCasacos })),
       morador('osvaldo', ...VP.osvaldo, { spr: qual('pavio', 'osvaldoV'), dir: 'up', rotina: null, talk: falaOsvaldo }),
       morador('cotinha', ...VP.cotinha, { spr: qual('cotinha', 'cotinhaV'), gone: () => !ehNoite() && !devolvida('cotinha'), rotina: rot([19, 15, 'acender', 300, 'up'], [16, 16, 'acender', 300, 'down']), talk: falaCotinha }),
       morador('afonso', ...VP.afonso, { spr: qual('afonso', 'afonsoV'), dir: 'down', rotina: rot([44, 23, 'limpar', 360, 'down'], [47, 23, 'carregar', 200, 'right']), talk: falaAfonso }),
