@@ -306,3 +306,8 @@ Object.assign(ST_NAME, { valsa: 'VALSA' });
   }
   return L;
 }; }
+
+// v128: a missão não aparecia no MENU > Missões (só no mapa). Entrada no diário.
+DIARIO.push({ tipo: 'side', cap: 'A base · O Coreto', quem: 'o Seu Valdir', tit: 'Dois Pés para a Valsa', vis: () => !!(G.flags && G.flags.coretoVeio), feita: () => !!G.flags.valdirHumano, recompensa: 'cantiga Valsa do Coreto, 2 Frascos Grandes, 150 cobres',
+  desc: 'O Seu Valdir, o jabuti do coreto, queria dançar com a Dona Marlene de pé. O rosto dele ficou na masmorra do jogo 1: no Andar 1, uma rachadura na sala do lago leva à Praça Vazia (o caminho até o Andar 1 passa pela Mina de Origem, Cap. 7).',
+  passos: [['Falar com o Seu Valdir no Coreto (porta lilás da Ala Nova)', () => fl('vmIni')], ['Achar a FOTO 3x4 (um bando na Praça Vazia)', () => fl('vmFoto')], ['Achar o SORRISO (a chamada da estante)', () => fl('vmSorriso')], ['Achar o OLHAR (o meio da marca do coreto)', () => fl('vmOlhar')], ['Voltar ao Coreto e falar com o Seu Valdir', () => fl('valdirHumano')]] });

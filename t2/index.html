@@ -1407,6 +1407,8 @@ v105 — RETRATO GRANDE DA RITA (o usuário decidiu que 32 px perde detalhe): WH
    fundir com o Catálogo e assumir o poder dele.
   v126: Vila dos Pavios: o varal de casacos só respondia num tile do meio (16,21); agora toda a faixa 13-19 embaixo dos varais.
   v127: BUG Cap. 7: a viagem do 31 pela estrada velha ficava toda preta (o minijogo rodava embaixo do fade). Corrigido.
+  v128: o baú mexe a boca no retrato quando fala (front/closed alternando, como na T1; fala_bau.js); a missão 'Dois Pés para a
+   Valsa' entrou no MENU > Missões (antes só no mapa).
 =====================================================================
 -->
 <style>
@@ -24778,6 +24780,11 @@ Object.assign(ST_NAME, { valsa: 'VALSA' });
   return L;
 }; }
 
+// v128: a missão não aparecia no MENU > Missões (só no mapa). Entrada no diário.
+DIARIO.push({ tipo: 'side', cap: 'A base · O Coreto', quem: 'o Seu Valdir', tit: 'Dois Pés para a Valsa', vis: () => !!(G.flags && G.flags.coretoVeio), feita: () => !!G.flags.valdirHumano, recompensa: 'cantiga Valsa do Coreto, 2 Frascos Grandes, 150 cobres',
+  desc: 'O Seu Valdir, o jabuti do coreto, queria dançar com a Dona Marlene de pé. O rosto dele ficou na masmorra do jogo 1: no Andar 1, uma rachadura na sala do lago leva à Praça Vazia (o caminho até o Andar 1 passa pela Mina de Origem, Cap. 7).',
+  passos: [['Falar com o Seu Valdir no Coreto (porta lilás da Ala Nova)', () => fl('vmIni')], ['Achar a FOTO 3x4 (um bando na Praça Vazia)', () => fl('vmFoto')], ['Achar o SORRISO (a chamada da estante)', () => fl('vmSorriso')], ['Achar o OLHAR (o meio da marca do coreto)', () => fl('vmOlhar')], ['Voltar ao Coreto e falar com o Seu Valdir', () => fl('valdirHumano')]] });
+
 // ================= ESCONDIDAS NO BAÚ (v116) =================
 // Pedido do usuário: "como o texto diz que gente é pega sempre, acho que seria legal se, nessa parte, a Lume e a Rita
 // estivessem dentro do baú, para ele esconder as duas, e na hora da batalha, caso houver, elas saem e a luta acontece
@@ -24997,6 +25004,25 @@ async function cenaCatalogoPorque() {
 DIARIO.push({ tipo: 'side', cap: 'A base', quem: 'o Catálogo', tit: 'Quem escreve isso?', vis: catPorqueOk, feita: () => !!G.flags.catPorque, recompensa: 'uma resposta (parcial)',
   desc: 'O Catálogo foi o último chefe da masmorra e foi vencido. Então por que ele continua falando na sua cabeça? Pergunte a ele com calma, deitado na sua cama de tampa, no Dormitório da base.',
   passos: [['Perguntar ao Catálogo (cama do baú, Dormitório)', () => !!G.flags.catPorque]] });
+
+// ================= O BAÚ MEXE A BOCA QUANDO FALA (v128) =================
+// Pedido do usuário: "no jogo 1, o baú movia a boca para falar na caixinha de diálogo dele, coloque isso aqui também".
+// Como na T1: enquanto o texto está sendo escrito, o retrato alterna a tampa ABERTA (front) e FECHADA (closed), a cada
+// 6 quadros. Parou de escrever = tampa aberta, parada. Na forma humana, o retrato de rosto continua (anda.js).
+const PT_FECHADO = {};
+function ptBauFechado() {
+  const sp = G.species, C = IMG.chest && IMG.chest[sp]; if (!C || !C.closed) return null;
+  if (PT_FECHADO[sp]) return PT_FECHADO[sp];
+  const c = mk(32, 32), x = c.getContext('2d'); x.imageSmoothingEnabled = false;
+  const ref = C.front || C.closed, s = Math.min(32 / ref.width, 32 / ref.height), w = Math.round(ref.width * s), h = Math.round(ref.height * s);
+  x.drawImage(C.closed, (32 - w) >> 1, (32 - h) >> 1, w, h);
+  return PT_FECHADO[sp] = c;
+}
+{ const _pmF = WHO.me.portrait; WHO.me.portrait = function (falando) {
+  const p = _pmF.apply(this, arguments);
+  try { if (falando && !(typeof rostoSt === 'function' && rostoSt().on) && Math.floor(FRAME / 6) % 2) { const f = ptBauFechado(); if (f) return f; } } catch (e) { }
+  return p;
+}; }
 
 boot2();
 </script>
