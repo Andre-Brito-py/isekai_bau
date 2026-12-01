@@ -140,7 +140,9 @@ async function viagemEstrada() {
   const noite = ehNoite();
   await say(noite ? 'De noite a serra é escura. Eu enxergo pouco, então quem enxerga é o farol. Avisa se vir pedra, Lume!' : 'De dia tem Guarda na estrada. Cancela, apito, papelada. Desvia de tudo que for vermelho e branco!', 'jorge');
   await fadeOut(20); playMusic('serra7');
+  V.fade = 0;   // v127: a estrada era desenhada embaixo do fade preto (só se ouvia o jogo)
   const r = await estradaMinas(noite);
+  await fadeOut(10);
   V.scene = 'world';
   if (r.frascos) { G.items.frasco = (G.items.frasco || 0) + r.frascos; }
   await fadeIn(10);
