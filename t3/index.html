@@ -139,6 +139,25 @@
    alvo no escuro; a Lume vira LUSTRE (MAG x1.3, PV x0.8, imune a fogo, fraca a frio, luz grande; arte antiga do
    lustre); cães +10% ATQ; céu com estrelas e lua; vagalumes. Entardecer laranja/roxo; amanhecer com névoa; tarde quente.
  - Cap. 1: a luta é de manhã (7h40). Arena de teste pergunta a hora.
+ v0.6 O D20 (t3_dados.js; pedido: "dados de RPG, sistema D20 como Baldur's Gate, em batalha, diálogos e outras
+   mecânicas, como quebrar coisas para abrir passagem, com o usuário girando o dado"):
+ - TESTE = d20 + perícia contra CD; 20 natural = crítico (+1 INSPIRAÇÃO); 1 natural = falha crítica; vantagem e
+   desvantagem (2 dados). INSPIRAÇÃO (G.inspira3, máx. 4) rola de novo um teste que falhou.
+ - PERÍCIAS: Atletismo (ATQ físico), Acrobacia/Furtividade (Destreza), Vigor (Tenacidade), Arcanismo (ATQ mágico),
+   Percepção/Intuição (Leitura; a voz de âmbar dá +2 ao baú), Persuasão/Intimidação/Enganação (PRESENÇA = FAMA do baú,
+   3-4; a fama é o power level de lore virando número). Baú com dentes: +2 Intimidação; de gente: +1 Persuasão.
+ - O JOGADOR GIRA (tela do dado: A gira, o d20 quica e para; conta e resultado; B usa Inspiração). Escolhas com teste
+   aparecem numa lista com a perícia e a CD; o jogador escolhe QUEM do grupo rola (alguns testes são só de alguém).
+ - Cap. 1: diante dos caçadores (Intimidação 16: dois cães fogem, crítico leva o besteiro; Enganação 17: +30 Tensão;
+   Percepção 13: todos LIDOS e +15 Tensão); a GAIOLA DA CARROÇA (exploração: Atletismo 15 arrebentar, Arcanismo 13
+   dobrar o cadeado, Atletismo 16 com vantagem morder; prêmio: Mandíbula de Caçador + frascos + cartazes com cera
+   cara); o OTÁVIO (Intuição 12: ele não sabia do cartaz, confia; Arcanismo 15: corrigir o glifo, vira fã).
+ - NA LUTA: ATAQUE = d20 + bônus contra CA (10 + DEF/10; Guarda e Passo Ligeiro +2). Vantagem: costas, do alto, alvo
+   caído; desvantagem: Enfraquecido, alvo no escuro. 20 = crítico x2; 1 = erro. Estados = TESTE DE RESISTÊNCIA
+   (d20 + Tenacidade contra CD). Dadinhos rolam sozinhos em cima do alvo; Opções: "eu rolo" faz o jogador rolar.
+   Balanço: grupo acerta ~85%, inimigos ~80%.
+ - PRÓXIMOS: testes em toda cena nova (portas, muros, pontes, armadilhas, lábia com nobres da Coroa), itens que dão
+   bônus de perícia, Inspiração por escolhas de personagem.
 =====================================================================
 -->
 <style>
@@ -1420,7 +1439,7 @@ function drawCena3() {
   CENA3.t++;
   if (CENA3.bg) CENA3.bg(CENA3.t); else { bx.fillStyle = '#000'; bx.fillRect(0, 0, W, H); }
   const L = CENA3.atores.slice().sort((a, b) => a.y - b.y), OX = OXW();
-  for (const a of L) { const c = typeof a.img === 'function' ? a.img(CENA3.t) : a.img; if (!c) continue; const x = W / 2 + (a.x - 120) * (W > 300 ? 1.45 : 1), ay = a.y - 24, resp = (a.eu || a.resp) && Math.sin(CENA3.t / 26 + a.x) > 0.7 ? 1 : 0; sombra3(x, ay, c.width * 0.35); bx.drawImage(c, Math.round(x - c.width / 2), Math.round(ay - c.height + resp), c.width, c.height - resp); if (a.aura && typeof bauIA3 === 'function' && bauIA3() && !G.humano3) letrasPalimpsesto3(x, ay - c.height * 0.55, CENA3.t, 16); }
+  for (const a of L) { const c = typeof a.img === 'function' ? a.img(CENA3.t) : a.img; if (!c) continue; const x = W / 2 + (a.x - 120) * (W > 300 ? 1.45 : 1), ay = a.y - 24, resp = (a.eu || a.resp) && Math.sin(CENA3.t / 26 + a.x) > 0.7 ? 1 : 0; sombra3(x, ay, c.width * 0.35); bx.drawImage(c, Math.round(x - c.width / 2), Math.round(ay - c.height + resp), c.width, c.height - resp); if (a.aura && typeof bauIA3 === 'function' && bauIA3() && !G.humano3 && !UI.stack.some(w => w.type === 'dado')) letrasPalimpsesto3(x, ay - c.height * 0.55, CENA3.t, 16); }
   if (CENA3.flash) { const f = CENA3.flash; f.t++; const k = f.t / 24; const fx3 = W / 2 + (f.x - 120) * (W > 300 ? 1.45 : 1), fy3 = f.y - 24; luz3(fx3, fy3 - 20, 40 * (1 - k) + 10, '#ffd870', 0.8 * (1 - k)); bx.globalAlpha = Math.max(0, 0.6 * (1 - k)); bx.fillStyle = '#fff4d8'; bx.fillRect(Math.round(fx3 - 6 + k * 4), 0, Math.round(12 - k * 8), fy3); bx.globalAlpha = 1; if (f.t > 24) CENA3.flash = null; }
   particulas3();
 }
@@ -1513,12 +1532,13 @@ async function titleFlow3() {
   while (!btnp('a')) await wait(1);
   for (;;) {
     const tem = temSave3(), local = lerHer2Local();
-    const ops = [{ label: tem ? 'Continuar' : 'Começar', d: tem ? 'Volta de onde parou.' : 'Começa a última temporada.' }, { label: 'Começar de novo', d: 'Lê a herança e começa do início.' }, { label: 'Colar código de herança', d: 'RCB-H2 (fim da T2) ou RCB-H1 (fim da T1). No site, a herança da T2 já é lida sozinha.' }, { label: 'Arena de teste', d: 'Uma luta de treino na grade, com o grupo herdado.' }, { label: 'Grupo e equipamento', d: 'Monte as builds: arma, roupa, cabeça, amuleto e relíquia de cada um. Os itens da T2 e os novos da T3.' }];
+    const ops = [{ label: tem ? 'Continuar' : 'Começar', d: tem ? 'Volta de onde parou.' : 'Começa a última temporada.' }, { label: 'Começar de novo', d: 'Lê a herança e começa do início.' }, { label: 'Colar código de herança', d: 'RCB-H2 (fim da T2) ou RCB-H1 (fim da T1). No site, a herança da T2 já é lida sozinha.' }, { label: 'Arena de teste', d: 'Uma luta de treino na grade, com o grupo herdado.' }, { label: 'Grupo e equipamento', d: 'Monte as builds: arma, roupa, cabeça, amuleto e relíquia de cada um. Os itens da T2 e os novos da T3.' }, { label: 'Opções', d: 'Dados na luta: rolam sozinhos (rápido) ou você rola os ataques do grupo.' }];
     const i = await list({ x: 54, y: 96, w: 132, title: local ? 'Herança da T2 achada' : 'Sem herança da T2 aqui', items: ops, desc: n => ops[n] && ops[n].d, descY: 196 });
     if (i === 0 && tem) { carregar3(); return continuar3(); }
     if (i === 0 || i === 1) { aplicarHer2(lerHer2Local() || HER2_PADRAO); G.flags = Object.assign({}, G.flags, { t3: 1 }); G.cap3 = 1; await resumoHeranca3(); return capitulo1_3(); }
     if (i === 2) { const code = await textInput('Código de herança', '', 4000, 'Cole aqui o código RCB-H2 (fim da Temporada 2) ou RCB-H1 (fim da Temporada 1).'); const H = her2DeCodigo(code); if (!H) { await say('* Esse código não abriu. Confira se copiou inteiro, começando por RCB-H2 ou RCB-H1.'); continue; } try { localStorage.setItem('renasci_heranca2', JSON.stringify(H)); } catch (e) { } aplicarHer2(H); G.cap3 = 1; await resumoHeranca3(); return capitulo1_3(); }
     if (i === 3) { if (!G.grupo3) aplicarHer2(lerHer2Local() || HER2_PADRAO); await arenaTeste3(); continue; }
+    if (i === 5) { G.op3 = G.op3 || {}; const q = await choose('* Dados na luta? (agora: ' + (G.op3.dadoLuta === 'manual' ? 'eu rolo' : 'automático') + ')', ['Automático (rápido)', 'Eu rolo os ataques do grupo'], 'n'); if (q >= 0) G.op3.dadoLuta = q ? 'manual' : 'auto'; try { localStorage.setItem('renasci_t3_op', JSON.stringify(G.op3)); } catch (e) { } continue; }
     if (i === 4) { if (!G.grupo3) { if (tem) carregar3(); else aplicarHer2(lerHer2Local() || HER2_PADRAO); } await telaEquip3(); continue; }
   }
 }
@@ -3927,6 +3947,181 @@ function noiteArena3(t) {
 // a moça explica a noite na primeira luta noturna
 { const _m = menuVez3; menuVez3 = async function (u) { if (AR && AR.tutNoite) { AR.tutNoite = false; await say('[Luta de NOITE. Só se vê o que a luz alcança: a Lume' + (AR.u.some(q => q.lustre) ? ' virou LUSTRE (mais magia e fogo, menos vida, luz grande)' : '') + ', o fogo, os portais e as lanternas dos caçadores. Fora da luz o inimigo vira sombra e os golpes de longe perdem 1 de alcance.]', 'sis'); } return _m.apply(this, arguments); }; }
 
+// ================= T3: O D20 (sistema de dados estilo Baldur's Gate) — v0.6 =================
+// Pedido do usuário: "uma mecânica de dados de RPG... não só em batalha, mas em diálogos e outras mecânicas também,
+// como quebrar coisas para abrir passagem, com o usuário podendo clicar e girar o dado... um sistema D20".
+// REGRAS (inspiradas no BG3, sem copiar nada):
+//  - TESTE = d20 + bônus da PERÍCIA contra uma CD. 20 natural = sucesso crítico (+1 Inspiração); 1 natural = falha
+//    crítica. VANTAGEM rola 2 e fica com o maior; DESVANTAGEM, com o menor.
+//  - PERÍCIAS ligadas aos atributos da T3: Atletismo (ATQ físico), Acrobacia e Furtividade (Destreza), Vigor
+//    (Tenacidade), Arcanismo (ATQ mágico), Percepção e Intuição (Leitura: a voz de âmbar ajuda o baú), Persuasão,
+//    Intimidação e Enganação (PRESENÇA, que no baú vem da FAMA: power level de lore).
+//  - QUEM TENTA: o jogador escolhe quem do grupo rola (cada um com seus bônus); alguns testes são só de alguém.
+//  - INSPIRAÇÃO: rolar de novo um teste que falhou.
+//  - O JOGADOR GIRA O DADO: A (ou toque) gira; o dado quica e para; depois mostra a conta e o resultado.
+//  - NA LUTA: ATAQUE = d20 + bônus contra a CA do alvo (vantagem: costas, do alto, alvo caído; desvantagem:
+//    enfraquecido, alvo no escuro); 20 = crítico x2; 1 = erro. ESTADOS = TESTE DE RESISTÊNCIA (d20 + Tenacidade contra
+//    a CD). Os dadinhos da luta rolam sozinhos em cima do alvo; em Opções, "eu rolo" faz o jogador rolar os ataques.
+const PERICIAS3 = {
+  atletismo: { nm: 'Atletismo', at: 'atkF', d: 'força bruta: quebrar, empurrar, segurar' },
+  acrobacia: { nm: 'Acrobacia', at: 'des', d: 'equilíbrio, saltos, escapar' },
+  furtividade: { nm: 'Furtividade', at: 'des', d: 'passar sem ser visto' },
+  vigor: { nm: 'Vigor', at: 'ten', d: 'aguentar firme' },
+  arcanismo: { nm: 'Arcanismo', at: 'atkM', d: 'runas, glifos, o Vão' },
+  percepcao: { nm: 'Percepção', at: 'leitura', d: 'notar o que está escondido' },
+  intuicao: { nm: 'Intuição', at: 'leitura', d: 'ler as pessoas' },
+  persuasao: { nm: 'Persuasão', at: 'presenca', d: 'convencer com jeito' },
+  intimidacao: { nm: 'Intimidação', at: 'presenca', d: 'convencer com medo' },
+  enganacao: { nm: 'Enganação', at: 'presenca', d: 'mentir bem' }
+};
+const FAMA3 = () => 3 + (G.flags && G.flags.c1Fim3 ? 1 : 0);
+function modAtr3(m, at) {
+  if (!m) return 0;
+  if (at === 'presenca') return m.id === 'bau' ? FAMA3() : m.id === 'lume' ? 2 : m.id === 'rita' ? 1 : 0;
+  if (at === 'leitura') return m.id === 'bau' ? 2 + (G.nomeMoca ? 2 : 0) : m.id === 'lume' ? 2 : 1;
+  const v = m[at] || 0;
+  if (at === 'des' || at === 'ten') return clamp(Math.round((v - 8) / 2), -1, 8);
+  return clamp(Math.round((v - 30) / 9), -1, 8);
+}
+function bonusPericia3(m, p) {
+  let b = modAtr3(m, PERICIAS3[p].at) + Math.floor((m.lv || 1) / 12);
+  if (p === 'intimidacao' && m.id === 'bau' && !G.humano3) b += 2; // um baú com dentes assusta mais
+  if (p === 'persuasao' && m.id === 'bau' && G.humano3) b += 1;
+  if (p === 'atletismo' && m.id === 'rita') b += 1;
+  return b;
+}
+G.inspira3 = G.inspira3 ?? 1;
+G.op3 = G.op3 || (() => { try { return JSON.parse(localStorage.getItem('renasci_t3_op')) || { dadoLuta: 'auto' }; } catch (e) { return { dadoLuta: 'auto' }; } })();
+
+// ---------- o desenho do d20 ----------
+function desenhaD20(x, y, r, num, cor, ang = 0, brilho = 0) {
+  bx.save(); bx.translate(x, y); bx.rotate(ang);
+  const P = []; for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + i * Math.PI / 3; P.push([Math.cos(a) * r, Math.sin(a) * r]); }
+  const poli = (L, dx = 0, dy = 0) => { bx.beginPath(); L.forEach(([a, b], i) => i ? bx.lineTo(a + dx, b + dy) : bx.moveTo(a + dx, b + dy)); bx.closePath(); };
+  bx.fillStyle = '#1a1424'; poli(P, 1, 2); bx.fill();
+  bx.fillStyle = cor; poli(P); bx.fill();
+  const T = [[0, -r * 0.55], [r * 0.48, r * 0.3], [-r * 0.48, r * 0.3]];
+  bx.fillStyle = 'rgba(255,255,255,0.16)'; poli(T); bx.fill();
+  bx.strokeStyle = 'rgba(20,10,30,0.55)'; bx.lineWidth = 1; poli(T); bx.stroke();
+  for (let i = 0; i < 6; i++) { const t = T[[0, 1, 1, 2, 2, 0][i]]; bx.beginPath(); bx.moveTo(P[i][0], P[i][1]); bx.lineTo(t[0], t[1]); bx.stroke(); }
+  bx.strokeStyle = 'rgba(255,255,255,0.5)'; poli(P); bx.stroke();
+  bx.restore();
+  if (brilho) luz3(x, y, r * 2.2, cor, brilho);
+  if (num != null) txt(String(num), x, y - (r > 12 ? 5 : 4), { align: 'center', col: '#ffffff', shadow: true, sz: r > 18 ? 1.5 : 1 });
+}
+
+// ---------- o TESTE com o dado na mão do jogador ----------
+function rolarD20(opts) {
+  const P = PERICIAS3[opts.pericia], m = opts.quem, b = opts.bonus ?? (m ? bonusPericia3(m, opts.pericia) : 0), cd = opts.cd;
+  const rnd20 = () => 1 + Math.floor(Math.random() * 20);
+  return new Promise(res => {
+    const st = { fase: 'espera', t: 0, d: [rnd20(), rnd20()], ang: 0, vy: 0, y: 0, rerolou: false };
+    function resolve() {
+      const dd = opts.vant ? Math.max(st.d[0], st.d[1]) : opts.desv ? Math.min(st.d[0], st.d[1]) : st.d[0];
+      const total = dd + b, crit = dd === 20, falhaC = dd === 1;
+      return { d: dd, total, ok: crit || (!falhaC && total >= cd), crit, falhaC, bonus: b, cd };
+    }
+    const w = { type: 'dado', update() {
+      st.t++;
+      if (st.fase === 'espera') { if (btnp('a')) { st.fase = 'gira'; st.t = 0; st.vy = -5; sfx('select'); } return; }
+      if (st.fase === 'gira') {
+        st.ang += 0.5 * (1 - st.t / 46); st.y += st.vy; st.vy += 0.45; if (st.y > 0) { st.y = 0; st.vy *= -0.45; if (Math.abs(st.vy) > 1) sfx('step'); }
+        if (st.t % 3 === 0 && st.t < 40) st.mostra = [rnd20(), rnd20()];
+        if (st.t >= 46) { st.fase = 'fim'; st.t = 0; st.r = resolve(); sfx(st.r.ok ? (st.r.crit ? 'crit' : 'item') : 'cancel'); if (st.r.crit) { shake(6); G.inspira3 = Math.min(4, (G.inspira3 || 0) + 1); } }
+        return;
+      }
+      if (st.fase === 'fim' && st.t > 12) {
+        if (btnp('b') && !st.r.ok && (G.inspira3 || 0) > 0 && !st.rerolou) { G.inspira3--; st.rerolou = true; st.d = [rnd20(), rnd20()]; st.fase = 'gira'; st.t = 0; st.vy = -5; st.ang = 0; sfx('rune'); return; }
+        if (btnp('a')) { closeWin(this); res(st.r); }
+      }
+    }, draw() {
+      const cx = 120, cy = 104;
+      bx.fillStyle = 'rgba(6,4,14,0.72)'; bx.fillRect(-OXW(), 0, W, 240);
+      box(28, 30, 184, 150, { fill: 'rgba(14,10,24,0.96)', edge: '#ffd890', bw: 1 });
+      txt((opts.titulo || 'Teste') + ' · ' + P.nm, cx, 38, { align: 'center', col: '#ffd890', shadow: true });
+      txt((m ? m.nome + ' ' : '') + (b >= 0 ? '+' : '') + b + '   ·   CD ' + cd + (opts.vant ? '   ·   VANTAGEM' : opts.desv ? '   ·   DESVANTAGEM' : ''), cx, 50, { align: 'center', col: '#c8c0d8' });
+      const dois = opts.vant || opts.desv, cor = st.fase === 'fim' ? (st.r.crit ? '#ffd040' : st.r.falhaC ? '#6a1a24' : st.r.ok ? '#3a8a5a' : '#8a2a3a') : '#7a3ac8';
+      const nums = st.fase === 'gira' ? (st.mostra || st.d) : st.fase === 'fim' ? st.d : [null, null];
+      if (dois) { desenhaD20(cx - 24, cy + st.y, 20, nums[0], cor, st.ang, st.fase === 'fim' ? 0.3 : 0); desenhaD20(cx + 24, cy + st.y * 0.8, 20, nums[1], cor, -st.ang * 0.8, st.fase === 'fim' ? 0.3 : 0); }
+      else desenhaD20(cx, cy + st.y, 24, nums[0], cor, st.ang, st.fase === 'fim' ? 0.4 : 0.15 + Math.sin(st.t / 10) * 0.05);
+      if (opts.motivo && st.fase !== 'fim') txt(opts.motivo, cx, 140, { align: 'center', col: '#a898b8', w: 170 });
+      if (st.fase === 'espera') txt('A: girar o dado', cx, 162, { align: 'center', col: Math.floor(st.t / 20) % 2 ? '#ffffff' : '#ffe8b0', shadow: true });
+      if (st.fase === 'fim') {
+        const r = st.r; txt(r.d + ' ' + (r.bonus >= 0 ? '+ ' : '- ') + Math.abs(r.bonus) + ' = ' + r.total + '   ' + (r.crit ? 'SUCESSO CRÍTICO!' : r.falhaC ? 'FALHA CRÍTICA' : r.ok ? 'SUCESSO' : 'FALHA'), cx, 148, { align: 'center', col: r.ok ? '#8aff9a' : '#ff8a8a', shadow: true });
+        txt(!r.ok && (G.inspira3 || 0) > 0 && !st.rerolou ? 'A: aceitar · B: Inspiração (' + G.inspira3 + ')' : 'A: continuar' + (r.crit ? '  (+1 Inspiração)' : ''), cx, 162, { align: 'center', col: '#ffe8b0' });
+      }
+      txt('Inspiração ' + (G.inspira3 || 0), 206, 172, { align: 'right', col: '#ffd890' });
+    } };
+    openWin(w);
+  });
+}
+async function teste3(opts) {
+  let m = opts.quem;
+  if (!m) {
+    const L = (G.grupo3 || []).filter(q => !opts.so || opts.so.includes(q.id));
+    if (L.length === 1) m = L[0];
+    else { let i = -1; while (i < 0) i = await list({ x: 40, y: 60, w: 160, title: 'Quem tenta? ' + PERICIAS3[opts.pericia].nm + ' CD ' + opts.cd, items: L.map(q => ({ label: q.nome, right: (bonusPericia3(q, opts.pericia) >= 0 ? '+' : '') + bonusPericia3(q, opts.pericia) })), desc: () => PERICIAS3[opts.pericia].nm + ': ' + PERICIAS3[opts.pericia].d + '.', descY: 170 }); m = L[i]; }
+  }
+  return rolarD20(Object.assign({}, opts, { quem: m }));
+}
+// escolha com testes: a pergunta na caixa de fala; as opções numa lista (rótulo curto + o teste; a fala inteira embaixo)
+async function escolhaD20(prompt, ops, who = 'n') {
+  await say(prompt, who);
+  const abrev = { atletismo: 'Atlet.', acrobacia: 'Acrob.', furtividade: 'Furtiv.', vigor: 'Vigor', arcanismo: 'Arcan.', percepcao: 'Perc.', intuicao: 'Intuição', persuasao: 'Persuas.', intimidacao: 'Intimid.', enganacao: 'Engan.' };
+  const L = ops.map(o => ({ label: o.curto || (o.txt.length > 26 ? o.txt.slice(0, 25) + '…' : o.txt), right: o.teste ? abrev[o.teste.pericia] + ' ' + o.teste.cd : '', d: o.txt + (o.teste ? '  [Teste de ' + PERICIAS3[o.teste.pericia].nm + ', CD ' + o.teste.cd + (o.teste.vant ? ', com VANTAGEM' : '') + (o.teste.so ? '; só ' + o.teste.so.map(k => ((G.grupo3 || []).find(m => m.id === k) || { nome: k }).nome).join('/') : '') + ']' : '') }));
+  let i = -1; while (i < 0) i = await list({ x: 16, y: 40, w: 208, title: 'Escolha', items: L, desc: n => L[n].d, descY: 150 });
+  const o = ops[i];
+  if (!o.teste) return { i, r: null };
+  return { i, r: await teste3(Object.assign({ titulo: 'Teste' }, o.teste)) };
+}
+
+// ---------- NA LUTA: ataque contra CA e testes de resistência ----------
+function ca3(u) { return 10 + Math.round((u.defF || 20) / 10) + (u.st.guardaPost ? 2 : 0) + (u.st.esquiva ? 2 : 0); }
+function bonusAtq3(u, mag) { return Math.round(((mag ? u.atkM : u.atkF) || 30) / 10) + Math.floor((u.lv || 30) / 15) + (u.lado === 'e' ? 1 : 2); }
+function dadoMini3(o, d, ok, rotulo) { AR.fx.push({ k: 'd20', x: cxu(o), y: cyu(o) - 34, d, ok, rot: rotulo, t: 0 }); }
+async function rolarAtaque3(a, d, mag, longe) {
+  let vant = false, desv = false;
+  const v = [a.x - d.x, a.y - d.y]; if (v[0] * d.dir[0] + v[1] * d.dir[1] < 0) vant = true;
+  if (alt3(a.x, a.y) > alt3(d.x, d.y)) vant = true;
+  if (d.st.caido && !longe) vant = true;
+  if (a.st.fraco) desv = true;
+  if (longe && typeof escuro3 === 'function' && escuro3() && !iluminado3(d.x, d.y)) desv = true;
+  if (vant && desv) vant = desv = false;
+  const b = bonusAtq3(a, mag), cd = ca3(d);
+  let r;
+  if (a.lado === 'p' && !a.invocada && G.op3.dadoLuta === 'manual' && !AR.auto) r = await rolarD20({ pericia: mag ? 'arcanismo' : 'atletismo', cd, quem: a, bonus: b, vant, desv, titulo: 'Ataque contra CA', motivo: 'Acertar ' + d.nome });
+  else { const r1 = 1 + Math.floor(Math.random() * 20), r2 = 1 + Math.floor(Math.random() * 20), dd = vant ? Math.max(r1, r2) : desv ? Math.min(r1, r2) : r1; r = { d: dd, total: dd + b, crit: dd === 20, falhaC: dd === 1, ok: dd === 20 || (dd !== 1 && dd + b >= cd) }; }
+  dadoMini3(d, r.d, r.ok, (vant ? 'VANT ' : desv ? 'DESV ' : '') + r.total + '/' + cd);
+  return r;
+}
+{ const _g = golpe; golpe = async function (a, d, pow, mag = false, longe = false) {
+  if (!AR || AR._semDado || d.hp <= 0) return _g.apply(this, arguments);
+  const r = await rolarAtaque3(a, d, mag, longe);
+  if (!r.ok) { num(d, r.falhaC ? 'ERROU FEIO (1)' : 'ERROU', '#c8c0d8'); sfx('miss'); a.anim.dx = a.dir[0] * 4; await wait(10); a.anim.dx = 0; return; }
+  if (r.crit) { num(d, '20! CRÍTICO', '#ffd040'); shake(6); }
+  return _g.call(this, a, d, pow * (r.crit ? 2 : 1), mag, longe);
+}; }
+{ const _ae = aplicarEst3; aplicarEst3 = function (u, k, dur, base = 100, quiet) {
+  if (!u || u.hp <= 0 || base >= 100 || !AR) return _ae.apply(this, arguments);
+  const cd = 4 + Math.round(base / 7), b = Math.round(((u.ten || 8) - 8) / 2) + (u.chefe ? 5 : 0), dd = 1 + Math.floor(Math.random() * 20), ok = dd === 20 || (dd !== 1 && dd + b >= cd);
+  dadoMini3(u, dd, !ok, 'RES ' + (dd + b) + '/' + cd);
+  if (ok) { if (!quiet) num(u, 'RESISTIU', '#c8c0d8'); return false; }
+  return _ae.call(this, u, k, dur, 100, quiet);
+}; }
+{ const _da = drawArena3; drawArena3 = function () {
+  _da.apply(this, arguments);
+  if (!AR) return;
+  for (const f of AR.fx) if (f.k === 'd20') {
+    const k = Math.min(1, f.t / 10), y = f.y - 6 * k, al = f.t > 30 ? Math.max(0, (40 - f.t) / 10) : 1;
+    bx.globalAlpha = al; desenhaD20(f.x, y, 8, f.t < 10 ? 1 + ((f.t * 7) % 20) : f.d, f.d === 20 ? '#ffd040' : f.d === 1 ? '#6a1a24' : f.ok ? '#3a7a5a' : '#7a2a3a', f.t < 10 ? f.t * 0.6 : 0);
+    if (f.t >= 10) txt(f.rot, f.x, y + 9, { align: 'center', col: '#e8e0f0', shadow: true, alpha: al }); bx.globalAlpha = 1;
+  }
+}; }
+// arena: Tensão inicial e inimigos lidos por causa de um teste de diálogo
+{ const _a3 = arena3; arena3 = function (cfg) { const p = _a3.apply(this, arguments); if (AR) { if (cfg.tensao) AR.tensao = clamp((AR.tensao || 0) + cfg.tensao, 0, 100); if (cfg.lidos) for (const u of AR.u) if (u.lado === 'e') u.st.revelado = 99; } return p; }; }
+// balanço do d20: o grupo agora erra às vezes; os inimigos comuns perdem 10% da vida para compensar
+{ const _nu = novaUnidade; novaUnidade = function (base, lado, x, y) { const u = _nu.apply(this, arguments); if (lado === 'e' && !u.chefe) { u.mhp = u.hp = Math.round(u.mhp * 0.9); } return u; }; }
+
 // ================= TEMPORADA 3 — CAPÍTULO 1 (prólogo): O PRIMEIRO PREGO =================
 // Bíblia consultada: PRIORIDADE MÁXIMA DA T3 (1 o porquê da evolução: o OTÁVIO estranha logo no começo; 3 a companheira
 // Ciel, agora a voz de âmbar fundida ao Catálogo; 4 o elenco masculino: Tiago fixo, Otávio entra; 5 a grade + o domador;
@@ -4044,6 +4239,22 @@ async function ataqueCacadores3() {
   await say('Bom dia, vizinhança. Desculpa o barulho. Viemos buscar uma caixa.', 'cacador');
   await say('Encomenda errada. Aqui só tem baú.', 'me');
   await say('Engraçadinho. O cartaz disse que você era engraçadinho. — Soltem os cães. Besteiro, pro alto do barranco. Vivo, ouviram? A gente não ganha nada por tampa quebrada.', 'cacador');
+  // TESTE D20 no diálogo (v0.6): o que você diz muda a luta
+  const cfgLuta = { inimigos: ['cao', 'cacador', 'besteiro', 'cao', 'cao', 'cacador', 'cao'], tut: {}, seed: 31 };
+  if (!G.flags.d20Primeiro3) { G.flags.d20Primeiro3 = true; await say('[Antes de responder: neste mundo, coisa difícil se decide no DADO. Um d20, mais o seu bônus, contra a CD. Você gira. Se falhar, uma INSPIRAÇÃO deixa rolar de novo. Você tem ' + (G.inspira3 || 1) + '.]', 'sis'); }
+  const dl = await escolhaD20('* Os cães rosnam. O caçador sorri. O que você faz?', [
+    { curto: 'Ameaçar com a fama', txt: '"A balada não exagera. Quem quer ser engolido primeiro?"', teste: { pericia: 'intimidacao', cd: 16 } },
+    { curto: 'Mentir: "já fui vendido"', txt: '"O baú que vocês querem já foi vendido. Pra Coroa."', teste: { pericia: 'enganacao', cd: 17 } },
+    { curto: 'Contar quantos são', txt: '(Ficar quieto e contar quantos são, onde estão e quem manca.)', teste: { pericia: 'percepcao', cd: 13 } },
+    { curto: 'Só abrir a tampa', txt: '(Só abrir a tampa. Sem teste.)' }], 'n');
+  if (dl.r) {
+    if (dl.i === 0 && dl.r.ok) { await say('* Você abre a tampa devagar. Bem devagar. Os dentes fazem aquele som de gaveta velha. Dois dos cães recuam, ganem e somem no mato.' + (dl.r.crit ? ' O besteiro olha para os cães, olha para você, e vai atrás deles.' : '')); cfgLuta.inimigos.splice(cfgLuta.inimigos.indexOf('cao'), 1); cfgLuta.inimigos.splice(cfgLuta.inimigos.indexOf('cao'), 1); if (dl.r.crit) cfgLuta.inimigos.splice(cfgLuta.inimigos.indexOf('besteiro'), 1); await say('Volta aqui, seus... — Tá. Tá bom. A gente dá conta.', 'cacador'); }
+    else if (dl.i === 0) { await say('* Você abre a tampa. Um dos cães LATE para dentro dela. Os outros riem do jeito que cachorro ri. A fama, pelo jeito, não chegou nos cachorros.'); cfgLuta.tensao = -10; }
+    else if (dl.i === 1 && dl.r.ok) { await say('Pra... Coroa? Ninguém falou de Coroa. — Isso muda o preço. Isso muda TUDO. — Ah, que se dane, pega ele!', 'cacador'); await say('* Ele hesitou. Meio segundo. Meio segundo é muito tempo numa briga.'); cfgLuta.tensao = 30; }
+    else if (dl.i === 1) { await say('Hah! A Coroa mandou o CONVITE, dobrador. A gente viu o carteiro. — Cães!', 'cacador'); }
+    else if (dl.i === 2 && dl.r.ok) { await say('* Dois caçadores. Um besteiro no barranco, à esquerda do pinheiro. Quatro cães, um deles manca da pata de trás. Você conta tudo. E a voz anota tudo.'); await say('[Lidos. Todos. Fraquezas à mostra desde o primeiro golpe.]', 'sis'); cfgLuta.lidos = true; cfgLuta.tensao = 15; }
+    else if (dl.i === 2) await say('* Você conta três cães. Depois cinco. Depois desiste. Cachorro não fica parado.');
+  }
   await say('Eu levo os meninos pro barracão! Vocês seguram a clareira!', 'tiago');
   await say('* Você deixa a forma humana cair como quem tira um casaco. Para brigar, a tampa ainda é a melhor arma.');
   await virarGente3(false, eu);
@@ -4052,7 +4263,7 @@ async function ataqueCacadores3() {
   playMusic && TRACKS.luta2 && playMusic('luta2');
   for (;;) {
     await fadeOut(12);
-    const p = arena3({ inimigos: ['cao', 'cacador', 'besteiro', 'cao', 'cao', 'cacador', 'cao'], tut: {}, seed: 31 });
+    const p = arena3(Object.assign({}, cfgLuta, { inimigos: cfgLuta.inimigos.slice() }));
     await fadeIn(12);
     const r = await p; await fadeOut(16); AR = null;
     if (r === 'win') break;
@@ -4069,7 +4280,40 @@ async function ataqueCacadores3() {
     await say('Eu GUARDEI o cachorro.', 'me');
     await say('[Ele está confortável. Mordeu um pote de geleia. Eu deixei.]', 'sis');
   } else await say('* Os cães fogem ganindo pelo mato. O caçador grande tropeça na própria corrente e some atrás deles.');
+  await carrocaCacadores3();
 }
+// ---------- EXPLORAÇÃO COM DADO (v0.6): quebrar, abrir, passar ----------
+async function carrocaCacadores3() {
+  if (G.flags.c1Carroca3) return; G.flags.c1Carroca3 = true;
+  await say('* Na beira da clareira ficou a carroça dos caçadores. Em cima, uma GAIOLA DE CORRENTE com um cadeado do tamanho de um punho. Dentro: sacos, uma caixa comprida e um maço de papel.');
+  const feito = {}; let aberto = false;
+  while (!aberto) {
+    const ops = [];
+    if (!feito.arrebentar) ops.push({ k: 'arrebentar', curto: 'Arrebentar a corrente', txt: 'Arrebentar a corrente na força bruta.', teste: { pericia: 'atletismo', cd: 15, so: ['bau', 'rita'] } });
+    if (!feito.dobrar) ops.push({ k: 'dobrar', curto: 'Dobrar o cadeado', txt: 'Dobrar um pedacinho do Vão dentro do cadeado.', teste: { pericia: 'arcanismo', cd: 13, so: ['bau'] } });
+    if (!feito.morder) ops.push({ k: 'morder', curto: 'Morder o cadeado', txt: 'Morder o cadeado. É um baú: tem VANTAGEM.', teste: { pericia: 'atletismo', cd: 16, so: ['bau'], vant: true } });
+    ops.push({ k: 'deixar', curto: 'Deixar pro Tiago', txt: 'Deixar para o Tiago abrir com um pé de cabra, mais tarde. (Alguém da fila pode levar alguma coisa antes.)' });
+    const r = await escolhaD20('* Como abrir a gaiola?', ops, 'n'); const op = ops[r.i];
+    if (op.k === 'deixar') { await say('* O Tiago abre depois, xingando o pé de cabra. Já não tem tanta coisa dentro: alguém da fila levou a caixa comprida "de lembrança".'); itens3().frasco++; break; }
+    feito[op.k] = true;
+    if (r.r.ok) { aberto = true;
+      if (op.k === 'arrebentar') await say('* A corrente estala, depois cede, depois voa longe e acerta um balde. O balde nunca mais foi o mesmo.');
+      if (op.k === 'dobrar') await say('* Você dobra um pedacinho do Vão DENTRO do cadeado. Ele não quebra: ele simplesmente deixa de estar trancado. O Otávio, se estivesse aqui, ia precisar sentar.');
+      if (op.k === 'morder') await say('* CLAC. O cadeado agora é dois cadeados. Nenhum deles funciona. Você sente gosto de ferro e de vitória.');
+    } else {
+      if (op.k === 'arrebentar') await say(r.r.falhaC ? '* Você puxa, a carroça vem junto e a roda cai no seu pé. Se você tivesse pé.' : '* A corrente range e ri de você.');
+      if (op.k === 'dobrar') await say(r.r.falhaC ? '* O Vão abre torto e o cadeado aparece do lado de DENTRO da gaiola. Ainda trancado.' : '* O espaço dentro do cadeado é pequeno demais. Ele escorrega de você.');
+      if (op.k === 'morder') await say('* Um dente estala. Não é o do cadeado.');
+    }
+  }
+  if (aberto) {
+    await say('* Dentro: uma MANDÍBULA de ferro de caçador (feita para prender bicho como você), dois frascos de âmbar e um maço de cartazes. Todos com o mesmo desenho torto do baú. Todos com o mesmo selo de cera cara no verso.');
+    darEquip3('mandibulaCacador'); itens3().frasco += 2;
+    await say('[Mandíbula de Caçador: com ela, ENGOLIR funciona até 55%. Ironia registrada.]', 'sis');
+    await say('Cera cara. De novo. — Isso aqui não foi impresso em porão, baú. Foi impresso em gráfica.', 'rita');
+  }
+}
+
 
 // ---------- 4. o Otávio (o começo do porquê: "isso não devia ser possível") ----------
 async function chegaOtavio3() {
@@ -4094,6 +4338,12 @@ async function chegaOtavio3() {
   await say('E... e ainda vira GENTE. Por quanto tempo?', 'otavio');
   await say('O dia todo, agora. Antes eu derretia em meia hora.', 'me');
   await say('[Ele melhorou. Eu ajudei.]', 'sis');
+  const dt = await escolhaD20('* O Otávio ainda olha para o próprio glifo, sem graça.', [
+    { curto: 'Ler o rosto dele', txt: '(Perceber se ele sabia do cartaz.)', teste: { pericia: 'intuicao', cd: 12 } },
+    { curto: 'Corrigir o glifo dele', txt: 'Corrigir os três graus do glifo dele, na frente de todo mundo.', teste: { pericia: 'arcanismo', cd: 15, so: ['bau'] } },
+    { curto: 'Deixar quieto', txt: '(Deixar quieto.)' }], 'n');
+  if (dt.r && dt.i === 0) { if (dt.r.ok) { await say('* Ele não sabia. As mãos dele tremem de raiva, não de medo. Alguém usou o selo da Coroa para pagar caçador, e ele vai descobrir quem.'); await say('...Obrigado por não perguntar em voz alta.', 'otavio'); G.flags.otavioConfia3 = true; G.inspira3 = Math.min(4, (G.inspira3 || 0) + 1); } else await say('* Você não consegue ler o rapaz. Ele é educado demais para isso.'); }
+  if (dt.r && dt.i === 1) { if (dt.r.ok) { await say('* Você estica uma linha de luz âmbar e endireita o glifo dele. Três graus. O círculo inteiro acende do jeito certo pela primeira vez.'); await say('...Você. Faz. Isso. Sem. Giz?! — Eu preciso de um caderno. Eu preciso de DOIS cadernos.', 'otavio'); G.flags.otavioFa3 = true; G.inspira3 = Math.min(4, (G.inspira3 || 0) + 1); } else { await say('* Você estica a linha âmbar e o glifo dele dá um estalo e apaga. A Rita assobia baixinho.'); await say('Ah. Agora ele está torto e APAGADO. Obrigado.', 'otavio'); } }
   await say('Eu vou com vocês até a capital. Para... estudar. Só estudar. — E o meu glifo NÃO está torto.', 'otavio');
   await say('[Está. Três graus.]', 'sis');
   await say('Ela disse três graus.', 'me');
