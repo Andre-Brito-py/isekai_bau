@@ -508,7 +508,7 @@ async function menuVez3(u) {
   itens.push({ k: 'andar', label: 'Andar', right: u.ps + '/' + (u.psMax || u.ps) + ' passos', disabled: u.ps <= 0, d: 'Limite por vez: ' + (u.psMax || u.ps) + ' passos. Subir degrau custa +1. Sair do lado de inimigo custa +1 por inimigo (TRAVAR), mas escapar pelas COSTAS dele é de graça.' });
   itens.push({ k: 'golpe', label: A.nm, right: '3 AÇ', disabled: u.ap < 3, d: A.nm + ': alcance ' + (A.min === A.max ? A.max : A.min + '-' + A.max) + (A.reta ? ' (reto)' : '') + ', ' + { unico: 'um alvo', perfura: 'atravessa', largo: 'varre 3 casas' }[A.forma] + '. Costas +30%, lado +12%, de cima +15%.' });
   if (tecs.length) itens.push({ k: 'tec', label: 'Técnicas', right: tecs.length + '', d: 'As técnicas de ' + u.nome + ' (as da T2, agora na grade). Algumas têm RECARGA.' });
-  if (!u.invocada && (u.id === 'bau' || u.id === 'lume')) itens.push({ k: 'grim', label: 'Grimório', right: grim3().paginas.length + ' pág', disabled: !!u.st.selado, d: 'Os CÍRCULOS da T2: páginas montadas com sigilo, sinais, marca e tamanho. Escreva páginas novas com tinta.' });
+  if (!u.invocada && u.id === 'bau') itens.push({ k: 'grim', label: 'Grimório', right: grim3().paginas.length + ' pág', disabled: !!u.st.selado, d: 'Os CÍRCULOS da T2: páginas montadas com sigilo, sinais, marca e tamanho. Escreva páginas novas com tinta.' });
   if (u.id === 'bau') {
     if (!u.humano) {
       itens.push({ k: 'engolir', label: 'Engolir', right: '4 AÇ', disabled: u.ap < 4, d: 'Engole inimigo vizinho FRACO (40% ou menos, capturável).' });
@@ -519,7 +519,7 @@ async function menuVez3(u) {
     itens.push({ k: 'forma', label: u.humano ? 'Virar baú' : 'Virar gente', right: '2 AÇ', disabled: u.ap < 2, d: u.humano ? 'Volta a ser baú: Engolir, Soltar, Guardar e as mordidas.' : 'Forma humana: Aro de Dentes (varre 3 casas), +1 passo, +ATQ, -DEF; técnicas Passo Ligeiro, Mão Firme, Golpe a Dois e o SUPER Vão de Dentes.' });
     if (mocaT3()) itens.push({ k: 'ambar', label: 'Âmbar', right: Math.floor(AR.ambar || 0) + '/100', disabled: (AR.ambar || 0) < 100, d: 'A Voz de Âmbar (' + G.nomeMoca + ') age junto, sem gastar a vez. Barra enche com golpes e dano. Passivas: páginas -20% PM; 1 vez por luta um aliado que cairia fica com 1.' });
   }
-  itens.push({ k: 'ler', label: 'Analisar', d: 'Ficha de qualquer um: vida, passos, resistências (inimigos só depois de LIDOS), estados e a chance de pegar estados.' });
+  if (u.id === 'bau' && !u.invocada) itens.push({ k: 'ler', label: 'Analisar', d: 'Avaliar (o Catálogo, agora a voz de âmbar): ficha de qualquer um, com vida, passos, resistências (inimigos só depois de LIDOS), estados e a chance de pegar estados. Não gasta a vez.' });
   itens.push({ k: 'fim', label: 'Encerrar vez', d: 'Passa a vez.' });
   const i = await list({ x: mx3(u), y: 46, w: 124, maxVis: 10, title: u.nome + '  AÇ ' + u.ap + ' · PM ' + Math.floor(u.mp), items: itens, desc: n => itens[n] && itens[n].d, descY: 196 });
   if (i < 0) return menuVez3(u);
