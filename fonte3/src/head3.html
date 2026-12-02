@@ -71,6 +71,32 @@
    retratos). Retratos grandes (bigP) com expressão escolhida pelo texto (expHumano/expLume; opt.exp força). As letras
    vermelhas orbitando o baú (letrasPalimpsesto3) ficam no código, em cena, título e arena. Rita, Tiago, Otávio e os
    inimigos ainda usam a arte antiga: quando o usuário mandar folhas novas, seguir o mesmo processo.
+ v0.4 COMBATE (pedido: limite de passos, magias de círculo da T2, animação de andar, inspiração Wakfu + Baldur's Gate,
+   habilidades da T2) — t3_combate.js:
+ - PASSOS FIXOS POR VEZ (Wakfu): baú 3 (gente 4), Lume 3, Rita 4, Tiago 3, cão 4, caçador 3, besteiro 3. AÇÃO 6.
+   TRAVAR: escapar pelas COSTAS do inimigo é de graça; Destreza >= 2x a Tenacidade dele também.
+ - RESISTÊNCIAS por tipo (Físico, Fogo, Frio, Raio, Vida, Luz, Sombra, Vão), em %: resiste/FRACO/imune (BG3/Wakfu).
+   Papel queima: o Palimpsesto é fraco a fogo. Molhado: raio/frio x1.5, fogo x0.5. Quebrado -30; Reescrito -50.
+ - ESTADOS com TESTE DE TENACIDADE (chance mostrada na Análise): Queimando, Molhado, Lento, Congelado (molhado+geada),
+   Tonto, Dormindo, Enfraquecido, Marcado, Caído, Enraizado, Quebrado, Reescrito, Vela, Tampa Refletora, Contragolpe,
+   Grito, Seiva, Passo Ligeiro, Lido, Selado. Ícones coloridos embaixo da barra de vida. Inimigos também aplicam
+   (cão: Enfraquecido; caçador: Quebrado e o gancho derruba; besteiro: Enraizado/rede).
+ - TÉCNICAS DA T2 na grade (TEC3, por nível/evolução, com RECARGA): Baú — Mordida Gulosa, Cuspe de Tralha (leque, tonto),
+   Tampa Refletora, Mastigar Escudo, Boca do Vão (puxa 3x3), Marca de Runa (Escriba), Reescrever (Palimpsesto), Mordida
+   de Tinta (golpe do Escriba usa a MAG e devolve 6 PM). Forma humana na luta ("Virar gente", 2 AÇ): Aro de Dentes (varre
+   3), Passo Ligeiro, Mão Firme, Golpe a Dois, SUPER Vão de Dentes. Lume — Canção, Vela-guia (LIDO), Cantiga de Acordar,
+   Faísca Tripla, Lamento, Canção de Ninar, Coro de Velas, Aurora. Rita — Investida (empurra e derruba), Escudo Erguido,
+   Lança Atravessada, Contragolpe, Grito de Guerra, Golpe do Pedágio (salto).
+ - GRIMÓRIO DE CÍRCULOS (a magia da T2): páginas = sigilo (14 elementos, fusão/dobrado se a herança tiver selos) +
+   sinais (Dardo, Onda, Véu, Corrente, Âncora, Mina = glifo/armadilha estilo Wakfu, Coro, Chave) + marca (Foco, Eco,
+   Selo, Dreno, Bandeira, Nome) + tamanho (p/m/g = força, custo, ação e ÁREA). Nome em Palavras de Poder (Vultrak,
+   Virelin...). Escrever página na luta: 1 tinta + 2 AÇ (máx. 6 páginas). Cada elemento tem estado e efeito de terreno.
+ - VOZ DE ÂMBAR (T2): barra enche com golpes/dano; comando Âmbar no turno do baú sem gastar a vez: Eco de Página,
+   Leitura Total, Ajuste Fino. Passivas: páginas -20% PM; Pressentimento (1x por luta, aliado fica com 1).
+ - ANALISAR: ficha de qualquer unidade (inimigo só mostra resistências depois de LIDO).
+ - ANIMAÇÃO DE ANDAR: arte nova usa os quadros de andar por direção (baú pula; gente e Lume andam); arte antiga dá
+   pulinho de passo. Espelhamento pela direção nativa do desenho (o baú de lado olha para a esquerda).
+ - Teste (robô usando técnicas e páginas ao acaso, 7 inimigos): vitória em 7-10 rodadas, Rita termina 12-61%.
 =====================================================================
 -->
 <style>

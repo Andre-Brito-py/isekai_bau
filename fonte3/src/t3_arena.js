@@ -144,7 +144,7 @@ const ARMA3 = {
   cacador: { nm: 'Facão', min: 1, max: 1, forma: 'largo', pow: 0.85 },
   besteiro: { nm: 'Virote', min: 2, max: 5, forma: 'unico', pow: 0.9, visao: true }
 };
-const armaDe = u => ARMA3[u.id] || ARMA3.bau;
+function armaDe(u) { return ARMA3[u.id] || ARMA3.bau; }
 function temVisao3(a, b) { // linha reta (Bresenham) sem árvore/pedra no meio
   let x0 = a.x, y0 = a.y; const x1 = b.x, y1 = b.y, dx = Math.abs(x1 - x0), dy = Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1; let er = dx - dy;
   for (;;) { if (x0 === x1 && y0 === y1) return true; const e2 = er * 2; if (e2 > -dy) { er -= dy; x0 += sx; } if (e2 < dx) { er += dx; y0 += sy; } if (x0 === x1 && y0 === y1) return true; const t = terreno(x0, y0); if (t === 'arvore' || t === 'pedra') return false; if (alt3(x0, y0) >= 2 && alt3(a.x, a.y) < 2 && alt3(x1, y1) < 2) return false; }
@@ -175,9 +175,9 @@ function novaUnidade(base, lado, x, y) {
   return Object.assign({ lado, x, y, dir: lado === 'p' ? [1, 0] : [-1, 0], hp: base.mhp, mp: base.mmp || 0, ap: 6, apMax: 6, ps: base.ps || 3, psMax: base.ps || 3, st: {}, anim: { dx: 0, dy: 0, sq: 0, hit: 0, flash: 0 } }, base);
 }
 const INIM3 = {
-  cacador: { nome: 'Caçador de Dobras', mhp: 420, atkF: 58, atkM: 20, defF: 34, defM: 26, vel: 11, ten: 10, des: 10, ps: 4, ia: 'cacador', alcance: 4, spr: (t, s) => cacadorArt(Math.floor(t / 20), s), xp: 40 },
-  besteiro: { nome: 'Besteiro', mhp: 300, atkF: 54, atkM: 10, defF: 22, defM: 22, vel: 12, ten: 6, des: 16, ps: 4, ia: 'longe', spr: (t, s) => besteiroArt(Math.floor(t / 20), s), xp: 35 },
-  cao: { nome: 'Cão de Faro', mhp: 240, atkF: 46, atkM: 10, defF: 22, defM: 18, vel: 15, ten: 6, des: 14, ps: 6, ia: 'cao', cap: true, spr: (t, s) => caoFaroArt(Math.floor(t / 10), s), xp: 25 }
+  cacador: { nome: 'Caçador de Dobras', mhp: 580, atkF: 66, efeito: ['quebrado', 2, 40], atkM: 20, defF: 34, defM: 26, vel: 11, ten: 10, des: 10, ps: 4, ia: 'cacador', alcance: 4, spr: (t, s) => cacadorArt(Math.floor(t / 20), s), xp: 40 },
+  besteiro: { nome: 'Besteiro', mhp: 380, atkF: 62, efeito: ['enraizado', 1, 45], atkM: 10, defF: 22, defM: 22, vel: 12, ten: 6, des: 16, ps: 4, ia: 'longe', spr: (t, s) => besteiroArt(Math.floor(t / 20), s), xp: 35 },
+  cao: { nome: 'Cão de Faro', mhp: 320, atkF: 52, efeito: ['fraco', 2, 35], atkM: 10, defF: 22, defM: 18, vel: 15, ten: 6, des: 14, ps: 6, ia: 'cao', cap: true, spr: (t, s) => caoFaroArt(Math.floor(t / 10), s), xp: 25 }
 };
 function tamanhoArena3() { COLS = clamp(Math.floor((W - 12) / CEL), 13, 24); ROWS = 10; GX = Math.floor((W - COLS * CEL) / 2); GY = 40; }
 function arena3(cfg) {
@@ -187,7 +187,7 @@ function arena3(cfg) {
     gerarBioma3(cfg.bioma || 'clareira', cfg.seed || 7);
     const ps = cfg.party || G.grupo3.slice(0, 3), mid = Math.floor(ROWS / 2);
     const posP = [[2, mid], [1, mid - 2], [1, mid + 2], [2, mid + 3]];
-    ps.forEach((m, i) => { const sp = m.id === 'bau' ? sprBau3 : m.id === 'lume' ? sprLume3 : m.id === 'tiago' ? sprTiago3 : sprRita3; const [x, y] = livrePerto3(posP[i][0], posP[i][1]); AR.u.push(novaUnidade(Object.assign({}, m, { spr: sp, ps: (m.ps || 3) + 1, psMax: (m.ps || 3) + 1 }), 'p', x, y)); });
+    ps.forEach((m, i) => { const sp = m.id === 'bau' ? sprBau3 : m.id === 'lume' ? sprLume3 : m.id === 'tiago' ? sprTiago3 : sprRita3; const [x, y] = livrePerto3(posP[i][0], posP[i][1]); AR.u.push(novaUnidade(Object.assign({}, m, { spr: sp }), 'p', x, y)); });
     // inimigos: espalhados no lado direito, em leque
     cfg.inimigos.forEach((id, i) => { const b = INIM3[id]; const col = COLS - 3 - (i % 3) - (id === 'cacador' ? 1 : 0), row = clamp(mid + Math.round((i - (cfg.inimigos.length - 1) / 2) * 1.6), 0, ROWS - 1); const [x, y] = livrePerto3(col, row); AR.u.push(novaUnidade(Object.assign({ id }, b), 'e', x, y)); });
     V.scene = 'arena'; novaRodada();
@@ -442,7 +442,7 @@ async function iaTurno(e) {
     e.ap -= 4; e.st.atk = 14; e.dir = [Math.sign(alvo.x - e.x), Math.sign(alvo.y - e.y)];
     falaArena(e.nome + ': gancho de corrente!'); sfx('swing'); AR.fx.push({ k: 'corrente', a: e, b: alvo, t: 0 }); await wait(14);
     let v = calc3(e, alvo, 0.7, false); v = await defesaAnel(alvo, v); dano(alvo, v);
-    if (alvo.hp > 0 && alvo.ten < 20 + Math.random() * 10) { const nx = alvo.x - e.dir[0], ny = alvo.y - e.dir[1]; if (andavel(nx, ny) && !unidadeEm(nx, ny)) { alvo.x = nx; alvo.y = ny; falaArena(alvo.nome + ' é PUXADO.'); } } else if (alvo.hp > 0) falaArena(alvo.nome + ' segura firme (Tenacidade).');
+    if (alvo.hp > 0 && alvo.ten < 20 + Math.random() * 10) { const nx = alvo.x - e.dir[0], ny = alvo.y - e.dir[1]; if (andavel(nx, ny) && !unidadeEm(nx, ny)) { alvo.x = nx; alvo.y = ny; falaArena(alvo.nome + ' é PUXADO.'); if (typeof aplicarEst3 === 'function') aplicarEst3(alvo, 'caido', 1, 55); } } else if (alvo.hp > 0) falaArena(alvo.nome + ' segura firme (Tenacidade).');
     await wait(14);
     if (corpo3(e, alvo) && e.ap >= 3 && alvo.hp > 0) { e.ap -= 3; await golpe(e, alvo, 0.8); }
     return;
@@ -511,6 +511,7 @@ function drawArena3() {
     if (AR.alcVis && AR.marca) for (let x = 0; x < COLS; x++) if (AR.alcVis(x, y)) { bx.globalAlpha = 0.16; bx.fillStyle = '#ffe8b0'; bx.fillRect(GX + x * CEL, GY + y * CEL - alt3(x, y) * HZ, CEL, CEL); bx.globalAlpha = 1; }
     if (AR.marca) { const pul = 0.28 + Math.sin(t / 6) * 0.08; for (let x = 0; x < COLS; x++) if (AR.marca.ok(x, y)) { bx.globalAlpha = pul; bx.fillStyle = AR.marca.cor; bx.fillRect(GX + x * CEL + 1, GY + y * CEL - alt3(x, y) * HZ + 1, CEL - 2, CEL - 2); bx.globalAlpha = 1; } }
     if (AR.areaPrev && AR.marca) for (const [ax, ay] of AR.areaPrev(AR.cur.x, AR.cur.y)) if (ay === y) { bx.globalAlpha = 0.4; bx.fillStyle = '#ffffff'; bx.fillRect(GX + ax * CEL + 3, GY + ay * CEL - alt3(ax, ay) * HZ + 3, CEL - 6, CEL - 6); bx.globalAlpha = 1; }
+    if (AR.minas) for (const mn of AR.minas) if (mn.y === y) { const X = cx3(mn.x), Y = pyc(mn.x, mn.y) - 1, cc = ELX3[mn.p.e1].c; bx.strokeStyle = cc; bx.globalAlpha = 0.6 + Math.sin(t / 8) * 0.2; bx.beginPath(); bx.ellipse(X, Y, 6, 3, 0, 0, 7); bx.stroke(); bx.beginPath(); bx.ellipse(X, Y, 3, 1.5, t / 20, 0, 7); bx.stroke(); bx.globalAlpha = 1; }
     if (AR.vez && AR.vez.hp > 0 && AR.vez.y === y) { const u = AR.vez; bx.strokeStyle = u.lado === 'p' ? '#8fe3d8' : '#ff7a7a'; bx.strokeRect(GX + u.x * CEL + 0.5, GY + u.y * CEL - alt3(u.x, u.y) * HZ + 0.5, CEL - 1, CEL - 1); }
     // decoração alta e bonecos desta linha
     for (let x = 0; x < COLS; x++) { const c = AR.m[y][x]; if (c.t === 'arvore') arvoreArena3(cx3(x), pyc(x, y) + 2, t, x * 13 + y, !!c.fogoArv); if (c.t === 'pedra') { const p = pedraArt(c.v); bx.drawImage(p, cx3(x) - 7, pyc(x, y) - 9); } }
@@ -529,7 +530,8 @@ function drawArena3() {
     if (e.k === 'raio') { const X = cx3(e.x), Y = pyc(e.x, e.y) - 4; bx.strokeStyle = '#ffe066'; bx.beginPath(); bx.moveTo(X - 6, Y - 5); bx.lineTo(X, Y + 1); bx.lineTo(X - 2, Y + 3); bx.lineTo(X + 6, Y + 6); bx.stroke(); luz3(X, Y, 14, '#ffe066', 0.4); }
     if (e.k === 'onda' && e.t > 0) { const X = cx3(e.x), Y = pyc(e.x, e.y) - 1, r = e.t / 4; bx.strokeStyle = `rgba(220,240,255,${Math.max(0, 0.7 - e.t / 40)})`; bx.beginPath(); bx.ellipse(X, Y, r * 1.4, r * 0.6, 0, 0, 7); bx.stroke(); }
     if (e.k === 'corte') { const a = Math.min(1, e.t / 6), al = Math.max(0, 1 - e.t / 16); bx.strokeStyle = `rgba(255,255,240,${al})`; bx.lineWidth = 2; bx.beginPath(); bx.arc(e.x, e.y, 8, -2.2 + (e.d[0] < 0 ? Math.PI : 0), -2.2 + a * 2.6 + (e.d[0] < 0 ? Math.PI : 0)); bx.stroke(); bx.lineWidth = 1; }
-    if (e.k === 'vao' || e.k === 'solta') { const X = cx3(e.x), Y = pyc(e.x, e.y) - 9, r = e.k === 'vao' ? 3 + Math.sin(e.t / 28 * Math.PI) * 9 : 3 + e.t * 0.7; bx.fillStyle = e.k === 'vao' ? '#1a0c30' : 'rgba(255,216,144,0.25)'; bx.beginPath(); bx.ellipse(X, Y, r * 0.6, r, 0, 0, 7); bx.fill(); bx.strokeStyle = e.k === 'vao' ? '#c890ff' : '#ffd890'; bx.beginPath(); bx.ellipse(X, Y, r * 0.6, r, 0, 0, 7); bx.stroke(); luz3(X, Y, 20, e.k === 'vao' ? '#a060ff' : '#ffd890', 0.4); }
+    if (e.k === 'vao' || e.k === 'solta') { const X = cx3(e.x), Y = pyc(e.x, e.y) - 9, r = Math.max(0.5, e.k === 'vao' ? 3 + Math.sin(Math.min(e.t, 28) / 28 * Math.PI) * 9 : 3 + e.t * 0.7); bx.fillStyle = e.k === 'vao' ? '#1a0c30' : 'rgba(255,216,144,0.25)'; bx.beginPath(); bx.ellipse(X, Y, r * 0.6, r, 0, 0, 7); bx.fill(); bx.strokeStyle = e.k === 'vao' ? '#c890ff' : '#ffd890'; bx.beginPath(); bx.ellipse(X, Y, r * 0.6, r, 0, 0, 7); bx.stroke(); luz3(X, Y, 20, e.k === 'vao' ? '#a060ff' : '#ffd890', 0.4); }
+    if (e.k === 'sigilo') { const p = Math.min(1, e.t / 14), al = Math.max(0, 1 - Math.max(0, e.t - 22) / 18); bx.globalAlpha = al; bx.strokeStyle = e.c; bx.beginPath(); bx.arc(e.x, e.y, 10 * p, 0, 7); bx.stroke(); bx.beginPath(); bx.arc(e.x, e.y, 6 * p, -e.t / 8, -e.t / 8 + 5); bx.stroke(); if (e.c2) { bx.strokeStyle = e.c2; bx.beginPath(); bx.arc(e.x, e.y, 8 * p, e.t / 6, e.t / 6 + 4); bx.stroke(); } for (let i = 0; i < 4; i++) { const a = i * 1.57 + e.t / 12; bx.fillStyle = e.c; bx.fillRect(Math.round(e.x + Math.cos(a) * 10 * p), Math.round(e.y + Math.sin(a) * 10 * p), 1, 1); } bx.globalAlpha = 1; luz3(e.x, e.y, 18, e.c, 0.35 * al); }
     if (e.k === 'proj') { const k = Math.min(1, e.t / 10), X = e.a.x + (e.b.x - e.a.x) * k, Y = e.a.y + (e.b.y - e.a.y) * k - Math.sin(k * Math.PI) * 6; bx.fillStyle = e.c; bx.fillRect(Math.round(X) - 1, Math.round(Y) - 1, 3, 2); luz3(X, Y, 8, e.c, 0.4); }
     if (e.k === 'area') { for (const [x, y] of e.casas) { bx.globalAlpha = Math.max(0, 0.45 - e.t / 40); bx.fillStyle = '#fff4e0'; bx.fillRect(GX + x * CEL + 1, GY + y * CEL - alt3(x, y) * HZ + 1, CEL - 2, CEL - 2); bx.globalAlpha = 1; } }
     if (e.k === 'corrente') { const X1 = cxu(e.a), Y1 = cyu(e.a) - 14, X2 = cxu(e.b), Y2 = cyu(e.b) - 8; bx.fillStyle = '#a8a8b8'; for (let i = 0; i <= 14; i++) bx.fillRect(Math.round(X1 + (X2 - X1) * i / 14), Math.round(Y1 + (Y2 - Y1) * i / 14 + Math.sin(i + e.t) * 1), 1, 1); }
@@ -550,22 +552,25 @@ function drawArena3() {
   if (AR.vez && AR.vez.lado === 'p' && !UI.stack.length) { const u = AR.vez; txt(u.nome + '  PV ' + u.hp + '/' + u.mhp + '  PM ' + Math.floor(u.mp) + '  AÇ ' + u.ap + '  passos ' + u.ps, W / 2, 228, { align: 'center', col: '#ffe8b0', shadow: true }); }
 }
 function desenhaUnidade3(u, t) {
-  const a = u.anim, est = u.st.atk ? 'atk' : a.hit ? 'hit' : '', c = meia(u.spr(t + u.id.length * 13 + u.x * 7, est)); if (!c) return;
+  const a = u.anim, est = u.st.atk ? 'atk' : a.hit ? 'hit' : '', c0 = u.spr(t + u.id.length * 13 + u.x * 7, est, u), c = meia(c0); if (!c) return; if (c0 && c0._esq !== undefined) c._esq = c0._esq;
+  if (u.dir[0]) u.face = u.dir[0];
   let x = cxu(u) + (a.dx || 0), y = cyu(u) + (a.dy || 0);
+  if (u.andando && !u.walkArt) y -= Math.abs(Math.sin(t / 3)) * 2; // pulinho de passo (arte sem quadros de andar)
   if (a.hit) x += (a.hit % 2 ? 1 : -1);
   const esc = a.esc ?? 1, resp = Math.sin((t + u.x * 9) / 22) > 0.6 ? 1 : 0;
   const agua = terreno(u.x, u.y) === 'agua';
   sombra3(x, y + 1, c.width * 0.36 * esc);
   if (u.invocada) luz3(x, y - 6, 12, '#ffd890', 0.25);
   if (u.id === 'bau' && typeof bauIA3 === 'function' && bauIA3() && u.hp > 0) letrasPalimpsesto3(x, y - c.height * 0.6, t, 7, 3, 0.45);
-  const flip = u.lado === 'e' ? u.dir[0] > 0 : u.dir[0] < 0, w = c.width * esc, h = (c.height - resp + (a.sq ? -1 : 0)) * esc;
+  const face = u.face || (u.lado === 'e' ? -1 : 1), esq = olhaEsq3(c, u), flip = esq ? face > 0 : face < 0, w = c.width * esc, h = (c.height - resp + (a.sq ? -1 : 0)) * esc;
   bx.save(); if (flip) { bx.translate(Math.round(x), 0); bx.scale(-1, 1); bx.translate(-Math.round(x), 0); }
   bx.drawImage(c, Math.round(x - w / 2), Math.round(y - h), Math.round(w), Math.round(h));
   if (a.flash) { bx.globalCompositeOperation = 'lighter'; bx.globalAlpha = a.flash / 8; bx.drawImage(c, Math.round(x - w / 2), Math.round(y - h), Math.round(w), Math.round(h)); bx.globalAlpha = 1; bx.globalCompositeOperation = 'source-over'; }
   bx.restore();
   if (agua) { bx.fillStyle = 'rgba(60,120,180,0.6)'; bx.fillRect(Math.round(x - w / 2), Math.round(y - 3), Math.round(w), 3); }
   if (u.hp > 0) { const bw = 12, px = Math.round(cxu(u) - bw / 2), py = Math.round(cyu(u) + 2); bx.fillStyle = '#120c1c'; bx.fillRect(px - 1, py - 1, bw + 2, 3); bx.fillStyle = u.lado === 'p' ? (u.invocada ? '#ffd890' : '#6ae08a') : '#ff6a6a'; bx.fillRect(px, py, Math.max(1, Math.round(bw * u.hp / u.mhp)), 1);
-    bx.fillStyle = 'rgba(255,255,255,0.6)'; bx.fillRect(Math.round(cxu(u) + u.dir[0] * 7), Math.round(cyu(u) - 4 + u.dir[1] * 4), 1, 1); }
+    bx.fillStyle = 'rgba(255,255,255,0.6)'; bx.fillRect(Math.round(cxu(u) + u.dir[0] * 7), Math.round(cyu(u) - 4 + u.dir[1] * 4), 1, 1);
+    let ix = px; for (const k in EST3) if (u.st[k] && k !== 'revelado' && k !== 'veu') { bx.fillStyle = '#120c1c'; bx.fillRect(ix - 1, py + 2, 4, 4); bx.fillStyle = EST3[k].c; bx.fillRect(ix, py + 3, 2, 2); ix += 4; } }
 }
 // ---------- tutorial na primeira luta ----------
 async function tutorial3(u) {
