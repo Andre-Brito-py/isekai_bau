@@ -65,7 +65,7 @@ function drawCena3() {
   CENA3.t++;
   if (CENA3.bg) CENA3.bg(CENA3.t); else { bx.fillStyle = '#000'; bx.fillRect(0, 0, W, H); }
   const L = CENA3.atores.slice().sort((a, b) => a.y - b.y), OX = OXW();
-  for (const a of L) { const c = typeof a.img === 'function' ? a.img(CENA3.t) : a.img; if (!c) continue; const x = W / 2 + (a.x - 120) * (W > 300 ? 1.45 : 1), ay = a.y - 24, resp = (a.eu || a.resp) && Math.sin(CENA3.t / 26 + a.x) > 0.7 ? 1 : 0; sombra3(x, ay, c.width * 0.35); bx.drawImage(c, Math.round(x - c.width / 2), Math.round(ay - c.height + resp), c.width, c.height - resp); }
+  for (const a of L) { const c = typeof a.img === 'function' ? a.img(CENA3.t) : a.img; if (!c) continue; const x = W / 2 + (a.x - 120) * (W > 300 ? 1.45 : 1), ay = a.y - 24, resp = (a.eu || a.resp) && Math.sin(CENA3.t / 26 + a.x) > 0.7 ? 1 : 0; sombra3(x, ay, c.width * 0.35); bx.drawImage(c, Math.round(x - c.width / 2), Math.round(ay - c.height + resp), c.width, c.height - resp); if (a.aura && typeof bauIA3 === 'function' && bauIA3() && !G.humano3) letrasPalimpsesto3(x, ay - c.height * 0.55, CENA3.t, 16); }
   if (CENA3.flash) { const f = CENA3.flash; f.t++; const k = f.t / 24; const fx3 = W / 2 + (f.x - 120) * (W > 300 ? 1.45 : 1), fy3 = f.y - 24; luz3(fx3, fy3 - 20, 40 * (1 - k) + 10, '#ffd870', 0.8 * (1 - k)); bx.globalAlpha = Math.max(0, 0.6 * (1 - k)); bx.fillStyle = '#fff4d8'; bx.fillRect(Math.round(fx3 - 6 + k * 4), 0, Math.round(12 - k * 8), fy3); bx.globalAlpha = 1; if (f.t > 24) CENA3.flash = null; }
   particulas3();
 }
@@ -145,8 +145,8 @@ function drawTitle3() {
   const bxh = cx + 30; bx.fillStyle = '#1e1628'; bx.fillRect(bxh, 150, 40, 24); bx.fillStyle = '#2a1e30'; bx.beginPath(); bx.moveTo(bxh - 4, 152); bx.lineTo(bxh + 20, 138); bx.lineTo(bxh + 44, 152); bx.fill();
   bx.fillStyle = '#ffcf6a'; bx.fillRect(bxh + 10, 158, 4, 5); luz3(bxh + 12, 160, 22, '#ffb040', 0.5 + Math.sin(t / 9) * 0.1);
   for (let i = 0; i < 6; i++) { const fx = (hash(i, 5, 3) % W + t * 0.2 * (i % 2 ? 1 : -1) + W) % W, fy = 170 + Math.sin(t / 30 + i) * 10 + i * 6; bx.fillStyle = '#ffe890'; bx.globalAlpha = 0.5 + Math.sin(t / 10 + i) * 0.4; bx.fillRect(Math.round(fx), Math.round(fy), 1, 1); } bx.globalAlpha = 1;
-  const ch = IMG.chest[G.species] || IMG.chest.arca; const c = ch.three || ch.front; const bob = Math.round(Math.sin(t / 30) * 1);
-  luz3(cx - 40, 172, 40, '#c890ff', 0.35); bx.drawImage(c, Math.round(cx - 40 - c.width / 2), 176 - c.height + bob);
+  const ch = IMG.chest[G.species] || IMG.chest.arca; const c = sprBau3(t, '') || ch.three || ch.front; const bob = Math.round(Math.sin(t / 30) * 1);
+  luz3(cx - 40, 172, 40, '#c890ff', 0.35); bx.drawImage(c, Math.round(cx - 40 - c.width / 2), 176 - c.height + bob); if (typeof bauIA3 === 'function' && bauIA3()) letrasPalimpsesto3(cx - 40, 176 - c.height / 2, t, 18);
   txt('RENASCI COMO BAÚ', cx, 38, { align: 'center', col: '#ffe8b0', sz: 1.5, shadow: true });
   txt('TEMPORADA 3', cx, 62, { align: 'center', col: '#c8a0ff', shadow: true });
   txt('O Baú do Vão', cx, 78, { align: 'center', col: '#ffd890', shadow: true });
@@ -187,6 +187,7 @@ async function boot3() {
   V.wide = true;
   buildFont(); buildIcons(); resize(); setupTouch();
   await loadHeranca();
+  await carregarIA3();
   aplicarHer2(lerHer2Local() || HER2_PADRAO);
   requestAnimationFrame(frame);
   titleFlow3();

@@ -550,13 +550,14 @@ function drawArena3() {
   if (AR.vez && AR.vez.lado === 'p' && !UI.stack.length) { const u = AR.vez; txt(u.nome + '  PV ' + u.hp + '/' + u.mhp + '  PM ' + Math.floor(u.mp) + '  AÇ ' + u.ap + '  passos ' + u.ps, W / 2, 228, { align: 'center', col: '#ffe8b0', shadow: true }); }
 }
 function desenhaUnidade3(u, t) {
-  const a = u.anim, est = u.st.atk ? 'atk' : '', c = meia(u.spr(t + u.id.length * 13 + u.x * 7, est)); if (!c) return;
+  const a = u.anim, est = u.st.atk ? 'atk' : a.hit ? 'hit' : '', c = meia(u.spr(t + u.id.length * 13 + u.x * 7, est)); if (!c) return;
   let x = cxu(u) + (a.dx || 0), y = cyu(u) + (a.dy || 0);
   if (a.hit) x += (a.hit % 2 ? 1 : -1);
   const esc = a.esc ?? 1, resp = Math.sin((t + u.x * 9) / 22) > 0.6 ? 1 : 0;
   const agua = terreno(u.x, u.y) === 'agua';
   sombra3(x, y + 1, c.width * 0.36 * esc);
   if (u.invocada) luz3(x, y - 6, 12, '#ffd890', 0.25);
+  if (u.id === 'bau' && typeof bauIA3 === 'function' && bauIA3() && u.hp > 0) letrasPalimpsesto3(x, y - c.height * 0.6, t, 7, 3, 0.45);
   const flip = u.lado === 'e' ? u.dir[0] > 0 : u.dir[0] < 0, w = c.width * esc, h = (c.height - resp + (a.sq ? -1 : 0)) * esc;
   bx.save(); if (flip) { bx.translate(Math.round(x), 0); bx.scale(-1, 1); bx.translate(-Math.round(x), 0); }
   bx.drawImage(c, Math.round(x - w / 2), Math.round(y - h), Math.round(w), Math.round(h));

@@ -44,7 +44,7 @@ async function montagemFama3() {
 // ---------- 2. a manhã no vale (casal adulto implícito; a briga das duas; o correio) ----------
 async function manha3() {
   G.humano3 = false; const atores = [atorEu(110, 172)];
-  if (temBeijo3()) atores.push({ x: 128, y: 176, img: t => { const L = IMG.sp.lumeSleep; return L && L.length ? L[Math.floor(t / 40) % L.length] : null; } });
+  if (temBeijo3()) atores.push(atorLume3(132, 178, 'dorme'));
   cena3(t => bgClareira(t, 'manha'), atores);
   await fadeIn(30);
   await say('* Manhã no vale. O primeiro barracão ainda cheira a serragem e a café passado no pano.');
@@ -52,7 +52,7 @@ async function manha3() {
     await say('* A Lume dorme abraçada na tampa. A camisa que ela está usando é grande demais para ela. É a camisa da sua forma humana.');
     atores.push(atorSp('rita', 64, 168));
     await say('Bom dia, casal. Da próxima vez, fechem o rasgo. A parede do barracão é de tábua.', 'rita');
-    atores[1].img = t => { const L = IMG.sp.lumeHuman; return L && L.length ? L[Math.floor(t / 14) % L.length] : null; };
+    atores[1] = Object.assign(atores[1], atorLume3(132, 174)); atores[1].x = 140;
     await say('...Eu não tava dormindo. Eu tava conferindo a fechadura.', 'lume');
     await say('A noite inteira? Fazendo AQUELE barulho, a noite inteira?', 'rita');
     await say('...CALADA. — E você, baú. Você ronca pela fechadura, sabia? Eu nunca conheci ninguém que ronca pela fechadura.', 'lume');
@@ -73,7 +73,7 @@ async function manha3() {
     if (c === 0) { await say('QUAL MAIS?', 'lume'); await say('[QUAL MAIS?]', 'sis'); await say('* Piorou. A Rita senta num tronco. Se pipoca existisse neste mundo, ela estaria comendo.'); }
     else { await say('Covarde.', 'lume'); await say('[Covarde. — Concordo com ela. Registre: a primeira vez.]', 'sis'); }
   } else {
-    atores.push(atorSp('lumeHuman', 150, 166, 14), atorSp('rita', 64, 168));
+    atores.push(atorLume3(150, 168), atorSp('rita', 64, 168));
     await say('* A Lume já está acordada, sentada na pedra, olhando o vale. Tem alguma coisa que vocês dois ainda não disseram. Faz um ano que não dizem.');
     await say('Bom dia. — Você ronca pela fechadura, sabia?', 'lume');
     await say('Eu nem tenho nariz.', 'me');
@@ -102,7 +102,7 @@ async function manha3() {
 
 // ---------- 3. os caçadores (tutorial da grade) ----------
 async function ataqueCacadores3() {
-  G.humano3 = true; const eu = atorEu(110, 172); cena3(t => bgClareira(t, 'manha'), [eu, atorSp('lumeHuman', 150, 166, 14), atorSp('rita', 70, 170)]);
+  G.humano3 = true; const eu = atorEu(110, 172); cena3(t => bgClareira(t, 'manha'), [eu, atorLume3(150, 168), atorSp('rita', 70, 170)]);
   shake(6); sfx('rumble');
   await say('* Um latido. Depois outro. Não são cachorros da vila: esses farejam o ar como quem fareja dinheiro.');
   CENA3.atores.push({ x: 206, y: 176, img: t => caoFaroArt(Math.floor(t / 10), '') }, { x: 222, y: 168, img: t => cacadorArt(Math.floor(t / 20), '') });
@@ -125,7 +125,7 @@ async function ataqueCacadores3() {
     for (const m of G.grupo3) m.hp = m.mhp;
   }
   const capt = G.criaturas.filter(c => c.id === 'cao').length;
-  cena3(t => bgClareira(t, 'manha'), [atorEu(110, 172), atorSp('lumeHuman', 150, 166, 14), atorSp('rita', 70, 170)]);
+  cena3(t => bgClareira(t, 'manha'), [atorEu(110, 172), atorLume3(150, 168), atorSp('rita', 70, 170)]);
   await fadeIn(20);
   if (capt) {
     await say('* De dentro de você, alguma coisa rosna. Depois arranha. Depois, muito devagar, abana o rabo contra a sua parede de madeira.');
