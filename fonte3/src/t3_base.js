@@ -5,7 +5,7 @@ const SAVE3 = 'renasci_t3_v1';
 // ---------- herança ----------
 // Padrão (sem save da T2 neste aparelho): o caminho do André (T1: caixote>ferro>espinho>carniceiro>arca), Lume e Rita,
 // a moça "Lira", o beijo e a noite a mais. O jogador pode colar o código RCB-H2 (T2) ou RCB-H1 (T1, pulou a T2).
-const HER2_PADRAO = { v: 2, padrao: true, name: 'André', species: 'arca', evo3: 'escriba', evo7: null, evoLume: null, nomeMoca: 'Lira', poder: 9, lv: 38,
+const HER2_PADRAO = { v: 2, padrao: true, name: 'André', species: 'arca', evo3: 'escriba', evo7: 'palimpsesto', evoLume: null, nomeMoca: 'Lira', poder: 9, lv: 38,
   escolhas: { apagar: 'noite', beijo: true, cancao: true, lumeHeart: 6, ritaViuRosto: true, vila: true },
   magia: { elems: ['brasa', 'geada', 'seiva', 'faisca', 'vao'], forms: ['dardo', 'onda', 'veu'], mods: [], fus: [] }, pilares: [], cobres: 400,
   flags: { c10Fim: true, coretoVeio: true }, t1: { name: 'André', esc: { marlene: 'conosco' } },
