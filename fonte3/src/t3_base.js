@@ -65,7 +65,7 @@ function drawCena3() {
   CENA3.t++;
   if (CENA3.bg) CENA3.bg(CENA3.t); else { bx.fillStyle = '#000'; bx.fillRect(0, 0, W, H); }
   const L = CENA3.atores.slice().sort((a, b) => a.y - b.y), OX = OXW();
-  for (const a of L) { const c = typeof a.img === 'function' ? a.img(CENA3.t) : a.img; if (!c) continue; const x = W / 2 + (a.x - 120) * (W > 300 ? 1.45 : 1), ay = a.y - 24, resp = (a.eu || a.resp) && Math.sin(CENA3.t / 26 + a.x) > 0.7 ? 1 : 0; sombra3(x, ay, c.width * 0.35); bx.drawImage(c, Math.round(x - c.width / 2), Math.round(ay - c.height + resp), c.width, c.height - resp); if (a.aura && typeof bauIA3 === 'function' && bauIA3() && !G.humano3) letrasPalimpsesto3(x, ay - c.height * 0.55, CENA3.t, 16); }
+  for (const a of L) { const c = typeof a.img === 'function' ? a.img(CENA3.t) : a.img; if (!c) continue; const x = W / 2 + (a.x - 120) * (W > 300 ? 1.45 : 1), ay = a.y - 24, resp = (a.eu || a.resp) && Math.sin(CENA3.t / 26 + a.x) > 0.7 ? 1 : 0; sombra3(x, ay, c.width * 0.35); bx.drawImage(c, Math.round(x - c.width / 2), Math.round(ay - c.height + resp), c.width, c.height - resp); if (a.aura && typeof bauIA3 === 'function' && bauIA3() && !G.humano3 && !UI.stack.some(w => w.type === 'dado')) letrasPalimpsesto3(x, ay - c.height * 0.55, CENA3.t, 16); }
   if (CENA3.flash) { const f = CENA3.flash; f.t++; const k = f.t / 24; const fx3 = W / 2 + (f.x - 120) * (W > 300 ? 1.45 : 1), fy3 = f.y - 24; luz3(fx3, fy3 - 20, 40 * (1 - k) + 10, '#ffd870', 0.8 * (1 - k)); bx.globalAlpha = Math.max(0, 0.6 * (1 - k)); bx.fillStyle = '#fff4d8'; bx.fillRect(Math.round(fx3 - 6 + k * 4), 0, Math.round(12 - k * 8), fy3); bx.globalAlpha = 1; if (f.t > 24) CENA3.flash = null; }
   particulas3();
 }
@@ -158,12 +158,13 @@ async function titleFlow3() {
   while (!btnp('a')) await wait(1);
   for (;;) {
     const tem = temSave3(), local = lerHer2Local();
-    const ops = [{ label: tem ? 'Continuar' : 'Começar', d: tem ? 'Volta de onde parou.' : 'Começa a última temporada.' }, { label: 'Começar de novo', d: 'Lê a herança e começa do início.' }, { label: 'Colar código de herança', d: 'RCB-H2 (fim da T2) ou RCB-H1 (fim da T1). No site, a herança da T2 já é lida sozinha.' }, { label: 'Arena de teste', d: 'Uma luta de treino na grade, com o grupo herdado.' }, { label: 'Grupo e equipamento', d: 'Monte as builds: arma, roupa, cabeça, amuleto e relíquia de cada um. Os itens da T2 e os novos da T3.' }];
+    const ops = [{ label: tem ? 'Continuar' : 'Começar', d: tem ? 'Volta de onde parou.' : 'Começa a última temporada.' }, { label: 'Começar de novo', d: 'Lê a herança e começa do início.' }, { label: 'Colar código de herança', d: 'RCB-H2 (fim da T2) ou RCB-H1 (fim da T1). No site, a herança da T2 já é lida sozinha.' }, { label: 'Arena de teste', d: 'Uma luta de treino na grade, com o grupo herdado.' }, { label: 'Grupo e equipamento', d: 'Monte as builds: arma, roupa, cabeça, amuleto e relíquia de cada um. Os itens da T2 e os novos da T3.' }, { label: 'Opções', d: 'Dados na luta: rolam sozinhos (rápido) ou você rola os ataques do grupo.' }];
     const i = await list({ x: 54, y: 96, w: 132, title: local ? 'Herança da T2 achada' : 'Sem herança da T2 aqui', items: ops, desc: n => ops[n] && ops[n].d, descY: 196 });
     if (i === 0 && tem) { carregar3(); return continuar3(); }
     if (i === 0 || i === 1) { aplicarHer2(lerHer2Local() || HER2_PADRAO); G.flags = Object.assign({}, G.flags, { t3: 1 }); G.cap3 = 1; await resumoHeranca3(); return capitulo1_3(); }
     if (i === 2) { const code = await textInput('Código de herança', '', 4000, 'Cole aqui o código RCB-H2 (fim da Temporada 2) ou RCB-H1 (fim da Temporada 1).'); const H = her2DeCodigo(code); if (!H) { await say('* Esse código não abriu. Confira se copiou inteiro, começando por RCB-H2 ou RCB-H1.'); continue; } try { localStorage.setItem('renasci_heranca2', JSON.stringify(H)); } catch (e) { } aplicarHer2(H); G.cap3 = 1; await resumoHeranca3(); return capitulo1_3(); }
     if (i === 3) { if (!G.grupo3) aplicarHer2(lerHer2Local() || HER2_PADRAO); await arenaTeste3(); continue; }
+    if (i === 5) { G.op3 = G.op3 || {}; const q = await choose('* Dados na luta? (agora: ' + (G.op3.dadoLuta === 'manual' ? 'eu rolo' : 'automático') + ')', ['Automático (rápido)', 'Eu rolo os ataques do grupo'], 'n'); if (q >= 0) G.op3.dadoLuta = q ? 'manual' : 'auto'; try { localStorage.setItem('renasci_t3_op', JSON.stringify(G.op3)); } catch (e) { } continue; }
     if (i === 4) { if (!G.grupo3) { if (tem) carregar3(); else aplicarHer2(lerHer2Local() || HER2_PADRAO); } await telaEquip3(); continue; }
   }
 }

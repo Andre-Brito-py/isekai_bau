@@ -115,6 +115,22 @@ async function ataqueCacadores3() {
   await say('Bom dia, vizinhança. Desculpa o barulho. Viemos buscar uma caixa.', 'cacador');
   await say('Encomenda errada. Aqui só tem baú.', 'me');
   await say('Engraçadinho. O cartaz disse que você era engraçadinho. — Soltem os cães. Besteiro, pro alto do barranco. Vivo, ouviram? A gente não ganha nada por tampa quebrada.', 'cacador');
+  // TESTE D20 no diálogo (v0.6): o que você diz muda a luta
+  const cfgLuta = { inimigos: ['cao', 'cacador', 'besteiro', 'cao', 'cao', 'cacador', 'cao'], tut: {}, seed: 31 };
+  if (!G.flags.d20Primeiro3) { G.flags.d20Primeiro3 = true; await say('[Antes de responder: neste mundo, coisa difícil se decide no DADO. Um d20, mais o seu bônus, contra a CD. Você gira. Se falhar, uma INSPIRAÇÃO deixa rolar de novo. Você tem ' + (G.inspira3 || 1) + '.]', 'sis'); }
+  const dl = await escolhaD20('* Os cães rosnam. O caçador sorri. O que você faz?', [
+    { curto: 'Ameaçar com a fama', txt: '"A balada não exagera. Quem quer ser engolido primeiro?"', teste: { pericia: 'intimidacao', cd: 16 } },
+    { curto: 'Mentir: "já fui vendido"', txt: '"O baú que vocês querem já foi vendido. Pra Coroa."', teste: { pericia: 'enganacao', cd: 17 } },
+    { curto: 'Contar quantos são', txt: '(Ficar quieto e contar quantos são, onde estão e quem manca.)', teste: { pericia: 'percepcao', cd: 13 } },
+    { curto: 'Só abrir a tampa', txt: '(Só abrir a tampa. Sem teste.)' }], 'n');
+  if (dl.r) {
+    if (dl.i === 0 && dl.r.ok) { await say('* Você abre a tampa devagar. Bem devagar. Os dentes fazem aquele som de gaveta velha. Dois dos cães recuam, ganem e somem no mato.' + (dl.r.crit ? ' O besteiro olha para os cães, olha para você, e vai atrás deles.' : '')); cfgLuta.inimigos.splice(cfgLuta.inimigos.indexOf('cao'), 1); cfgLuta.inimigos.splice(cfgLuta.inimigos.indexOf('cao'), 1); if (dl.r.crit) cfgLuta.inimigos.splice(cfgLuta.inimigos.indexOf('besteiro'), 1); await say('Volta aqui, seus... — Tá. Tá bom. A gente dá conta.', 'cacador'); }
+    else if (dl.i === 0) { await say('* Você abre a tampa. Um dos cães LATE para dentro dela. Os outros riem do jeito que cachorro ri. A fama, pelo jeito, não chegou nos cachorros.'); cfgLuta.tensao = -10; }
+    else if (dl.i === 1 && dl.r.ok) { await say('Pra... Coroa? Ninguém falou de Coroa. — Isso muda o preço. Isso muda TUDO. — Ah, que se dane, pega ele!', 'cacador'); await say('* Ele hesitou. Meio segundo. Meio segundo é muito tempo numa briga.'); cfgLuta.tensao = 30; }
+    else if (dl.i === 1) { await say('Hah! A Coroa mandou o CONVITE, dobrador. A gente viu o carteiro. — Cães!', 'cacador'); }
+    else if (dl.i === 2 && dl.r.ok) { await say('* Dois caçadores. Um besteiro no barranco, à esquerda do pinheiro. Quatro cães, um deles manca da pata de trás. Você conta tudo. E a voz anota tudo.'); await say('[Lidos. Todos. Fraquezas à mostra desde o primeiro golpe.]', 'sis'); cfgLuta.lidos = true; cfgLuta.tensao = 15; }
+    else if (dl.i === 2) await say('* Você conta três cães. Depois cinco. Depois desiste. Cachorro não fica parado.');
+  }
   await say('Eu levo os meninos pro barracão! Vocês seguram a clareira!', 'tiago');
   await say('* Você deixa a forma humana cair como quem tira um casaco. Para brigar, a tampa ainda é a melhor arma.');
   await virarGente3(false, eu);
@@ -123,7 +139,7 @@ async function ataqueCacadores3() {
   playMusic && TRACKS.luta2 && playMusic('luta2');
   for (;;) {
     await fadeOut(12);
-    const p = arena3({ inimigos: ['cao', 'cacador', 'besteiro', 'cao', 'cao', 'cacador', 'cao'], tut: {}, seed: 31 });
+    const p = arena3(Object.assign({}, cfgLuta, { inimigos: cfgLuta.inimigos.slice() }));
     await fadeIn(12);
     const r = await p; await fadeOut(16); AR = null;
     if (r === 'win') break;
@@ -140,7 +156,40 @@ async function ataqueCacadores3() {
     await say('Eu GUARDEI o cachorro.', 'me');
     await say('[Ele está confortável. Mordeu um pote de geleia. Eu deixei.]', 'sis');
   } else await say('* Os cães fogem ganindo pelo mato. O caçador grande tropeça na própria corrente e some atrás deles.');
+  await carrocaCacadores3();
 }
+// ---------- EXPLORAÇÃO COM DADO (v0.6): quebrar, abrir, passar ----------
+async function carrocaCacadores3() {
+  if (G.flags.c1Carroca3) return; G.flags.c1Carroca3 = true;
+  await say('* Na beira da clareira ficou a carroça dos caçadores. Em cima, uma GAIOLA DE CORRENTE com um cadeado do tamanho de um punho. Dentro: sacos, uma caixa comprida e um maço de papel.');
+  const feito = {}; let aberto = false;
+  while (!aberto) {
+    const ops = [];
+    if (!feito.arrebentar) ops.push({ k: 'arrebentar', curto: 'Arrebentar a corrente', txt: 'Arrebentar a corrente na força bruta.', teste: { pericia: 'atletismo', cd: 15, so: ['bau', 'rita'] } });
+    if (!feito.dobrar) ops.push({ k: 'dobrar', curto: 'Dobrar o cadeado', txt: 'Dobrar um pedacinho do Vão dentro do cadeado.', teste: { pericia: 'arcanismo', cd: 13, so: ['bau'] } });
+    if (!feito.morder) ops.push({ k: 'morder', curto: 'Morder o cadeado', txt: 'Morder o cadeado. É um baú: tem VANTAGEM.', teste: { pericia: 'atletismo', cd: 16, so: ['bau'], vant: true } });
+    ops.push({ k: 'deixar', curto: 'Deixar pro Tiago', txt: 'Deixar para o Tiago abrir com um pé de cabra, mais tarde. (Alguém da fila pode levar alguma coisa antes.)' });
+    const r = await escolhaD20('* Como abrir a gaiola?', ops, 'n'); const op = ops[r.i];
+    if (op.k === 'deixar') { await say('* O Tiago abre depois, xingando o pé de cabra. Já não tem tanta coisa dentro: alguém da fila levou a caixa comprida "de lembrança".'); itens3().frasco++; break; }
+    feito[op.k] = true;
+    if (r.r.ok) { aberto = true;
+      if (op.k === 'arrebentar') await say('* A corrente estala, depois cede, depois voa longe e acerta um balde. O balde nunca mais foi o mesmo.');
+      if (op.k === 'dobrar') await say('* Você dobra um pedacinho do Vão DENTRO do cadeado. Ele não quebra: ele simplesmente deixa de estar trancado. O Otávio, se estivesse aqui, ia precisar sentar.');
+      if (op.k === 'morder') await say('* CLAC. O cadeado agora é dois cadeados. Nenhum deles funciona. Você sente gosto de ferro e de vitória.');
+    } else {
+      if (op.k === 'arrebentar') await say(r.r.falhaC ? '* Você puxa, a carroça vem junto e a roda cai no seu pé. Se você tivesse pé.' : '* A corrente range e ri de você.');
+      if (op.k === 'dobrar') await say(r.r.falhaC ? '* O Vão abre torto e o cadeado aparece do lado de DENTRO da gaiola. Ainda trancado.' : '* O espaço dentro do cadeado é pequeno demais. Ele escorrega de você.');
+      if (op.k === 'morder') await say('* Um dente estala. Não é o do cadeado.');
+    }
+  }
+  if (aberto) {
+    await say('* Dentro: uma MANDÍBULA de ferro de caçador (feita para prender bicho como você), dois frascos de âmbar e um maço de cartazes. Todos com o mesmo desenho torto do baú. Todos com o mesmo selo de cera cara no verso.');
+    darEquip3('mandibulaCacador'); itens3().frasco += 2;
+    await say('[Mandíbula de Caçador: com ela, ENGOLIR funciona até 55%. Ironia registrada.]', 'sis');
+    await say('Cera cara. De novo. — Isso aqui não foi impresso em porão, baú. Foi impresso em gráfica.', 'rita');
+  }
+}
+
 
 // ---------- 4. o Otávio (o começo do porquê: "isso não devia ser possível") ----------
 async function chegaOtavio3() {
@@ -165,6 +214,12 @@ async function chegaOtavio3() {
   await say('E... e ainda vira GENTE. Por quanto tempo?', 'otavio');
   await say('O dia todo, agora. Antes eu derretia em meia hora.', 'me');
   await say('[Ele melhorou. Eu ajudei.]', 'sis');
+  const dt = await escolhaD20('* O Otávio ainda olha para o próprio glifo, sem graça.', [
+    { curto: 'Ler o rosto dele', txt: '(Perceber se ele sabia do cartaz.)', teste: { pericia: 'intuicao', cd: 12 } },
+    { curto: 'Corrigir o glifo dele', txt: 'Corrigir os três graus do glifo dele, na frente de todo mundo.', teste: { pericia: 'arcanismo', cd: 15, so: ['bau'] } },
+    { curto: 'Deixar quieto', txt: '(Deixar quieto.)' }], 'n');
+  if (dt.r && dt.i === 0) { if (dt.r.ok) { await say('* Ele não sabia. As mãos dele tremem de raiva, não de medo. Alguém usou o selo da Coroa para pagar caçador, e ele vai descobrir quem.'); await say('...Obrigado por não perguntar em voz alta.', 'otavio'); G.flags.otavioConfia3 = true; G.inspira3 = Math.min(4, (G.inspira3 || 0) + 1); } else await say('* Você não consegue ler o rapaz. Ele é educado demais para isso.'); }
+  if (dt.r && dt.i === 1) { if (dt.r.ok) { await say('* Você estica uma linha de luz âmbar e endireita o glifo dele. Três graus. O círculo inteiro acende do jeito certo pela primeira vez.'); await say('...Você. Faz. Isso. Sem. Giz?! — Eu preciso de um caderno. Eu preciso de DOIS cadernos.', 'otavio'); G.flags.otavioFa3 = true; G.inspira3 = Math.min(4, (G.inspira3 || 0) + 1); } else { await say('* Você estica a linha âmbar e o glifo dele dá um estalo e apaga. A Rita assobia baixinho.'); await say('Ah. Agora ele está torto e APAGADO. Obrigado.', 'otavio'); } }
   await say('Eu vou com vocês até a capital. Para... estudar. Só estudar. — E o meu glifo NÃO está torto.', 'otavio');
   await say('[Está. Três graus.]', 'sis');
   await say('Ela disse três graus.', 'me');
