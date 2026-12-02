@@ -36,6 +36,28 @@
    IA: caça invocações e os mais fracos; caçador com gancho de corrente (alcance 3, puxa se a Tenacidade falhar).
    PRÓXIMO: avaliar o ritmo com o usuário; depois Tiago jogável (proteger casa vizinha, quebrar escudo), Otávio (mago
    de terreno), Brás; criaturas ganham nível; mais inimigos; chefes com padrões na grade.
+ v0.2 (pedidos do usuário depois do primeiro teste):
+ - TELA CHEIA: cenas e arena desenham na largura toda (W até 520 no celular deitado); janelas de texto centralizadas
+   (V.wide alarga a caixa de diálogo). Nada mais de quadro 240 no meio com moldura de runas.
+ - A MOÇA usa a arte da T2 (t3_arte_moca.js = arte_moca.js; retrato grande 44x62 com 5 expressões por texto; WHO 'sis').
+ - FORMA HUMANA MAIS VEZES: a Runa do Rosto agora segura o DIA inteiro (G.humano3). Ele fica de gente nas cenas e
+   conversas e volta a baú para dormir e para lutar (por enquanto). Arte = ARTE_ROSTO da linha herdada (padrão
+   carniceiro; t3_formas.js: atorEu, virarGente3 com coluna de luz). O usuário vai gerar SPRITES NOVOS dele com IA
+   (descrição entregue no chat); quando chegarem, trocar ARTE_ROSTO por eles (andar 4 direções, retrato falando).
+ - CÂMERA MAIS LONGE: casas de 16 px, bonecos em meia escala (meia(): moda de cada bloco 2x2, preserva o contorno),
+   grade até 24x10, 7 inimigos no Cap. 1 (cães, caçadores, besteiro).
+ - RELEVO (altura 0-2, paredão; subir +1 passo; 2 de diferença bloqueia; de cima +15% e +1 de alcance à distância;
+   empurrado de degrau leva QUEDA), BIOMA GERADO com semente (riacho, árvores, pedras, terra, morrinhos; sempre há
+   caminho), BIOMA RESPONSIVO (fogo espalha no capim/árvores e vira queimado com fumaça; geada congela água e apaga
+   fogo; brasa derrete gelo; seiva rebrota o queimado; ondas na água; folhas ao andar), AMBIENTE ANIMADO (rajadas no
+   capim, árvores balançando, sombras de nuvem, borboletas, pólen).
+ - ALCANCE (pedido: "distância de ataque, largura... range"): ARMA3 por personagem: min/max, só reto, forma (um alvo /
+   perfura a linha / varre 3 casas), linha de visão (árvore/pedra tapam; morro alto tapa). Baú Mordida 1; Rita
+   Estocada 1-2 reta perfurando; Lume Lampejo 2-4 mágico com visão; Tiago Varredura 1 larga; Besteiro 2-5. A IA de
+   longe procura casa alta e distante de onde alcance. Círculos: alcance 5 (+1 do alto).
+ - CENA DA MANHÃ mais elaborada: raios de sol, névoa, fumaça do barracão, varal com roupas e lampiões, moradores
+   carregando tábua, riacho com ponte, pássaros, borboletas, pólen, sombras de nuvem, árvores de moldura.
+ - Diálogo: a Rita, "A noite inteira? Fazendo AQUELE barulho, a noite inteira?" (implícito, nada explícito).
 =====================================================================
 -->
 <style>

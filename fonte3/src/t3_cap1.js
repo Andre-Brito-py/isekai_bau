@@ -10,6 +10,11 @@
 { const _s = sfx; const AL = { swing: 'miss', ko: 'die', chomp: 'bite', door: 'gate', parry: 'guard', block: 'guard' }; sfx = function (n, p) { return _s(AL[n] || n, p); }; }
 
 const temBeijo3 = () => !!(G.her2 && G.her2.escolhas && G.her2.escolhas.beijo);
+async function viraDia3(ator) {
+  await say('* Você acende a Runa do Rosto. Um ano atrás ela derretia em meia hora; agora segura o dia inteiro. O baú vira gente com um estalo de luz âmbar.');
+  await virarGente3(true, ator);
+  await say('Bom dia pra você também, Rita.', 'me');
+}
 function atorBau(x, y) { return { x, y, img: t => { const ch = IMG.chest[G.species] || IMG.chest.arca; return (Math.floor(t / 50) % 5 === 4) ? ch.closed : (ch.three || ch.front); } }; }
 function atorSp(k, x, y, vel = 18) { return { x, y, img: t => { const L = IMG.sp[k]; return L && L.length ? L[Math.floor(t / vel) % L.length] : null; } }; }
 
@@ -28,17 +33,17 @@ async function montagemFama3() {
   await fadeOut(1); V.scene = 'card3';
   const p = cartao3(['TEMPORADA 3', 'O Baú do Vão'], { n: 220 }); await fadeIn(30); await p;
   await cartao3(['Um ano antes, um baú', 'de masmorra acendeu o Farol', 'de uma cidade inteira.', '', 'Hoje, cada um conta', 'isso de um jeito.'], { n: 260 });
-  const bgCrianca = t => { bgClareira(t, 'tarde'); const ch = IMG.chest[G.species] || IMG.chest.arca; const k = IMG.sp.nina || IMG.sp.pip; bx.globalAlpha = 0.9; bx.drawImage(ch.closed, 60, 120); bx.globalAlpha = 1; if (k && k.length) { bx.drawImage(k[Math.floor(t / 16) % k.length], 100, 124 + Math.round(Math.sin(t / 6) * 2)); bx.drawImage(k[Math.floor(t / 20) % k.length], 140, 126); } vinheta3(0.5); };
+  const bgCrianca = t => { bgClareira(t, 'tarde'); const ch = IMG.chest[G.species] || IMG.chest.arca; const k = IMG.sp.nina || IMG.sp.pip; bx.globalAlpha = 0.9; const O = OXW(); bx.drawImage(ch.closed, O + 60, 140); bx.globalAlpha = 1; if (k && k.length) { bx.drawImage(k[Math.floor(t / 16) % k.length], O + 100, 144 + Math.round(Math.sin(t / 6) * 2)); bx.drawImage(k[Math.floor(t / 20) % k.length], O + 140, 146); } vinheta3(0.5); };
   await cartao3(['Em Auren, as crianças', 'brincam de "baú".', 'Quem for pego é engolido.', 'E vira amigo.'], { n: 300, bg: bgCrianca });
   await cartao3(['Nas tavernas, um bardo canta', 'o Baú que Acendeu o Farol.', 'Na versão dele, o baú tem', 'três metros e cospe fogo.'], { n: 300, bg: bgTaverna });
   await cartao3(['No Salão das Oito Cadeiras,', 'sete potências decidem o mundo.', 'A oitava está vazia.', 'Alguém repete um nome ali.'], { n: 320, bg: bgCadeiras });
   await cartao3(['Num porão sem janela,', 'um cartaz novo:', 'DOBRADOR DE ESPAÇO. VIVO.', 'Recompensa: o que pedir.'], { n: 300, bg: bgSalaEscura });
-  await cartao3(['E num vale sem nome,', 'do lado de fora do Vão,', 'alguém bate o primeiro prego.'], { n: 260, bg: t => { bgClareira(t, 'manha'); if (t % 40 === 0) { sfx('bump'); poeira3(170, 150, 5, '#c8a878'); } } });
+  await cartao3(['E num vale sem nome,', 'do lado de fora do Vão,', 'alguém bate o primeiro prego.'], { n: 260, bg: t => { bgClareira(t, 'manha'); if (t % 40 === 0) poeira3(OXW() + 100, 150, 5, '#c8a878'); } });
 }
 
 // ---------- 2. a manhã no vale (casal adulto implícito; a briga das duas; o correio) ----------
 async function manha3() {
-  const atores = [atorBau(110, 172)];
+  G.humano3 = false; const atores = [atorEu(110, 172)];
   if (temBeijo3()) atores.push({ x: 128, y: 176, img: t => { const L = IMG.sp.lumeSleep; return L && L.length ? L[Math.floor(t / 40) % L.length] : null; } });
   cena3(t => bgClareira(t, 'manha'), atores);
   await fadeIn(30);
@@ -49,11 +54,12 @@ async function manha3() {
     await say('Bom dia, casal. Da próxima vez, fechem o rasgo. A parede do barracão é de tábua.', 'rita');
     atores[1].img = t => { const L = IMG.sp.lumeHuman; return L && L.length ? L[Math.floor(t / 14) % L.length] : null; };
     await say('...Eu não tava dormindo. Eu tava conferindo a fechadura.', 'lume');
-    await say('A noite inteira?', 'rita');
-    await say('CALADA. — E você, baú. Você ronca pela fechadura, sabia? Eu nunca conheci ninguém que ronca pela fechadura.', 'lume');
+    await say('A noite inteira? Fazendo AQUELE barulho, a noite inteira?', 'rita');
+    await say('...CALADA. — E você, baú. Você ronca pela fechadura, sabia? Eu nunca conheci ninguém que ronca pela fechadura.', 'lume');
     await say('Eu nem tenho nariz.', 'me');
     await say('EXATAMENTE. Como é que você consegue?!', 'lume');
     await say('* Ela dá um beijo rápido na tampa, como quem carimba carta, e sai pisando duro. Está sorrindo. A Rita revira os olhos tão alto que dá para ouvir.');
+    await viraDia3(atores[0]);
     // a briga das duas (bíblia: humor recorrente da T3; modelo do usuário)
     await say('[Bom dia. Você dormiu seis horas e doze minutos. Ela passou as duas primeiras olhando você dormir.]', 'sis');
     await say('ISSO É MENTIRA. — Como é que ela sabe disso? Ela não DORME?', 'lume');
@@ -74,6 +80,7 @@ async function manha3() {
     await say('Pois é. Fiquei acordada tentando entender.', 'lume');
     await say('[Duas horas. Eu contei.]', 'sis');
     await say('Ninguém te perguntou, voz.', 'lume');
+    await viraDia3(atores[0]);
   }
   // o vilarejo e a fama
   await say('* Lá embaixo, os ex-Pavios que não tinham para onde voltar levantam paredes. Um menino corre até você com um caixote velho na cabeça.');
@@ -95,28 +102,30 @@ async function manha3() {
 
 // ---------- 3. os caçadores (tutorial da grade) ----------
 async function ataqueCacadores3() {
-  cena3(t => bgClareira(t, 'manha'), [atorBau(110, 172), atorSp('lumeHuman', 150, 166, 14), atorSp('rita', 70, 170)]);
+  G.humano3 = true; const eu = atorEu(110, 172); cena3(t => bgClareira(t, 'manha'), [eu, atorSp('lumeHuman', 150, 166, 14), atorSp('rita', 70, 170)]);
   shake(6); sfx('rumble');
   await say('* Um latido. Depois outro. Não são cachorros da vila: esses farejam o ar como quem fareja dinheiro.');
   CENA3.atores.push({ x: 206, y: 176, img: t => caoFaroArt(Math.floor(t / 10), '') }, { x: 222, y: 168, img: t => cacadorArt(Math.floor(t / 20), '') });
   await say('Bom dia, vizinhança. Desculpa o barulho. Viemos buscar uma caixa.', 'cacador');
   await say('Encomenda errada. Aqui só tem baú.', 'me');
-  await say('Engraçadinho. O cartaz disse que você era engraçadinho. — Soltem os cães. Vivo, ouviram? A gente não ganha nada por tampa quebrada.', 'cacador');
+  await say('Engraçadinho. O cartaz disse que você era engraçadinho. — Soltem os cães. Besteiro, pro alto do barranco. Vivo, ouviram? A gente não ganha nada por tampa quebrada.', 'cacador');
   await say('Eu levo os meninos pro barracão! Vocês seguram a clareira!', 'tiago');
+  await say('* Você deixa a forma humana cair como quem tira um casaco. Para brigar, a tampa ainda é a melhor arma.');
+  await virarGente3(false, eu);
   await say('[Eu leio a grade por você. Faça o que você sabe fazer melhor: engolir problema.]', 'sis');
   playMusic && TRACKS.luta2 && playMusic('luta2');
   for (;;) {
     await fadeOut(12);
-    const p = arena3({ mapa: MAPA_CLAREIRA, inimigos: [['cao', 6, 2], ['cao', 6, 4], ['cacador', 8, 3]], tut: {} });
+    const p = arena3({ inimigos: ['cao', 'cacador', 'besteiro', 'cao', 'cao', 'cacador', 'cao'], tut: {}, seed: 31 });
     await fadeIn(12);
     const r = await p; await fadeOut(16); AR = null;
     if (r === 'win') break;
-    cena3(t => bgClareira(t, 'manha'), [atorBau(110, 172)]); await fadeIn(16);
-    await say('[Recalculando. Dica: o cão de faro corre muito, mas não pensa. Deixe ele vir até a água e use Faísca. Ou enfraqueça e ENGULA.]', 'sis');
+    cena3(t => bgClareira(t, 'manha'), [atorEu(110, 172)]); await fadeIn(16);
+    await say('[Recalculando. Dica: lute de cima do morrinho, e não deixe os cães cercarem a Lume. Os que entrarem no riacho levam Faísca. Enfraqueça um e ENGULA.]', 'sis');
     for (const m of G.grupo3) m.hp = m.mhp;
   }
   const capt = G.criaturas.filter(c => c.id === 'cao').length;
-  cena3(t => bgClareira(t, 'manha'), [atorBau(110, 172), atorSp('lumeHuman', 150, 166, 14), atorSp('rita', 70, 170)]);
+  cena3(t => bgClareira(t, 'manha'), [atorEu(110, 172), atorSp('lumeHuman', 150, 166, 14), atorSp('rita', 70, 170)]);
   await fadeIn(20);
   if (capt) {
     await say('* De dentro de você, alguma coisa rosna. Depois arranha. Depois, muito devagar, abana o rabo contra a sua parede de madeira.');
@@ -144,6 +153,11 @@ async function chegaOtavio3() {
   await say('Ela. ELA. — Otávio. Aprendiz da Cátedra Rúnica da Coroa. Mandaram eu entregar o convite pessoalmente. Pelo jeito, o carteiro chegou antes.', 'otavio');
   await say('E pelo jeito os caçadores também. Eles estavam com o seu cartaz, Otávio. Com cheiro de cera cara.', 'rita');
   await say('* O rapaz fica vermelho até as orelhas. Ele não sabia. Dá para ver que ele não sabia, e que vai passar a noite pensando nisso.');
+  await say('* Você acende a Runa do Rosto na frente dele. O Otávio dá um passo para trás, tropeça no próprio manto e senta na grama.');
+  await virarGente3(true, CENA3.atores[0]);
+  await say('E... e ainda vira GENTE. Por quanto tempo?', 'otavio');
+  await say('O dia todo, agora. Antes eu derretia em meia hora.', 'me');
+  await say('[Ele melhorou. Eu ajudei.]', 'sis');
   await say('Eu vou com vocês até a capital. Para... estudar. Só estudar. — E o meu glifo NÃO está torto.', 'otavio');
   await say('[Está. Três graus.]', 'sis');
   await say('Ela disse três graus.', 'me');

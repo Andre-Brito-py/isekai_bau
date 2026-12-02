@@ -299,7 +299,7 @@ function say(text, who = 'n', opt = {}) {
   const tw = new TW();
   const isVoid = who === 'void';
   // no mapa largo (celular deitado) a caixa de diálogo cresce, sem chegar nos controles dos cantos
-  const DW = V.scene === 'world' && W > 240 ? Math.max(228, Math.min(310, W - 224)) : 228, DX = 120 - DW / 2;
+  const DW = (V.scene === 'world' || V.wide) && W > 240 ? Math.max(228, Math.min(310, W - 224)) : 228, DX = 120 - DW / 2;
   tw.set(text, isVoid ? 34 : Math.floor((DW - (hasP ? (wd.bigP ? 62 : 52) : 16) - 12) / 6), { voice: wd.voice, col: wd.col, fx: wd.fx, speed: isVoid ? 0.4 : 0.55 });
   // paginação: a caixa comporta 5 linhas; na última página, as opções também ocupam linhas
   const MAXL = isVoid ? 7 : 5, nOpt = opt.choices ? opt.choices.length : 0, lastCap = Math.max(1, MAXL - nOpt);
@@ -362,7 +362,7 @@ function list(o) {
   // nenhuma opção vaza da caixa: se não cabe, a caixa alarga (e recua para dentro da tela)
   { const lw = (t) => t ? lineW(rich(String(t))) : 0;
     const need = Math.max(o.title ? 16 + lw(o.title) + (o.items.length > (o.maxVis || 8) ? 34 : 0) : 0, ...o.items.map(it => 22 + lw(it.label) + (it.right ? 12 + lw(it.right) : 0)));
-    if (need > o.w) { o.w = Math.min(need, 236); o.x = Math.max(2, Math.min(o.x, 238 - o.w)); } }
+    if (need > o.w) { const L0 = V.wide ? -Math.floor((W - 240) / 2) : 0, R0 = V.wide ? W + L0 : 240; o.w = Math.min(need, 236); o.x = Math.max(L0 + 2, Math.min(o.x, R0 - 2 - o.w)); } }
   const w = {
     type: 'list', o, idx: o.idx || 0, scroll: 0,
     update() {

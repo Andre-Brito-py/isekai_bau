@@ -63,9 +63,10 @@ const CENA3 = { bg: null, atores: [], fx: [], t: 0 };
 function cena3(bg, atores = []) { CENA3.bg = bg; CENA3.atores = atores; CENA3.t = 0; V.scene = 'cena'; }
 function drawCena3() {
   CENA3.t++;
-  if (CENA3.bg) CENA3.bg(CENA3.t); else { bx.fillStyle = '#000'; bx.fillRect(0, 0, 240, 240); }
-  const L = CENA3.atores.slice().sort((a, b) => a.y - b.y);
-  for (const a of L) { const c = typeof a.img === 'function' ? a.img(CENA3.t) : a.img; if (!c) continue; sombra3(a.x, a.y, c.width * 0.35); bx.drawImage(c, Math.round(a.x - c.width / 2), Math.round(a.y - c.height)); }
+  if (CENA3.bg) CENA3.bg(CENA3.t); else { bx.fillStyle = '#000'; bx.fillRect(0, 0, W, H); }
+  const L = CENA3.atores.slice().sort((a, b) => a.y - b.y), OX = OXW();
+  for (const a of L) { const c = typeof a.img === 'function' ? a.img(CENA3.t) : a.img; if (!c) continue; const x = W / 2 + (a.x - 120) * (W > 300 ? 1.45 : 1), ay = a.y - 24, resp = (a.eu || a.resp) && Math.sin(CENA3.t / 26 + a.x) > 0.7 ? 1 : 0; sombra3(x, ay, c.width * 0.35); bx.drawImage(c, Math.round(x - c.width / 2), Math.round(ay - c.height + resp), c.width, c.height - resp); }
+  if (CENA3.flash) { const f = CENA3.flash; f.t++; const k = f.t / 24; const fx3 = W / 2 + (f.x - 120) * (W > 300 ? 1.45 : 1), fy3 = f.y - 24; luz3(fx3, fy3 - 20, 40 * (1 - k) + 10, '#ffd870', 0.8 * (1 - k)); bx.globalAlpha = Math.max(0, 0.6 * (1 - k)); bx.fillStyle = '#fff4d8'; bx.fillRect(Math.round(fx3 - 6 + k * 4), 0, Math.round(12 - k * 8), fy3); bx.globalAlpha = 1; if (f.t > 24) CENA3.flash = null; }
   particulas3();
 }
 // ---------- cartões ----------
@@ -73,10 +74,10 @@ let CARD3 = null;
 function cartao3(linhas, o = {}) { return new Promise(r => { CARD3 = { linhas, t: 0, r, n: o.n || 200, bg: o.bg || null }; V.scene = 'card3'; }); }
 function drawCard3() {
   const C = CARD3; if (!C) return; C.t++;
-  if (C.bg) C.bg(C.t); else { bx.fillStyle = '#05040a'; bx.fillRect(0, 0, 240, 240); }
+  if (C.bg) C.bg(C.t); else { bx.fillStyle = '#05040a'; bx.fillRect(0, 0, W, H); }
   const a = Math.min(1, C.t / 30, (C.n - C.t) / 30);
-  if (C.bg) { const y0 = 168 - (C.linhas.length - 1) * 5 - 12, hh = C.linhas.length * 13 + 14; bx.globalAlpha = 0.55 * a; bx.fillStyle = '#05040a'; bx.fillRect(0, y0, 240, hh); bx.globalAlpha = 1; }
-  C.linhas.forEach((l, i) => { const big = i === 0 && !C.bg; txt(l, 120, (C.bg ? 168 : 96) + i * (big ? 18 : 13) - (C.linhas.length - 1) * 5, { align: 'center', col: i === 0 ? '#ffd890' : '#e8e0f0', alpha: a, sz: big ? 1.15 : 1, shadow: true, w: 220 }); });
+  if (C.bg) { const y0 = 168 - (C.linhas.length - 1) * 5 - 12, hh = C.linhas.length * 13 + 14; bx.globalAlpha = 0.55 * a; bx.fillStyle = '#05040a'; bx.fillRect(0, y0, W, hh); bx.globalAlpha = 1; }
+  C.linhas.forEach((l, i) => { const big = i === 0 && !C.bg; txt(l, W / 2, (C.bg ? 168 : 96) + i * (big ? 18 : 13) - (C.linhas.length - 1) * 5, { align: 'center', col: i === 0 ? '#ffd890' : '#e8e0f0', alpha: a, sz: big ? 1.15 : 1, shadow: true, w: 220 }); });
   if (C.t >= C.n || (C.t > 40 && (btnp('a') || btnp('b')))) { const r = C.r; CARD3 = null; V.scene = 'cena'; r(); }
 }
 
@@ -89,10 +90,12 @@ function particulas3() {
 }
 function sombra3(x, y, rw) { bx.fillStyle = 'rgba(0,0,0,0.32)'; bx.beginPath(); bx.ellipse(Math.round(x), Math.round(y) - 1, Math.max(4, rw), Math.max(2, rw * 0.35), 0, 0, Math.PI * 2); bx.fill(); }
 function luz3(x, y, r, col, a = 0.5) { const g = bx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); bx.globalAlpha = a; bx.globalCompositeOperation = 'lighter'; bx.fillStyle = g; bx.fillRect(x - r, y - r, r * 2, r * 2); bx.globalCompositeOperation = 'source-over'; bx.globalAlpha = 1; }
-function vinheta3(a = 0.55) { const g = bx.createRadialGradient(120, 120, 70, 120, 120, 175); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(6,4,14,${a})`); bx.fillStyle = g; bx.fillRect(0, 0, 240, 240); }
+function vinheta3(a = 0.55) { const cx = W / 2, g = bx.createRadialGradient(cx, 120, 70, cx, 120, Math.max(175, W * 0.62)); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(6,4,14,${a})`); bx.fillStyle = g; bx.fillRect(0, 0, W, H); }
 
 // ---------- laço ----------
-const INNER3 = mk(240, 240), INNER3X = INNER3.getContext('2d'), MAIN3 = bx;
+// TELA CHEIA (pedido do usuário): as cenas e a arena usam a largura toda (W cresce no celular deitado, até 520);
+// as janelas de texto (feitas para 240) ficam centralizadas por cima.
+const OXW = () => Math.floor((W - 240) / 2);
 function tick() {
   FRAME++;
   JP = { ...JPQ }; for (const k in JPQ) delete JPQ[k];
@@ -101,20 +104,14 @@ function tick() {
   if (V.scene === 'arena' || V.scene === 'cena') G.time = (G.time || 0) + 1 / 60;
   const top = UI.top();
   if (top) top.update(); else if (V.scene === 'arena') updateArena3(); else if (V.scene === 'title') updateTitle3();
-  const WF = W, OX = Math.floor((WF - 240) / 2);
-  if (OX > 0) { bx = INNER3X; W = 240; TXO.x = OX; }
   if (V.scene === 'arena') drawArena3();
   else if (V.scene === 'cena') drawCena3();
   else if (V.scene === 'card3') drawCard3();
   else if (V.scene === 'title') drawTitle3();
-  else { bx.fillStyle = '#000'; bx.fillRect(0, 0, 240, 240); }
+  else { bx.fillStyle = '#000'; bx.fillRect(0, 0, W, H); }
+  const OX = OXW(); bx.save(); bx.translate(OX, 0); TXO.x = OX;
   for (const w of UI.stack) w.draw();
-  if (OX > 0) {
-    bx = MAIN3; W = WF; TXO.x = 0;
-    fundoRunas(0, W);
-    bx.fillStyle = 'rgba(0,0,0,0.45)'; bx.fillRect(OX - 4, 0, 4, H); bx.fillRect(OX + 240, 0, 4, H);
-    bx.drawImage(INNER3, OX, 0);
-  }
+  bx.restore(); TXO.x = 0;
   if (V.fade > 0) { bx.fillStyle = `rgba(0,0,0,${V.fade})`; bx.fillRect(0, 0, W, H); }
   let sx = 0, sy = 0; if (V.shake > 0) { V.shake--; sx = Math.round(rand(-2, 2)); sy = Math.round(rand(-2, 2)); }
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cvs.width, cvs.height);
@@ -136,20 +133,24 @@ function run3(f) { V.busy++; return Promise.resolve().then(f).catch(e => console
 const TIT3 = { t: 0 };
 function updateTitle3() { TIT3.t++; }
 function drawTitle3() {
-  const t = TIT3.t;
-  bx.fillStyle = '#07060f'; bx.fillRect(0, 0, 240, 240);
-  for (let i = 0; i < 70; i++) { const x = hash(i, 1, 7) % 240, y = hash(i, 2, 7) % 170, tw = (Math.sin(t / 20 + i) + 1) / 2; bx.fillStyle = i % 7 ? `rgba(200,190,255,${0.25 + tw * 0.5})` : `rgba(255,216,140,${0.4 + tw * 0.5})`; bx.fillRect(x, y, 1, 1); }
-  // o vale e o primeiro barracão, contra o amanhecer
-  const g = bx.createLinearGradient(0, 120, 0, 240); g.addColorStop(0, '#2a1a3a'); g.addColorStop(1, '#0a0812'); bx.fillStyle = g; bx.fillRect(0, 150, 240, 90);
-  bx.fillStyle = '#140e1e'; for (let x = 0; x < 240; x++) { const h = 22 + Math.sin(x / 19) * 8 + Math.sin(x / 7) * 3; bx.fillRect(x, 168 - h, 1, h + 80); }
-  bx.fillStyle = '#1e1628'; bx.fillRect(150, 150, 40, 24); bx.fillStyle = '#2a1e30'; bx.beginPath(); bx.moveTo(146, 152); bx.lineTo(170, 138); bx.lineTo(194, 152); bx.fill();
-  bx.fillStyle = '#ffcf6a'; bx.fillRect(160, 158, 4, 5); luz3(162, 160, 22, '#ffb040', 0.5 + Math.sin(t / 9) * 0.1);
+  const t = TIT3.t, cx = W / 2;
+  bx.fillStyle = '#07060f'; bx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 70 + W / 4; i++) { const x = hash(i, 1, 7) % W, y = hash(i, 2, 7) % 170, tw = (Math.sin(t / 20 + i) + 1) / 2; bx.fillStyle = i % 7 ? `rgba(200,190,255,${0.25 + tw * 0.5})` : `rgba(255,216,140,${0.4 + tw * 0.5})`; bx.fillRect(x, y, 1, 1); }
+  // estrela cadente de vez em quando
+  const sc = t % 420; if (sc < 30) { bx.globalAlpha = 1 - sc / 30; bx.fillStyle = '#fff4d8'; for (let i = 0; i < 8; i++) bx.fillRect(Math.round(W * 0.8 - sc * 4 + i * 2), Math.round(20 + sc * 1.5 - i), 1, 1); bx.globalAlpha = 1; }
+  // o vale e o primeiro barracão, contra o amanhecer (parallax leve)
+  const g = bx.createLinearGradient(0, 120, 0, 240); g.addColorStop(0, '#2a1a3a'); g.addColorStop(1, '#0a0812'); bx.fillStyle = g; bx.fillRect(0, 150, W, 90);
+  bx.fillStyle = '#100a18'; for (let x = 0; x < W; x++) { const h = 34 + Math.sin((x + t * 0.05) / 37) * 12 + Math.sin(x / 13) * 3; bx.fillRect(x, 158 - h, 1, h + 80); }
+  bx.fillStyle = '#140e1e'; for (let x = 0; x < W; x++) { const h = 22 + Math.sin((x + t * 0.12) / 19) * 8 + Math.sin(x / 7) * 3; bx.fillRect(x, 168 - h, 1, h + 80); }
+  const bxh = cx + 30; bx.fillStyle = '#1e1628'; bx.fillRect(bxh, 150, 40, 24); bx.fillStyle = '#2a1e30'; bx.beginPath(); bx.moveTo(bxh - 4, 152); bx.lineTo(bxh + 20, 138); bx.lineTo(bxh + 44, 152); bx.fill();
+  bx.fillStyle = '#ffcf6a'; bx.fillRect(bxh + 10, 158, 4, 5); luz3(bxh + 12, 160, 22, '#ffb040', 0.5 + Math.sin(t / 9) * 0.1);
+  for (let i = 0; i < 6; i++) { const fx = (hash(i, 5, 3) % W + t * 0.2 * (i % 2 ? 1 : -1) + W) % W, fy = 170 + Math.sin(t / 30 + i) * 10 + i * 6; bx.fillStyle = '#ffe890'; bx.globalAlpha = 0.5 + Math.sin(t / 10 + i) * 0.4; bx.fillRect(Math.round(fx), Math.round(fy), 1, 1); } bx.globalAlpha = 1;
   const ch = IMG.chest[G.species] || IMG.chest.arca; const c = ch.three || ch.front; const bob = Math.round(Math.sin(t / 30) * 1);
-  luz3(80, 172, 40, '#c890ff', 0.35); bx.drawImage(c, 80 - c.width / 2, 176 - c.height + bob);
-  txt('RENASCI COMO BAÚ', 120, 38, { align: 'center', col: '#ffe8b0', sz: 1.5, shadow: true });
-  txt('TEMPORADA 3', 120, 62, { align: 'center', col: '#c8a0ff', shadow: true });
-  txt('O Baú do Vão', 120, 78, { align: 'center', col: '#ffd890', shadow: true });
-  if (!UI.top() && Math.floor(t / 30) % 2) txt('aperte A', 120, 222, { align: 'center', col: '#8fe3d8' });
+  luz3(cx - 40, 172, 40, '#c890ff', 0.35); bx.drawImage(c, Math.round(cx - 40 - c.width / 2), 176 - c.height + bob);
+  txt('RENASCI COMO BAÚ', cx, 38, { align: 'center', col: '#ffe8b0', sz: 1.5, shadow: true });
+  txt('TEMPORADA 3', cx, 62, { align: 'center', col: '#c8a0ff', shadow: true });
+  txt('O Baú do Vão', cx, 78, { align: 'center', col: '#ffd890', shadow: true });
+  if (!UI.top() && Math.floor(t / 30) % 2) txt('aperte A', cx, 222, { align: 'center', col: '#8fe3d8' });
   vinheta3(0.5);
 }
 async function titleFlow3() {
@@ -183,6 +184,7 @@ async function continuar3() {
   return capitulo1_3(true);
 }
 async function boot3() {
+  V.wide = true;
   buildFont(); buildIcons(); resize(); setupTouch();
   await loadHeranca();
   aplicarHer2(lerHer2Local() || HER2_PADRAO);
