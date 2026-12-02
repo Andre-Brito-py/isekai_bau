@@ -274,12 +274,13 @@ async function depoisAcao(u) { if (checarFim()) return; if (u.hp <= 0) return pr
 function escolherCasa(u, ok, cor) {
   return new Promise(r => {
     const L = []; for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (ok(x, y)) L.push({ x, y });
-    if (!L.length) { falaArena('Nenhuma casa possível.'); sfx('cancel'); return r(null); }
     AR.marca = { ok, cor }; AR.modo = 'casa';
-    L.sort((a, b) => ad(a, u) - ad(b, u)); AR.cur = { x: L[0].x, y: L[0].y };
+    // sem alvo possível: o cursor abre mesmo assim, mostrando o alcance, e explica (antes voltava direto ao menu)
+    if (!L.length) { AR.cur = { x: u.x, y: u.y }; falaArena(AR.alcVis ? 'Nenhum alvo no alcance (área clara). Chegue mais perto. B volta.' : 'Nenhuma casa possível agora. B volta.'); sfx('cancel'); }
+    else { L.sort((a, b) => ad(a, u) - ad(b, u)); AR.cur = { x: L[0].x, y: L[0].y }; }
     const w = { type: 'grade', update() {
       for (const [k, dx, dy] of [['left', -1, 0], ['right', 1, 0], ['up', 0, -1], ['down', 0, 1]]) if (navp(k)) { AR.cur.x = clamp(AR.cur.x + dx, 0, COLS - 1); AR.cur.y = clamp(AR.cur.y + dy, 0, ROWS - 1); sfx('move'); }
-      if (btnp('a')) { if (ok(AR.cur.x, AR.cur.y)) { sfx('select'); closeWin(this); AR.marca = null; r({ x: AR.cur.x, y: AR.cur.y }); } else sfx('cancel'); }
+      if (btnp('a')) { if (ok(AR.cur.x, AR.cur.y)) { sfx('select'); closeWin(this); AR.marca = null; r({ x: AR.cur.x, y: AR.cur.y }); } else { sfx('cancel'); falaArena(AR.alcVis && !AR.alcVis(AR.cur.x, AR.cur.y) ? 'Fora do alcance.' : 'Não dá para usar aí.'); } }
       if (btnp('b')) { sfx('cancel'); closeWin(this); AR.marca = null; r(null); }
     }, draw() { txt('A escolhe · B volta', 120, 230, { align: 'center', col: '#8fe3d8', shadow: true }); } };
     openWin(w);
@@ -490,7 +491,7 @@ function drawArena3() {
   // borda de baixo: mato
   bx.fillStyle = '#2a4a2c'; bx.fillRect(0, GY + ROWS * CEL, W, H);
   const raj = (t * 1.4) % (W + 200) - 100;
-  const porLinha = {}; for (const u of AR.u) if (u.hp > 0 || (u.anim.hit > 0 && !u.capturado) || u.anim.esc > 0.05) (porLinha[u.y] = porLinha[u.y] || []).push(u);
+  const porLinha = {}; for (const u of AR.u) if (u.hp > 0 || (u.anim.hit > 0 && !u.capturado) || u.anim.esc > 0.05 || (u.lado === 'p' && !u.invocada && !u.capturado)) (porLinha[u.y] = porLinha[u.y] || []).push(u);
   for (let y = 0; y < ROWS; y++) {
     for (let x = 0; x < COLS; x++) {
       const c = AR.m[y][x], X = GX + x * CEL, h = c.h, Y = GY + y * CEL - h * HZ;
@@ -538,7 +539,8 @@ function drawArena3() {
   }
   AR.fx = AR.fx.filter(e => e.t < (e.k === 'num' ? 60 : e.k === 'onda' ? 40 : 40));
   particulas3();
-  bx.fillStyle = 'rgba(255,220,170,0.05)'; bx.fillRect(0, 0, W, H);
+  if (typeof noiteArena3 === 'function') noiteArena3(t);
+  if (!AR.fase || AR.fase === 'manha') bx.fillStyle = 'rgba(255,220,170,0.05)'; else bx.fillStyle = 'rgba(0,0,0,0)'; bx.fillRect(0, 0, W, H);
   vinheta3(0.4);
   // cursor
   if (AR.marca) { const X = GX + AR.cur.x * CEL, Y = GY + AR.cur.y * CEL - alt3(AR.cur.x, AR.cur.y) * HZ, o = Math.floor(t / 8) % 2; bx.fillStyle = '#ffffff'; for (const [a, b] of [[0, 0], [CEL - 3, 0], [0, CEL - 3], [CEL - 3, CEL - 3]]) { const px = X + a + (a ? o : -o), py = Y + b + (b ? o : -o); bx.fillRect(px, py, 3, 1); bx.fillRect(px + (a ? 2 : 0), py, 1, 3); bx.fillRect(px, py + (b ? 2 : 0), 3, 1); }
@@ -563,10 +565,11 @@ function desenhaUnidade3(u, t) {
   if (u.invocada) luz3(x, y - 6, 12, '#ffd890', 0.25);
   if (u.id === 'bau' && typeof bauIA3 === 'function' && bauIA3() && u.hp > 0) letrasPalimpsesto3(x, y - c.height * 0.6, t, 7, 3, 0.45);
   const face = u.face || (u.lado === 'e' ? -1 : 1), esq = olhaEsq3(c, u), flip = esq ? face > 0 : face < 0, w = c.width * esc, h = (c.height - resp + (a.sq ? -1 : 0)) * esc;
+  const caido = u.hp <= 0 && !a.hit; if (caido) bx.globalAlpha = 0.4;
   bx.save(); if (flip) { bx.translate(Math.round(x), 0); bx.scale(-1, 1); bx.translate(-Math.round(x), 0); }
   bx.drawImage(c, Math.round(x - w / 2), Math.round(y - h), Math.round(w), Math.round(h));
   if (a.flash) { bx.globalCompositeOperation = 'lighter'; bx.globalAlpha = a.flash / 8; bx.drawImage(c, Math.round(x - w / 2), Math.round(y - h), Math.round(w), Math.round(h)); bx.globalAlpha = 1; bx.globalCompositeOperation = 'source-over'; }
-  bx.restore();
+  bx.restore(); bx.globalAlpha = 1;
   if (agua) { bx.fillStyle = 'rgba(60,120,180,0.6)'; bx.fillRect(Math.round(x - w / 2), Math.round(y - 3), Math.round(w), 3); }
   if (u.hp > 0) { const bw = 12, px = Math.round(cxu(u) - bw / 2), py = Math.round(cyu(u) + 2); bx.fillStyle = '#120c1c'; bx.fillRect(px - 1, py - 1, bw + 2, 3); bx.fillStyle = u.lado === 'p' ? (u.invocada ? '#ffd890' : '#6ae08a') : '#ff6a6a'; bx.fillRect(px, py, Math.max(1, Math.round(bw * u.hp / u.mhp)), 1);
     bx.fillStyle = 'rgba(255,255,255,0.6)'; bx.fillRect(Math.round(cxu(u) + u.dir[0] * 7), Math.round(cyu(u) - 4 + u.dir[1] * 4), 1, 1);
@@ -583,7 +586,8 @@ async function tutorial3(u) {
   else if (u.id === 'lume' && !T.lume) { T.lume = true; await say('Eu fico de longe. Meu Lampejo alcança de longe, mas árvore e pedra no meio tapam. E não taca fogo no capim perto da gente, tá? Espalha.', 'lume'); }
 }
 async function arenaTeste3() {
-  const r = await arena3({ inimigos: ['cacador', 'cao', 'besteiro', 'cao', 'cacador', 'cao', 'besteiro'], seed: Math.floor(Math.random() * 1000) });
+  const hq = await choose('* Hora do treino?', ['Manhã', 'Entardecer', 'Noite'], 'n');
+  const r = await arena3({ hora: [9 * 60, 18 * 60, 22 * 60][Math.max(0, hq)], inimigos: ['cacador', 'cao', 'besteiro', 'cao', 'cacador', 'cao', 'besteiro'], seed: Math.floor(Math.random() * 1000) });
   await fadeOut(10); AR = null; V.scene = 'title'; await fadeIn(10);
   await say(r === 'win' ? '* Treino vencido.' : '* Treino perdido. De novo?');
 }

@@ -426,7 +426,7 @@ async function usarTec3(u, k) {
   u.ap -= T.ac; u.mp -= T.pm || 0; if (T.rec) (u.rec = u.rec || {})[k] = T.rec + 1;
   u.dir = [Math.sign(x - u.x) || u.dir[0], Math.sign(y - u.y)]; u.st.atk = 14;
   num(u, T.nm.toUpperCase(), '#ffe8b0'); await wait(6);
-  if (T.area) await T.run(u, x, y, T.area(u, x, y)); else if (T.alvo === 'si') await T.run(u); else await T.run(u, unidadeEm(x, y));
+  if (T.area) await T.run(u, x, y, T.area(u, x, y)); else if (T.alvo === 'si') await T.run(u); else if (T.alvo === 'casa') await T.run(u, x, y); else await T.run(u, unidadeEm(x, y));
   return true;
 }
 
@@ -519,6 +519,7 @@ async function menuVez3(u) {
     itens.push({ k: 'forma', label: u.humano ? 'Virar baú' : 'Virar gente', right: '2 AÇ', disabled: u.ap < 2, d: u.humano ? 'Volta a ser baú: Engolir, Soltar, Guardar e as mordidas.' : 'Forma humana: Aro de Dentes (varre 3 casas), +1 passo, +ATQ, -DEF; técnicas Passo Ligeiro, Mão Firme, Golpe a Dois e o SUPER Vão de Dentes.' });
     if (mocaT3()) itens.push({ k: 'ambar', label: 'Âmbar', right: Math.floor(AR.ambar || 0) + '/100', disabled: (AR.ambar || 0) < 100, d: 'A Voz de Âmbar (' + G.nomeMoca + ') age junto, sem gastar a vez. Barra enche com golpes e dano. Passivas: páginas -20% PM; 1 vez por luta um aliado que cairia fica com 1.' });
   }
+  if (!u.invocada) itens.push({ k: 'item', label: 'Itens', right: Object.values(itens3()).reduce((a, b) => a + b, 0) + '', d: 'Frasco de Âmbar, Tinta Azul e Pena de Fênix? (os da T2). Em você ou num aliado colado. 2 de ação.' });
   if (u.id === 'bau' && !u.invocada) itens.push({ k: 'ler', label: 'Analisar', d: 'Avaliar (o Catálogo, agora a voz de âmbar): ficha de qualquer um, com vida, passos, resistências (inimigos só depois de LIDOS), estados e a chance de pegar estados. Não gasta a vez.' });
   itens.push({ k: 'fim', label: 'Encerrar vez', d: 'Passa a vez.' });
   const i = await list({ x: mx3(u), y: 46, w: 124, maxVis: 10, title: u.nome + '  AÇ ' + u.ap + ' · PM ' + Math.floor(u.mp), items: itens, desc: n => itens[n] && itens[n].d, descY: 196 });
@@ -535,6 +536,7 @@ async function menuVez3(u) {
     if (j >= 0 && !L[j].disabled) await usarTec3(u, L[j].t);
     return depoisAcao(u);
   }
+  if (k === 'item') { await menuItens3(u); return depoisAcao(u); }
   if (k === 'grim') { await menuGrimorio3(u); return depoisAcao(u); }
   if (k === 'forma') { u.ap -= 2; await virarForma3(u); u.psMax = u.humano ? 4 : 3; u.ps = Math.min(u.ps + (u.humano ? 1 : 0), u.psMax); return depoisAcao(u); }
   if (k === 'ambar') { await menuAmbar3(u); return depoisAcao(u); }
@@ -585,3 +587,31 @@ function olhaEsq3(c, u) { if (c && c._esq !== undefined) return c._esq; return u
   if (u.id === 'bau' && lado === 'p' && !u.invocada) u.escriba = ((G.her2 || {}).evo3 || 'escriba') === 'escriba';
   return u;
 }; }
+
+// ---------- ITENS (os da T2: Frasco de Âmbar, Tinta Azul, Pena de Fênix?) ----------
+const ITEM3 = {
+  frasco: { nm: 'Frasco de Âmbar', d: 'Cura 45% da vida e apaga o fogo de você ou de um aliado colado.', alvo: 'vivo' },
+  tinta: { nm: 'Tinta Azul', d: 'Devolve 30 PM a você ou a um aliado colado.', alvo: 'vivo' },
+  pluma: { nm: 'Pena de Fênix?', d: 'Levanta um aliado caído colado em você, com 30% da vida. É uma pena de galinha dourada.', alvo: 'caido' }
+};
+function itens3() {
+  if (G.itens3) return G.itens3;
+  const H = (G.her2 && G.her2.itens) || {};
+  G.itens3 = { frasco: Math.max(3, H.frasco || 0), tinta: Math.max(2, H.tinta || 0), pluma: Math.max(1, H.pluma || 0) };
+  return G.itens3;
+}
+const caidoEm3 = (x, y) => AR.u.find(o => o.hp <= 0 && !o.capturado && o.lado === 'p' && !o.invocada && o.x === x && o.y === y);
+async function menuItens3(u) {
+  const I = itens3(), ks = Object.keys(ITEM3);
+  const L = ks.map(k => ({ k, label: ITEM3[k].nm, right: 'x' + (I[k] || 0), disabled: !(I[k] > 0) || u.ap < 2, d: ITEM3[k].d + ' Custa 2 de ação.' }));
+  const i = await list({ x: mx3(u), y: 46, w: 136, title: 'Itens', items: L, desc: n => L[n].d, descY: 196 });
+  if (i < 0 || L[i].disabled) return;
+  const k = L[i].k, T = ITEM3[k];
+  const ok = (x, y) => ad(u, { x, y }) <= 1 && (T.alvo === 'caido' ? !!caidoEm3(x, y) : (() => { const o = unidadeEm(x, y); return o && o.lado === 'p'; })());
+  AR.alcVis = (x, y) => ad(u, { x, y }) <= 1;
+  const c = await escolherCasa(u, ok, '#8aff9a'); AR.alcVis = null; if (!c) return;
+  u.ap -= 2; I[k]--; sfx('heal');
+  if (k === 'pluma') { const o = caidoEm3(c.x, c.y); o.hp = Math.round(o.mhp * 0.3); o.st = {}; num(o, 'DE PÉ!', '#ffd890'); falaArena(o.nome + ' levanta.'); if (!AR.fila.includes(o)) AR.fila.push(o); }
+  else { const o = unidadeEm(c.x, c.y); if (k === 'frasco') { const h = Math.round(o.mhp * 0.45); o.hp = Math.min(o.mhp, o.hp + h); o.st.queimando = 0; num(o, '+' + h, '#8aff9a'); } else { o.mp = Math.min(o.mmp || o.mp + 30, o.mp + 30); num(o, '+30 PM', '#8fd0ff'); } }
+  poeira3(cx3(c.x), pyc(c.x, c.y) - 10, 8, '#ffe8a0', { g: -0.04 }); await wait(16);
+}

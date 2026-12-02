@@ -98,6 +98,42 @@
  - ANIMAÇÃO DE ANDAR: arte nova usa os quadros de andar por direção (baú pula; gente e Lume andam); arte antiga dá
    pulinho de passo. Espelhamento pela direção nativa do desenho (o baú de lado olha para a esquerda).
  - Teste (robô usando técnicas e páginas ao acaso, 7 inimigos): vitória em 7-10 rodadas, Rita termina 12-61%.
+ v0.5 REVISÃO PESADA DA BATALHA (pedido: "elementos da T2 neste novo estilo, de ponta a ponta") — t3_batalha2.js:
+ - ACERTO NO TEMPO no golpe do jogador (anel amarelo, CERTEIRO x1.5). DEFESAS VARIADAS pelo golpe inimigo: ANEL
+   (perfeito x0.12 + CONTRA-ATAQUE + 9 Tensão; bom x0.5), DESVIO (seta), SEQUÊNCIA (setas em ordem; erro = golpe inteiro,
+   acerto x0.15), AGARRÃO (A sem parar; escapar x0.25, senão preso).
+ - ESCUDO + FRAQUEZAS + QUEBRA (da T2): pontos brancos em cima da vida; golpe no que ele é FRACO tira 1 (técnicas
+   tiram mais: brk); QUEBRA = perde a vez, leva x2, cancela o golpe preparado. Fraquezas físicas: Mordida/Corte.
+ - GOLPE PREPARADO: casas vermelhas + "!" na linha do tempo; solta na vez seguinte (sair da área ou quebrar).
+ - TENSÃO (4 gomos, esquerda): técnicas da T2 custam Tensão; cantigas da Lume (Desafino, Marcha, Fonte, Serenata,
+   Lamento) custam PM; DUPLAS 50 (Canção-Escudo, Lança de Tampa, Lança Acesa); SUPER 100 com cena de corte (Engolir o
+   Mundo, Vão de Dentes, Lustre de Mil Velas, Carga da Escudeira).
+ - GUARDA (próximo dano x0.7, defesas mais fáceis, +10 Tensão). Inimigos com LISTAS DE GOLPES (cão: Mordida, Bote,
+   Rasgar; caçador: Facão, Gancho, Rede de Dobra = SELADO, Golpe do Cartaz preparado; besteiro: Virote, Incendiário,
+   Rajada), recargas e defesa própria. VITÓRIA com XP, nível (+PV/ATQ/MAG), cobres e espólio.
+ - Avaliar mostra escudo, fraquezas descobertas, golpes do inimigo. Robô: vitórias em 9-13 rodadas, grupo 23-100%.
+ v0.5 CÂMERA E VÃO (t3_vao.js; pedido: "mover a câmera pelo mapa" e "skills de movimento, só o baú no início"):
+ - Mapa maior que a tela (até 30x14), câmera segue quem age e o cursor, "Olhar o mapa" solta a câmera, MINI-MAPA.
+   Largada perto do meio (2-3 vezes de distância).
+ - MAGIA DE VÃO (só o baú, nas duas formas, PM): Dobra, Troca de Vão, Puxão do Vão, Empurrão do Vão, Portal do Vão
+   (dois portais por 3 rodadas, aliado atravessa de graça). Rede de Dobra (SELADO) bloqueia.
+ v0.5 EQUIPAMENTO E BUILDS (t3_equip.js; pedido: "itens muito importantes, diferentes builds"; "mais passos com o tempo"):
+ - 5 espaços: arma, roupa, cabeça, amuleto, RELÍQUIA (2º amuleto). TODOS os itens da T2 voltam (herança equipada;
+   atributos herdados descontam o equipamento antes de somar). Efeitos T2 viraram efeitos de grade (certeiro x1.8,
+   vampiro, espinhos, medalhinha, Tensão por golpe, PM por vez, imunidades, esquiva, quebra +1, anel maldito...).
+ - NOVOS da T3 com custo (builds): Rodinhas de Carrinho (+1 passo), Luneta do Bardo (+1 alcance), Fita da Benzedeira
+   (imune fogo/frio), Grevas de Corredora, Sapatilha de Ponta (+1 passo), Pena de Corredor (ninguém trava), Escudo de
+   Cerco (bloqueio), Mandíbula de Caçador (captura 55%), Coleira de Domador, Tranca do Palimpsesto (Vão -30%), Ampulheta
+   de Bolso (+1 AÇÃO, rara), Bandeirola do Fã-Clube (+15 Tensão). PASSO EXTRA no nv 45 e no nv 60.
+ - Presentes da FILA na manhã do Cap. 1 (fama do baú: o menino, a benzedeira, o bardo, a mensageira, o fã-clube).
+   Tela "Grupo e equipamento" no título e antes da luta do Cap. 1.
+ v0.5 HORAS NA LUTA (t3_hora.js; pedido: "mecânica de horas; arenas de noite em lutas noturnas, claras de dia"):
+ - G.hora3 (minutos) e as fases da T2 (madrugada, amanhecer, manhã, tarde, entardecer, noite). Cada rodada passa 2 min.
+ - DE NOITE: escuridão de verdade com buracos de luz (Lustre da Lume, chama da cabeça, fogo no capim, portais,
+   lanternas dos caçadores, círculos); inimigo fora da luz vira SILHUETA; golpes/círculos de longe -1 de alcance em
+   alvo no escuro; a Lume vira LUSTRE (MAG x1.3, PV x0.8, imune a fogo, fraca a frio, luz grande; arte antiga do
+   lustre); cães +10% ATQ; céu com estrelas e lua; vagalumes. Entardecer laranja/roxo; amanhecer com névoa; tarde quente.
+ - Cap. 1: a luta é de manhã (7h40). Arena de teste pergunta a hora.
 =====================================================================
 -->
 <style>

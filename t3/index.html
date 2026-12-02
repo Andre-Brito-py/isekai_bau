@@ -103,6 +103,42 @@
  - ANIMAÇÃO DE ANDAR: arte nova usa os quadros de andar por direção (baú pula; gente e Lume andam); arte antiga dá
    pulinho de passo. Espelhamento pela direção nativa do desenho (o baú de lado olha para a esquerda).
  - Teste (robô usando técnicas e páginas ao acaso, 7 inimigos): vitória em 7-10 rodadas, Rita termina 12-61%.
+ v0.5 REVISÃO PESADA DA BATALHA (pedido: "elementos da T2 neste novo estilo, de ponta a ponta") — t3_batalha2.js:
+ - ACERTO NO TEMPO no golpe do jogador (anel amarelo, CERTEIRO x1.5). DEFESAS VARIADAS pelo golpe inimigo: ANEL
+   (perfeito x0.12 + CONTRA-ATAQUE + 9 Tensão; bom x0.5), DESVIO (seta), SEQUÊNCIA (setas em ordem; erro = golpe inteiro,
+   acerto x0.15), AGARRÃO (A sem parar; escapar x0.25, senão preso).
+ - ESCUDO + FRAQUEZAS + QUEBRA (da T2): pontos brancos em cima da vida; golpe no que ele é FRACO tira 1 (técnicas
+   tiram mais: brk); QUEBRA = perde a vez, leva x2, cancela o golpe preparado. Fraquezas físicas: Mordida/Corte.
+ - GOLPE PREPARADO: casas vermelhas + "!" na linha do tempo; solta na vez seguinte (sair da área ou quebrar).
+ - TENSÃO (4 gomos, esquerda): técnicas da T2 custam Tensão; cantigas da Lume (Desafino, Marcha, Fonte, Serenata,
+   Lamento) custam PM; DUPLAS 50 (Canção-Escudo, Lança de Tampa, Lança Acesa); SUPER 100 com cena de corte (Engolir o
+   Mundo, Vão de Dentes, Lustre de Mil Velas, Carga da Escudeira).
+ - GUARDA (próximo dano x0.7, defesas mais fáceis, +10 Tensão). Inimigos com LISTAS DE GOLPES (cão: Mordida, Bote,
+   Rasgar; caçador: Facão, Gancho, Rede de Dobra = SELADO, Golpe do Cartaz preparado; besteiro: Virote, Incendiário,
+   Rajada), recargas e defesa própria. VITÓRIA com XP, nível (+PV/ATQ/MAG), cobres e espólio.
+ - Avaliar mostra escudo, fraquezas descobertas, golpes do inimigo. Robô: vitórias em 9-13 rodadas, grupo 23-100%.
+ v0.5 CÂMERA E VÃO (t3_vao.js; pedido: "mover a câmera pelo mapa" e "skills de movimento, só o baú no início"):
+ - Mapa maior que a tela (até 30x14), câmera segue quem age e o cursor, "Olhar o mapa" solta a câmera, MINI-MAPA.
+   Largada perto do meio (2-3 vezes de distância).
+ - MAGIA DE VÃO (só o baú, nas duas formas, PM): Dobra, Troca de Vão, Puxão do Vão, Empurrão do Vão, Portal do Vão
+   (dois portais por 3 rodadas, aliado atravessa de graça). Rede de Dobra (SELADO) bloqueia.
+ v0.5 EQUIPAMENTO E BUILDS (t3_equip.js; pedido: "itens muito importantes, diferentes builds"; "mais passos com o tempo"):
+ - 5 espaços: arma, roupa, cabeça, amuleto, RELÍQUIA (2º amuleto). TODOS os itens da T2 voltam (herança equipada;
+   atributos herdados descontam o equipamento antes de somar). Efeitos T2 viraram efeitos de grade (certeiro x1.8,
+   vampiro, espinhos, medalhinha, Tensão por golpe, PM por vez, imunidades, esquiva, quebra +1, anel maldito...).
+ - NOVOS da T3 com custo (builds): Rodinhas de Carrinho (+1 passo), Luneta do Bardo (+1 alcance), Fita da Benzedeira
+   (imune fogo/frio), Grevas de Corredora, Sapatilha de Ponta (+1 passo), Pena de Corredor (ninguém trava), Escudo de
+   Cerco (bloqueio), Mandíbula de Caçador (captura 55%), Coleira de Domador, Tranca do Palimpsesto (Vão -30%), Ampulheta
+   de Bolso (+1 AÇÃO, rara), Bandeirola do Fã-Clube (+15 Tensão). PASSO EXTRA no nv 45 e no nv 60.
+ - Presentes da FILA na manhã do Cap. 1 (fama do baú: o menino, a benzedeira, o bardo, a mensageira, o fã-clube).
+   Tela "Grupo e equipamento" no título e antes da luta do Cap. 1.
+ v0.5 HORAS NA LUTA (t3_hora.js; pedido: "mecânica de horas; arenas de noite em lutas noturnas, claras de dia"):
+ - G.hora3 (minutos) e as fases da T2 (madrugada, amanhecer, manhã, tarde, entardecer, noite). Cada rodada passa 2 min.
+ - DE NOITE: escuridão de verdade com buracos de luz (Lustre da Lume, chama da cabeça, fogo no capim, portais,
+   lanternas dos caçadores, círculos); inimigo fora da luz vira SILHUETA; golpes/círculos de longe -1 de alcance em
+   alvo no escuro; a Lume vira LUSTRE (MAG x1.3, PV x0.8, imune a fogo, fraca a frio, luz grande; arte antiga do
+   lustre); cães +10% ATQ; céu com estrelas e lua; vagalumes. Entardecer laranja/roxo; amanhecer com névoa; tarde quente.
+ - Cap. 1: a luta é de manhã (7h40). Arena de teste pergunta a hora.
 =====================================================================
 -->
 <style>
@@ -1477,12 +1513,13 @@ async function titleFlow3() {
   while (!btnp('a')) await wait(1);
   for (;;) {
     const tem = temSave3(), local = lerHer2Local();
-    const ops = [{ label: tem ? 'Continuar' : 'Começar', d: tem ? 'Volta de onde parou.' : 'Começa a última temporada.' }, { label: 'Começar de novo', d: 'Lê a herança e começa do início.' }, { label: 'Colar código de herança', d: 'RCB-H2 (fim da T2) ou RCB-H1 (fim da T1). No site, a herança da T2 já é lida sozinha.' }, { label: 'Arena de teste', d: 'Uma luta de treino na grade, com o grupo herdado.' }];
+    const ops = [{ label: tem ? 'Continuar' : 'Começar', d: tem ? 'Volta de onde parou.' : 'Começa a última temporada.' }, { label: 'Começar de novo', d: 'Lê a herança e começa do início.' }, { label: 'Colar código de herança', d: 'RCB-H2 (fim da T2) ou RCB-H1 (fim da T1). No site, a herança da T2 já é lida sozinha.' }, { label: 'Arena de teste', d: 'Uma luta de treino na grade, com o grupo herdado.' }, { label: 'Grupo e equipamento', d: 'Monte as builds: arma, roupa, cabeça, amuleto e relíquia de cada um. Os itens da T2 e os novos da T3.' }];
     const i = await list({ x: 54, y: 96, w: 132, title: local ? 'Herança da T2 achada' : 'Sem herança da T2 aqui', items: ops, desc: n => ops[n] && ops[n].d, descY: 196 });
     if (i === 0 && tem) { carregar3(); return continuar3(); }
     if (i === 0 || i === 1) { aplicarHer2(lerHer2Local() || HER2_PADRAO); G.flags = Object.assign({}, G.flags, { t3: 1 }); G.cap3 = 1; await resumoHeranca3(); return capitulo1_3(); }
     if (i === 2) { const code = await textInput('Código de herança', '', 4000, 'Cole aqui o código RCB-H2 (fim da Temporada 2) ou RCB-H1 (fim da Temporada 1).'); const H = her2DeCodigo(code); if (!H) { await say('* Esse código não abriu. Confira se copiou inteiro, começando por RCB-H2 ou RCB-H1.'); continue; } try { localStorage.setItem('renasci_heranca2', JSON.stringify(H)); } catch (e) { } aplicarHer2(H); G.cap3 = 1; await resumoHeranca3(); return capitulo1_3(); }
-    if (i === 3) { aplicarHer2(lerHer2Local() || HER2_PADRAO); await arenaTeste3(); continue; }
+    if (i === 3) { if (!G.grupo3) aplicarHer2(lerHer2Local() || HER2_PADRAO); await arenaTeste3(); continue; }
+    if (i === 4) { if (!G.grupo3) { if (tem) carregar3(); else aplicarHer2(lerHer2Local() || HER2_PADRAO); } await telaEquip3(); continue; }
   }
 }
 async function resumoHeranca3() {
@@ -2180,12 +2217,13 @@ async function depoisAcao(u) { if (checarFim()) return; if (u.hp <= 0) return pr
 function escolherCasa(u, ok, cor) {
   return new Promise(r => {
     const L = []; for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (ok(x, y)) L.push({ x, y });
-    if (!L.length) { falaArena('Nenhuma casa possível.'); sfx('cancel'); return r(null); }
     AR.marca = { ok, cor }; AR.modo = 'casa';
-    L.sort((a, b) => ad(a, u) - ad(b, u)); AR.cur = { x: L[0].x, y: L[0].y };
+    // sem alvo possível: o cursor abre mesmo assim, mostrando o alcance, e explica (antes voltava direto ao menu)
+    if (!L.length) { AR.cur = { x: u.x, y: u.y }; falaArena(AR.alcVis ? 'Nenhum alvo no alcance (área clara). Chegue mais perto. B volta.' : 'Nenhuma casa possível agora. B volta.'); sfx('cancel'); }
+    else { L.sort((a, b) => ad(a, u) - ad(b, u)); AR.cur = { x: L[0].x, y: L[0].y }; }
     const w = { type: 'grade', update() {
       for (const [k, dx, dy] of [['left', -1, 0], ['right', 1, 0], ['up', 0, -1], ['down', 0, 1]]) if (navp(k)) { AR.cur.x = clamp(AR.cur.x + dx, 0, COLS - 1); AR.cur.y = clamp(AR.cur.y + dy, 0, ROWS - 1); sfx('move'); }
-      if (btnp('a')) { if (ok(AR.cur.x, AR.cur.y)) { sfx('select'); closeWin(this); AR.marca = null; r({ x: AR.cur.x, y: AR.cur.y }); } else sfx('cancel'); }
+      if (btnp('a')) { if (ok(AR.cur.x, AR.cur.y)) { sfx('select'); closeWin(this); AR.marca = null; r({ x: AR.cur.x, y: AR.cur.y }); } else { sfx('cancel'); falaArena(AR.alcVis && !AR.alcVis(AR.cur.x, AR.cur.y) ? 'Fora do alcance.' : 'Não dá para usar aí.'); } }
       if (btnp('b')) { sfx('cancel'); closeWin(this); AR.marca = null; r(null); }
     }, draw() { txt('A escolhe · B volta', 120, 230, { align: 'center', col: '#8fe3d8', shadow: true }); } };
     openWin(w);
@@ -2396,7 +2434,7 @@ function drawArena3() {
   // borda de baixo: mato
   bx.fillStyle = '#2a4a2c'; bx.fillRect(0, GY + ROWS * CEL, W, H);
   const raj = (t * 1.4) % (W + 200) - 100;
-  const porLinha = {}; for (const u of AR.u) if (u.hp > 0 || (u.anim.hit > 0 && !u.capturado) || u.anim.esc > 0.05) (porLinha[u.y] = porLinha[u.y] || []).push(u);
+  const porLinha = {}; for (const u of AR.u) if (u.hp > 0 || (u.anim.hit > 0 && !u.capturado) || u.anim.esc > 0.05 || (u.lado === 'p' && !u.invocada && !u.capturado)) (porLinha[u.y] = porLinha[u.y] || []).push(u);
   for (let y = 0; y < ROWS; y++) {
     for (let x = 0; x < COLS; x++) {
       const c = AR.m[y][x], X = GX + x * CEL, h = c.h, Y = GY + y * CEL - h * HZ;
@@ -2444,7 +2482,8 @@ function drawArena3() {
   }
   AR.fx = AR.fx.filter(e => e.t < (e.k === 'num' ? 60 : e.k === 'onda' ? 40 : 40));
   particulas3();
-  bx.fillStyle = 'rgba(255,220,170,0.05)'; bx.fillRect(0, 0, W, H);
+  if (typeof noiteArena3 === 'function') noiteArena3(t);
+  if (!AR.fase || AR.fase === 'manha') bx.fillStyle = 'rgba(255,220,170,0.05)'; else bx.fillStyle = 'rgba(0,0,0,0)'; bx.fillRect(0, 0, W, H);
   vinheta3(0.4);
   // cursor
   if (AR.marca) { const X = GX + AR.cur.x * CEL, Y = GY + AR.cur.y * CEL - alt3(AR.cur.x, AR.cur.y) * HZ, o = Math.floor(t / 8) % 2; bx.fillStyle = '#ffffff'; for (const [a, b] of [[0, 0], [CEL - 3, 0], [0, CEL - 3], [CEL - 3, CEL - 3]]) { const px = X + a + (a ? o : -o), py = Y + b + (b ? o : -o); bx.fillRect(px, py, 3, 1); bx.fillRect(px + (a ? 2 : 0), py, 1, 3); bx.fillRect(px, py + (b ? 2 : 0), 3, 1); }
@@ -2469,10 +2508,11 @@ function desenhaUnidade3(u, t) {
   if (u.invocada) luz3(x, y - 6, 12, '#ffd890', 0.25);
   if (u.id === 'bau' && typeof bauIA3 === 'function' && bauIA3() && u.hp > 0) letrasPalimpsesto3(x, y - c.height * 0.6, t, 7, 3, 0.45);
   const face = u.face || (u.lado === 'e' ? -1 : 1), esq = olhaEsq3(c, u), flip = esq ? face > 0 : face < 0, w = c.width * esc, h = (c.height - resp + (a.sq ? -1 : 0)) * esc;
+  const caido = u.hp <= 0 && !a.hit; if (caido) bx.globalAlpha = 0.4;
   bx.save(); if (flip) { bx.translate(Math.round(x), 0); bx.scale(-1, 1); bx.translate(-Math.round(x), 0); }
   bx.drawImage(c, Math.round(x - w / 2), Math.round(y - h), Math.round(w), Math.round(h));
   if (a.flash) { bx.globalCompositeOperation = 'lighter'; bx.globalAlpha = a.flash / 8; bx.drawImage(c, Math.round(x - w / 2), Math.round(y - h), Math.round(w), Math.round(h)); bx.globalAlpha = 1; bx.globalCompositeOperation = 'source-over'; }
-  bx.restore();
+  bx.restore(); bx.globalAlpha = 1;
   if (agua) { bx.fillStyle = 'rgba(60,120,180,0.6)'; bx.fillRect(Math.round(x - w / 2), Math.round(y - 3), Math.round(w), 3); }
   if (u.hp > 0) { const bw = 12, px = Math.round(cxu(u) - bw / 2), py = Math.round(cyu(u) + 2); bx.fillStyle = '#120c1c'; bx.fillRect(px - 1, py - 1, bw + 2, 3); bx.fillStyle = u.lado === 'p' ? (u.invocada ? '#ffd890' : '#6ae08a') : '#ff6a6a'; bx.fillRect(px, py, Math.max(1, Math.round(bw * u.hp / u.mhp)), 1);
     bx.fillStyle = 'rgba(255,255,255,0.6)'; bx.fillRect(Math.round(cxu(u) + u.dir[0] * 7), Math.round(cyu(u) - 4 + u.dir[1] * 4), 1, 1);
@@ -2489,7 +2529,8 @@ async function tutorial3(u) {
   else if (u.id === 'lume' && !T.lume) { T.lume = true; await say('Eu fico de longe. Meu Lampejo alcança de longe, mas árvore e pedra no meio tapam. E não taca fogo no capim perto da gente, tá? Espalha.', 'lume'); }
 }
 async function arenaTeste3() {
-  const r = await arena3({ inimigos: ['cacador', 'cao', 'besteiro', 'cao', 'cacador', 'cao', 'besteiro'], seed: Math.floor(Math.random() * 1000) });
+  const hq = await choose('* Hora do treino?', ['Manhã', 'Entardecer', 'Noite'], 'n');
+  const r = await arena3({ hora: [9 * 60, 18 * 60, 22 * 60][Math.max(0, hq)], inimigos: ['cacador', 'cao', 'besteiro', 'cao', 'cacador', 'cao', 'besteiro'], seed: Math.floor(Math.random() * 1000) });
   await fadeOut(10); AR = null; V.scene = 'title'; await fadeIn(10);
   await say(r === 'win' ? '* Treino vencido.' : '* Treino perdido. De novo?');
 }
@@ -2922,7 +2963,7 @@ async function usarTec3(u, k) {
   u.ap -= T.ac; u.mp -= T.pm || 0; if (T.rec) (u.rec = u.rec || {})[k] = T.rec + 1;
   u.dir = [Math.sign(x - u.x) || u.dir[0], Math.sign(y - u.y)]; u.st.atk = 14;
   num(u, T.nm.toUpperCase(), '#ffe8b0'); await wait(6);
-  if (T.area) await T.run(u, x, y, T.area(u, x, y)); else if (T.alvo === 'si') await T.run(u); else await T.run(u, unidadeEm(x, y));
+  if (T.area) await T.run(u, x, y, T.area(u, x, y)); else if (T.alvo === 'si') await T.run(u); else if (T.alvo === 'casa') await T.run(u, x, y); else await T.run(u, unidadeEm(x, y));
   return true;
 }
 
@@ -3015,6 +3056,7 @@ async function menuVez3(u) {
     itens.push({ k: 'forma', label: u.humano ? 'Virar baú' : 'Virar gente', right: '2 AÇ', disabled: u.ap < 2, d: u.humano ? 'Volta a ser baú: Engolir, Soltar, Guardar e as mordidas.' : 'Forma humana: Aro de Dentes (varre 3 casas), +1 passo, +ATQ, -DEF; técnicas Passo Ligeiro, Mão Firme, Golpe a Dois e o SUPER Vão de Dentes.' });
     if (mocaT3()) itens.push({ k: 'ambar', label: 'Âmbar', right: Math.floor(AR.ambar || 0) + '/100', disabled: (AR.ambar || 0) < 100, d: 'A Voz de Âmbar (' + G.nomeMoca + ') age junto, sem gastar a vez. Barra enche com golpes e dano. Passivas: páginas -20% PM; 1 vez por luta um aliado que cairia fica com 1.' });
   }
+  if (!u.invocada) itens.push({ k: 'item', label: 'Itens', right: Object.values(itens3()).reduce((a, b) => a + b, 0) + '', d: 'Frasco de Âmbar, Tinta Azul e Pena de Fênix? (os da T2). Em você ou num aliado colado. 2 de ação.' });
   if (u.id === 'bau' && !u.invocada) itens.push({ k: 'ler', label: 'Analisar', d: 'Avaliar (o Catálogo, agora a voz de âmbar): ficha de qualquer um, com vida, passos, resistências (inimigos só depois de LIDOS), estados e a chance de pegar estados. Não gasta a vez.' });
   itens.push({ k: 'fim', label: 'Encerrar vez', d: 'Passa a vez.' });
   const i = await list({ x: mx3(u), y: 46, w: 124, maxVis: 10, title: u.nome + '  AÇ ' + u.ap + ' · PM ' + Math.floor(u.mp), items: itens, desc: n => itens[n] && itens[n].d, descY: 196 });
@@ -3031,6 +3073,7 @@ async function menuVez3(u) {
     if (j >= 0 && !L[j].disabled) await usarTec3(u, L[j].t);
     return depoisAcao(u);
   }
+  if (k === 'item') { await menuItens3(u); return depoisAcao(u); }
   if (k === 'grim') { await menuGrimorio3(u); return depoisAcao(u); }
   if (k === 'forma') { u.ap -= 2; await virarForma3(u); u.psMax = u.humano ? 4 : 3; u.ps = Math.min(u.ps + (u.humano ? 1 : 0), u.psMax); return depoisAcao(u); }
   if (k === 'ambar') { await menuAmbar3(u); return depoisAcao(u); }
@@ -3082,6 +3125,808 @@ function olhaEsq3(c, u) { if (c && c._esq !== undefined) return c._esq; return u
   return u;
 }; }
 
+// ---------- ITENS (os da T2: Frasco de Âmbar, Tinta Azul, Pena de Fênix?) ----------
+const ITEM3 = {
+  frasco: { nm: 'Frasco de Âmbar', d: 'Cura 45% da vida e apaga o fogo de você ou de um aliado colado.', alvo: 'vivo' },
+  tinta: { nm: 'Tinta Azul', d: 'Devolve 30 PM a você ou a um aliado colado.', alvo: 'vivo' },
+  pluma: { nm: 'Pena de Fênix?', d: 'Levanta um aliado caído colado em você, com 30% da vida. É uma pena de galinha dourada.', alvo: 'caido' }
+};
+function itens3() {
+  if (G.itens3) return G.itens3;
+  const H = (G.her2 && G.her2.itens) || {};
+  G.itens3 = { frasco: Math.max(3, H.frasco || 0), tinta: Math.max(2, H.tinta || 0), pluma: Math.max(1, H.pluma || 0) };
+  return G.itens3;
+}
+const caidoEm3 = (x, y) => AR.u.find(o => o.hp <= 0 && !o.capturado && o.lado === 'p' && !o.invocada && o.x === x && o.y === y);
+async function menuItens3(u) {
+  const I = itens3(), ks = Object.keys(ITEM3);
+  const L = ks.map(k => ({ k, label: ITEM3[k].nm, right: 'x' + (I[k] || 0), disabled: !(I[k] > 0) || u.ap < 2, d: ITEM3[k].d + ' Custa 2 de ação.' }));
+  const i = await list({ x: mx3(u), y: 46, w: 136, title: 'Itens', items: L, desc: n => L[n].d, descY: 196 });
+  if (i < 0 || L[i].disabled) return;
+  const k = L[i].k, T = ITEM3[k];
+  const ok = (x, y) => ad(u, { x, y }) <= 1 && (T.alvo === 'caido' ? !!caidoEm3(x, y) : (() => { const o = unidadeEm(x, y); return o && o.lado === 'p'; })());
+  AR.alcVis = (x, y) => ad(u, { x, y }) <= 1;
+  const c = await escolherCasa(u, ok, '#8aff9a'); AR.alcVis = null; if (!c) return;
+  u.ap -= 2; I[k]--; sfx('heal');
+  if (k === 'pluma') { const o = caidoEm3(c.x, c.y); o.hp = Math.round(o.mhp * 0.3); o.st = {}; num(o, 'DE PÉ!', '#ffd890'); falaArena(o.nome + ' levanta.'); if (!AR.fila.includes(o)) AR.fila.push(o); }
+  else { const o = unidadeEm(c.x, c.y); if (k === 'frasco') { const h = Math.round(o.mhp * 0.45); o.hp = Math.min(o.mhp, o.hp + h); o.st.queimando = 0; num(o, '+' + h, '#8aff9a'); } else { o.mp = Math.min(o.mmp || o.mp + 30, o.mp + 30); num(o, '+30 PM', '#8fd0ff'); } }
+  poeira3(cx3(c.x), pyc(c.x, c.y) - 10, 8, '#ffe8a0', { g: -0.04 }); await wait(16);
+}
+
+// ================= T3: REVISÃO PESADA DA BATALHA (v0.5) — A ALMA DA T2 NA GRADE =================
+// Pedido do usuário: "faça uma revisão bem pesada na batalha, ela deve ter elementos da T2, mas nesse novo estilo de
+// luta, revise isso de ponta a ponta". Bíblia da T2 (COMBATE, battle2.js) trazida para a grade:
+//  - ACERTO NO TEMPO nos ataques: anel amarelo no golpe; CERTEIRO = x1.5.
+//  - DEFESAS COM TIMING variadas no turno do inimigo: ANEL (perfeito x0.12 + contra-ataque + 9 Tensão; bom x0.5),
+//    DESVIO (aperte a direção da seta), SEQUÊNCIA (setas em ordem; cada erro é um golpe inteiro), AGARRÃO (A sem parar).
+//  - ESCUDO + FRAQUEZAS: cada inimigo tem escudo (pontos brancos); golpe no que ele é FRACO tira 1 (técnicas tiram mais).
+//    Escudo zerado = QUEBRA: perde a vez, leva x2 até agir de novo e o GOLPE PREPARADO é cancelado. As fraquezas
+//    aparecem ao acertar, com a Vela-guia ou com a Leitura.
+//  - GOLPE PREPARADO: o inimigo marca as casas ("!" vermelho na linha do tempo e no chão) e solta na vez seguinte.
+//    Dá para sair da área ou QUEBRAR o escudo dele antes.
+//  - TENSÃO (barra de 4 gomos): técnicas custam Tensão (como na T2); DUPLAS custam 50; SUPER custa 100, com cena de corte.
+//    Ganha batendo, apanhando e defendendo bem. As cantigas da Lume e os círculos custam PM.
+//  - DUPLAS da T2: Canção-Escudo (Baú+Lume), Lança de Tampa (Baú+Rita), Lança Acesa (Lume+Rita).
+//  - SUPERS: Engolir o Mundo (baú), Vão de Dentes (forma humana), Lustre de Mil Velas (Lume), Carga da Escudeira (Rita).
+//  - GUARDA: encerra a vez em postura (próximo dano x0.7, janelas de defesa mais largas, +10 Tensão).
+//  - FIM DA LUTA: tela de vitória com XP, subida de nível, cobres e o que caiu (e a criatura engolida).
+
+// ---------- Tensão ----------
+function tensao3(n) { if (!AR) return; const a = AR.tensao || 0; AR.tensao = clamp(a + n, 0, 100); if (Math.floor(a / 25) < Math.floor(AR.tensao / 25) && n > 0) sfx('item'); }
+const CUSTO_T3 = { mordidaGulosa: 20, cuspeTralha: 25, tampaRefletora: 25, mastigar: 35, bocaVao: 55, marcaRuna: 25, reescrever: 30, passoLigeiro: 15, maoFirme: 15, golpeADois: 30,
+  cancao: 30, velaGuia: 15, acordar: 15, faiscaTripla: 25, ninar: 30, coroVelas: 40, aurora: 55,
+  investida: 20, escudoErguido: 15, lancaAtravessada: 30, contraGolpe: 25, grito: 30, golpePedagio: 50 };
+for (const [k, t] of Object.entries(CUSTO_T3)) if (TEC3[k]) { TEC3[k].t = t; TEC3[k].pm = 0; if (!['bocaVao', 'aurora', 'golpePedagio', 'ninar'].includes(k)) delete TEC3[k].rec; }
+delete TEC3.vaoDentes; // virou SUPER (100 de Tensão)
+// cantigas da Lume (PM, como na T2: cantigas.js)
+Object.assign(TEC3, {
+  desafino: { quem: 'lume', lv: 1, nm: 'Desafino', ac: 3, pm: 10, alc: [1, 4], alvo: 'ini', cantiga: true, d: 'Cantiga: canta ERRADO de propósito. Luz leve e TONTO (teste).',
+    run: async (u, o) => { TIPO3 = 'luz'; await golpe(u, o, 0.35, true, true); TIPO3 = 'fisico'; aplicarEst3(o, 'tonto', 1, 70); } },
+  marcha: { quem: 'lume', lv: 1, nm: 'Marcha', ac: 3, pm: 14, alvo: 'si', cantiga: true, d: 'Cantiga: aliados a até 3 ganham +1 passo agora e Grito (+20%) por 2.',
+    run: async (u) => { for (const o of AR.u) if (o.lado === 'p' && o.hp > 0 && ad(o, u) <= 3) { o.ps++; aplicarEst3(o, 'grito', 2, 100, true); num(o, 'MARCHA', '#ffd0f0'); } } },
+  fonte: { quem: 'lume', lv: 1, nm: 'Canção da Fonte', ac: 2, pm: 6, alc: [1, 3], alvo: 'ali', cantiga: true, d: 'Cantiga: devolve 25 PM a um aliado (não a ela).',
+    pode: (u, o) => o !== u, run: async (u, o) => { o.mp = Math.min(o.mmp || 999, o.mp + 25); num(o, '+25 PM', '#8fd0ff'); } },
+  serenata: { quem: 'lume', lv: 1, nm: 'Serenata de Luz', ac: 4, pm: 22, alc: [2, 5], visao: true, alvo: 'ini', cantiga: true, brk: 1, d: 'Cantiga: a magia mais forte de um alvo só (luz x1.6, tira 1 escudo a mais).',
+    run: async (u, o) => { TIPO3 = 'luz'; AR._brk = 1; await golpe(u, o, 1.6, true, true); AR._brk = 0; TIPO3 = 'fisico'; } }
+});
+// quanto cada técnica quebra de escudo além do normal (T2: brk)
+Object.assign(TEC3.mastigar, { brk: 2 }); Object.assign(TEC3.investida, { brk: 1 }); Object.assign(TEC3.lancaAtravessada, { brk: 1 }); Object.assign(TEC3.golpePedagio, { brk: 3 }); Object.assign(TEC3.cuspeTralha, { brk: 1 });
+
+// ---------- ESCUDO, FRAQUEZAS e QUEBRA ----------
+const ESC3 = { cao: 3, cacador: 5, besteiro: 4 };
+const FRAQ_FIS3 = { cao: ['mordida'], cacador: ['corte'], besteiro: ['mordida', 'corte'] }; // físicos (além das resistências negativas)
+function tipoDoGolpe3(a, mag) { return mag ? TIPO3 : (a.id === 'bau' && !a.humano ? 'mordida' : 'corte'); }
+function eFraco3(o, tipo) { if (tipo === 'mordida' || tipo === 'corte') return (FRAQ_FIS3[o.id] || []).includes(tipo) || resDe3(o, 'fisico') < 0; return resDe3(o, tipo) < 0; }
+function escudoHit3(o, tipo, extra = 0) {
+  if (!o || o.lado !== 'e' || o.hp <= 0 || !o.escMax || o.st.quebra) return;
+  if (!eFraco3(o, tipo)) return;
+  (o.conhece = o.conhece || {})[tipo] = true;
+  o.esc = Math.max(0, o.esc - 1 - extra); num(o, 'FRACO!', '#ffe066'); tensao3(4);
+  if (o.esc <= 0) {
+    o.st.quebra = 1; o.prep = null; AR.avisos = (AR.avisos || []).filter(a => a.e !== o);
+    num(o, 'QUEBRA!', '#ffffff'); sfx('crit'); shake(9); AR.hitstop = 10; falaArena(o.nome + ' QUEBROU: perde a vez e leva o dobro!'); tensao3(10);
+    for (let i = 0; i < 14; i++) poeira3(cxu(o), cyu(o) - 12, 1, i % 2 ? '#ffffff' : '#c8e8ff', { v: 1.8, life: 40 });
+    if (!G.flags.tutQuebra3) { G.flags.tutQuebra3 = true; AR.tutQ = true; }
+  }
+}
+{ const _c = calc3; calc3 = function (a, d, pow, mag) { let v = _c.apply(this, arguments); if (d.st.quebra) v *= 2; if (d.st.guardaPost) { v = v * 0.7; } return Math.max(1, Math.round(v)); }; }
+{ const _nu = novaUnidade; novaUnidade = function (base, lado, x, y) { const u = _nu.apply(this, arguments); if (lado === 'e' && !u.invocada) { u.escMax = u.esc = ESC3[u.id] || 3; u.recM = {}; } return u; }; }
+
+// ---------- ACERTO NO TEMPO (ataque do jogador) e DEFESAS VARIADAS ----------
+function anelAtaque3(d) {
+  if (AR.auto || !d) return Promise.resolve(1);
+  return new Promise(r => {
+    const n = 30, w = { type: 'anelAtk', t: 0, update() { this.t++; const raio = 26 * (1 - this.t / n) + 4;
+      if (btnp('a')) { closeWin(this); const ok = Math.abs(raio - 9) <= 4; if (ok) { num(d, 'CERTEIRO', '#ffe066'); sfx('crit'); tensao3(5); } r(ok ? 1.5 : 1); }
+      else if (this.t >= n) { closeWin(this); r(1); } },
+      draw() { const x = cxu(d) - OXW(), y = cyu(d) - 10, raio = 26 * (1 - this.t / n) + 4; bx.strokeStyle = 'rgba(255,224,102,0.5)'; bx.beginPath(); bx.arc(x, y, 9, 0, 7); bx.stroke(); bx.strokeStyle = '#ffe066'; bx.lineWidth = 2; bx.beginPath(); bx.arc(x, y, raio, 0, 7); bx.stroke(); bx.lineWidth = 1; } };
+    openWin(w);
+  });
+}
+const SETAS3 = ['left', 'right', 'up', 'down'], SIMB3 = { left: '<', right: '>', up: '^', down: 'v' };
+function desenhaSeta3(x, y, k, cor) { bx.fillStyle = cor; const P = { left: [[0, 3], [3, 0], [3, 6]], right: [[6, 3], [3, 0], [3, 6]], up: [[3, 0], [0, 3], [6, 3]], down: [[3, 6], [0, 3], [6, 3]] }[k]; bx.beginPath(); bx.moveTo(x + P[0][0] * 1.5, y + P[0][1] * 1.5); for (const [a, b] of P.slice(1)) bx.lineTo(x + a * 1.5, y + b * 1.5); bx.fill(); bx.fillRect(x + (k === 'left' ? 4 : k === 'right' ? 0 : 3), y + (k === 'up' ? 4 : k === 'down' ? 0 : 3), k === 'left' || k === 'right' ? 6 : 3, k === 'up' || k === 'down' ? 6 : 3); }
+function defDesvio3(d, v, folga) {
+  return new Promise(r => {
+    const k = SETAS3[Math.floor(Math.random() * 4)], n = Math.round(34 * folga), w = { type: 'desvio', t: 0, update() { this.t++;
+      for (const s of SETAS3) if (btnp(s)) { closeWin(this); const q = s !== k ? 'erro' : this.t <= n * 0.45 ? 'perfeito' : 'bom'; fim(q); return; }
+      if (btnp('a') || this.t >= n) { closeWin(this); fim('erro'); } },
+      draw() { const x = cxu(d) - OXW(), y = cyu(d) - 34; box(x - 12, y - 4, 24, 20, { fill: 'rgba(9,12,22,0.9)', edge: '#8fe3ff', bw: 1 }); desenhaSeta3(x - 5, y + 1, k, this.t % 8 < 4 ? '#8fe3ff' : '#ffffff'); bx.fillStyle = '#8fe3ff'; bx.fillRect(x - 10, y + 13, Math.round(20 * (1 - this.t / n)), 2); txt('DESVIE', x, y - 12, { align: 'center', col: '#8fe3ff', shadow: true }); } };
+    function fim(q) { const m = q === 'perfeito' ? 0.15 : q === 'bom' ? 0.45 : 1; posDef3(d, q); r(Math.max(1, Math.round(v * m))); }
+    openWin(w);
+  });
+}
+function defSeq3(d, v, nH = 3, folga) {
+  return new Promise(r => {
+    const L = Array.from({ length: nH }, () => SETAS3[Math.floor(Math.random() * 4)]), n = Math.round((22 + nH * 14) * folga); let i = 0, erros = 0;
+    const w = { type: 'seq', t: 0, update() { this.t++;
+      for (const s of SETAS3) if (btnp(s)) { if (s === L[i]) { sfx('select'); } else { erros++; sfx('cancel'); } i++; if (i >= nH) { closeWin(this); fim(); } return; }
+      if (this.t >= n) { erros += nH - i; closeWin(this); fim(); } },
+      draw() { const x = cxu(d) - OXW() - nH * 7, y = cyu(d) - 36; box(x - 4, y - 4, nH * 14 + 8, 20, { fill: 'rgba(9,12,22,0.9)', edge: '#ffb0d0', bw: 1 }); L.forEach((s, j) => desenhaSeta3(x + j * 14, y + 1, s, j < i ? '#5a5a6a' : j === i ? '#ffffff' : '#ffb0d0')); bx.fillStyle = '#ffb0d0'; bx.fillRect(x, y + 14, Math.round(nH * 14 * (1 - this.t / n)), 2); txt('SEQUÊNCIA', cxu(d) - OXW(), y - 12, { align: 'center', col: '#ffb0d0', shadow: true }); } };
+    function fim() { const acertos = nH - erros, m = (erros + acertos * 0.15) / nH; posDef3(d, erros === 0 ? 'perfeito' : erros < nH ? 'bom' : 'erro'); r(Math.max(1, Math.round(v * m))); }
+    openWin(w);
+  });
+}
+function defAgarrao3(d, v, folga) {
+  return new Promise(r => {
+    const n = Math.round(70 * folga); let f = 0;
+    const w = { type: 'agarrao', t: 0, update() { this.t++; if (btnp('a')) { f += 0.11; sfx('move'); } f = Math.max(0, f - 0.006); if (f >= 1) { closeWin(this); posDef3(d, 'bom'); num(d, 'ESCAPOU', '#c8e8ff'); r(Math.max(1, Math.round(v * 0.25))); } else if (this.t >= n) { closeWin(this); posDef3(d, 'erro'); d._preso = true; r(v); } },
+      draw() { const x = cxu(d) - OXW(), y = cyu(d) - 34; box(x - 22, y - 4, 44, 16, { fill: 'rgba(9,12,22,0.9)', edge: '#ffd890', bw: 1 }); bx.fillStyle = '#ffd890'; bx.fillRect(x - 18, y + 2, Math.round(36 * Math.min(1, f)), 4); txt('A A A!', x, y - 12, { align: 'center', col: '#ffd890', shadow: true }); } };
+    openWin(w);
+  });
+}
+function posDef3(d, q) { if (q === 'perfeito') { num(d, 'PERFEITO', '#8fe3ff'); sfx('parry'); tensao3(9); } else if (q === 'bom') { num(d, 'BOM', '#c8e8ff'); sfx('block'); tensao3(4); } }
+// a defesa que aparece depende do golpe do inimigo (AR._def); Guarda e Passo deixam a janela mais larga
+{ const _da = defesaAnel; defesaAnel = function (d, v) {
+  if (d.lado !== 'p' || d.invocada && AR.auto) return _da.apply(this, arguments);
+  const folga = d.st.guardaPost ? 1.4 : 1, D = AR._def || { k: 'anel' };
+  if (D.k === 'desvio') return defDesvio3(d, v, folga);
+  if (D.k === 'seq') return defSeq3(d, v, D.n || 3, folga);
+  if (D.k === 'agarrao') return defAgarrao3(d, v, folga);
+  return defAnel3(d, v, folga);
+}; }
+function defAnel3(d, v, folga) {
+  return new Promise(r => {
+    const n = Math.round(46 * folga), w = { type: 'anel', t: 0, update() { this.t++; const raio = 34 * (1 - this.t / n) + 4;
+      if (btnp('a')) { const e = Math.abs(raio - 12); fim(this, e <= 3 * folga ? 'perfeito' : e <= 7 * folga ? 'bom' : 'erro'); } else if (this.t >= n) fim(this, 'erro'); },
+      draw() { const x = cxu(d) - OXW(), y = cyu(d) - 12, raio = 34 * (1 - this.t / n) + 4; bx.strokeStyle = 'rgba(255,255,255,0.85)'; bx.lineWidth = 2; bx.beginPath(); bx.arc(x, y, 12, 0, 7); bx.stroke(); bx.strokeStyle = '#ff7aa8'; bx.beginPath(); bx.arc(x, y, raio, 0, 7); bx.stroke(); bx.lineWidth = 1; txt('A!', x, y - 4, { align: 'center', col: '#ffffff', shadow: true }); } };
+    function fim(win, q) { closeWin(win); posDef3(d, q); if (q === 'perfeito') AR._contra = d; r(Math.max(1, Math.round(v * (q === 'perfeito' ? 0.12 : q === 'bom' ? 0.5 : 1)))); }
+    openWin(w);
+  });
+}
+// golpe: acerto no tempo (jogador), escudo/fraqueza, contra-ataque do anel perfeito, Tensão
+{ const _g = golpe; golpe = async function (a, d, pow, mag = false, longe = false) {
+  let k = 1; if (a.lado === 'p' && !a.invocada && d.lado === 'e' && !AR._semTempo) k = await anelAtaque3(d);
+  const hp0 = d.hp, tipo = tipoDoGolpe3(a, mag);
+  await _g.call(this, a, d, pow * k, mag, longe);
+  if (d.hp < hp0) { escudoHit3(d, tipo, AR._brk || 0); if (a.lado === 'p') tensao3(6); else tensao3(5); }
+  if (AR._contra === d && a.hp > 0 && corpo3(a, d) && d.hp > 0) { AR._contra = null; num(d, 'CONTRA!', '#8fe3ff'); AR._semTempo = true; await _g.call(this, d, a, 0.6, false, false); AR._semTempo = false; }
+  AR._contra = null;
+}; }
+// círculos também tiram escudo (TIPO3 é o elemento da página)
+{ const _d = dano; dano = function (u, v, cor, o = {}) { const r = _d.apply(this, arguments); if (AR && AR._pagina && u.lado === 'e') escudoHit3(u, TIPO3, AR._pagina.brk || 0); if (u.st.guardaPost && u.lado === 'p') u.st.guardaPost = 0; return r; }; }
+{ const _lp = lancarPagina3; lancarPagina3 = async function (u, p, x, y, fator, gratis) { AR._pagina = { brk: p.e2 ? 1 : 0 }; try { await _lp.apply(this, arguments); } finally { AR._pagina = null; } }; }
+// QUEBRA e Guarda no começo da vez
+{ const _pv = proximaVez; proximaVez = async function () {
+  if (AR && !AR.fimFeito) {
+    while (AR.fila.length && AR.fila[0].hp <= 0) AR.fila.shift();
+    const u = AR.fila[0];
+    if (u && u.st.quebra) { AR.fila.shift(); AR.vez = u; u.st.quebra = 0; u.esc = u.escMax; falaArena(u.nome + ' se recompõe do QUEBRA (escudo cheio).'); await wait(30); if (AR.tutQ) { AR.tutQ = false; await say('[QUEBRA! Quando o escudo zera, ele perde a vez, leva o dobro e o golpe preparado dele some. Bata no que ele é FRACO.]', 'sis'); } return proximaVez(); }
+    if (u && u.lado === 'p') u.st.guardaPost = 0;
+  }
+  return _pv.apply(this, arguments);
+}; }
+
+// ---------- os GOLPES dos inimigos (listas variadas, defesa própria, golpe preparado) ----------
+const MOVES3 = {
+  cao: [
+    { nm: 'Mordida', alc: [1, 1], pow: 0.9, def: { k: 'anel' }, p: 3 },
+    { nm: 'Bote', alc: [2, 3], reta: true, pow: 1.05, def: { k: 'desvio' }, salta: true, p: 2 },
+    { nm: 'Rasgar', alc: [1, 1], pow: 0.4, hits: 3, def: { k: 'seq', n: 3 }, p: 2, rec: 2 }],
+  cacador: [
+    { nm: 'Facão', alc: [1, 1], pow: 1.0, def: { k: 'anel' }, largo: true, p: 3 },
+    { nm: 'Gancho de Corrente', alc: [2, 4], reta: true, pow: 0.7, def: { k: 'desvio' }, puxa: true, st: ['caido', 1, 55], p: 2, rec: 2 },
+    { nm: 'Rede de Dobra', alc: [2, 3], pow: 0.3, def: { k: 'agarrao' }, st: ['selado', 2, 100], prende: true, p: 2, rec: 3, quer: 'bau' },
+    { nm: 'Golpe do Cartaz', alc: [1, 2], pow: 1.8, def: { k: 'anel' }, prep: true, p: 2, rec: 3 }],
+  besteiro: [
+    { nm: 'Virote', alc: [2, 5], visao: true, pow: 0.9, def: { k: 'desvio' }, p: 3 },
+    { nm: 'Virote Incendiário', alc: [2, 5], visao: true, pow: 0.7, def: { k: 'desvio' }, st: ['queimando', 2, 60], acende: true, p: 2, rec: 2 },
+    { nm: 'Rajada', alc: [2, 4], visao: true, pow: 0.4, hits: 3, def: { k: 'seq', n: 3 }, p: 2, rec: 3 }]
+};
+function podeMove3(e, M, x, y) { return podeAtingir3(e, x, y, { min: M.alc[0], max: M.alc[1], reta: M.reta, visao: M.visao }); }
+function areaPrep3(e, x, y) { return [[x, y], [x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]].filter(([a, b]) => dentro(a, b)); }
+async function usarMove3(e, M, o) {
+  const x = o.x, y = o.y; e.dir = [Math.sign(x - e.x) || e.dir[0], Math.sign(y - e.y)]; e.st.atk = 14;
+  falaArena(e.nome + ': ' + M.nm + '!');
+  if (M.prep) { // marca a área e solta na próxima vez dele
+    e.prep = { M, casas: areaPrep3(e, x, y) }; AR.avisos = (AR.avisos || []).concat([{ e, casas: e.prep.casas }]); num(e, '!', '#ff4a4a'); sfx('cancel');
+    if (!G.flags.tutPrep3) { G.flags.tutPrep3 = true; await say('[GOLPE PREPARADO. As casas vermelhas vão explodir na próxima vez dele. Saia de lá, ou QUEBRE o escudo dele antes.]', 'sis'); }
+    return;
+  }
+  if (M.salta) { const viz = vizinhos(x, y).filter(([a, b]) => andavel(a, b) && !unidadeEm(a, b)).sort((p, q) => ad({ x: p[0], y: p[1] }, e) - ad({ x: q[0], y: q[1] }, e))[0]; if (viz) { const x0 = cxu(e), y0 = cyu(e); e.x = viz[0]; e.y = viz[1]; const x1 = cxu(e), y1 = cyu(e); for (let f = 0; f < 8; f++) { const k = 1 - (f + 1) / 8; e.anim.dx = (x0 - x1) * k; e.anim.dy = (y0 - y1) * k - Math.sin((f + 1) / 8 * Math.PI) * 10; await wait(1); } e.anim.dx = e.anim.dy = 0; } }
+  if (M.puxa) AR.fx.push({ k: 'corrente', a: e, b: o, t: 0 });
+  const longe = ad(e, o) > 1;
+  if (longe && !M.puxa) { AR.fx.push({ k: 'proj', a: { x: cxu(e), y: cyu(e) - 10 }, b: { x: cxu(o), y: cyu(o) - 8 }, t: 0, c: M.acende ? '#ff8a40' : '#c8c0b0' }); await wait(8); }
+  AR._def = M.def;
+  const alvos = M.largo ? areaAtaque3(e, x, y, { forma: 'largo', max: 1 }).map(([a, b]) => unidadeEm(a, b)).filter(q => q && q.lado !== e.lado) : [o];
+  for (const q of alvos) {
+    if (M.hits) { const h0 = q.hp; for (let i = 0; i < 1; i++) await golpe(e, q, M.pow * M.hits, false, longe); }
+    else await golpe(e, q, M.pow, false, longe);
+    if (q.hp > 0 && M.st) aplicarEst3(q, M.st[0], M.st[1], M.st[2]);
+    if (q.hp > 0 && M.prende && q._preso) { aplicarEst3(q, 'enraizado', 1); q._preso = false; }
+    if (q.hp > 0 && M.puxa) { const nx = e.x + Math.sign(q.x - e.x), ny = e.y + Math.sign(q.y - e.y); if (andavel(nx, ny) && !unidadeEm(nx, ny)) { q.x = nx; q.y = ny; num(q, 'PUXADO', '#a8a8b8'); } }
+  }
+  if (M.acende && (terreno(x, y) === 'grama' || terreno(x, y) === 'arvore')) acender3(x, y);
+  if (M.quer === 'bau' && o.id === 'bau' && !G.flags.tutRede3) { G.flags.tutRede3 = true; await say('Rede de dobra! Agora você não dobra por um tempo, dobrador. Vivo. VIVO!', 'cacador'); }
+  AR._def = null;
+}
+iaTurno = async function (e) {
+  prepVez3(e);
+  // 1) golpe preparado da vez passada: explode nas casas marcadas
+  if (e.prep) {
+    const P = e.prep; e.prep = null; AR.avisos = (AR.avisos || []).filter(a => a.e !== e);
+    falaArena(e.nome + ' solta o ' + P.M.nm + '!'); shake(8); sfx('crit'); e.st.atk = 16;
+    for (const [a, b] of P.casas) { AR.fx.push({ k: 'area', casas: [[a, b]], t: 0 }); poeira3(cx3(a), pyc(a, b) - 4, 4, '#ff8a6a', { v: 1.2 }); }
+    AR._def = P.M.def;
+    for (const [a, b] of P.casas) { const q = unidadeEm(a, b); if (q && q.lado !== e.lado) await golpe(e, q, P.M.pow, false, true); }
+    AR._def = null; return;
+  }
+  for (const k in e.recM) if (e.recM[k] > 0) e.recM[k]--;
+  const alvos = AR.u.filter(o => o.lado === 'p' && o.hp > 0);
+  if (!alvos.length) return;
+  const peso = o => ad(o, e) + (o.invocada ? -3 : 0) + (o.hp / o.mhp) * 2 + (e.id === 'cacador' && o.id === 'bau' ? -1.5 : 0);
+  const L = (MOVES3[e.id] || [{ nm: 'Golpe', alc: [1, 1], pow: 1, def: { k: 'anel' }, p: 1 }]);
+  const escolher = () => { const op = []; for (const M of L) { if (e.recM[M.nm] > 0) continue; for (const o of alvos) if (podeMove3(e, M, o.x, o.y) && (!M.quer || o.id === M.quer || Math.random() < 0.3)) op.push({ M, o, sc: M.p * 2 - peso(o) * 0.5 + (M.rec ? 1.5 : 0) + Math.random() * 1.5 }); } op.sort((a, b) => b.sc - a.sc); return op[0]; };
+  let ch = escolher();
+  if (!ch && e.ps > 0) {
+    const D = alcance(e); let melhor = null, mc = 1e9; const ox = e.x, oy = e.y, alvo = alvos.sort((a, b) => peso(a) - peso(b))[0];
+    const longo = Math.max(...L.map(M => M.alc[1])) > 1;
+    for (const k in D) { const [x, y] = k.split(',').map(Number); if (terreno(x, y) === 'fogo') continue; if ((AR.avisos || []).some(a => a.e.lado === e.lado ? false : a.casas.some(([i, j]) => i === x && j === y))) continue; e.x = x; e.y = y;
+      const atinge = alvos.filter(o => L.some(M => podeMove3(e, M, o.x, o.y))), d1 = ad({ x, y }, alvo);
+      let sc = (atinge.length ? -20 : d1 * 3) + D[k].c * 0.3 - alt3(x, y) * (longo ? 1.5 : 0.3);
+      if (longo && atinge.length) sc -= Math.min(...atinge.map(o => ad(o, { x, y }))) * 1.2;
+      if (!longo) sc += (x === alvo.x - alvo.dir[0] && y === alvo.y - alvo.dir[1]) ? -0.6 : 0;
+      if (sc < mc) { mc = sc; melhor = [x, y]; } }
+    e.x = ox; e.y = oy;
+    if (melhor && (melhor[0] !== e.x || melhor[1] !== e.y)) await andarAte(e, caminho(D, melhor[0], melhor[1]), D[melhor[0] + ',' + melhor[1]].c);
+    if (e.hp <= 0) return;
+    ch = escolher();
+  }
+  if (ch) await usarMove3(e, ch.M, ch.o);
+};
+{ const _ia = iaTurno; iaTurno = async function (e) { await _ia(e); const ch2 = e.hp > 0 && e.id === 'cao' && !e.prep; if (ch2) { const L = MOVES3.cao, o = AR.u.filter(q => q.lado === 'p' && q.hp > 0 && podeMove3(e, L[0], q.x, q.y))[0]; if (o && Math.random() < 0.6) await usarMove3(e, Object.assign({}, L[0], { pow: 0.55 }), o); } }; }
+{ const _um2 = usarMove3; usarMove3 = async function (e, M, o) { if (M.rec) e.recM[M.nm] = M.rec + 1; return _um2(e, M, o); }; }
+
+// ---------- DUPLAS e SUPERS ----------
+const DUPLA3 = {
+  cancaoEscudo: { quem: ['bau', 'lume'], nm: 'Canção-Escudo', d: 'O baú vira concha e a Lume canta dentro: aliados a até 3 do baú ganham VELA e curam 25%.', alvo: 'si',
+    run: async (u) => { const b = AR.u.find(q => q.id === 'bau'); for (const o of AR.u) if (o.lado === 'p' && o.hp > 0 && ad(o, b) <= 3) { o.st.vela = 1; const h = Math.round(o.mhp * 0.25); o.hp = Math.min(o.mhp, o.hp + h); num(o, '+' + h, '#8aff9a'); } } },
+  lancaTampa: { quem: ['bau', 'rita'], nm: 'Lança de Tampa', d: 'A Rita estoca ATRAVÉS do baú: linha de 4 casas a partir dele, x1.6, tira 2 de escudo.', alvo: 'linhaBau',
+    run: async (u, x, y) => { const b = AR.u.find(q => q.id === 'bau'), r = AR.u.find(q => q.id === 'rita'); const dx = Math.sign(x - b.x), dy = Math.sign(y - b.y); AR._brk = 2; for (let i = 1; i <= 4; i++) { const o = unidadeEm(b.x + dx * i, b.y + dy * i); if (o && o.lado === 'e') await golpe(r, o, 1.6, false, true); } AR._brk = 0; } },
+  lancaAcesa: { quem: ['lume', 'rita'], nm: 'Lança Acesa', d: 'A Lume acende a lança da Rita: estocada de FOGO num alvo colado na Rita, x1.7, Queimando, tira 2 de escudo.', alvo: 'iniRita',
+    run: async (u, x, y) => { const r = AR.u.find(q => q.id === 'rita'), o = unidadeEm(x, y); TIPO3 = 'brasa'; AR._brk = 2; await golpe(r, o, 1.7, true, true); AR._brk = 0; TIPO3 = 'fisico'; aplicarEst3(o, 'queimando', 2, 80); } }
+};
+const SUPER3 = {
+  bau: { nm: 'Engolir o Mundo', d: 'A tampa abre até o céu: todo inimigo a até 3 é PUXADO e mordido (Vão x1.6); quem estiver fraco e couber é ENGOLIDO.',
+    run: async (u) => { TIPO3 = 'vao'; AR._brk = 1; for (const o of AR.u.slice()) if (o.lado === 'e' && o.hp > 0 && ad(o, u) <= 3) { puxarPara3(o, u.x, u.y); await golpe(u, o, 1.6, true, true); if (o.hp > 0 && o.cap && o.hp <= o.mhp * 0.4 && G.criaturas.length < 4) await engolir(u, o); } AR._brk = 0; TIPO3 = 'fisico'; } },
+  bauH: { nm: 'Vão de Dentes', d: 'Some num Vão, reaparece colado no alvo a até 5 e fecha o aro (x2.4) + corte em volta. Tira 3 de escudo.', alvo: 'ini', alc: [1, 5],
+    run: async (u, o) => { const viz = vizinhos(o.x, o.y).filter(([a, b]) => andavel(a, b) && !unidadeEm(a, b))[0]; if (viz) { AR.fx.push({ k: 'vao', x: u.x, y: u.y, t: 0 }); await wait(10); u.x = viz[0]; u.y = viz[1]; AR.fx.push({ k: 'vao', x: u.x, y: u.y, t: 0 }); } shake(10); AR._brk = 3; await golpe(u, o, 2.4); AR._brk = 0; for (const q of AR.u) if (q.hp > 0 && q.lado !== u.lado && q !== o && ad(q, u) === 1) await golpe(u, q, 0.7); } },
+  lume: { nm: 'Lustre de Mil Velas', d: 'Mil velas acendem: luz x1.4 em todo inimigo a até 6, VELA em todos os aliados.',
+    run: async (u) => { TIPO3 = 'luz'; AR._semTempo = true; for (const o of AR.u.slice()) if (o.lado === 'e' && o.hp > 0 && ad(o, u) <= 6) await golpe(u, o, 1.4, true, true); AR._semTempo = false; TIPO3 = 'fisico'; for (const o of AR.u) if (o.lado === 'p' && o.hp > 0) o.st.vela = 1; } },
+  rita: { nm: 'Carga da Escudeira', d: 'Corre em linha reta até 5 casas atropelando: x1.3 em cada um, empurra e derruba.', alvo: 'reta',
+    run: async (u, x, y) => { const dx = Math.sign(x - u.x), dy = Math.sign(y - u.y); AR._semTempo = true; for (let i = 0; i < 5; i++) { const nx = u.x + dx, ny = u.y + dy; if (!dentro(nx, ny) || !andavel(nx, ny) || passo3(u.x, u.y, nx, ny) < 0) break; const o = unidadeEm(nx, ny); if (o && o.lado === 'e') { AR._brk = 1; await golpe(u, o, 1.3); AR._brk = 0; if (o.hp > 0) { await empurrar(u, o); aplicarEst3(o, 'caido', 1, 70); } if (unidadeEm(nx, ny)) break; } else if (o) break; u.x = nx; u.y = ny; await wait(3); } AR._semTempo = false; } }
+};
+async function corteSuper3(u, nm) { // cena de corte (T2: SUPER com cena de corte)
+  return new Promise(r => { const w = { type: 'corte', t: 0, update() { this.t++; if (this.t > 48) { closeWin(this); r(); } }, draw() {
+    const k = Math.min(1, this.t / 10), O = OXW(), al = this.t > 38 ? (48 - this.t) / 10 : 1;
+    bx.globalAlpha = 0.75 * al; bx.fillStyle = '#0a0612'; bx.fillRect(-O, 80, W, 70); bx.globalAlpha = al;
+    bx.fillStyle = u.id === 'lume' ? '#ffb040' : u.id === 'rita' ? '#e86050' : '#c83a3a'; bx.fillRect(-O, 80, Math.round(W * k), 2); bx.fillRect(-O + W - Math.round(W * k), 148, Math.round(W * k), 2);
+    const P = u.id === 'lume' ? WHO.lume.portrait() : u.id === 'bau' ? WHO.me.portrait(false) : PT('rita'); if (P) bx.drawImage(P, Math.round(-O + 20 + (1 - k) * -60), 115 - P.height / 2);
+    txt(nm.toUpperCase(), 140, 104, { align: 'center', col: '#ffffff', sz: 1.5, shadow: true, alpha: al }); txt('SUPER', 140, 126, { align: 'center', col: '#ffe066', shadow: true, alpha: al }); bx.globalAlpha = 1; } }; openWin(w); sfx('rune'); shake(6); });
+}
+async function menuEspecial3(u) {
+  const ops = [];
+  for (const [k, D] of Object.entries(DUPLA3)) if (D.quem.includes(u.id)) { const par = AR.u.find(q => q.id === D.quem.find(i => i !== u.id) && q.hp > 0); const perto = par && ad(par, u) <= 3; ops.push({ k, tipo: 'dupla', label: D.nm, right: '50 T', disabled: !perto || (AR.tensao || 0) < 50 || u.ap < 4, d: D.d + ' Precisa do par a até 3 casas. 50 de Tensão, 4 de ação (o par não perde a vez).' }); }
+  const S = SUPER3[u.humano ? 'bauH' : u.id]; if (S) ops.push({ k: 'super', tipo: 'super', label: S.nm, right: '100 T', disabled: (AR.tensao || 0) < 100 || u.ap < 6, d: 'SUPER: ' + S.d + ' 100 de Tensão, 6 de ação.' });
+  if (!ops.length) return;
+  const i = await list({ x: mx3(u), y: 46, w: 136, title: 'Dupla / Super', items: ops, desc: n => ops[n].d, descY: 196 });
+  if (i < 0 || ops[i].disabled) return;
+  const op = ops[i];
+  if (op.tipo === 'super') {
+    let x = u.x, y = u.y;
+    if (S.alvo === 'ini') { AR.alcVis = (a, b) => ad(u, { x: a, y: b }) <= 5; const c = await escolherCasa(u, (a, b) => { const o = unidadeEm(a, b); return o && o.lado === 'e' && ad(u, o) <= 5; }, '#ff6a6a'); AR.alcVis = null; if (!c) return; x = c.x; y = c.y; }
+    if (S.alvo === 'reta') { const c = await escolherCasa(u, (a, b) => ad(u, { x: a, y: b }) === 1, '#ff6a6a'); if (!c) return; x = c.x; y = c.y; }
+    AR.tensao -= 100; u.ap -= 6; await corteSuper3(u, S.nm);
+    if (S.alvo === 'ini') await S.run(u, unidadeEm(x, y)); else await S.run(u, x, y);
+    return;
+  }
+  const D = DUPLA3[op.k]; let x = u.x, y = u.y;
+  if (D.alvo === 'linhaBau') { const b = AR.u.find(q => q.id === 'bau'); const c = await escolherCasa(u, (a, bb) => ad(b, { x: a, y: bb }) === 1, '#ff6a6a'); if (!c) return; x = c.x; y = c.y; }
+  if (D.alvo === 'iniRita') { const r = AR.u.find(q => q.id === 'rita'); const c = await escolherCasa(u, (a, b) => { const o = unidadeEm(a, b); return o && o.lado === 'e' && corpo3(o, r); }, '#ff6a6a'); if (!c) return; x = c.x; y = c.y; }
+  AR.tensao -= 50; u.ap -= 4; await corteSuper3(u, D.nm); await D.run(u, x, y);
+}
+// técnicas: custo em Tensão (T) ou PM (cantigas); quebra de escudo extra (brk)
+{ const _ut = usarTec3; usarTec3 = async function (u, k) { const T = TEC3[k]; if (T.t && (AR.tensao || 0) < T.t) { falaArena('Falta Tensão (' + T.t + ').'); return false; } AR._brk = T.brk || 0; const ok = await _ut.apply(this, arguments); AR._brk = 0; if (ok && T.t) AR.tensao -= T.t; return ok; }; }
+
+// ---------- GUARDA ----------
+async function guarda3(u) { u.st.guardaPost = 1; tensao3(10); num(u, 'GUARDA', '#c8e8ff'); sfx('guard'); falaArena(u.nome + ' fica em guarda.'); await wait(10); }
+
+// ---------- MENU DA VEZ (final) ----------
+const _menuV4 = menuVez3;
+menuVez3 = async function (u) {
+  if (AR.fimFeito) return;
+  if (!G.flags.tutTensao3 && u.lado === 'p') { G.flags.tutTensao3 = true; await say('[Duas barras para você: TENSÃO (esquerda; enche batendo, apanhando e defendendo) paga TÉCNICAS, DUPLAS (50) e o SUPER (100). E os inimigos têm ESCUDO: bata no que eles são FRACOS para QUEBRAR.]', 'sis'); await say('[No seu golpe aparece um anel amarelo: aperte A quando ele encostar no círculo. CERTEIRO bate x1.5. Na vez deles, cada golpe pede uma defesa diferente: anel, desvio, sequência ou agarrão.]', 'sis'); }
+  return menuVez3b(u);
+};
+async function menuVez3b(u) {
+  const A = armaDe(u), tecs = tecsDe3(u).filter(() => !u.invocada), T = AR.tensao || 0;
+  const itens = [];
+  itens.push({ k: 'andar', label: 'Andar', right: u.ps + '/' + (u.psMax || u.ps) + ' passos', disabled: u.ps <= 0 || !!u.st.enraizado, d: 'Limite por vez: ' + (u.psMax || u.ps) + ' passos. Subir degrau custa +1. Sair do lado de inimigo custa +1 por inimigo (TRAVAR); pelas COSTAS dele é de graça.' });
+  itens.push({ k: 'golpe', label: A.nm, right: '3 AÇ', disabled: u.ap < 3, d: A.nm + ': alcance ' + (A.min === A.max ? A.max : A.min + '-' + A.max) + (A.reta ? ' (reto)' : '') + ', ' + { unico: 'um alvo', perfura: 'atravessa', largo: 'varre 3 casas' }[A.forma] + '. Anel amarelo: CERTEIRO x1.5. Costas +30%, lado +12%, do alto +15%.' });
+  if (tecs.length) itens.push({ k: 'tec', label: u.id === 'lume' ? 'Técnicas/Cantigas' : 'Técnicas', right: 'T ' + T, d: 'Técnicas da T2: custam ação + TENSÃO (as cantigas da Lume custam PM). Algumas têm recarga.' });
+  if (!u.invocada && (DUPLA3 && Object.values(DUPLA3).some(D => D.quem.includes(u.id)) || SUPER3[u.id])) itens.push({ k: 'esp', label: 'Dupla / Super', right: T >= 100 ? 'SUPER!' : T >= 50 ? 'dupla' : '', d: 'DUPLAS (50 de Tensão, com o par a até 3 casas) e o SUPER (100). Cena de corte.' });
+  if (!u.invocada && u.id === 'bau') itens.push({ k: 'grim', label: 'Grimório', right: grim3().paginas.length + ' pág', disabled: !!u.st.selado, d: u.st.selado ? 'SELADO pela rede de dobra: sem círculos nesta vez.' : 'Os CÍRCULOS da T2: sigilo, sinais, marca e tamanho. Custam ação + PM. Tiram escudo de quem for fraco ao elemento.' });
+  if (u.id === 'bau') {
+    if (!u.humano) {
+      itens.push({ k: 'engolir', label: 'Engolir', right: '4 AÇ', disabled: u.ap < 4, d: 'Engole inimigo vizinho FRACO (40% ou menos, capturável).' });
+      itens.push({ k: 'soltar', label: 'Soltar', right: '3 AÇ', disabled: u.ap < 3 || !G.criaturas.length || AR.u.some(o => o.invocada && o.hp > 0), d: 'Solta uma criatura numa casa vizinha. Age logo depois do baú.' });
+      itens.push({ k: 'guardar', label: 'Guardar', right: '2 AÇ', disabled: u.ap < 2, d: 'Aliado vizinho leva metade do dano até a próxima vez do baú.' });
+    }
+    itens.push({ k: 'dobra', label: 'Dobra do Vão', right: '4 AÇ 8 PM', disabled: u.ap < 4 || u.mp < 8 || !!u.st.selado, d: u.st.selado ? 'SELADO: a rede de dobra não deixa dobrar.' : 'Reaparece numa casa livre a até 5, sem travar e ignorando degraus.' });
+    itens.push({ k: 'forma', label: u.humano ? 'Virar baú' : 'Virar gente', right: '2 AÇ', disabled: u.ap < 2, d: u.humano ? 'Volta a ser baú: Engolir, Soltar, Guardar e as mordidas.' : 'Forma humana: Aro de Dentes (varre 3, CORTE), +1 passo, +ATQ, -DEF; Passo Ligeiro, Mão Firme, Golpe a Dois e o SUPER Vão de Dentes.' });
+    if (mocaT3()) itens.push({ k: 'ambar', label: 'Âmbar', right: Math.floor(AR.ambar || 0) + '/100', disabled: (AR.ambar || 0) < 100, d: 'A Voz de Âmbar (' + G.nomeMoca + '), sem gastar a vez: Eco de Página, Leitura Total ou Ajuste Fino.' });
+    itens.push({ k: 'ler', label: 'Avaliar', d: 'O Catálogo (a voz de âmbar) lê qualquer um: vida, escudo, FRAQUEZAS já descobertas, resistências, estados. Não gasta a vez.' });
+  }
+  if (!u.invocada) itens.push({ k: 'item', label: 'Itens', right: Object.values(itens3()).reduce((a, b) => a + b, 0) + '', d: 'Frasco de Âmbar, Tinta Azul e Pena de Fênix?. Em você ou num aliado colado. 2 de ação.' });
+  itens.push({ k: 'guarda', label: 'Guarda', d: 'Encerra a vez em postura: o próximo dano sai x0.7, as defesas ficam mais fáceis e ganha 10 de Tensão.' });
+  itens.push({ k: 'fim', label: 'Encerrar vez', d: 'Passa a vez.' });
+  const i = await list({ x: mx3(u), y: 40, w: 126, maxVis: 11, title: u.nome + '  AÇ ' + u.ap + ' · PM ' + Math.floor(u.mp), items: itens, desc: n => itens[n] && itens[n].d, descY: 196 });
+  if (i < 0) return menuVez3b(u);
+  const k = itens[i].k;
+  if (itens[i].disabled) { sfx('cancel'); return menuVez3b(u); }
+  if (k === 'guarda') { await guarda3(u); return proximaVez(); }
+  if (k === 'esp') { await menuEspecial3(u); return depoisAcao(u); }
+  if (k === 'tec') {
+    const L = tecs.map(t => { const T2 = TEC3[t], r = (u.rec || {})[t] || 0; const custo = T2.t ? T2.t + 'T' : (T2.pm || 0) + 'PM'; return { t, label: T2.nm, right: r ? 'recarga ' + r : T2.ac + 'AÇ ' + custo, disabled: r > 0 || u.ap < T2.ac || u.mp < (T2.pm || 0) || (T2.t && T < T2.t), d: T2.d + (T2.alc ? ' Alcance ' + T2.alc[0] + '-' + T2.alc[1] + (T2.visao ? ', visão' : '') + '.' : '') + (T2.brk ? ' Tira +' + T2.brk + ' de escudo.' : '') + (T2.rec ? ' Recarga ' + T2.rec + '.' : '') }; });
+    const j = await list({ x: mx3(u), y: 40, w: 140, maxVis: 10, title: (u.id === 'lume' ? 'Técnicas/Cantigas' : 'Técnicas') + '  T ' + T, items: L, desc: n => L[n].d, descY: 196 });
+    if (j >= 0 && !L[j].disabled) await usarTec3(u, L[j].t);
+    return depoisAcao(u);
+  }
+  if (k === 'ler') { await analisar3(u); return menuVez3b(u); }
+  return _menuV4Exec(u, k);
+}
+// reaproveita os ramos do menu v0.4 (andar, golpe, grimório, engolir, soltar, guardar, dobra, forma, âmbar, itens)
+async function _menuV4Exec(u, k) {
+  const A = armaDe(u);
+  if (k === 'fim') return proximaVez();
+  if (k === 'andar') { const D = alcance(u); const alvo = await escolherCasa(u, (x, y) => D[x + ',' + y] && !(x === u.x && y === u.y), '#5ab0ff'); if (alvo) await andarAte(u, caminho(D, alvo.x, alvo.y), D[alvo.x + ',' + alvo.y].c); return depoisAcao(u); }
+  if (k === 'golpe') { AR.alcVis = (x, y) => podeAtingir3(u, x, y, A); AR.areaPrev = (x, y) => podeAtingir3(u, x, y, A) ? areaAtaque3(u, x, y, A) : [];
+    const a = await escolherCasa(u, (x, y) => { const o = unidadeEm(x, y); return o && o.lado !== u.lado && podeAtingir3(u, x, y, A); }, '#ff6a6a');
+    AR.alcVis = AR.areaPrev = null; if (a) { u.ap -= 3; await ataque3(u, a.x, a.y); if (u.escriba && !u.humano) u.mp = Math.min(u.mmp, u.mp + 6); ambar3(6); } return depoisAcao(u); }
+  if (k === 'grim') { await menuGrimorio3(u); return depoisAcao(u); }
+  if (k === 'item') { await menuItens3(u); return depoisAcao(u); }
+  if (k === 'forma') { u.ap -= 2; await virarForma3(u); u.psMax = u.humano ? 4 : 3; u.ps = Math.min(u.ps + (u.humano ? 1 : 0), u.psMax); return depoisAcao(u); }
+  if (k === 'ambar') { await menuAmbar3(u); return depoisAcao(u); }
+  if (k === 'engolir') { const a = await escolherCasa(u, (x, y) => { const o = unidadeEm(x, y); return o && o.lado === 'e' && corpo3(o, u); }, '#ffd890'); if (a) { u.ap -= 4; await engolir(u, unidadeEm(a.x, a.y)); ambar3(12); } return depoisAcao(u); }
+  if (k === 'soltar') { const a = await escolherCasa(u, (x, y) => ad({ x, y }, u) === 1 && andavel(x, y) && !unidadeEm(x, y), '#ffd890'); if (a) { u.ap -= 3; await soltar(u, a.x, a.y); } return depoisAcao(u); }
+  if (k === 'guardar') { const a = await escolherCasa(u, (x, y) => { const o = unidadeEm(x, y); return o && o.lado === 'p' && o !== u && ad(o, u) === 1; }, '#8fe3d8'); if (a) { u.ap -= 2; const o = unidadeEm(a.x, a.y); o.st.coberto = u; u.st.guarda = 1; falaArena(u.nome + ' cobre ' + o.nome + '.'); sfx('item'); } return depoisAcao(u); }
+  if (k === 'dobra') { const a = await escolherCasa(u, (x, y) => ad({ x, y }, u) <= 5 && ad({ x, y }, u) > 0 && andavel(x, y) && !unidadeEm(x, y), '#c890ff'); if (a) { u.ap -= 4; u.mp -= 8; await dobra(u, a.x, a.y); await checarMinas3(u); } return depoisAcao(u); }
+  return menuVez3b(u);
+}
+// Avaliar mostra escudo e fraquezas descobertas
+{ const _an = analisar3; analisar3 = async function (u) {
+  const c = await escolherCasa(u, (x, y) => !!unidadeEm(x, y), '#ffd890'); if (!c) return;
+  const o = unidadeEm(c.x, c.y), lido = o.lado === 'p' || o.st.revelado;
+  const fr = o.lado === 'e' ? ['mordida', 'corte', ...Object.keys(TIPOS3).filter(t => t !== 'fisico')].filter(t => eFraco3(o, t) && (lido || (o.conhece || {})[t])).map(t => ({ mordida: 'Mordida', corte: 'Corte' })[t] || TIPOS3[t]) : [];
+  const L = [o.nome + '   PV ' + o.hp + '/' + o.mhp + (o.lado === 'e' ? '   ESCUDO ' + (o.esc || 0) + '/' + (o.escMax || 0) : '   PM ' + Math.floor(o.mp || 0)),
+    'Passos ' + (o.psMax || 3) + '  Vel ' + o.vel + '  Ten ' + o.ten + '  Des ' + o.des,
+    o.lado === 'e' ? 'Fraco a: ' + (fr.join(', ') || (lido ? 'nada' : '? (acerte, Vela-guia ou Leitura)')) : 'Resist.: ' + (Object.keys(TIPOS3).map(t => { const r = resDe3(o, t); return r ? TIPOS3[t] + ' ' + (r > 0 ? '+' : '') + r : null; }).filter(Boolean).join(', ') || 'nenhuma'),
+    o.lado === 'e' && lido ? 'Resiste: ' + (Object.keys(TIPOS3).filter(t => resDe3(o, t) > 0).map(t => TIPOS3[t]).join(', ') || 'nada') : '',
+    o.lado === 'e' && MOVES3[o.id] ? 'Golpes: ' + MOVES3[o.id].map(M => M.nm).join(', ') : '',
+    'Estados: ' + (Object.keys(EST3).filter(k => o.st[k] && k !== 'revelado').map(k => EST3[k].nm).join(', ') || 'nenhum') + '   (chance de estado nele: ' + chanceEstado3(o, 60) + '%)'].filter(Boolean);
+  await panel(L, { title: 'Avaliar', x: -OXW() + 8, y: 50, w: Math.min(W - 16, 380) });
+}; }
+EST3.quebrado.nm = 'Rachado';
+
+// ---------- HUD: Tensão (4 gomos), Âmbar, escudos, avisos de golpe preparado ----------
+{ const _da = drawArena3; drawArena3 = function () {
+  _da.apply(this, arguments);
+  if (!AR) return;
+  const t = AR.tk;
+  // casas do golpe preparado (vermelho pulsando) e "!" em quem prepara
+  for (const a of AR.avisos || []) { for (const [x, y] of a.casas) { bx.globalAlpha = 0.28 + Math.sin(t / 5) * 0.12; bx.fillStyle = '#ff3a3a'; bx.fillRect(GX + x * CEL + 1, GY + y * CEL - alt3(x, y) * HZ + 1, CEL - 2, CEL - 2); bx.globalAlpha = 1; } if (a.e.hp > 0) txt('!', cxu(a.e), cyu(a.e) - 36 - (t % 20 < 10 ? 1 : 0), { align: 'center', col: '#ff4a4a', shadow: true }); }
+  // escudo (pontos brancos) em cima da vida dos inimigos
+  for (const u of AR.u) if (u.lado === 'e' && u.hp > 0 && u.escMax) { const px = Math.round(cxu(u) - u.escMax * 1.5), py = Math.round(cyu(u) - 1); for (let i = 0; i < u.escMax; i++) { bx.fillStyle = '#120c1c'; bx.fillRect(px + i * 3 - 1, py - 1, 3, 3); bx.fillStyle = u.st.quebra ? '#ff6a6a' : i < u.esc ? '#ffffff' : '#4a4a5a'; bx.fillRect(px + i * 3, py, 2, 2); } }
+  // Tensão: barra vertical à esquerda, 4 gomos (T2)
+  const T = AR.tensao || 0, X = 4, Y = 60, Hh = 100;
+  box(X - 2, Y - 12, 12, Hh + 26, { fill: 'rgba(9,12,22,0.8)', edge: '#ffb040', bw: 1 });
+  for (let g = 0; g < 4; g++) { const gy = Y + Hh - (g + 1) * 25 + 1, f = clamp((T - g * 25) / 25, 0, 1); bx.fillStyle = '#2a1e30'; bx.fillRect(X, gy, 8, 23); bx.fillStyle = T >= 100 ? (t % 10 < 5 ? '#fff0a0' : '#ffb040') : '#ffb040'; bx.fillRect(X, gy + Math.round(23 * (1 - f)), 8, Math.round(23 * f)); }
+  txt('T', X + 4, Y - 10, { align: 'center', col: '#ffb040' }); txt(String(Math.floor(T)), X + 4, Y + Hh + 3, { align: 'center', col: '#ffe8b0' });
+  if (mocaT3()) { const a = AR.ambar || 0; bx.fillStyle = '#2a1e30'; bx.fillRect(X, Y + Hh + 13, 8, 3); bx.fillStyle = '#ffd890'; bx.fillRect(X, Y + Hh + 13, Math.round(8 * a / 100), 3); }
+  // "!" vermelho na linha do tempo para quem tem golpe preparado (T2)
+  const nT = Math.min(Math.floor((W - 60) / 18), 16), prox = AR.u.filter(u => u.hp > 0).sort((a, b) => b.vel - a.vel), fila = [AR.vez, ...AR.fila, ...prox, ...prox].filter(u => u && u.hp > 0).slice(0, nT);
+  fila.forEach((u, i) => { if (u.prep) txt('!', 4 + i * 18 + 13, 4, { col: '#ff4a4a', shadow: true }); if (u.st.quebra) txt('Q', 4 + i * 18 + 12, 4, { col: '#ffffff', shadow: true }); });
+}; }
+
+// ---------- FIM DA LUTA: vitória com XP, nível, cobres e o que caiu ----------
+const XP3 = { cao: 30, cacador: 55, besteiro: 45 }, COBRE3 = { cao: 6, cacador: 22, besteiro: 16 }, DROP3 = { cao: [['frasco', 0.15]], cacador: [['frasco', 0.35], ['pluma', 0.08]], besteiro: [['tinta', 0.35]] };
+const xpProx3 = lv => 60 + lv * 12;
+{ const _a3 = arena3; arena3 = function (cfg) {
+  const p = _a3.apply(this, arguments), A = AR; A.tensao = 20 + A.u.filter(u => u.lado === 'p' && (u.lv || 1) >= 20).length * 5;
+  return p.then(async r => { if (r === 'win' && !cfg.semPremio) await vitoria3(A); return r; });
+}; }
+async function vitoria3(A) {
+  const mortos = A.u.filter(u => u.lado === 'e'), xp = mortos.reduce((s, u) => s + (XP3[u.id] || 20), 0), cobre = mortos.reduce((s, u) => s + (COBRE3[u.id] || 5), 0);
+  const I = itens3(), achou = []; for (const u of mortos) for (const [k, ch] of DROP3[u.id] || []) if (Math.random() < ch) { I[k] = (I[k] || 0) + 1; achou.push(ITEM3[k].nm); }
+  G.cobres3 = (G.cobres3 || (G.her2 && G.her2.cobres) || 0) + cobre;
+  const L = ['XP +' + xp + '   Cobres +' + cobre + '  (total ' + G.cobres3 + ')'];
+  for (const m of G.grupo3) { const vivo = A.u.find(u => u.id === m.id && u.lado === 'p'); if (!vivo) continue; const ganho = vivo.hp > 0 ? xp : Math.round(xp / 2); m.xp3 = (m.xp3 || 0) + ganho; let subiu = 0; while (m.xp3 >= xpProx3(m.lv)) { m.xp3 -= xpProx3(m.lv); m.lv++; subiu++; m.mhp = Math.round(m.mhp * 1.04 + 4); m.mmp = Math.round((m.mmp || 0) * 1.03 + 2); m.atkF += 2; m.atkM += 2; m.defF += 1; m.defM += 1; } L.push(m.nome + '  nv ' + m.lv + (subiu ? '  SUBIU! (+PV +ATQ +MAG)' : '  (' + m.xp3 + '/' + xpProx3(m.lv) + ' XP)')); }
+  if (achou.length) L.push('Caiu: ' + achou.join(', '));
+  if (A.capturados.length) L.push('Engolido: ' + A.capturados.map(k => INIM3[k].nome).join(', ') + ' (inventário vivo ' + G.criaturas.length + '/4)');
+  sfx('item'); await panel(L, { title: 'VITÓRIA', x: -OXW() + Math.max(8, (W - 300) / 2), y: 60, w: Math.min(W - 16, 300) });
+}
+
+// ================= T3: CÂMERA MÓVEL E MAGIA DE VÃO DE MOVIMENTO (v0.5) =================
+// Pedido do usuário: "o jogador pode mover a câmera pelo mapa, a fim de visualizar outros elementos da luta" e
+// "skills focadas em movimento (talvez só o baú tenha no início, com alguma magia de Vão), para trabalhar essa questão
+// de batalha em movimento no mapa".
+// CÂMERA: o mapa agora é MAIOR que a tela (até 30x14). A câmera segue quem age e o cursor; no menu, "Olhar o mapa"
+//   solta a câmera (direcional anda, A/B volta). Os dois lados começam perto do meio (2-3 vezes de distância).
+// VÃO (só o baú, nas duas formas; magia espacial dele desde a T2; custa PM, não Tensão):
+//   Dobra do Vão (já existia: reaparece a até 5) · TROCA DE VÃO (troca de lugar com qualquer um a até 5; inimigo
+//   testa Tenacidade) · PUXÃO DO VÃO (traz alguém em linha reta, até 4, para colado em você) · EMPURRÃO DO VÃO (joga
+//   um inimigo vizinho 3 casas para trás; bater em algo dói e derruba) · PORTAL DO VÃO (abre dois portais ligados por 3
+//   rodadas: aliado que pisa num sai no outro, de graça; recarga).
+// Os inimigos espertos (caçadores) odeiam dobra: a Rede de Dobra deixa SELADO (sem Vão nem círculos).
+
+// ---------- câmera ----------
+const CAM3 = { x: 0, y: 0, tx: 0, ty: 0, livre: false };
+tamanhoArena3 = function () { COLS = clamp(Math.floor((W - 20) / CEL) + 6, 18, 30); ROWS = 14; GX = 18; GY = 40; CAM3.x = CAM3.tx = 0; CAM3.y = CAM3.ty = 0; };
+const VIEW3 = () => ({ x0: 18, y0: 36, w: W - 22, h: 240 - 36 - 22 });
+function aplicarCam3() {
+  const V3 = VIEW3(), mw = COLS * CEL, mh = ROWS * CEL;
+  const maxX = Math.max(0, mw - V3.w), maxY = Math.max(0, mh + 12 - V3.h);
+  CAM3.tx = clamp(CAM3.tx, 0, maxX); CAM3.ty = clamp(CAM3.ty, -10, maxY);
+  CAM3.x += (CAM3.tx - CAM3.x) * 0.2; CAM3.y += (CAM3.ty - CAM3.y) * 0.2;
+  if (Math.abs(CAM3.tx - CAM3.x) < 0.5) CAM3.x = CAM3.tx; if (Math.abs(CAM3.ty - CAM3.y) < 0.5) CAM3.y = CAM3.ty;
+  GX = Math.round(mw < V3.w ? V3.x0 + (V3.w - mw) / 2 : V3.x0 - CAM3.x);
+  GY = Math.round(V3.y0 + 10 - CAM3.y);
+}
+function focarCam3(x, y, margem = 48) {
+  const V3 = VIEW3(), px = x * CEL + CEL / 2, py = y * CEL;
+  if (px - CAM3.tx < margem) CAM3.tx = px - margem; if (px - CAM3.tx > V3.w - margem) CAM3.tx = px - V3.w + margem;
+  if (py - CAM3.ty < margem * 0.6) CAM3.ty = py - margem * 0.6; if (py - CAM3.ty > V3.h - margem * 0.9) CAM3.ty = py - V3.h + margem * 0.9;
+}
+{ const _dr = drawArena3; drawArena3 = function () {
+  if (AR) {
+    if (!CAM3.livre) { if (AR.marca) focarCam3(AR.cur.x, AR.cur.y); else if (AR.vez && AR.vez.hp > 0) focarCam3(AR.vez.x, AR.vez.y, 70); }
+    aplicarCam3();
+  }
+  _dr.apply(this, arguments);
+  if (AR && CAM3.livre) { txt('OLHANDO O MAPA · direcional move · A/B volta', W / 2, 228, { align: 'center', col: '#8fe3d8', shadow: true }); }
+  // mini-mapa (canto de baixo à direita): onde está cada um e o que a tela mostra
+  if (AR) { const s = 2, mw = COLS * s, mh = ROWS * s, X = W - mw - 6, Y = 240 - mh - 18; bx.fillStyle = 'rgba(9,12,22,0.75)'; bx.fillRect(X - 2, Y - 2, mw + 4, mh + 4);
+    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) { const t = AR.m[y][x].t; bx.fillStyle = t === 'agua' ? '#2f6aa8' : t === 'arvore' ? '#245a30' : t === 'pedra' ? '#7a7a84' : t === 'fogo' ? '#ff8a40' : AR.m[y][x].h ? '#5a8a4a' : '#3e6a36'; bx.fillRect(X + x * s, Y + y * s, s, s); }
+    for (const u of AR.u) if (u.hp > 0) { bx.fillStyle = u.lado === 'p' ? (u.invocada ? '#ffd890' : '#8fe3d8') : '#ff5a5a'; bx.fillRect(X + u.x * s, Y + u.y * s, s, s); }
+    const V3 = VIEW3(); bx.strokeStyle = 'rgba(255,255,255,0.7)'; bx.strokeRect(X + Math.round((V3.x0 - GX) / CEL * s) + 0.5, Y + Math.round((V3.y0 + 10 - GY) / CEL * s) + 0.5, Math.round(V3.w / CEL * s), Math.round(V3.h / CEL * s)); }
+}; }
+async function olharMapa3() {
+  CAM3.livre = true;
+  await new Promise(r => { openWin({ type: 'camera', update() {
+    const sp = 4; if (KEYS.left) CAM3.tx -= sp; if (KEYS.right) CAM3.tx += sp; if (KEYS.up) CAM3.ty -= sp; if (KEYS.down) CAM3.ty += sp;
+    if (btnp('a') || btnp('b')) { closeWin(this); r(); }
+  }, draw() {} }); });
+  CAM3.livre = false;
+}
+// largada: os dois lados perto do meio do mapa (mapa grande, mas a luta começa logo)
+{ const _a3 = arena3; arena3 = function (cfg) {
+  const p = _a3.apply(this, arguments);
+  if (AR && !cfg.posFixa) {
+    const mid = Math.floor(ROWS / 2), c0 = Math.floor(COLS / 2) - 6, c1 = Math.floor(COLS / 2) + 5;
+    const ps = AR.u.filter(u => u.lado === 'p'), es = AR.u.filter(u => u.lado === 'e');
+    for (const u of AR.u) { u.x = -9; u.y = -9; }
+    [[c0, mid], [c0 - 1, mid - 2], [c0 - 1, mid + 2], [c0, mid + 3]].slice(0, ps.length).forEach(([x, y], i) => { const [a, b] = livrePerto3(x, y); ps[i].x = a; ps[i].y = b; });
+    es.forEach((u, i) => { const col = c1 + (i % 3) + (u.id === 'besteiro' ? 2 : 0), row = clamp(mid + Math.round((i - (es.length - 1) / 2) * 1.7), 0, ROWS - 1); const [a, b] = livrePerto3(col, row); u.x = a; u.y = b; });
+    focarCam3(ps[0].x, ps[0].y, 90); CAM3.x = CAM3.tx; CAM3.y = CAM3.ty;
+  }
+  return p;
+}; }
+// o gerador: caminho garantido entre as largadas novas
+{ const _gb = gerarBioma3; gerarBioma3 = function (bioma, seed) {
+  _gb.apply(this, arguments);
+  const mid = Math.floor(ROWS / 2), c0 = Math.floor(COLS / 2) - 6, c1 = Math.floor(COLS / 2) + 5;
+  for (const [x0, x1] of [[c0 - 2, c0 + 1], [c1 - 1, c1 + 4]]) for (let y = mid - 3; y <= mid + 3; y++) for (let x = Math.max(0, x0); x <= Math.min(COLS - 1, x1); x++) { const c = AR.m[y][x]; if (c.t !== 'grama' && c.t !== 'terra') c.t = 'grama'; c.h = Math.min(c.h, 1); }
+  if (!caminhoExiste3(c0, mid, c1, mid)) for (let x = c0; x <= c1; x++) { const c = AR.m[mid][x]; if (c.t === 'agua') c.t = 'gelo'; else if (!andavel(x, mid)) c.t = 'grama'; c.h = 0; }
+}; }
+
+// ---------- MAGIA DE VÃO DE MOVIMENTO (só o baú, nas duas formas) ----------
+function vaoFx3(x, y) { AR.fx.push({ k: 'vao', x, y, t: 0 }); for (let i = 0; i < 8; i++) poeira3(cx3(x) + rand(-6, 6), pyc(x, y) - rand(2, 18), 1, i % 2 ? '#c890ff' : '#f4ecff', { g: -0.02, v: 0.5, life: 40 }); }
+async function teleporta3(o, x, y) { vaoFx3(o.x, o.y); sfx('rune'); await wait(10); o.x = x; o.y = y; vaoFx3(x, y); await wait(10); if (terreno(x, y) === 'fogo') aplicarEst3(o, 'queimando', 2, 100, true); await checarMinas3(o); }
+Object.assign(TEC3, {
+  trocaVao: { quem: 'bau', ambos: true, nm: 'Troca de Vão', ac: 3, pm: 10, alc: [1, 5], alvo: 'qualquer', vao: true, d: 'Troca de lugar com QUALQUER um a até 5 (aliado: de graça; inimigo: teste de Tenacidade). Tira aliado do sufoco, joga inimigo no fogo ou no glifo.',
+    run: async (u, o) => { if (o.lado !== u.lado && Math.random() * 100 >= chanceEstado3(o, 85)) { num(o, 'RESISTIU', '#c8c0d8'); return; } const ux = u.x, uy = u.y, ox = o.x, oy = o.y; vaoFx3(ux, uy); vaoFx3(ox, oy); sfx('rune'); await wait(12); u.x = ox; u.y = oy; o.x = ux; o.y = uy; u.escapou = true; await wait(8); for (const q of [u, o]) { if (terreno(q.x, q.y) === 'fogo') aplicarEst3(q, 'queimando', 2, 100, true); await checarMinas3(q); } falaArena('Troca de Vão!'); } },
+  puxaoVao: { quem: 'bau', ambos: true, nm: 'Puxão do Vão', ac: 2, pm: 8, alc: [2, 4], reta: true, alvo: 'qualquer', vao: true, d: 'Traz alguém em linha reta (até 4) para colado em você. Aliado em perigo vem para perto; inimigo de longe vem para a boca.',
+    run: async (u, o) => { if (o.lado !== u.lado && Math.random() * 100 >= chanceEstado3(o, 90)) { num(o, 'RESISTIU', '#c8c0d8'); return; } const dx = Math.sign(o.x - u.x), dy = Math.sign(o.y - u.y); let nx = u.x + dx, ny = u.y + dy; if (unidadeEm(nx, ny) || !andavel(nx, ny)) { num(o, 'BLOQUEADO', '#c8c0d8'); return; } AR.fx.push({ k: 'corrente', a: u, b: o, t: 0 }); await teleporta3(o, nx, ny); num(o, 'PUXADO', '#c890ff'); } },
+  empurraoVao: { quem: 'bau', ambos: true, nm: 'Empurrão do Vão', ac: 3, pm: 10, alc: [1, 1], alvo: 'ini', vao: true, d: 'Um soco de espaço: joga o inimigo vizinho 3 casas para trás. Se bater em algo: dano e CAÍDO. Se cair na água: MOLHADO.',
+    run: async (u, o) => { vaoFx3(o.x, o.y); TIPO3 = 'vao'; for (let i = 0; i < 3 && o.hp > 0; i++) { const ox = o.x, oy = o.y; await empurrar(u, o); if (o.x === ox && o.y === oy) { aplicarEst3(o, 'caido', 1, 80); break; } u.x += 0; } TIPO3 = 'fisico'; } },
+  portalVao: { quem: 'bau', ambos: true, nm: 'Portal do Vão', ac: 4, pm: 15, rec: 3, alc: [2, 7], alvo: 'casa', vao: true, d: 'Abre DOIS portais ligados (um aos seus pés, outro onde escolher) por 3 rodadas. Aliado que pisa num sai no outro, sem gastar passo. Inimigo não atravessa.',
+    pode: null, run: async (u, x, y) => { AR.portais = (AR.portais || []).filter(p => p.u !== u); AR.portais.push({ u, a: { x: u.x, y: u.y }, b: { x, y }, ate: AR.rodada + 3 }); vaoFx3(u.x, u.y); vaoFx3(x, y); sfx('rune'); falaArena('Dois portais do Vão se abrem.'); if (!G.flags.tutPortal3) { G.flags.tutPortal3 = true; await say('[Portais ligados por 3 rodadas. Qualquer aliado que pisar num sai no outro, de graça. Use para cercar, fugir ou levar a Rita até o fundo deles.]', 'sis'); } } }
+});
+TEC3.portalVao.area = null;
+// tecsDe3: técnicas de Vão valem nas duas formas; o Selado bloqueia
+{ const _t = tecsDe3; tecsDe3 = function (u) { const L = _t(u); if (u.id === 'bau' && u.humano) for (const [k, T] of Object.entries(TEC3)) if (T.ambos && !L.includes(k)) L.push(k); return L; }; }
+{ const _pt = podeTec3; podeTec3 = function (u, T, x, y) {
+  if (T.vao && u.st.selado) return false;
+  if (T.alvo === 'qualquer') { const d = ad(u, { x, y }), o = unidadeEm(x, y); if (!o || o === u) return false; if (d < T.alc[0] || d > T.alc[1]) return false; if (T.reta && u.x !== x && u.y !== y) return false; return true; }
+  if (T === TEC3.portalVao) { const d = ad(u, { x, y }); return d >= 2 && d <= 7 && andavel(x, y) && !unidadeEm(x, y); }
+  return _pt.apply(this, arguments);
+}; }
+// portais: aliado que termina um passo num portal sai no outro
+{ const _aa = andarAte; andarAte = async function (u, cam, custo) {
+  await _aa.apply(this, arguments);
+  if (!AR.portais || u.lado !== 'p' || u.hp <= 0) return;
+  AR.portais = AR.portais.filter(p => p.ate >= AR.rodada);
+  for (const p of AR.portais) { const ini = (u.x === p.a.x && u.y === p.a.y) ? p.b : (u.x === p.b.x && u.y === p.b.y) ? p.a : null; if (ini && !unidadeEm(ini.x, ini.y)) { falaArena(u.nome + ' atravessa o portal.'); await teleporta3(u, ini.x, ini.y); break; } }
+}; }
+// desenha os portais (por cima do chão)
+{ const _dr2 = drawArena3; drawArena3 = function () {
+  _dr2.apply(this, arguments);
+  if (!AR || !AR.portais) return; const t = AR.tk;
+  for (const p of AR.portais) for (const c of [p.a, p.b]) { const X = cx3(c.x), Y = pyc(c.x, c.y) - 1; bx.strokeStyle = '#c890ff'; bx.globalAlpha = 0.8; bx.beginPath(); bx.ellipse(X, Y, 7, 3, 0, 0, 7); bx.stroke(); bx.strokeStyle = '#f4ecff'; bx.beginPath(); bx.ellipse(X, Y, 4 + Math.sin(t / 6) * 1.5, 1.8, 0, 0, 7); bx.stroke(); bx.globalAlpha = 1; luz3(X, Y - 4, 14, '#a060ff', 0.3); if (t % 10 === 0) poeira3(X + rand(-5, 5), Y, 1, '#c890ff', { g: -0.03, v: 0.2, life: 30 }); }
+}; }
+// "Olhar o mapa" no menu de todo mundo
+{ const _m = menuVez3b; menuVez3b = async function (u) {
+  const _list = list; let aberto = true;
+  list = function (o) { if (aberto && o && o.items && o.title && o.title.startsWith(u.nome)) { aberto = false; o.items.splice(o.items.length - 1, 0, { k: 'cam', label: 'Olhar o mapa', d: 'Solta a câmera: o direcional passeia pelo mapa para ver inimigos, terreno e portais. A ou B volta. O mini-mapa no canto mostra tudo.' }); const p = _list.call(this, o); list = _list; return p.then(i => { if (i >= 0 && o.items[i] && o.items[i].k === 'cam') { AR._olhar = true; } return i; }); } return _list.apply(this, arguments); };
+  try { return await _m.apply(this, arguments); } finally { list = _list; }
+}; }
+{ const _ex = _menuV4Exec; _menuV4Exec = async function (u, k) { if (AR._olhar || k === 'cam') { AR._olhar = false; await olharMapa3(); return menuVez3b(u); } return _ex.apply(this, arguments); }; }
+
+// ================= T3: EQUIPAMENTO E BUILDS (v0.5) =================
+// Pedido do usuário: "outras habilidades podem vir com o tempo, como ganhar mais passos por turno... também por itens
+// equipáveis (os itens devem ser MUITO importantes, para dar ao jogador a opção de criar diferentes builds)".
+// - Os 4 espaços da T2 (arma, roupa, cabeça, amuleto) + um 2º amuleto (RELÍQUIA) na T3.
+// - Todos os itens da T2 voltam (herança: o que estava equipado no fim da T2 vem equipado; atributos da herança já
+//   contavam o equipamento, então o jogo desconta antes de somar de novo). Os efeitos da T2 viraram efeitos de grade.
+// - Itens NOVOS da T3 mexem no que a grade tem de mais valioso: PASSOS, ALCANCE, AÇÃO, travar, Tensão, Vão, captura.
+//   Cada um com custo (menos defesa, menos vida, mais lento), para builds de verdade: o baú caçador (captura + domador),
+//   o baú dobrador (Vão barato + passos), a Lume artilheira (alcance + PM), a Rita muralha (bloqueio + espinhos)...
+// - Progressão com o tempo: PASSO EXTRA por nível (nv 45 e nv 60) além dos itens.
+const EQ3 = {
+  monoculo: { nm: 'Monóculo do Conde', slot: 'amuleto', who: ['bau', 'lume', 'rita'], mod: { mag: 2, spd: 1 }, fx: [], d: 'Do falecido marido da Dona Hortênsia. +2 MAG, +1 VEL. Tudo fica com cara de documento importante.', t2: true },
+  passeGuilda: { nm: 'Passe da Guilda', slot: 'amuleto', who: ['rita'], mod: { atk: 3, spd: 1 }, fx: [], d: 'O passe do Sargento Brás. +3 ATQ, +1 VEL. Nenhum Caçador da Guilda encosta em quem tem um.', t2: true },
+  avental: { nm: 'Avental de Padeiro', slot: 'roupa', who: ['bau', 'lume', 'rita'], mod: { def: 3, mdef: 2 }, fx: [], d: 'Do Seu Afonso. +3 DEF, +2 RESIST. Cheira a pão de milho às quatro da manhã.', t2: true },
+  dedal: { nm: 'Dedal de Prata', slot: 'amuleto', who: ['bau', 'lume', 'rita'], mod: { def: 2, mdef: 3, mag: 1 }, fx: [], d: 'Da Dona Zélia. +2 DEF, +3 RESIST, +1 MAG. Protege o dedo e, dizem, o coração.', t2: true },
+  relogioOsv: { nm: 'Relógio do Osvaldo', slot: 'amuleto', who: ['bau', 'lume', 'rita'], mod: { spd: 3, atk: 1 }, fx: [], d: 'Consertado à mão, nas 3h17 de uma vila parada. +3 VEL, +1 ATQ.', t2: true },
+  lanternaZe: { nm: 'Lanterna do Zé', slot: 'amuleto', who: ['lume', 'bau', 'rita'], mod: { mag: 3, mdef: 2 }, fx: [], d: 'A lanterna de mina do Zé Candeeiro, devolvida pela família. +3 MAG, +2 RESIST.', t2: true },
+  florMusgo: { nm: 'Flor do Musgo', slot: 'amuleto', who: ['bau', 'lume', 'rita'], mod: { def: 3, mdef: 3, mhp: 12 }, fx: [], d: 'Nasceu da semente do Guarda-Musgo, na estufa da Cidade Alta. +3 DEF, +3 RESIST, +12 PV.', t2: true },
+  coleiraSabugo: { nm: 'Coleira do Sabugo', slot: 'amuleto', who: ['rita', 'bau'], mod: { atk: 3, spd: 2 }, fx: [], d: 'O Sabugo deu de presente (mordendo). +3 ATQ, +2 VEL.', t2: true },
+  coleteLona: { nm: 'Colete de Lona', slot: 'roupa', who: ['lume'], mod: { def: 3, mdef: 2, mhp: 10 }, fx: [], d: 'Lona de vela de barco, costurada pela Dona Graça. +3 DEF, +2 RESIST, +10 PV.', t2: true },
+  lancaSerra: { nm: 'Lança de Aço da Serra', slot: 'arma', who: ['rita'], mod: { atk: 8 }, fx: [], d: 'Aço de Candeia, ponta longa. +8 ATQ. (Perde a Estocada que quebra 3 da Lança do Pedágio.)', t2: true },
+  gibao: { nm: 'Gibão de Couro Curtido', slot: 'roupa', who: ['rita'], mod: { def: 5, mdef: 3, mhp: 20 }, fx: [], d: '+5 DEF, +3 RESIST, +20 PV. Cheira a cavalo, mas protege.', t2: true },
+  diapasao: { nm: 'Diapasão de Prata', slot: 'arma', who: ['lume'], mod: { mag: 5 }, fx: [], d: 'Afina a luz. +5 MAG. (No lugar do Microfone: perde o Acalanto em Coro.)', t2: true },
+  capaFeltro: { nm: 'Capa de Feltro', slot: 'roupa', who: ['lume'], mod: { def: 4, mdef: 4, mhp: 15 }, fx: [], d: '+4 DEF, +4 RESIST, +15 PV. Feltro de chapéu de serra.', t2: true },
+  lancaBronze: { nm: 'Lança de Bronze Antigo', slot: 'arma', who: ['rita'], mod: { atk: 12 }, fx: [], d: 'Bronze de sino velho, reforjado. +12 ATQ.', t2: true },
+  brigantina: { nm: 'Brigantina de Placas', slot: 'roupa', who: ['rita'], mod: { def: 8, mdef: 5, mhp: 35, spd: -1 }, fx: [], d: '+8 DEF, +5 RESIST, +35 PV. Pesada: -1 VEL.', t2: true },
+  liraVidro: { nm: 'Lira de Vidro', slot: 'arma', who: ['lume'], mod: { mag: 9 }, fx: [], d: 'Vidro soprado da Cidade Alta. A luz dela canta. +9 MAG.', t2: true },
+  mantoFuligem: { nm: 'Manto de Fuligem Bordado', slot: 'roupa', who: ['lume'], mod: { def: 6, mdef: 7, mhp: 25 }, fx: [], d: 'Preto por fora, dourado por dentro. +6 DEF, +7 RESIST, +25 PV.', t2: true },
+  lancaFarol: { nm: 'Lança do Farol', slot: 'arma', who: ['rita'], mod: { atk: 17, spd: 1 }, fx: [], d: 'Forjada com a escama da Rainha. +17 ATQ, +1 VEL.', t2: true },
+  couracaCerco: { nm: 'Couraça do Cerco', slot: 'roupa', who: ['rita'], mod: { def: 11, mdef: 8, mhp: 50 }, fx: [], d: 'Palha encantada entre placas de latão. +11 DEF, +8 RESIST, +50 PV.', t2: true },
+  batutaLuz: { nm: 'Batuta de Luz', slot: 'arma', who: ['lume'], mod: { mag: 13 }, fx: [], d: 'Com a lente do Faroleiro na ponta. +13 MAG.', t2: true },
+  xaleMorro: { nm: 'Xale de Lã do Morro', slot: 'roupa', who: ['lume'], mod: { def: 9, mdef: 10, mhp: 35 }, fx: [], d: 'Lã do Morro e fios da insígnia. +9 DEF, +10 RESIST, +35 PV.', t2: true },
+  chapeuPalha: { nm: 'Chapéu de Palha', slot: 'cabeca', who: ['lume', 'rita'], mod: { def: 2, mdef: 1 }, fx: [], d: '+2 DEF, +1 RESIST. Da feira de Velhágua.', t2: true },
+  faixa: { nm: 'Faixa de Cabeça', slot: 'cabeca', who: ['lume', 'rita'], mod: { atk: 1, mag: 1, spd: 1 }, fx: [], d: '+1 ATQ, +1 MAG, +1 VEL. Segura o suor e a coragem.', t2: true },
+  dente: { nm: 'Dente de Lobo', slot: 'amuleto', who: ['rita', 'bau'], mod: {}, fx: ['critico'], d: 'Crítico (anel certeiro) bate 1,8x em vez de 1,5x.', t2: true },
+  brasaFria: { nm: 'Pedra de Brasa Fria', slot: 'amuleto', who: ['lume', 'rita', 'bau'], mod: { mdef: 2 }, fx: ['resQueima'], d: '+2 RESIST. QUEIMADO some no fim da vez.', t2: true },
+  trancaFerro: { nm: 'Fechadura de Ferro', slot: 'arma', who: ['bau'], mod: { atk: 3 }, fx: [], d: 'Tranca do baú. +3 ATQ. Faz "clac" quando morde.', t2: true },
+  lonaBau: { nm: 'Capa de Lona Encerada', slot: 'roupa', who: ['bau'], mod: { def: 3, mdef: 2 }, fx: [], d: 'Capa do baú. +3 DEF, +2 RESIST. Não molha.', t2: true },
+  elmoSerra: { nm: 'Elmo de Ferro da Serra', slot: 'cabeca', who: ['rita'], mod: { def: 4, mhp: 15, spd: -1 }, fx: [], d: '+4 DEF, +15 PV, -1 VEL. Conjunto da Serra.', t2: true },
+  arcoPrata: { nm: 'Tiara de Prata', slot: 'cabeca', who: ['lume'], mod: { mag: 3, mdef: 3 }, fx: [], d: '+3 MAG, +3 RESIST. Conjunto do Palco.', t2: true },
+  trancaRunas: { nm: 'Fechadura Rúnica', slot: 'arma', who: ['bau'], mod: { mag: 4, mmp: 6 }, fx: [], d: 'Tranca com runas gravadas. +4 MAG, +6 PM.', t2: true },
+  trancaDentada: { nm: 'Tranca Dentada', slot: 'arma', who: ['bau'], mod: { atk: 5 }, fx: ['critico'], d: '+5 ATQ; crítico 1,8x.', t2: true },
+  couroBau: { nm: 'Capa de Couro Rebitado', slot: 'roupa', who: ['bau'], mod: { def: 5, mdef: 3, mhp: 15 }, fx: [], d: '+5 DEF, +3 RESIST, +15 PV.', t2: true },
+  sanguessuga: { nm: 'Broche de Sanguessuga', slot: 'amuleto', who: ['rita', 'bau'], mod: {}, fx: ['vampiro'], d: '12% do dano físico que causa vira vida.', t2: true },
+  pedraLua: { nm: 'Pedra-da-Lua', slot: 'amuleto', who: ['lume', 'bau'], mod: { mmp: 4 }, fx: ['regenPM'], d: '+4 PM máximos e +4 PM a cada vez.', t2: true },
+  sinoRapido: { nm: 'Sininho de Pressa', slot: 'amuleto', who: ['lume', 'rita', 'bau'], mod: { spd: 1 }, fx: ['primeiro'], d: '+1 VEL; começa a luta quase na vez.', t2: true },
+  cardo: { nm: 'Cardo Seco', slot: 'amuleto', who: ['rita', 'bau'], mod: { def: 1 }, fx: ['espinhos'], d: '+1 DEF; devolve 20% do dano recebido a quem bateu.', t2: true },
+  cachecol: { nm: 'Cachecol de Lã', slot: 'amuleto', who: ['lume', 'rita', 'bau'], mod: { def: 1 }, fx: ['resFrio'], d: '+1 DEF. FRIO some no fim da vez.', t2: true },
+  elmoBronze: { nm: 'Elmo de Bronze', slot: 'cabeca', who: ['rita'], mod: { def: 6, mdef: 4, mhp: 25 }, fx: [], d: '+6 DEF, +4 RESIST, +25 PV. Conjunto de Bronze.', t2: true },
+  grinalda: { nm: 'Grinalda de Âmbar', slot: 'cabeca', who: ['lume'], mod: { mag: 5, mdef: 5 }, fx: [], d: '+5 MAG, +5 RESIST. Conjunto de Âmbar.', t2: true },
+  trancaAmbar: { nm: 'Fechadura de Âmbar', slot: 'arma', who: ['bau'], mod: { mag: 7, mmp: 10 }, fx: [], d: '+7 MAG, +10 PM. Conjunto do Cofre.', t2: true },
+  mandibula: { nm: 'Mandíbula de Bronze', slot: 'arma', who: ['bau'], mod: { atk: 8 }, fx: [], d: '+8 ATQ. Conjunto do Cofre.', t2: true },
+  mantaBau: { nm: 'Manta Bordada de Fuligem', slot: 'roupa', who: ['bau'], mod: { def: 7, mdef: 7, mhp: 25 }, fx: [], d: '+7 DEF, +7 RESIST, +25 PV. Conjunto do Cofre.', t2: true },
+  medalha: { nm: 'Medalhinha de Promessa', slot: 'amuleto', who: ['lume', 'rita', 'bau'], mod: {}, fx: ['ultimaChance'], d: 'Uma vez por luta, aguenta um golpe mortal com 1 de vida.', t2: true },
+  apito: { nm: 'Apito de Briga', slot: 'amuleto', who: ['lume', 'rita', 'bau'], mod: {}, fx: ['tensao'], d: '+3 de Tensão a cada ação.', t2: true },
+  elmoFarol: { nm: 'Elmo do Farol', slot: 'cabeca', who: ['rita'], mod: { def: 9, mdef: 6, mhp: 40 }, fx: [], d: '+9 DEF, +6 RESIST, +40 PV. Conjunto do Farol.', t2: true },
+  veuEstrelas: { nm: 'Véu de Estrelas', slot: 'cabeca', who: ['lume'], mod: { mag: 8, mdef: 8 }, fx: [], d: '+8 MAG, +8 RESIST. Conjunto da Luz.', t2: true },
+  trancaFarol: { nm: 'Tranca do Farol', slot: 'arma', who: ['bau'], mod: { atk: 8, mag: 8, mmp: 8 }, fx: [], d: '+8 ATQ, +8 MAG, +8 PM. A tampa acende quando fecha.', t2: true },
+  brocheFesta: { nm: 'Broche de Lata do Festival', slot: 'amuleto', who: ['lume', 'rita'], mod: { atk: 2, mag: 2, spd: 1 }, fx: [], d: 'Um sol de lata, igual ao do palco. Prêmio de 12 fichas. +2 ATQ, +2 MAG, +1 VEL.', t2: true },
+  lancaPedagio: { nm: 'Lança do Pedágio', slot: 'arma', who: ['rita'], mod: { atk: 4 }, fx: ['estocada3'], d: 'Troféu do Espantalho. +4 ATQ; a Estocada quebra 3 de escudo. Pesada: -1 VEL.', t2: true },
+  escudoTampa: { nm: 'Escudo de Tampa', slot: 'roupa', who: ['rita'], mod: { def: 4, spd: -1 }, fx: ['provoca3'], d: 'Uma tampa de bueiro com alça. +4 DEF; Provocar dura 3 vezes. -1 VEL.', t2: true },
+  sapatilha: { nm: 'Sapatilha de Palco', slot: 'amuleto', who: ['lume'], mod: { spd: 2, def: -2 }, fx: ['esquiva'], d: 'Às vezes desvia sozinha de golpes rápidos. +2 VEL, -2 DEF.', t2: true },
+  microfone: { nm: 'Microfone de Lata', slot: 'arma', who: ['lume'], mod: { mag: 2 }, fx: ['microfone'], d: 'O Acalanto vira Acalanto em Coro: cura o grupo todo, mas custa o dobro de PM.', t2: true },
+  xaleVelas: { nm: 'Xale de Velas', slot: 'roupa', who: ['lume'], mod: { mdef: 3, spd: -1 }, fx: ['vela5'], d: 'Bordado com velinhas. A Vela Protetora dura 5 vezes. +3 DEF mágica, -1 VEL.', t2: true },
+  foneRemendado: { nm: 'Fone Remendado', slot: 'amuleto', who: ['lume'], mod: {}, fx: ['fone'], d: 'Com fita isolante. A Lume canta uma música que só os dois conhecem: curas +15%.', t2: true },
+  anelPedagio: { nm: 'Anel do Pedágio', slot: 'amuleto', who: ['lume', 'rita'], mod: {}, fx: ['anel'], d: 'AMALDIÇOADO. +30% de dano. Cada ação cobra 5 de Tensão do grupo.', t2: true },
+  luvaPescador: { nm: 'Luva de Pescador', slot: 'roupa', who: ['rita'], mod: { atk: 2, def: 2 }, fx: ['agua'], d: 'Do Seu Tobias. +2 ATQ e DEF; leva metade do dano de golpes de água.', t2: true },
+  lacre9: { nm: 'Lacre Partido', slot: 'amuleto', who: ['lume', 'rita'], mod: { mhp: 12, mdef: 3 }, fx: [], d: 'O lacre de cera preta das cartas sem remetente, partido ao meio. +12 PV, +3 RES. Pesa mais do que devia.', t2: true },
+  // ---------- NOVOS DA T3 (presentes da fama, espólio, forja) ----------
+  rodinhas: { nm: 'Rodinhas de Carrinho', slot: 'amuleto', who: ['bau'], mod: { def: -3 }, fx: ['passo'], d: 'Presente do menino do caixote. Pregadas embaixo do baú: +1 PASSO por vez. -3 DEF (o baú balança).' },
+  lunetaBardo: { nm: 'Luneta do Bardo', slot: 'cabeca', who: ['lume', 'bau'], mod: { def: -2 }, fx: ['alcance'], d: 'O bardo que canta a sua balada deu a luneta dele. +1 de ALCANCE nos golpes e círculos de longe. -2 DEF.' },
+  fitaBenzedeira: { nm: 'Fita da Benzedeira', slot: 'amuleto', who: ['bau', 'lume', 'rita'], mod: { mdef: 2 }, fx: ['resQueima', 'resFrio'], d: 'Uma senhora da fila amarrou no pulso (ou na alça). Imune a QUEIMANDO, LENTO e CONGELADO. +2 RESIST.' },
+  grevasCorredora: { nm: 'Grevas de Corredora', slot: 'roupa', who: ['rita'], mod: { def: 2, mhp: -20 }, fx: ['passo'], d: 'Grevas leves de mensageira da Coroa. +1 PASSO. Menos placa: -20 PV.' },
+  sapatilhaPonta: { nm: 'Sapatilha de Ponta', slot: 'amuleto', who: ['lume'], mod: { spd: 2, def: -2 }, fx: ['passo'], d: 'Da trupe do Palco. +1 PASSO e +2 VEL. -2 DEF.' },
+  penaCorredor: { nm: 'Pena de Corredor', slot: 'cabeca', who: ['bau', 'lume', 'rita'], mod: { mhp: -10 }, fx: ['livre'], d: 'Ninguém TRAVA você: sair de perto de inimigo não custa passo. -10 PV.' },
+  escudoCerco: { nm: 'Escudo de Cerco', slot: 'roupa', who: ['rita'], mod: { def: 7, mhp: 30, spd: -2 }, fx: ['bloqueio'], d: 'Muralha portátil. Inimigo que sai de perto da Rita paga 2 passos em vez de 1. +7 DEF, +30 PV, -2 VEL.' },
+  mandibulaCacador: { nm: 'Mandíbula de Caçador', slot: 'arma', who: ['bau'], mod: { atk: 9 }, fx: ['captura'], d: 'Feita da corrente de um caçador. ENGOLIR funciona até 55% da vida do alvo. +9 ATQ.' },
+  coleiraDomador: { nm: 'Coleira de Domador', slot: 'amuleto', who: ['bau'], mod: {}, fx: ['domador'], d: 'A criatura solta sai 30% mais forte e com +1 passo.' },
+  trancaPalimpsesto: { nm: 'Tranca do Palimpsesto', slot: 'arma', who: ['bau'], mod: { mag: 10, mmp: 12 }, fx: ['vaoBarato'], d: 'Uma tranca escrita por cima de si mesma. Magia de VÃO (Dobra, Troca, Puxão, Empurrão, Portal) custa 30% menos PM. +10 MAG, +12 PM.' },
+  ampulheta: { nm: 'Ampulheta de Bolso', slot: 'amuleto', who: ['bau', 'lume', 'rita'], mod: { mhp: -40 }, fx: ['folego'], d: 'RARA. +1 de AÇÃO por vez (7). O tempo cobra: -40 PV.' },
+  bandeirola: { nm: 'Bandeirola do Fã-Clube', slot: 'amuleto', who: ['bau', 'lume', 'rita'], mod: { atk: 1, mag: 1 }, fx: ['tensaoIni'], d: '"EU VI O BAÚ". Começa a luta com +15 de Tensão. +1 ATQ, +1 MAG.' }
+};
+const SLOTS3 = ['arma', 'roupa', 'cabeca', 'amuleto', 'reliquia'], NOME_SLOT3 = { arma: 'Arma', roupa: 'Roupa', cabeca: 'Cabeça', amuleto: 'Amuleto', reliquia: 'Relíquia' };
+const slotOk3 = (it, s) => it.slot === s || (s === 'reliquia' && it.slot === 'amuleto');
+function eq3() {
+  if (G.eq3) return G.eq3;
+  const H = G.her2 || {}, inv = {}, eq = {};
+  for (const [id, E] of Object.entries(H.equip || {})) { eq[id] = {}; for (const [s, k] of Object.entries(E || {})) if (EQ3[k]) { inv[k] = (inv[k] || 0) + 1; eq[id][s === 'amuleto2' ? 'reliquia' : s] = k; } }
+  if (!Object.keys(inv).length) { // sem herança de equipamento: o kit do fim da T2
+    const kit = { bau: { arma: 'trancaAmbar', roupa: 'mantaBau', amuleto: 'pedraLua' }, lume: { arma: 'batutaLuz', roupa: 'xaleMorro', cabeca: 'veuEstrelas' }, rita: { arma: 'lancaFarol', roupa: 'couracaCerco', cabeca: 'elmoFarol' } };
+    for (const [id, E] of Object.entries(kit)) { eq[id] = {}; for (const [s, k] of Object.entries(E)) { inv[k] = (inv[k] || 0) + 1; eq[id][s] = k; } }
+  } else for (const m of G.grupo3 || []) for (const k of Object.values(eq[m.id] || {})) descontar3(m, EQ3[k], -1); // atributos da herança já tinham o equipamento
+  G.eq3 = { inv, eq };
+  return G.eq3;
+}
+function descontar3(m, it, s = 1) { const M = { atk: 'atkF', mag: 'atkM', def: 'defF', mdef: 'defM', mhp: 'mhp', mmp: 'mmp', spd: 'vel' }; for (const [k, v] of Object.entries(it.mod || {})) if (M[k]) m[M[k]] = (m[M[k]] || 0) + v * s; }
+function darEquip3(k, n = 1) { const E = eq3(); E.inv[k] = (E.inv[k] || 0) + n; }
+function equipDe3(id) { return eq3().eq[id] || {}; }
+function emUso3(k) { let n = 0; for (const E of Object.values(eq3().eq)) for (const v of Object.values(E)) if (v === k) n++; return n; }
+// aplica o equipamento na unidade da luta
+{ const _nu = novaUnidade; novaUnidade = function (base, lado, x, y) {
+  const u = _nu.apply(this, arguments);
+  if (lado !== 'p' || u.invocada || !G.grupo3 || !G.grupo3.find(m => m.id === u.id)) return u;
+  const fx = {}; for (const k of Object.values(equipDe3(u.id))) { const it = EQ3[k]; if (!it) continue; descontar3(u, it, 1); for (const f of it.fx || []) fx[f] = (fx[f] || 0) + 1; }
+  u.fx = fx; u.hp = u.mhp = Math.max(50, u.mhp); u.mp = u.mmp;
+  if (fx.folego) u.apMax = 6 + fx.folego;
+  if (fx.domador) u.dom = (u.dom || 10) + 30;
+  u.bonusPassos = (fx.passo || 0) + (u.lv >= 45 ? 1 : 0) + (u.lv >= 60 ? 1 : 0);
+  return u;
+}; }
+{ const _pv = prepVez3; prepVez3 = function (u) { _pv.apply(this, arguments); if (u.bonusPassos && !u.st.enraizado) { u.ps += u.bonusPassos; u.psMax = (u.psMax || 0) + u.bonusPassos; } if (u.fx && u.fx.regenPM) u.mp = Math.min(u.mmp || u.mp, u.mp + 8); if (u.fx && u.fx.esquiva && Math.random() < 0.4) u.st.esquiva = 1; if (u.fx && u.fx.anel) tensao3(-5); }; }
+{ const _ad = armaDe; armaDe = function (u) { const A = _ad(u); return u.fx && u.fx.alcance && A.max > 1 ? Object.assign({}, A, { max: A.max + 1 }) : A; }; }
+{ const _ae = aplicarEst3; aplicarEst3 = function (u, k, dur, base, quiet) { if (u && u.fx && ((u.fx.resQueima && k === 'queimando') || (u.fx.resFrio && (k === 'lento' || k === 'congelado')) || (u.fx.agua && k === 'molhado'))) { if (!quiet) num(u, 'IMUNE', '#e8e0c8'); return false; } return _ae.apply(this, arguments); }; }
+{ const _r = resDe3; resDe3 = function (u, t) { let r = _r.apply(this, arguments); if (u.fx && u.fx.agua && t === 'geada') r += 25; return clamp(r, -100, 100); }; }
+{ const _c = calc3; calc3 = function (a, d, pow, mag) { let v = _c.apply(this, arguments); if (a.fx && a.fx.anel) v *= 1.3; return Math.max(1, Math.round(v)); }; }
+{ const _g = golpe; golpe = async function (a, d, pow, mag = false, longe = false) {
+  const hp0 = d.hp; const brk0 = AR._brk || 0; if (a.fx && a.fx.estocada3 && !mag) AR._brk = brk0 + 1;
+  await _g.apply(this, arguments); AR._brk = brk0;
+  const v = hp0 - d.hp;
+  if (v > 0 && a.fx && a.fx.vampiro && !mag) { const h = Math.max(1, Math.round(v * 0.12)); a.hp = Math.min(a.mhp, a.hp + h); num(a, '+' + h, '#8aff9a'); }
+  if (v > 0 && d.fx && d.fx.espinhos && !longe && a.hp > 0) { const r = Math.max(1, Math.round(v * 0.2)); a.hp = Math.max(0, a.hp - r); num(a, String(r), '#c8a878', 'ESPINHOS'); }
+  if (a.lado === 'p' && a.fx && a.fx.tensao) tensao3(3);
+}; }
+{ const _d = dano; dano = function (u, v, cor, o = {}) { if (u.fx && u.fx.ultimaChance && !u._uc && u.hp - v <= 0 && u.hp > 1) { u._uc = true; v = u.hp - 1; o.tag = 'MEDALHINHA'; } return _d.call(this, u, v, cor, o); }; }
+{ const _t = travados; travados = function (u, x, y) { if (u.fx && u.fx.livre) return 0; let n = _t.apply(this, arguments); for (const o of inimigosDe(u)) if (o.fx && o.fx.bloqueio && corpo3(o, { x, y })) n++; return n; }; }
+{ const _ut = usarTec3; usarTec3 = async function (u, k) { const T = TEC3[k], pm0 = T.pm; if (T.vao && u.fx && u.fx.vaoBarato) T.pm = Math.round(pm0 * 0.7); try { return await _ut.apply(this, arguments); } finally { T.pm = pm0; } }; }
+{ const _a3 = arena3; arena3 = function (cfg) { const p = _a3.apply(this, arguments); if (AR) { const n = AR.u.filter(u => u.fx && u.fx.tensaoIni).length; AR.tensao = Math.min(100, (AR.tensao || 0) + n * 15); } return p; }; }
+// captura até 55% e criatura do domador mais forte
+{ const _en = engolir; engolir = async function (u, o) { if (u.fx && u.fx.captura && o.cap && o.hp <= o.mhp * 0.55 && o.hp > o.mhp * 0.4) { const m0 = o.mhp; o.mhp = Math.ceil(o.hp / 0.4) + 1; try { return await _en.apply(this, arguments); } finally { o.mhp = m0; } } return _en.apply(this, arguments); }; }
+{ const _so = soltar; soltar = async function (u, x, y) { const n0 = AR.u.length; await _so.apply(this, arguments); const c = AR.u[AR.u.length - 1]; if (AR.u.length > n0 && c.invocada && u.fx && u.fx.domador) { c.mhp = c.hp = Math.round(c.mhp * 1.3); c.atkF = Math.round(c.atkF * 1.3); c.bonusPassos = 1; } }; }
+
+// ---------- a TELA DE EQUIPAMENTO ----------
+function linhaMod3(it) { const N = { atk: 'ATQ', mag: 'MAG', def: 'DEF', mdef: 'RES', mhp: 'PV', mmp: 'PM', spd: 'VEL' }; return Object.entries(it.mod || {}).map(([k, v]) => (v > 0 ? '+' : '') + v + ' ' + N[k]).join(' ') + ((it.fx || []).length ? ' · ' + it.fx.map(f => ({ passo: '+1 PASSO', alcance: '+1 ALCANCE', livre: 'sem travar', bloqueio: 'bloqueio', captura: 'captura 55%', domador: 'domador', vaoBarato: 'Vão -30%', folego: '+1 AÇÃO', tensaoIni: '+15 Tensão', critico: 'certeiro x1.8', vampiro: 'vampiro', espinhos: 'espinhos', ultimaChance: 'medalhinha', tensao: 'Tensão por golpe', regenPM: 'PM por vez', resQueima: 'sem fogo', resFrio: 'sem frio', esquiva: 'esquiva', estocada3: 'quebra +1', anel: 'MALDITO' })[f] || f).join(', ') : ''); }
+async function telaEquip3() {
+  eq3();
+  const fundo = { type: 'fundoEq', update() {}, draw() { const O = OXW(); bx.fillStyle = 'rgba(8,6,16,0.94)'; bx.fillRect(-O, 0, W, 240); } }; openWin(fundo);
+  try { await telaEquipLoop3(); } finally { closeWin(fundo); }
+}
+async function telaEquipLoop3() {
+  for (;;) {
+    const ms = G.grupo3.filter(m => ['bau', 'lume', 'rita', 'tiago'].includes(m.id));
+    const i = await list({ x: 20, y: 30, w: 200, title: 'Grupo e equipamento', items: ms.map(m => ({ label: m.nome, right: 'nv ' + m.lv })).concat([{ label: 'Pronto' }]), desc: n => n < ms.length ? resumoEquip3(ms[n]) : 'Voltar.', descY: 170 });
+    if (i < 0 || i >= ms.length) return;
+    await equiparMembro3(ms[i]);
+  }
+}
+function resumoEquip3(m) { const E = equipDe3(m.id); return SLOTS3.map(s => NOME_SLOT3[s] + ': ' + (E[s] ? EQ3[E[s]].nm : '—')).join(' · '); }
+async function equiparMembro3(m) {
+  for (;;) {
+    const E = equipDe3(m.id);
+    const L = SLOTS3.map(s => ({ s, label: NOME_SLOT3[s], right: E[s] ? EQ3[E[s]].nm : '—', d: E[s] ? EQ3[E[s]].d + ' [' + linhaMod3(EQ3[E[s]]) + ']' : 'Vazio.' }));
+    const j = await list({ x: 8, y: 30, w: 224, title: m.nome + ' · equipamento', items: L, desc: n => L[n].d, descY: 160 });
+    if (j < 0) return;
+    const s = L[j].s, inv = eq3().inv;
+    const ops = [{ k: null, label: '(tirar)', d: 'Deixa o espaço vazio.' }].concat(Object.keys(inv).filter(k => EQ3[k] && slotOk3(EQ3[k], s) && EQ3[k].who.includes(m.id) && (inv[k] - emUso3(k) > 0 || E[s] === k)).map(k => ({ k, label: EQ3[k].nm + (EQ3[k].t2 ? '' : ' *'), right: 'x' + (inv[k] - emUso3(k) + (E[s] === k ? 1 : 0)), d: EQ3[k].d + ' [' + linhaMod3(EQ3[k]) + ']' + (EQ3[k].t2 ? '' : '  (* novo da T3)') })));
+    const q = await list({ x: 8, y: 30, w: 224, maxVis: 8, title: NOME_SLOT3[s], items: ops, desc: n => ops[n].d, descY: 160 });
+    if (q < 0) continue;
+    eq3().eq[m.id] = eq3().eq[m.id] || {}; if (ops[q].k) eq3().eq[m.id][s] = ops[q].k; else delete eq3().eq[m.id][s]; sfx('equip'); salvar3();
+  }
+}
+
+{ const _ah = aplicarHer2; aplicarHer2 = function (H) { const r = _ah.apply(this, arguments); G.eq3 = null; eq3(); return r; }; }
+
+// ================= T3: AS HORAS DO DIA NA LUTA (v0.5) =================
+// Pedido do usuário: "lembre-se da mecânica de horas do jogo; as arenas devem ter temática de noite em lutas noturnas, e
+// claras em lutas de dia". Da T2 (tempo2.js): relógio G.hora em minutos; fases madrugada/amanhecer/manhã/tarde/
+// entardecer/noite; À NOITE a Lume vira LUSTRE (mais magia e fogo, menos vida, ilumina), bichos ficam mais bravos
+// (ATQ +10%) e caçadores enxergam menos (mas carregam lanterna).
+// Na grade:
+//  - LUZ DE VERDADE À NOITE: a escuridão cobre a arena e só some em volta de LUZES (o Lustre da Lume, fogo no capim,
+//    portais, lanternas dos caçadores, círculos). Inimigo fora da luz vira SILHUETA.
+//  - De longe no escuro: golpes e círculos à distância perdem 1 de alcance se o alvo não estiver iluminado.
+//  - Céu e fundo mudam: estrelas e lua à noite; laranja no entardecer; azul frio na madrugada; névoa no amanhecer.
+//  - O relógio anda: cada rodada de luta passa 2 minutos (G.hora3).
+function hora3() { return G.hora3 ?? 9 * 60; }
+function fase3(h = hora3()) { h = ((h % 1440) + 1440) % 1440; return h < 5 * 60 ? 'madrugada' : h < 7 * 60 ? 'amanhecer' : h < 12 * 60 ? 'manha' : h < 17.5 * 60 ? 'tarde' : h < 19 * 60 ? 'entardecer' : 'noite'; }
+const escuro3 = () => AR && (AR.fase === 'noite' || AR.fase === 'madrugada');
+const lustreOk3 = () => !!((G.flags && G.flags.lumeNoite) || (G.her2 && G.her2.flags && G.her2.flags.lumeNoite) || (G.her2 && G.her2.padrao));
+{ const _a3 = arena3; arena3 = function (cfg) {
+  const h = cfg.hora ?? hora3(); const f = fase3(h);
+  const p = _a3.apply(this, arguments);
+  if (AR) {
+    AR.fase = f; AR.hora = h;
+    if (escuro3()) {
+      for (const u of AR.u) {
+        if (u.id === 'lume' && u.lado === 'p' && lustreOk3()) { u.lustre = true; u.atkM = Math.round(u.atkM * 1.3); u.mhp = u.hp = Math.round(u.mhp * 0.8); u.nome = 'Lume (Lustre)'; u.spr = sprLustre3; }
+        if (u.lado === 'e' && u.id === 'cao') u.atkF = Math.round(u.atkF * 1.1);
+        if (u.lado === 'e' && (u.id === 'cacador' || u.id === 'besteiro')) u.lanterna = true;
+      }
+      if (!G.flags.tutNoite3) { G.flags.tutNoite3 = true; AR.tutNoite = true; }
+    }
+  }
+  return p.then(r => { G.hora3 = (h + (AR ? AR.rodada : 0) * 2) % 1440; return r; });
+}; }
+function sprLustre3(t, st, u) { const L = IMG.sp.lume; if (L && L.length) { const c = L[Math.floor(t / 10) % L.length]; return c; } return sprLume3(t, st, u); }
+{ const _r = resDe3; resDe3 = function (u, t) { let r = _r.apply(this, arguments); if (u.lustre && t === 'brasa') r = 100; if (u.lustre && t === 'geada') r -= 25; return clamp(r, -100, 100); }; }
+// fontes de luz (casa x,y em pixels de tela + raio)
+function luzes3() {
+  const L = [];
+  for (const u of AR.u) if (u.hp > 0) {
+    if (u.lustre) L.push([cxu(u), cyu(u) - 14, 78, '#ffcf6a']);
+    else if (u.id === 'lume') L.push([cxu(u), cyu(u) - 18, 34, '#ffcf6a']); // a chama da cabeça
+    else if (u.lanterna) L.push([cxu(u) + u.dir[0] * 4, cyu(u) - 10, 34, '#a8d8ff']);
+    else if (u.lado === 'p') L.push([cxu(u), cyu(u) - 8, 18, '#ffffff']);
+    else L.push([cxu(u), cyu(u) - 8, 8, '#ffffff']);
+  }
+  for (const k in AR.fogo || {}) { const [x, y] = k.split(',').map(Number); L.push([cx3(x), pyc(x, y) - 4, 44, '#ff8a40']); }
+  for (const p of AR.portais || []) for (const c of [p.a, p.b]) L.push([cx3(c.x), pyc(c.x, c.y) - 4, 24, '#c890ff']);
+  for (const f of AR.fx || []) if (f.k === 'circ' || f.k === 'sigilo') { const X = f.casas ? cx3(f.casas[0][0]) : f.x, Y = f.casas ? pyc(f.casas[0][0], f.casas[0][1]) : f.y; L.push([X, Y, 40, f.c || '#ffffff']); }
+  for (const mn of AR.minas || []) L.push([cx3(mn.x), pyc(mn.x, mn.y), 12, '#ffffff']);
+  return L;
+}
+function iluminado3(x, y) { if (!escuro3()) return true; const X = cx3(x), Y = pyc(x, y) - 6; return luzes3().some(([lx, ly, r]) => Math.hypot(lx - X, ly - Y) < r * 0.8); }
+// de longe no escuro: -1 de alcance se o alvo não está na luz
+{ const _pa = podeAtingir3; podeAtingir3 = function (u, x, y, arma) {
+  if (!_pa.apply(this, arguments)) return false;
+  if (escuro3() && ad(u, { x, y }) > 1 && !iluminado3(x, y)) { const A = arma || armaDe(u); return ad(u, { x, y }) <= alcanceMax3(u, A, { x, y }) - 1; }
+  return true;
+}; }
+{ const _pl = podeLancar3; podeLancar3 = function (u, p, x, y) {
+  if (!_pl.apply(this, arguments)) return false;
+  const F = FORMA3G[p.f];
+  if (escuro3() && !F.coro && !F.linha && !F.aliado && ad(u, { x, y }) > 1 && !iluminado3(x, y)) return ad(u, { x, y }) <= F.alc[1] - 1 + (alt3(u.x, u.y) > alt3(x, y) ? 1 : 0);
+  return true;
+}; }
+// céu e fundo por fase
+{ const _fa = fundoArena3; fundoArena3 = function (t) {
+  const f = AR && AR.fase; if (!f || f === 'manha') return _fa.apply(this, arguments);
+  const C = { tarde: ['#6a8ac8', '#f0c890'], entardecer: ['#5a4a8a', '#ff9a60'], noite: ['#080a1e', '#1a1a3a'], madrugada: ['#0a0c22', '#22264a'], amanhecer: ['#6a7ab0', '#f4c0a0'] }[f];
+  const g = bx.createLinearGradient(0, 0, 0, GY + 20); g.addColorStop(0, C[0]); g.addColorStop(1, C[1]); bx.fillStyle = g; bx.fillRect(0, 0, W, GY + 20);
+  if (f === 'noite' || f === 'madrugada') { for (let i = 0; i < W / 4; i++) { bx.fillStyle = `rgba(220,210,255,${0.3 + ((Math.sin(t / 25 + i) + 1) / 2) * 0.5})`; bx.fillRect(hash(i, 1, 4) % W, hash(i, 2, 4) % Math.max(10, GY + 10), 1, 1); } bx.fillStyle = '#f4f0dc'; bx.beginPath(); bx.arc(W * 0.8, 14, 6, 0, 7); bx.fill(); bx.fillStyle = C[0]; bx.beginPath(); bx.arc(W * 0.8 + 3, 12, 5, 0, 7); bx.fill(); }
+  const morro = f === 'noite' || f === 'madrugada' ? '#141a2e' : f === 'entardecer' ? '#4a3a6a' : '#7a8ab0';
+  bx.fillStyle = morro; for (let x = 0; x < W; x++) { const h = 14 + Math.sin(x / 31) * 6; bx.fillRect(x, GY + 4 - h, 1, h); }
+  bx.fillStyle = f === 'noite' || f === 'madrugada' ? '#1a2a22' : '#3a5a3a'; for (let x = 0; x < W; x++) { const h = 8 + Math.sin(x / 13 + 2) * 3; bx.fillRect(x, GY + 8 - h, 1, h + 4); }
+  bx.fillStyle = '#2a4a30'; bx.fillRect(0, GY + 8, W, H);
+}; }
+// a camada de luz: escuridão com buracos nas luzes (desenhada antes da interface)
+const NOITE3 = { c: null };
+function noiteArena3(t) {
+  if (!AR || !AR.fase) return;
+  const f = AR.fase;
+  if (f === 'tarde') { bx.fillStyle = 'rgba(255,170,90,0.07)'; bx.fillRect(0, 0, W, H); return; }
+  if (f === 'entardecer') { bx.fillStyle = 'rgba(255,120,70,0.16)'; bx.fillRect(0, 0, W, H); bx.fillStyle = 'rgba(60,30,90,0.12)'; bx.fillRect(0, 0, W, H); return; }
+  if (f === 'amanhecer') { bx.fillStyle = 'rgba(255,200,170,0.10)'; bx.fillRect(0, 0, W, H); for (let i = 0; i < 5; i++) { const x = ((t * 0.1 + i * 150) % (W + 200)) - 100; bx.fillStyle = 'rgba(240,236,250,0.12)'; bx.beginPath(); bx.ellipse(x, GY + 40 + i * 30, 80, 6, 0, 0, 7); bx.fill(); } return; }
+  if (!escuro3()) return;
+  if (!NOITE3.c || NOITE3.c.width !== W) NOITE3.c = mk(W, H);
+  const c = NOITE3.c, x = c.getContext('2d');
+  x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W, H);
+  x.fillStyle = f === 'madrugada' ? 'rgba(6,8,26,0.8)' : 'rgba(8,10,34,0.74)'; x.fillRect(0, 0, W, H);
+  x.globalCompositeOperation = 'destination-out';
+  for (const [lx, ly, r] of luzes3()) { const fl = r * (1 + Math.sin(t / 7 + lx) * 0.04); const g = x.createRadialGradient(lx, ly, 0, lx, ly, fl); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.55, 'rgba(0,0,0,0.75)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.beginPath(); x.arc(lx, ly, fl, 0, 7); x.fill(); }
+  x.globalCompositeOperation = 'source-over';
+  bx.drawImage(c, 0, 0);
+  // cor das luzes por cima (aditivo)
+  for (const [lx, ly, r, cor] of luzes3()) if (r >= 24) luz3(lx, ly, r * 0.7, cor, 0.22);
+  // vagalumes
+  for (let i = 0; i < 16; i++) { const fx = (hash(i, 1, 6) % W + Math.sin(t / 50 + i) * 20 + W) % W, fy = GY + hash(i, 2, 6) % (ROWS * CEL) + Math.sin(t / 23 + i * 2) * 6; bx.globalAlpha = 0.4 + Math.sin(t / 9 + i) * 0.4; bx.fillStyle = '#ffe890'; bx.fillRect(Math.round(fx), Math.round(fy), 1, 1); } bx.globalAlpha = 1;
+}
+// inimigo fora da luz vira silhueta
+{ const _du = desenhaUnidade3; desenhaUnidade3 = function (u, t) {
+  if (escuro3() && u.lado === 'e' && u.hp > 0 && !u.lanterna && !iluminado3(u.x, u.y)) { bx.save(); bx.filter = 'brightness(0.18) saturate(0)'; _du.apply(this, arguments); bx.restore(); bx.filter = 'none'; return; }
+  return _du.apply(this, arguments);
+}; }
+// a moça explica a noite na primeira luta noturna
+{ const _m = menuVez3; menuVez3 = async function (u) { if (AR && AR.tutNoite) { AR.tutNoite = false; await say('[Luta de NOITE. Só se vê o que a luz alcança: a Lume' + (AR.u.some(q => q.lustre) ? ' virou LUSTRE (mais magia e fogo, menos vida, luz grande)' : '') + ', o fogo, os portais e as lanternas dos caçadores. Fora da luz o inimigo vira sombra e os golpes de longe perdem 1 de alcance.]', 'sis'); } return _m.apply(this, arguments); }; }
+
 // ================= TEMPORADA 3 — CAPÍTULO 1 (prólogo): O PRIMEIRO PREGO =================
 // Bíblia consultada: PRIORIDADE MÁXIMA DA T3 (1 o porquê da evolução: o OTÁVIO estranha logo no começo; 3 a companheira
 // Ciel, agora a voz de âmbar fundida ao Catálogo; 4 o elenco masculino: Tiago fixo, Otávio entra; 5 a grade + o domador;
@@ -3127,6 +3972,7 @@ async function montagemFama3() {
 
 // ---------- 2. a manhã no vale (casal adulto implícito; a briga das duas; o correio) ----------
 async function manha3() {
+  G.hora3 = 7 * 60 + 40;
   G.humano3 = false; const atores = [atorEu(110, 172)];
   if (temBeijo3()) atores.push(atorLume3(132, 178, 'dorme'));
   cena3(t => bgClareira(t, 'manha'), atores);
@@ -3171,6 +4017,11 @@ async function manha3() {
   await say('Tio Baú! Tio Baú! Eu sou você! RAAAH! Me engole!', 'n');
   await say('* Ele foge gritando antes da resposta. Do outro lado do vale, três carroças de gente que você nunca viu esperam para "ver o baú". Uma trouxe flores. Outra trouxe um padre.');
   await say('Eu era um baú de masmorra. Agora eu tenho fila.', 'me');
+  if (!G.flags.presentesFila3) { G.flags.presentesFila3 = true;
+    await say('* E a fila trouxe presentes. O menino do caixote pregou RODINHAS DE CARRINHO num pedaço de tábua "pro Tio Baú correr mais". Uma benzedeira amarrou uma FITA. O bardo deixou a LUNETA dele "pra moça da luz mirar". Uma mensageira da Coroa, de folga, largou as GREVAS na cerca. E alguém costurou uma BANDEIROLA: EU VI O BAÚ.');
+    for (const k of ['rodinhas', 'fitaBenzedeira', 'lunetaBardo', 'grevasCorredora', 'bandeirola']) darEquip3(k);
+    await say('[Cinco itens novos no inventário. Equipamento muda o jeito de lutar: passos, alcance, imunidades. Eu anotaria.]', 'sis');
+  }
   atores.push(atorSp('tiago', 190, 170));
   await say('Bem-vindo ao meu antigo emprego. — Correio! Dois envelopes. Um é convite. O outro é um cartaz com a sua cara. Bom... com a sua tampa.', 'tiago');
   await say('* O primeiro tem o selo da Coroa, papel grosso, cheiro de cera cara: "A Coroa convida o Portador do Vão a se apresentar na capital, para tratar de assuntos de interesse do reino."');
@@ -3197,6 +4048,7 @@ async function ataqueCacadores3() {
   await say('* Você deixa a forma humana cair como quem tira um casaco. Para brigar, a tampa ainda é a melhor arma.');
   await virarGente3(false, eu);
   await say('[Eu leio a grade por você. Faça o que você sabe fazer melhor: engolir problema.]', 'sis');
+  if (await choose('* Antes de os cães chegarem: ajustar o equipamento?', ['Sim, rapidinho', 'Não, vamos'], 'n') === 0) await telaEquip3();
   playMusic && TRACKS.luta2 && playMusic('luta2');
   for (;;) {
     await fadeOut(12);

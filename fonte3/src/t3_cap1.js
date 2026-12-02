@@ -43,6 +43,7 @@ async function montagemFama3() {
 
 // ---------- 2. a manhã no vale (casal adulto implícito; a briga das duas; o correio) ----------
 async function manha3() {
+  G.hora3 = 7 * 60 + 40;
   G.humano3 = false; const atores = [atorEu(110, 172)];
   if (temBeijo3()) atores.push(atorLume3(132, 178, 'dorme'));
   cena3(t => bgClareira(t, 'manha'), atores);
@@ -87,6 +88,11 @@ async function manha3() {
   await say('Tio Baú! Tio Baú! Eu sou você! RAAAH! Me engole!', 'n');
   await say('* Ele foge gritando antes da resposta. Do outro lado do vale, três carroças de gente que você nunca viu esperam para "ver o baú". Uma trouxe flores. Outra trouxe um padre.');
   await say('Eu era um baú de masmorra. Agora eu tenho fila.', 'me');
+  if (!G.flags.presentesFila3) { G.flags.presentesFila3 = true;
+    await say('* E a fila trouxe presentes. O menino do caixote pregou RODINHAS DE CARRINHO num pedaço de tábua "pro Tio Baú correr mais". Uma benzedeira amarrou uma FITA. O bardo deixou a LUNETA dele "pra moça da luz mirar". Uma mensageira da Coroa, de folga, largou as GREVAS na cerca. E alguém costurou uma BANDEIROLA: EU VI O BAÚ.');
+    for (const k of ['rodinhas', 'fitaBenzedeira', 'lunetaBardo', 'grevasCorredora', 'bandeirola']) darEquip3(k);
+    await say('[Cinco itens novos no inventário. Equipamento muda o jeito de lutar: passos, alcance, imunidades. Eu anotaria.]', 'sis');
+  }
   atores.push(atorSp('tiago', 190, 170));
   await say('Bem-vindo ao meu antigo emprego. — Correio! Dois envelopes. Um é convite. O outro é um cartaz com a sua cara. Bom... com a sua tampa.', 'tiago');
   await say('* O primeiro tem o selo da Coroa, papel grosso, cheiro de cera cara: "A Coroa convida o Portador do Vão a se apresentar na capital, para tratar de assuntos de interesse do reino."');
@@ -113,6 +119,7 @@ async function ataqueCacadores3() {
   await say('* Você deixa a forma humana cair como quem tira um casaco. Para brigar, a tampa ainda é a melhor arma.');
   await virarGente3(false, eu);
   await say('[Eu leio a grade por você. Faça o que você sabe fazer melhor: engolir problema.]', 'sis');
+  if (await choose('* Antes de os cães chegarem: ajustar o equipamento?', ['Sim, rapidinho', 'Não, vamos'], 'n') === 0) await telaEquip3();
   playMusic && TRACKS.luta2 && playMusic('luta2');
   for (;;) {
     await fadeOut(12);
