@@ -1861,7 +1861,7 @@ Object.defineProperty(WHO.lume, 'bigP', { get: () => IA3ok, configurable: true }
 { const _ae = atorEu; atorEu = function (x, y) {
   const a = _ae(x, y), _img = a.img;
   a.img = t => {
-    if (IA3ok && G.humano3) return iaq('h_frente_p', Math.floor(t / 40));
+    if (IA3ok && G.humano3) return iaq('h_frente_p', 0); // um quadro só + a respiração de 1 px (igual aos outros)
     if (bauIA3()) return iaq('b_frente', Math.floor(t / 16));
     return _img(t);
   };
