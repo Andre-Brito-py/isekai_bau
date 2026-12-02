@@ -158,6 +158,10 @@
    Balanço: grupo acerta ~85%, inimigos ~80%.
  - PRÓXIMOS: testes em toda cena nova (portas, muros, pontes, armadilhas, lábia com nobres da Coroa), itens que dão
    bônus de perícia, Inspiração por escolhas de personagem.
+ v0.7 O DADO MAIS BONITO (pedido do usuário): icosaedro 3D de verdade (20 faces) com luz por face, arestas douradas,
+   reflexo de gema, número dourado na face da frente, cambalhota 3D que desacelera e para na face do resultado, bandeja
+   de feltro vinho com aro de madeira, sombra que encolhe no quique, faíscas no resultado. Cores: roxo antes de rolar,
+   verde sucesso, vermelho falha, OURO com raios no 20, vinho rachado no 1. Dadinhos da luta usam o mesmo sólido.
 =====================================================================
 -->
 <style>
@@ -3994,22 +3998,56 @@ G.inspira3 = G.inspira3 ?? 1;
 G.op3 = G.op3 || (() => { try { return JSON.parse(localStorage.getItem('renasci_t3_op')) || { dadoLuta: 'auto' }; } catch (e) { return { dadoLuta: 'auto' }; } })();
 
 // ---------- o desenho do d20 ----------
-function desenhaD20(x, y, r, num, cor, ang = 0, brilho = 0) {
-  bx.save(); bx.translate(x, y); bx.rotate(ang);
-  const P = []; for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + i * Math.PI / 3; P.push([Math.cos(a) * r, Math.sin(a) * r]); }
-  const poli = (L, dx = 0, dy = 0) => { bx.beginPath(); L.forEach(([a, b], i) => i ? bx.lineTo(a + dx, b + dy) : bx.moveTo(a + dx, b + dy)); bx.closePath(); };
-  bx.fillStyle = '#1a1424'; poli(P, 1, 2); bx.fill();
-  bx.fillStyle = cor; poli(P); bx.fill();
-  const T = [[0, -r * 0.55], [r * 0.48, r * 0.3], [-r * 0.48, r * 0.3]];
-  bx.fillStyle = 'rgba(255,255,255,0.16)'; poli(T); bx.fill();
-  bx.strokeStyle = 'rgba(20,10,30,0.55)'; bx.lineWidth = 1; poli(T); bx.stroke();
-  for (let i = 0; i < 6; i++) { const t = T[[0, 1, 1, 2, 2, 0][i]]; bx.beginPath(); bx.moveTo(P[i][0], P[i][1]); bx.lineTo(t[0], t[1]); bx.stroke(); }
-  bx.strokeStyle = 'rgba(255,255,255,0.5)'; poli(P); bx.stroke();
-  bx.restore();
-  if (brilho) luz3(x, y, r * 2.2, cor, brilho);
-  if (num != null) txt(String(num), x, y - (r > 12 ? 5 : 4), { align: 'center', col: '#ffffff', shadow: true, sz: r > 18 ? 1.5 : 1 });
+// v0.7 (pedido: "melhorar a aparência do dado"): um ICOSAEDRO de verdade em 3D (20 faces triangulares), com faces
+// iluminadas, arestas douradas, brilho especular, número grande na face da frente e números pequenos nas faces de lado.
+// O giro é uma cambalhota 3D que desacelera e PARA com a face do resultado virada para a tela.
+// 'spin' = quanto ainda falta girar (0 = parado, face do resultado de frente). 'ang' antigo continua aceito como spin.
+const ICO3 = (() => {
+  const f = (1 + Math.sqrt(5)) / 2, V = [];
+  for (const [a, b] of [[1, f], [-1, f], [1, -f], [-1, -f]]) { V.push([0, a, b], [a, b, 0], [b, 0, a]); }
+  const F = [], d2 = (p, q) => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2;
+  for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) for (let k = j + 1; k < 12; k++) if (Math.abs(d2(V[i], V[j]) - 4) < 0.01 && Math.abs(d2(V[j], V[k]) - 4) < 0.01 && Math.abs(d2(V[i], V[k]) - 4) < 0.01) F.push([i, j, k]);
+  // gira o sólido para que a face 0 fique de frente (normal = +z)
+  const c = F[0].map(i => V[i]).reduce((s, p) => [s[0] + p[0], s[1] + p[1], s[2] + p[2]], [0, 0, 0]), n = Math.hypot(...c), z = c.map(v => v / n);
+  const ax = [z[1], -z[0], 0], s = Math.hypot(...ax), co = z[2], an = Math.atan2(s, co), k = s ? ax.map(v => v / s) : [1, 0, 0];
+  const rot = p => { const cs = Math.cos(an), sn = Math.sin(an), dot = k[0] * p[0] + k[1] * p[1] + k[2] * p[2], cr = [k[1] * p[2] - k[2] * p[1], k[2] * p[0] - k[0] * p[2], k[0] * p[1] - k[1] * p[0]]; return [0, 1, 2].map(i => p[i] * cs + cr[i] * sn + k[i] * dot * (1 - cs)); };
+  const R = V.map(rot), m = Math.max(...R.map(p => Math.hypot(...p)));
+  // números das faces (a 0 é o resultado; as outras, decorativas)
+  return { V: R.map(p => p.map(v => v / m)), F, num: F.map((_, i) => [20, 8, 14, 2, 17, 5, 11, 19, 3, 13, 7, 16, 9, 1, 18, 6, 12, 4, 15, 10][i]) };
+})();
+function corRGB3(h) { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function desenhaD20(x, y, r, num, cor, spin = 0, brilho = 0, quebra = false) {
+  const rx = spin * 1.31 + 0.32, ry = spin * 0.97 - 0.42, rz = spin * 0.53 + 0.08; // pose final levemente inclinada (3/4)
+  const cX = Math.cos(rx), sX = Math.sin(rx), cY = Math.cos(ry), sY = Math.sin(ry), cZ = Math.cos(rz), sZ = Math.sin(rz);
+  const T = ICO3.V.map(([a, b, c]) => { let y1 = b * cX - c * sX, z1 = b * sX + c * cX; let x2 = a * cY + z1 * sY, z2 = -a * sY + z1 * cY; return [x2 * cZ - y1 * sZ, x2 * sZ + y1 * cZ, z2]; });
+  const base = corRGB3(cor), L = [-0.45, -0.62, 0.64];
+  const faces = ICO3.F.map((f, i) => { const P = f.map(k => T[k]); const u = [P[1][0] - P[0][0], P[1][1] - P[0][1], P[1][2] - P[0][2]], v = [P[2][0] - P[0][0], P[2][1] - P[0][1], P[2][2] - P[0][2]]; let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const ln = Math.hypot(...n); n = n.map(q => q / ln); const cz = (P[0][2] + P[1][2] + P[2][2]) / 3; if (n[2] < 0 === cz > 0) n = n.map(q => -q); return { i, P, n, z: cz }; }).filter(F => F.n[2] > 0.02).sort((a, b) => a.z - b.z);
+  // sombra no chão
+  bx.fillStyle = 'rgba(0,0,0,0.35)'; bx.beginPath(); bx.ellipse(x, y + r * 1.05, r * 0.85, r * 0.22, 0, 0, 7); bx.fill();
+  if (brilho) luz3(x, y, r * 2.4, cor, brilho);
+  for (const F of faces) {
+    const dif = Math.max(0, F.n[0] * L[0] + F.n[1] * L[1] + F.n[2] * L[2]), k = 0.38 + dif * 0.78, spec = Math.pow(Math.max(0, dif), 16) * 45;
+    const frenteF = F.i === 0 && spin < 0.25 && r > 12, c = base.map(v => clamp(Math.round(v * (frenteF ? 0.62 : k) + (frenteF ? 0 : spec)), 0, 255));
+    bx.fillStyle = `rgb(${c[0]},${c[1]},${c[2]})`; bx.beginPath(); F.P.forEach((p, j) => j ? bx.lineTo(x + p[0] * r, y + p[1] * r) : bx.moveTo(x + p[0] * r, y + p[1] * r)); bx.closePath(); bx.fill();
+    bx.strokeStyle = F.n[2] > 0.5 ? 'rgba(255,220,140,0.9)' : 'rgba(255,210,120,0.55)'; bx.lineWidth = r > 14 ? 1.2 : 0.8; bx.stroke();
+    // gema: reflexo de luz no topo de cada face virada para a luz
+    if (dif > 0.75 && r > 12) { const cx = (F.P[0][0] + F.P[1][0] + F.P[2][0]) / 3, cy = (F.P[0][1] + F.P[1][1] + F.P[2][1]) / 3; bx.fillStyle = 'rgba(255,255,255,0.35)'; bx.fillRect(Math.round(x + cx * r - 2), Math.round(y + cy * r - 3), 2, 1); }
+  }
+  // contorno escuro do sólido (leitura em pixel art)
+  bx.strokeStyle = 'rgba(16,8,24,0.9)'; bx.lineWidth = 1; bx.beginPath(); const hull = faces.flatMap(F => F.P).sort((a, b) => Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0])); hull.forEach((p, j) => j ? bx.lineTo(x + p[0] * r, y + p[1] * r) : bx.moveTo(x + p[0] * r, y + p[1] * r)); bx.closePath(); bx.globalAlpha = 0.5; bx.stroke(); bx.globalAlpha = 1;
+  // rachadura na falha crítica
+  if (quebra && r > 12) { bx.strokeStyle = '#1a0808'; bx.lineWidth = 1; bx.beginPath(); bx.moveTo(x - r * 0.5, y - r * 0.6); bx.lineTo(x - r * 0.1, y - r * 0.1); bx.lineTo(x - r * 0.3, y + r * 0.2); bx.lineTo(x + r * 0.2, y + r * 0.6); bx.stroke(); }
+  // números: o grande na face da frente; pequenos nas faces de lado (só no dado grande)
+  for (const F of faces) {
+    if (F.n[2] < 0.55) continue;
+    const cx = (F.P[0][0] + F.P[1][0] + F.P[2][0]) / 3, cy = (F.P[0][1] + F.P[1][1] + F.P[2][1]) / 3;
+    const frente = F.i === 0 && spin < 0.25, n = frente && num != null ? num : (num == null && F.i === 0 ? null : ICO3.num[F.i]);
+    if (n == null) continue;
+    if (frente) txt(String(n), x + cx * r, y + cy * r - (r > 18 ? 6 : r > 12 ? 5 : 4), { align: 'center', col: r > 12 ? '#ffe8a0' : '#ffffff', shadow: true, sz: r > 18 ? 1.5 : 1 });
+    else if (r > 14 && F.n[2] > 0.7) txt(String(n), x + cx * r, y + cy * r - 4, { align: 'center', col: 'rgba(255,240,210,' + ((F.n[2] - 0.55) * 1.4).toFixed(2) + ')', alpha: (F.n[2] - 0.55) * 1.4 });
+  }
+  if (num != null && spin >= 0.25 && r <= 12) txt(String(num), x, y - 4, { align: 'center', col: '#ffffff', shadow: true });
 }
-
 // ---------- o TESTE com o dado na mão do jogador ----------
 function rolarD20(opts) {
   const P = PERICIAS3[opts.pericia], m = opts.quem, b = opts.bonus ?? (m ? bonusPericia3(m, opts.pericia) : 0), cd = opts.cd;
@@ -4025,9 +4063,9 @@ function rolarD20(opts) {
       st.t++;
       if (st.fase === 'espera') { if (btnp('a')) { st.fase = 'gira'; st.t = 0; st.vy = -5; sfx('select'); } return; }
       if (st.fase === 'gira') {
-        st.ang += 0.5 * (1 - st.t / 46); st.y += st.vy; st.vy += 0.45; if (st.y > 0) { st.y = 0; st.vy *= -0.45; if (Math.abs(st.vy) > 1) sfx('step'); }
+        st.ang = Math.pow(1 - st.t / 46, 2) * 9; st.y += st.vy; st.vy += 0.45; if (st.y > 0) { st.y = 0; st.vy *= -0.45; if (Math.abs(st.vy) > 1) sfx('step'); }
         if (st.t % 3 === 0 && st.t < 40) st.mostra = [rnd20(), rnd20()];
-        if (st.t >= 46) { st.fase = 'fim'; st.t = 0; st.r = resolve(); sfx(st.r.ok ? (st.r.crit ? 'crit' : 'item') : 'cancel'); if (st.r.crit) { shake(6); G.inspira3 = Math.min(4, (G.inspira3 || 0) + 1); } }
+        if (st.t >= 46) { st.fase = 'fim'; st.t = 0; st.ang = 0; st.r = resolve(); for (let i = 0; i < (st.r.crit ? 28 : 12); i++) poeira3(OXW() + 120 + rand(-18, 18), 104 + rand(-18, 18), 1, st.r.crit ? '#ffe066' : st.r.ok ? '#8aff9a' : '#ff8a8a', { v: 1.4, life: 40 }); sfx(st.r.ok ? (st.r.crit ? 'crit' : 'item') : 'cancel'); if (st.r.crit) { shake(6); G.inspira3 = Math.min(4, (G.inspira3 || 0) + 1); } }
         return;
       }
       if (st.fase === 'fim' && st.t > 12) {
@@ -4038,17 +4076,22 @@ function rolarD20(opts) {
       const cx = 120, cy = 104;
       bx.fillStyle = 'rgba(6,4,14,0.72)'; bx.fillRect(-OXW(), 0, W, 240);
       box(28, 30, 184, 150, { fill: 'rgba(14,10,24,0.96)', edge: '#ffd890', bw: 1 });
+      // bandeja: aro de madeira e feltro vinho, com a marca do baú
+      bx.fillStyle = '#5a3a24'; bx.beginPath(); bx.ellipse(cx, cy + 22, 52, 15, 0, 0, 7); bx.fill(); bx.fillStyle = '#3a1a24'; bx.beginPath(); bx.ellipse(cx, cy + 22, 47, 12, 0, 0, 7); bx.fill();
+      bx.strokeStyle = 'rgba(255,216,140,0.35)'; bx.beginPath(); bx.ellipse(cx, cy + 22, 40, 9, 0, 0, 7); bx.stroke();
+      if (st.fase === 'espera') { const ph = (st.t % 60) / 60; bx.strokeStyle = `rgba(200,150,255,${0.5 * (1 - ph)})`; bx.beginPath(); bx.ellipse(cx, cy + 22, 20 + ph * 26, 5 + ph * 7, 0, 0, 7); bx.stroke(); }
       txt((opts.titulo || 'Teste') + ' · ' + P.nm, cx, 38, { align: 'center', col: '#ffd890', shadow: true });
-      txt((m ? m.nome + ' ' : '') + (b >= 0 ? '+' : '') + b + '   ·   CD ' + cd + (opts.vant ? '   ·   VANTAGEM' : opts.desv ? '   ·   DESVANTAGEM' : ''), cx, 50, { align: 'center', col: '#c8c0d8' });
-      const dois = opts.vant || opts.desv, cor = st.fase === 'fim' ? (st.r.crit ? '#ffd040' : st.r.falhaC ? '#6a1a24' : st.r.ok ? '#3a8a5a' : '#8a2a3a') : '#7a3ac8';
-      const nums = st.fase === 'gira' ? (st.mostra || st.d) : st.fase === 'fim' ? st.d : [null, null];
-      if (dois) { desenhaD20(cx - 24, cy + st.y, 20, nums[0], cor, st.ang, st.fase === 'fim' ? 0.3 : 0); desenhaD20(cx + 24, cy + st.y * 0.8, 20, nums[1], cor, -st.ang * 0.8, st.fase === 'fim' ? 0.3 : 0); }
-      else desenhaD20(cx, cy + st.y, 24, nums[0], cor, st.ang, st.fase === 'fim' ? 0.4 : 0.15 + Math.sin(st.t / 10) * 0.05);
+      txt((m ? m.nome + ' ' : '') + (b >= 0 ? '+' : '') + b + ' · CD ' + cd + (opts.vant ? ' · VANTAGEM' : opts.desv ? ' · DESVANT.' : ''), cx, 50, { align: 'center', col: '#c8c0d8' });
+      const dois = opts.vant || opts.desv, cor = st.fase === 'fim' ? (st.r.crit ? '#ffc030' : st.r.falhaC ? '#5a1820' : st.r.ok ? '#2f9a6a' : '#a02a3a') : '#7a3ad0', spin = st.fase === 'gira' ? st.ang : st.fase === 'espera' ? 0.6 + Math.sin(st.t / 25) * 0.25 : 0, qb = st.fase === 'fim' && st.r.falhaC;
+      const nums = st.fase === 'gira' ? (st.t > 38 ? st.d : [null, null]) : st.fase === 'fim' ? st.d : [null, null];
+      if (dois) { desenhaD20(cx - 25, cy + st.y, 19, nums[0], cor, spin, st.fase === 'fim' ? 0.3 : 0.1, qb); desenhaD20(cx + 25, cy + st.y * 0.8, 19, nums[1], cor, spin * 1.15, st.fase === 'fim' ? 0.3 : 0.1, qb); }
+      else desenhaD20(cx, cy + st.y - 2, 28, nums[0], cor, spin, st.fase === 'fim' ? (st.r.crit ? 0.6 + Math.sin(st.t / 5) * 0.15 : 0.35) : 0.15 + Math.sin(st.t / 10) * 0.05, qb);
+      if (st.fase === 'fim' && st.r.crit) for (let i = 0; i < 8; i++) { const a = i * 0.785 + st.t / 30, r1 = 30 + (st.t % 20), r2 = r1 + 6; bx.strokeStyle = 'rgba(255,224,102,0.7)'; bx.beginPath(); bx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); bx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2); bx.stroke(); }
       if (opts.motivo && st.fase !== 'fim') txt(opts.motivo, cx, 140, { align: 'center', col: '#a898b8', w: 170 });
       if (st.fase === 'espera') txt('A: girar o dado', cx, 162, { align: 'center', col: Math.floor(st.t / 20) % 2 ? '#ffffff' : '#ffe8b0', shadow: true });
       if (st.fase === 'fim') {
         const r = st.r; txt(r.d + ' ' + (r.bonus >= 0 ? '+ ' : '- ') + Math.abs(r.bonus) + ' = ' + r.total + '   ' + (r.crit ? 'SUCESSO CRÍTICO!' : r.falhaC ? 'FALHA CRÍTICA' : r.ok ? 'SUCESSO' : 'FALHA'), cx, 148, { align: 'center', col: r.ok ? '#8aff9a' : '#ff8a8a', shadow: true });
-        txt(!r.ok && (G.inspira3 || 0) > 0 && !st.rerolou ? 'A: aceitar · B: Inspiração (' + G.inspira3 + ')' : 'A: continuar' + (r.crit ? '  (+1 Inspiração)' : ''), cx, 162, { align: 'center', col: '#ffe8b0' });
+        txt(!r.ok && (G.inspira3 || 0) > 0 && !st.rerolou ? 'A: aceitar  B: rolar de novo (' + G.inspira3 + ')' : 'A: continuar' + (r.crit ? '  (+1 Inspiração)' : ''), cx, 162, { align: 'center', col: '#ffe8b0' });
       }
       txt('Inspiração ' + (G.inspira3 || 0), 206, 172, { align: 'right', col: '#ffd890' });
     } };
@@ -4113,7 +4156,7 @@ async function rolarAtaque3(a, d, mag, longe) {
   if (!AR) return;
   for (const f of AR.fx) if (f.k === 'd20') {
     const k = Math.min(1, f.t / 10), y = f.y - 6 * k, al = f.t > 30 ? Math.max(0, (40 - f.t) / 10) : 1;
-    bx.globalAlpha = al; desenhaD20(f.x, y, 8, f.t < 10 ? 1 + ((f.t * 7) % 20) : f.d, f.d === 20 ? '#ffd040' : f.d === 1 ? '#6a1a24' : f.ok ? '#3a7a5a' : '#7a2a3a', f.t < 10 ? f.t * 0.6 : 0);
+    bx.globalAlpha = al; desenhaD20(f.x, y, 8, f.t < 10 ? null : f.d, f.d === 20 ? '#ffc030' : f.d === 1 ? '#5a1820' : f.ok ? '#2f9a6a' : '#a02a3a', f.t < 10 ? Math.pow((10 - f.t) / 10, 2) * 5 : 0, f.d === 20 ? 0.4 : 0);
     if (f.t >= 10) txt(f.rot, f.x, y + 9, { align: 'center', col: '#e8e0f0', shadow: true, alpha: al }); bx.globalAlpha = 1;
   }
 }; }
