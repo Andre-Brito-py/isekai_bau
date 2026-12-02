@@ -1,0 +1,136 @@
+<title>Renasci como Baú 3</title>
+<meta name="description" content="Renasci como Baú, Temporada 3: o Baú do Vão.">
+<!--
+=====================================================================
+ BÍBLIA DA TEMPORADA 3 — O BAÚ DO VÃO (consultar SEMPRE durante a produção)
+ A bíblia COMPLETA da trilogia (T1, T2, segredos, prioridades da T3) está em fonte2/src/head.html. Ler as seções
+ "PRIORIDADE MÁXIMA PARA A TEMPORADA 3" e as IDEIAS DO USUÁRIO PARA A T3 antes de escrever qualquer cena.
+ Esta aqui registra só o que a T3 já fez e as decisões de produção.
+=====================================================================
+ ESTRUTURA: projeto próprio (rpg3/src), reaproveita o motor da T2 (core, audio, tracks2, art2, fx2) + arquivos t3_*.
+   Publicado em /t3/ no site (fonte em fonte3/). Save próprio 'renasci_t3_v1'.
+ HERANÇA (obrigatória): lê 'renasci_heranca2' do mesmo site (fim da T2) ou o código colado RCB-H2.<base64> /
+   RCB-H1.<base64> (quem pulou a T2). Sem nada: HER2_PADRAO (caminho do André, Lume e Rita, beijo, "uma noite a mais").
+   Usa: nome, espécie (sprite do baú), nomeMoca, escolhas (beijo muda a manhã do Cap. 1), grupo (níveis e atributos),
+   magia (elementos). TODO: equip, itens, base/comodos, almas31, cantigas, pilares entram nos capítulos seguintes.
+ TOM DE FINAL: é a temporada da despedida. Humor ainda existe (cada vez mais raro), mas tudo de bonito "tem cara de
+   último" (fala da Rita no Cap. 1). Nada de reset: o mundo lembra de tudo o que o baú fez.
+ POWER LEVEL (lore): o baú é FAMOSO. Crianças brincam de "baú" em Auren; bardos cantam a balada do Baú que Acendeu o
+   Farol (exagerada); fila de visitantes no vale; a Coroa "convida" o Portador do Vão; caçadores põem cartaz de
+   DOBRADOR DE ESPAÇO. VIVO.; a oitava cadeira do Salão está vazia e alguém repete o nome dele lá. Mostrar a fama por
+   REAÇÕES do mundo (medo, cobiça, fãs, imitadores, pedidos), não por números. Inimigos comuns da T3 já sabem quem ele é.
+ VOZ: a moça de âmbar (WHO 'sis', nome G.nomeMoca) é o "sistema" agora (fundida ao Catálogo no fim da T2). Fala entre
+   colchetes, em âmbar, estilo Ciel: formal, cortante, devotada. Não luta sozinha; age pelo baú (tutoriais, leitura).
+ CAPÍTULO 1 (prólogo, feito em v0.1): montagem da fama (5 cartões) -> manhã no vale (com beijo: a Lume dorme abraçada
+   na tampa com a camisa dele; "ronca pela fechadura"; a 1ª briga "quem é mais especial" com o diálogo-modelo do
+   usuário; sem beijo: tensão adulta não dita) -> o correio (convite da Coroa; cartaz DOBRADOR VIVO) -> ataque dos
+   CAÇADORES DE DOBRAS (2 cães de faro + caçador; luta-tutorial na grade) -> o OTÁVIO ("isso não devia ser possível";
+   "glifo torto"; "por que só você ouve?") e ele se junta "para estudar" -> fim do protótipo.
+   FLAGS: c1Montagem3, c1Manha3, c1Luta3, c1Otavio3, c1Fim3, tutEngolir3, tutDobraVista.
+ COMBATE EM GRADE (t3_arena.js, protótipo): 9x7 casas de 24px; AÇÃO 6 (golpe 3, círculo 4, engolir 4, soltar 3,
+   guardar 2, dobra 4+8PM, investida 4, cantiga 4+10PM) + PASSOS; travar (+1 passo por inimigo vizinho); direção
+   (costas x1.3, lado x1.12; crítico por destreza); empurrar (colisão = 10% da vida); terreno (brasa queima grama 2
+   rodadas, geada congela água em gelo andável, faísca corre pela água e molhado leva x1.5); círculo p/m/g (5/9/14 PM;
+   força 1.25/1.0/0.85); ANEL de defesa no golpe inimigo (perfeito x0.3, bom x0.5). Baú DOMADOR: engole inimigo
+   capturável com 40% da vida ou menos (G.criaturas, máx. 4), solta numa casa vizinha e ela age logo depois do baú.
+   IA: caça invocações e os mais fracos; caçador com gancho de corrente (alcance 3, puxa se a Tenacidade falhar).
+   PRÓXIMO: avaliar o ritmo com o usuário; depois Tiago jogável (proteger casa vizinha, quebrar escudo), Otávio (mago
+   de terreno), Brás; criaturas ganham nível; mais inimigos; chefes com padrões na grade.
+=====================================================================
+-->
+<style>
+:root{
+  /* Layout: tela de jogo centralizada + controle de portátil embaixo (retrato) ou nas laterais (paisagem) */
+  --bg:#0b0912; --shell:#15111d; --btn:#262033; --btn-edge:#0a0810; --btn-hi:#3a3150;
+  --amber:#f2b544; --rose:#e0566f; --ink:#efe6d3; --dim:#8a8099;
+  --ui:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%;background:var(--bg);color:var(--ink);overflow:hidden;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+body{font-family:var(--ui);margin:0;padding:0;box-sizing:border-box}
+/* JOGO DEITADO: a tela ocupa o celular inteiro e os controles ficam POR CIMA, nos cantos, meio transparentes */
+#app{position:fixed;inset:0}
+#stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#screen{image-rendering:pixelated;image-rendering:crisp-edges;display:block;background:#000}
+#pad{position:absolute;inset:0;pointer-events:none}
+#pad>*{pointer-events:auto}
+#dzone{position:absolute;left:calc(env(safe-area-inset-left,0px) - 6px);bottom:-6px;padding:28px;touch-action:none}
+#joy{width:150px!important;height:150px!important;opacity:.62}
+#joy.ativo{opacity:.85}
+#joy .ring{inset:30px!important}
+#joy .tu,#joy .td{left:68px!important} #joy .tl,#joy .tr{top:68px!important}
+#knob{left:42px!important;top:42px!important;width:62px!important;height:62px!important}
+#knob::after{inset:19px!important}
+#right{position:absolute;right:calc(env(safe-area-inset-right,0px) + 6px);bottom:6px;top:6px;width:150px;pointer-events:none}
+#right>*{pointer-events:auto}
+#mid{position:absolute;top:0;right:0;display:flex;gap:6px}
+#ab{position:absolute;right:0;bottom:0;width:150px;height:130px;opacity:.7}
+.pill{opacity:.7}
+#gire{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0b0912;color:var(--ink);font:600 16px/1.4 var(--ui);text-align:center;padding:24px}
+#gire .cel{width:56px;height:96px;border:4px solid var(--amber);border-radius:10px;animation:gira 2.2s ease-in-out infinite}
+@keyframes gira{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait) and (pointer:coarse){#gire{display:flex}}
+@media (hover:hover) and (pointer:fine){#pad{display:none}}
+#joy{position:relative;width:172px;height:172px;border-radius:50%;touch-action:none;
+  background:radial-gradient(circle at 50% 45%,var(--btn-hi) 0,var(--btn) 58%,#1c1726 100%);
+  border:2px solid var(--btn-edge);box-shadow:inset 0 -6px 0 rgba(0,0,0,.35),inset 0 0 0 10px rgba(0,0,0,.12),0 4px 12px rgba(0,0,0,.35)}
+#joy .ring{position:absolute;inset:34px;border-radius:50%;border:2px dashed rgba(138,128,153,.35)}
+#joy .tri{position:absolute;width:0;height:0;border:7px solid transparent;opacity:.55}
+#joy .tu{left:79px;top:8px;border-bottom:9px solid var(--dim)} #joy .td{left:79px;bottom:8px;border-top:9px solid var(--dim)}
+#joy .tl{top:79px;left:8px;border-right:9px solid var(--dim)} #joy .tr{top:79px;right:8px;border-left:9px solid var(--dim)}
+#joy.on-up .tu{border-bottom-color:var(--amber);opacity:1} #joy.on-down .td{border-top-color:var(--amber);opacity:1}
+#joy.on-left .tl{border-right-color:var(--amber);opacity:1} #joy.on-right .tr{border-left-color:var(--amber);opacity:1}
+#knob{position:absolute;left:51px;top:51px;width:70px;height:70px;border-radius:50%;pointer-events:none;will-change:transform;
+  background:radial-gradient(circle at 40% 35%,#5a4e72 0,#3a3150 55%,#241d33 100%);border:2px solid var(--btn-edge);
+  box-shadow:0 6px 10px rgba(0,0,0,.45),inset 0 3px 0 rgba(255,255,255,.12),inset 0 -4px 0 rgba(0,0,0,.3);transition:transform .12s ease-out}
+#knob::after{content:"";position:absolute;inset:22px;border-radius:50%;background:rgba(0,0,0,.18);box-shadow:inset 0 2px 2px rgba(0,0,0,.3)}
+#joy.ativo #knob{transition:none;background:radial-gradient(circle at 40% 35%,#7a6a5a 0,#5a4a3a 55%,#3a2e24 100%);border-color:var(--amber)}
+.pill{font:600 11px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:var(--btn);border:2px solid var(--btn-edge);
+  border-radius:999px;padding:8px 12px;touch-action:none}
+.pill.down{background:var(--btn-hi);color:var(--ink)}
+.rb{position:absolute;border-radius:50%;background:var(--btn);border:2px solid var(--btn-edge);box-shadow:inset 0 -5px 0 rgba(0,0,0,.35);
+  display:flex;align-items:center;justify-content:center;font:700 22px/1 var(--ui);color:var(--dim);touch-action:none}
+#ba{width:70px;height:70px;right:4px;top:6px;color:var(--amber)} #bb{width:58px;height:58px;left:8px;top:58px;color:var(--rose)}
+.rb.down,.pill.down{transform:translateY(2px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.35);background:var(--btn-hi)}
+.lbl{position:absolute;font:600 10px/1 var(--ui);letter-spacing:.1em;color:var(--dim)}
+
+/* controles "fantasma" por cima do jogo: círculos translúcidos de contorno claro e ícones em pixel */
+#joy{background:rgba(255,255,255,.05)!important;border:2px solid rgba(255,255,255,.22)!important;box-shadow:none!important;opacity:1!important}
+#joy .ring{border:1px solid rgba(255,255,255,.10)!important}
+#joy .tri{opacity:.0!important}
+#joy.on-up .tu,#joy.on-down .td,#joy.on-left .tl,#joy.on-right .tr{opacity:.9!important}
+#joy .tu{border-bottom-color:#8fe3d8!important}#joy .td{border-top-color:#8fe3d8!important}#joy .tl{border-right-color:#8fe3d8!important}#joy .tr{border-left-color:#8fe3d8!important}
+#knob{background:rgba(255,255,255,.20)!important;border:2px solid rgba(255,255,255,.38)!important;box-shadow:0 0 0 4px rgba(255,255,255,.04)!important}
+#knob::after{display:none}
+#joy.ativo #knob{background:rgba(143,227,216,.42)!important;border-color:rgba(190,255,248,.8)!important}
+.rb{background:rgba(255,255,255,.07)!important;border:2px solid rgba(255,255,255,.26)!important;box-shadow:none!important;color:transparent!important;opacity:1!important}
+.rb svg,.pill svg{display:block;image-rendering:pixelated;shape-rendering:crispEdges}
+.rb.down{background:rgba(143,227,216,.35)!important;border-color:rgba(190,255,248,.8)!important;transform:none!important}
+#ab{opacity:1!important}
+.pill{width:44px;height:40px;padding:0!important;display:flex!important;align-items:center;justify-content:center;border-radius:6px!important;
+  background:rgba(9,12,22,.45)!important;border:1px solid rgba(255,255,255,.18)!important;color:transparent!important;opacity:1!important;font-size:0!important}
+.pill.down{background:rgba(143,227,216,.35)!important}
+#ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,3,10,.72);z-index:20;padding:16px;box-sizing:border-box}
+#ovbox{width:min(360px,100%);background:#0d0a14;border:3px solid var(--ink);padding:18px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;
+  font-family:ui-monospace,"Courier New",monospace}
+#ovbox h2{margin:0;font:700 15px/1.3 ui-monospace,"Courier New",monospace;color:var(--amber);letter-spacing:.04em}
+#ovbox p{margin:0;font:13px/1.45 ui-monospace,"Courier New",monospace;color:var(--dim)}
+#ovbox input,#ovbox textarea{font:16px ui-monospace,"Courier New",monospace;background:#000;color:var(--ink);border:2px solid #4a405c;padding:10px;outline:none;width:100%;box-sizing:border-box;-webkit-user-select:text;user-select:text}
+#ovbox textarea{height:96px;resize:none;font-size:12px;word-break:break-all}
+#ovbox input:focus,#ovbox textarea:focus{border-color:var(--amber)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.ob{flex:1;font:700 14px/1 ui-monospace,"Courier New",monospace;padding:12px;background:#000;color:var(--ink);border:2px solid var(--ink);cursor:pointer;min-width:90px}
+.ob.pri{color:#000;background:var(--amber);border-color:var(--amber)}
+.ob:focus-visible,.pill:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+#msg{min-height:1em;color:var(--amber)!important}
+</style>
+<div id="app">
+  <div id="stage"><canvas id="screen" width="240" height="240" aria-label="Tela do jogo"></canvas></div>
+  <div id="pad">
+    <div id="dzone"><div id="joy" aria-label="Analógico"><div class="ring"></div><div class="tri tu"></div><div class="tri td"></div><div class="tri tl"></div><div class="tri tr"></div><div id="knob"></div></div></div>
+    <div id="right"><div id="mid"><div class="pill" data-k="menu" id="bm">Menu</div><div class="pill" data-k="mute" id="bs">Som</div></div><div id="ab"><div class="rb" id="ba" data-k="a">A</div><div class="rb" id="bb" data-k="b">B</div></div></div>
+  </div>
+</div>
+<div id="gire"><div class="cel"></div><div>Gire o celular<br><span style="color:var(--dim);font-size:13px">O Baú 3 se joga com o celular deitado.</span></div></div>
+<div id="ov" hidden><div id="ovbox"></div></div>

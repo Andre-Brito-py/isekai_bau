@@ -1,0 +1,191 @@
+// ================= TEMPORADA 3: BASE (estado, herança, laço, título) =================
+// Bíblia: head3.html (T3) + a bíblia completa da T1/T2 (fonte2/src/head.html). Consultar SEMPRE antes de escrever.
+'use strict';
+const SAVE3 = 'renasci_t3_v1';
+// ---------- herança ----------
+// Padrão (sem save da T2 neste aparelho): o caminho do André (T1: caixote>ferro>espinho>carniceiro>arca), Lume e Rita,
+// a moça "Lira", o beijo e a noite a mais. O jogador pode colar o código RCB-H2 (T2) ou RCB-H1 (T1, pulou a T2).
+const HER2_PADRAO = { v: 2, padrao: true, name: 'André', species: 'arca', evo3: 'escriba', evo7: null, evoLume: null, nomeMoca: 'Lira', poder: 9, lv: 38,
+  escolhas: { apagar: 'noite', beijo: true, cancao: true, lumeHeart: 6, ritaViuRosto: true, vila: true },
+  magia: { elems: ['brasa', 'geada', 'seiva', 'faisca', 'vao'], forms: ['dardo', 'onda', 'veu'], mods: [], fus: [] }, pilares: [], cobres: 400,
+  flags: { c10Fim: true, coretoVeio: true }, t1: { name: 'André', esc: { marlene: 'conosco' } },
+  grupo: [{ id: 'bau', lv: 38, mhp: 720, mmp: 110, atk: 52, mag: 66, def: 40, mdef: 38, spd: 12 }, { id: 'lume', lv: 37, mhp: 520, mmp: 140, atk: 30, mag: 70, def: 28, mdef: 44, spd: 15 }, { id: 'rita', lv: 37, mhp: 780, mmp: 40, atk: 70, mag: 20, def: 50, mdef: 30, spd: 13 }] };
+function b64json3(b) { return JSON.parse(decodeURIComponent(escape(atob(b)))); }
+function lerHer2Local() { try { const s = localStorage.getItem('renasci_heranca2'); if (s) return JSON.parse(s); } catch (e) { } return null; }
+function her2DeCodigo(code) {
+  code = (code || '').trim().replace(/\s+/g, '');
+  try {
+    if (code.startsWith('RCB-H2.')) { const H = b64json3(code.slice(7)); return H && H.name ? H : null; }
+    if (code.startsWith('RCB-H1.')) { const T1 = b64json3(code.slice(7)); if (!T1 || !T1.name) return null; return Object.assign(JSON.parse(JSON.stringify(HER2_PADRAO)), { padrao: false, pulouT2: true, name: T1.name, t1: T1, species: T1.grau5 || 'arca', lv: 30, grupo: null }); }
+  } catch (e) { }
+  return null;
+}
+// ---------- atributos da T3 (bíblia: ATRIBUTOS DA T3) ----------
+// ataque físico, ataque mágico, defesa física, defesa mágica, TENACIDADE (resiste a controle), VELOCIDADE (ordem na linha
+// do tempo), DESTREZA (precisão, crítico, bônus pelas costas, escapar do travamento), DOMÍNIO (invocações e captura).
+const PAPEL3 = {
+  bau: { nome: () => G.name, ten: 14, des: 6, dom: 14, ps: 3, papel: 'Tanque e cobertura viva; captura e solta criaturas.' },
+  lume: { nome: () => 'Lume', ten: 6, des: 10, dom: 4, ps: 4, papel: 'Apoio de longe: cura, luz, cantigas.' },
+  rita: { nome: () => 'Rita', ten: 12, des: 12, dom: 2, ps: 4, papel: 'Segura a linha; empurra com a lança.' },
+  tiago: { nome: () => 'Tiago', ten: 12, des: 9, dom: 2, ps: 4, papel: 'Herói nº 30: protege a casa vizinha e quebra escudo.' }
+};
+function membroT3(g) {
+  const P = PAPEL3[g.id] || PAPEL3.rita, lv = g.lv || 30;
+  return { id: g.id, nome: P.nome(), lv, mhp: g.mhp || 400 + lv * 10, mmp: g.mmp || 60 + lv, atkF: g.atk || 40, atkM: g.mag || 40, defF: g.def || 35, defM: g.mdef || g.def || 35,
+    vel: g.spd || 12, ten: P.ten + Math.floor(lv / 6), des: P.des + Math.floor(lv / 5), dom: P.dom + Math.floor(lv / 8), ps: P.ps, papel: P.papel };
+}
+function aplicarHer2(H) {
+  G.her2 = H; G.name = H.name || 'André'; G.species = (IMG.chest[H.species] ? H.species : 'arca'); G.nomeMoca = H.nomeMoca || 'Lira';
+  G.cobres = H.cobres || 0; G.flags = G.flags || {};
+  const base = (H.grupo && H.grupo.length) ? H.grupo : HER2_PADRAO.grupo.map(g => Object.assign({}, g, { lv: H.lv || g.lv }));
+  G.grupo3 = base.filter(g => PAPEL3[g.id]).map(membroT3);
+  if (!G.grupo3.find(m => m.id === 'bau')) G.grupo3.unshift(membroT3(HER2_PADRAO.grupo[0]));
+  G.criaturas = G.criaturas || [];
+  G.magia3 = { elems: ((H.magia && H.magia.elems) || []).filter(e => ELEM3[e]) };
+  for (const e of ['brasa', 'geada', 'seiva', 'faisca']) if (!G.magia3.elems.includes(e)) G.magia3.elems.push(e);
+}
+function salvar3() { try { localStorage.setItem(SAVE3, JSON.stringify({ name: G.name, species: G.species, nomeMoca: G.nomeMoca, her2: G.her2, flags: G.flags, grupo3: G.grupo3, criaturas: G.criaturas, magia3: G.magia3, cobres: G.cobres, time: G.time, cap: G.cap3 || 1 })); } catch (e) { } }
+function carregar3() { try { const s = localStorage.getItem(SAVE3); if (!s) return false; Object.assign(G, JSON.parse(s)); return true; } catch (e) { return false; } }
+const temSave3 = () => { try { return !!localStorage.getItem(SAVE3); } catch (e) { return false; } };
+
+// ---------- falas novas ----------
+Object.assign(WHO, {
+  // a moça de âmbar FUNDIDA ao Catálogo no fim da T2 (os colchetes viraram âmbar): a voz do "sistema" agora é ela
+  sis: { name: () => G.nomeMoca || 'Lira', portrait: () => PT('moca'), voice: () => sfx('blipTri', 1320), col: '#ffd890', edge: '#e0a040' },
+  tiago: { name: () => 'Tiago', portrait: () => PT('tiago'), voice: () => sfx('blip', 520), col: '#d8e8ff' },
+  otavio: { name: () => 'Otávio', portrait: () => retratoOtavio(), voice: () => sfx('blip', 760), col: '#c8d8ff', edge: '#6a8ae8' },
+  cacador: { name: () => 'Caçador', portrait: () => retratoCacador(), voice: () => sfx('blipLow', 140), col: '#e8c8a8', edge: '#a8603a' },
+  sistema: { voice: () => sfx('blipTri', 1320), col: '#ffd890', edge: '#e0a040' }
+});
+
+// ---------- cena (quadro desenhado + atores) ----------
+const CENA3 = { bg: null, atores: [], fx: [], t: 0 };
+function cena3(bg, atores = []) { CENA3.bg = bg; CENA3.atores = atores; CENA3.t = 0; V.scene = 'cena'; }
+function drawCena3() {
+  CENA3.t++;
+  if (CENA3.bg) CENA3.bg(CENA3.t); else { bx.fillStyle = '#000'; bx.fillRect(0, 0, 240, 240); }
+  const L = CENA3.atores.slice().sort((a, b) => a.y - b.y);
+  for (const a of L) { const c = typeof a.img === 'function' ? a.img(CENA3.t) : a.img; if (!c) continue; sombra3(a.x, a.y, c.width * 0.35); bx.drawImage(c, Math.round(a.x - c.width / 2), Math.round(a.y - c.height)); }
+  particulas3();
+}
+// ---------- cartões ----------
+let CARD3 = null;
+function cartao3(linhas, o = {}) { return new Promise(r => { CARD3 = { linhas, t: 0, r, n: o.n || 200, bg: o.bg || null }; V.scene = 'card3'; }); }
+function drawCard3() {
+  const C = CARD3; if (!C) return; C.t++;
+  if (C.bg) C.bg(C.t); else { bx.fillStyle = '#05040a'; bx.fillRect(0, 0, 240, 240); }
+  const a = Math.min(1, C.t / 30, (C.n - C.t) / 30);
+  if (C.bg) { const y0 = 168 - (C.linhas.length - 1) * 5 - 12, hh = C.linhas.length * 13 + 14; bx.globalAlpha = 0.55 * a; bx.fillStyle = '#05040a'; bx.fillRect(0, y0, 240, hh); bx.globalAlpha = 1; }
+  C.linhas.forEach((l, i) => { const big = i === 0 && !C.bg; txt(l, 120, (C.bg ? 168 : 96) + i * (big ? 18 : 13) - (C.linhas.length - 1) * 5, { align: 'center', col: i === 0 ? '#ffd890' : '#e8e0f0', alpha: a, sz: big ? 1.15 : 1, shadow: true, w: 220 }); });
+  if (C.t >= C.n || (C.t > 40 && (btnp('a') || btnp('b')))) { const r = C.r; CARD3 = null; V.scene = 'cena'; r(); }
+}
+
+// ---------- partículas e luz (bíblia: checklist gráfico 1-3) ----------
+const PART3 = [];
+function poeira3(x, y, n, col, o = {}) { for (let i = 0; i < n; i++) PART3.push({ x, y, vx: rand(-1, 1) * (o.v || 1), vy: rand(-1.5, 0.2) * (o.v || 1), g: o.g ?? 0.06, life: o.life || rand(20, 40), c: col, s: o.s || 1 }); }
+function particulas3() {
+  for (let i = PART3.length - 1; i >= 0; i--) { const p = PART3[i]; p.x += p.vx; p.y += p.vy; p.vy += p.g; if (--p.life <= 0) { PART3.splice(i, 1); continue; } bx.globalAlpha = Math.min(1, p.life / 15); bx.fillStyle = p.c; bx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s); }
+  bx.globalAlpha = 1;
+}
+function sombra3(x, y, rw) { bx.fillStyle = 'rgba(0,0,0,0.32)'; bx.beginPath(); bx.ellipse(Math.round(x), Math.round(y) - 1, Math.max(4, rw), Math.max(2, rw * 0.35), 0, 0, Math.PI * 2); bx.fill(); }
+function luz3(x, y, r, col, a = 0.5) { const g = bx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); bx.globalAlpha = a; bx.globalCompositeOperation = 'lighter'; bx.fillStyle = g; bx.fillRect(x - r, y - r, r * 2, r * 2); bx.globalCompositeOperation = 'source-over'; bx.globalAlpha = 1; }
+function vinheta3(a = 0.55) { const g = bx.createRadialGradient(120, 120, 70, 120, 120, 175); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(6,4,14,${a})`); bx.fillStyle = g; bx.fillRect(0, 0, 240, 240); }
+
+// ---------- laço ----------
+const INNER3 = mk(240, 240), INNER3X = INNER3.getContext('2d'), MAIN3 = bx;
+function tick() {
+  FRAME++;
+  JP = { ...JPQ }; for (const k in JPQ) delete JPQ[k];
+  for (let i = WAITS.length - 1; i >= 0; i--) if (--WAITS[i].n <= 0) { const w = WAITS.splice(i, 1)[0]; w.r(); }
+  if (V.tw) { const t = V.tw; t.t++; V.fade = t.from + (t.to - t.from) * Math.min(1, t.t / t.n); if (t.t >= t.n) { V.tw = null; t.r(); } }
+  if (V.scene === 'arena' || V.scene === 'cena') G.time = (G.time || 0) + 1 / 60;
+  const top = UI.top();
+  if (top) top.update(); else if (V.scene === 'arena') updateArena3(); else if (V.scene === 'title') updateTitle3();
+  const WF = W, OX = Math.floor((WF - 240) / 2);
+  if (OX > 0) { bx = INNER3X; W = 240; TXO.x = OX; }
+  if (V.scene === 'arena') drawArena3();
+  else if (V.scene === 'cena') drawCena3();
+  else if (V.scene === 'card3') drawCard3();
+  else if (V.scene === 'title') drawTitle3();
+  else { bx.fillStyle = '#000'; bx.fillRect(0, 0, 240, 240); }
+  for (const w of UI.stack) w.draw();
+  if (OX > 0) {
+    bx = MAIN3; W = WF; TXO.x = 0;
+    fundoRunas(0, W);
+    bx.fillStyle = 'rgba(0,0,0,0.45)'; bx.fillRect(OX - 4, 0, 4, H); bx.fillRect(OX + 240, 0, 4, H);
+    bx.drawImage(INNER3, OX, 0);
+  }
+  if (V.fade > 0) { bx.fillStyle = `rgba(0,0,0,${V.fade})`; bx.fillRect(0, 0, W, H); }
+  let sx = 0, sy = 0; if (V.shake > 0) { V.shake--; sx = Math.round(rand(-2, 2)); sy = Math.round(rand(-2, 2)); }
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cvs.width, cvs.height);
+  ctx.drawImage(buf, 0, 0, W, H, Math.round(sx * S), Math.round(sy * S), cvs.width, cvs.height);
+  if (sx || sy) for (const t of TQ) { t.x += sx; t.y += sy; }
+  flushText();
+}
+let FT3 = 0, AC3 = 0;
+function frame(ts) {
+  if (!FT3) FT3 = ts; AC3 += Math.min(100, ts - FT3); FT3 = ts;
+  let n = 0;
+  while (AC3 >= 1000 / 60 - 1 && n < 4) { AC3 -= 1000 / 60; try { tick(); } catch (e) { console.error('tick', e); } n++; }
+  if (AC3 < 0) AC3 = 0;
+  requestAnimationFrame(frame);
+}
+function run3(f) { V.busy++; return Promise.resolve().then(f).catch(e => console.error(e)).finally(() => V.busy--); }
+
+// ---------- título ----------
+const TIT3 = { t: 0 };
+function updateTitle3() { TIT3.t++; }
+function drawTitle3() {
+  const t = TIT3.t;
+  bx.fillStyle = '#07060f'; bx.fillRect(0, 0, 240, 240);
+  for (let i = 0; i < 70; i++) { const x = hash(i, 1, 7) % 240, y = hash(i, 2, 7) % 170, tw = (Math.sin(t / 20 + i) + 1) / 2; bx.fillStyle = i % 7 ? `rgba(200,190,255,${0.25 + tw * 0.5})` : `rgba(255,216,140,${0.4 + tw * 0.5})`; bx.fillRect(x, y, 1, 1); }
+  // o vale e o primeiro barracão, contra o amanhecer
+  const g = bx.createLinearGradient(0, 120, 0, 240); g.addColorStop(0, '#2a1a3a'); g.addColorStop(1, '#0a0812'); bx.fillStyle = g; bx.fillRect(0, 150, 240, 90);
+  bx.fillStyle = '#140e1e'; for (let x = 0; x < 240; x++) { const h = 22 + Math.sin(x / 19) * 8 + Math.sin(x / 7) * 3; bx.fillRect(x, 168 - h, 1, h + 80); }
+  bx.fillStyle = '#1e1628'; bx.fillRect(150, 150, 40, 24); bx.fillStyle = '#2a1e30'; bx.beginPath(); bx.moveTo(146, 152); bx.lineTo(170, 138); bx.lineTo(194, 152); bx.fill();
+  bx.fillStyle = '#ffcf6a'; bx.fillRect(160, 158, 4, 5); luz3(162, 160, 22, '#ffb040', 0.5 + Math.sin(t / 9) * 0.1);
+  const ch = IMG.chest[G.species] || IMG.chest.arca; const c = ch.three || ch.front; const bob = Math.round(Math.sin(t / 30) * 1);
+  luz3(80, 172, 40, '#c890ff', 0.35); bx.drawImage(c, 80 - c.width / 2, 176 - c.height + bob);
+  txt('RENASCI COMO BAÚ', 120, 38, { align: 'center', col: '#ffe8b0', sz: 1.5, shadow: true });
+  txt('TEMPORADA 3', 120, 62, { align: 'center', col: '#c8a0ff', shadow: true });
+  txt('O Baú do Vão', 120, 78, { align: 'center', col: '#ffd890', shadow: true });
+  if (!UI.top() && Math.floor(t / 30) % 2) txt('aperte A', 120, 222, { align: 'center', col: '#8fe3d8' });
+  vinheta3(0.5);
+}
+async function titleFlow3() {
+  V.scene = 'title'; playMusic && TRACKS.titulo3 && playMusic('titulo3');
+  while (!btnp('a')) await wait(1);
+  for (;;) {
+    const tem = temSave3(), local = lerHer2Local();
+    const ops = [{ label: tem ? 'Continuar' : 'Começar', d: tem ? 'Volta de onde parou.' : 'Começa a última temporada.' }, { label: 'Começar de novo', d: 'Lê a herança e começa do início.' }, { label: 'Colar código de herança', d: 'RCB-H2 (fim da T2) ou RCB-H1 (fim da T1). No site, a herança da T2 já é lida sozinha.' }, { label: 'Arena de teste', d: 'Uma luta de treino na grade, com o grupo herdado.' }];
+    const i = await list({ x: 54, y: 96, w: 132, title: local ? 'Herança da T2 achada' : 'Sem herança da T2 aqui', items: ops, desc: n => ops[n] && ops[n].d, descY: 196 });
+    if (i === 0 && tem) { carregar3(); return continuar3(); }
+    if (i === 0 || i === 1) { aplicarHer2(lerHer2Local() || HER2_PADRAO); G.flags = Object.assign({}, G.flags, { t3: 1 }); G.cap3 = 1; await resumoHeranca3(); return capitulo1_3(); }
+    if (i === 2) { const code = await textInput('Código de herança', '', 4000, 'Cole aqui o código RCB-H2 (fim da Temporada 2) ou RCB-H1 (fim da Temporada 1).'); const H = her2DeCodigo(code); if (!H) { await say('* Esse código não abriu. Confira se copiou inteiro, começando por RCB-H2 ou RCB-H1.'); continue; } try { localStorage.setItem('renasci_heranca2', JSON.stringify(H)); } catch (e) { } aplicarHer2(H); G.cap3 = 1; await resumoHeranca3(); return capitulo1_3(); }
+    if (i === 3) { aplicarHer2(lerHer2Local() || HER2_PADRAO); await arenaTeste3(); continue; }
+  }
+}
+async function resumoHeranca3() {
+  const H = G.her2, e = H.escolhas || {};
+  const linhas = [
+    H.padrao ? 'Padrão (sem save da T2 aqui)' : H.pulouT2 ? 'Da Temporada 1 (pulou a T2)' : 'Da Temporada 2',
+    G.name + ' · ' + nomeForma3(),
+    ...G.grupo3.map(m => '  ' + m.nome + '  nv ' + m.lv),
+    'Voz de âmbar: ' + G.nomeMoca];
+  if (e.beijo) linhas.push('Lume: juntos');
+  if (e.apagar) linhas.push('Lembranças: ' + (e.apagar === 'apagar' ? 'apagadas' : 'uma noite a mais'));
+  V.scene = 'title';
+  await panel(linhas, { title: 'Herança', x: 20, y: 90, w: 200 });
+}
+function nomeForma3() { const n = { arca: 'Arca', vazio: 'Vazio', carniceiro: 'Carniceiro', biblioteca: 'Biblioteca', abismo: 'Abismo', bastiao: 'Bastião', ferrao: 'Ferrão', proibido: 'Proibido', eclipse: 'Eclipse', constelacao: 'Constelação' }; return n[G.species] || 'Baú'; }
+async function continuar3() {
+  if ((G.flags || {}).c1Fim3) return fimDemo3();
+  return capitulo1_3(true);
+}
+async function boot3() {
+  buildFont(); buildIcons(); resize(); setupTouch();
+  await loadHeranca();
+  aplicarHer2(lerHer2Local() || HER2_PADRAO);
+  requestAnimationFrame(frame);
+  titleFlow3();
+}
