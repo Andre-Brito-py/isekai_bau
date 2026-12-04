@@ -1419,6 +1419,50 @@ v105 — RETRATO GRANDE DA RITA (o usuário decidiu que 32 px perde detalhe): WH
   v131: Palimpsesto no mapa volta a andar aos PULINHOS (sobe no meio do passo, estica no ar, achata ao pousar, inclina), como
    o baú antigo; os quadros de andar arrastado da IA saíram do mapa.
 =====================================================================
+ A SAGA VIRA QUADRILOGIA (decisão do usuário, 04/12/2026): HAVERÁ UMA TEMPORADA 4
+ - Meta do usuário: no fim da história o baú deve ser tão poderoso quanto o Rimuru no final (que chega ao nível de
+   Dragão Verdadeiro). Escala de comparação: fim da T2 ~ Rimuru depois do Orc Lord (potência regional, famoso, vigiado
+   pelos de cima, ainda NÃO é Pilar).
+ - CURVA DE PODER POR TEMPORADA:
+   T3 = potência regional -> PILAR (o "Falmuth" dele). Continua sendo o grande final da trilogia original: fecha o arco
+        do vilão e dos segredos da T1/T2, a vila vira nação. O baú termina no nível dos Oito Pilares (talvez no topo).
+        NÃO passar disso na T3: o tom de despedida e o confronto final ficam como estão.
+   T4 = a ASCENSÃO: de Pilar a topo do mundo e daí ao nível dos SOPROS (abaixo).
+ - T4, A AMEAÇA (ideia do usuário): uma ameaça NOVA, GLOBAL e PREDESTINADA, no espírito da Guerra dos Mil Anos de
+   Bleach (a profecia do rei Quincy): uma profecia que o mundo inteiro conhece e teme, um retorno anunciado, uma guerra
+   que todos sabem que vai chegar. Tudo original (nomes, raça, visual), nada copiado de Bleach.
+ OS SOPROS (equivalente nosso aos Dragões Verdadeiros de Tensura; escolhido pelo usuário)
+ - No começo o mundo foi feito por poucos fôlegos (4 ou 5). Cada um virou um dragão que é uma FORÇA DA NATUREZA COM
+   CORPO. Nomes provisórios: o Sopro do Sal (o mar), o Sopro da Brasa, o Sopro do Inverno, o Sopro do Vão (o espaço).
+ - Todos os dragões do reino da T3 DESCENDEM deles. O dragão antigo e rabugento que julga o grupo trata os Sopros como
+   lenda religiosa. Estão UM DEGRAU ACIMA dos Pilares (nem o Brann chega perto).
+ - Não morrem de verdade: quando um Sopro "cai", TROCA DE PELE. A pele velha vira montanha, mar ou geleira, e o fôlego
+   renasce em outro lugar (paralelo com a reencarnação dos Dragões Verdadeiros). Raríssimos: quase ninguém viu um.
+ - LIGAÇÃO COM O BAÚ: o baú é uma BOCA (come, guarda, reescreve). A ARCA DO TESOURO DO DRAGÃO (T3) é a primeira ponte.
+   Forma final da T4: o baú GUARDA um Sopro dentro de si ou VIRA o Sopro que faltava, um fôlego novo nascido de algo que
+   não era dragão (paralelo com Rimuru e Veldora, sem copiar).
+ - LIGAÇÃO COM A PROFECIA DA T4: a profecia pode falar de "quando o último Sopro trocar de pele..." (a definir).
+ - PISTAS A PLANTAR NA T3 (sem explicar nada): rezas e ditados dos dragões sobre "os Sopros"; uma montanha ou geleira que
+   os dragões chamam de "pele velha"; o ovo ou o filhote reagindo a um lugar desses; uma linha do juiz rabugento sobre
+   "o que veio antes de nós".
+  v132: ARSENAL (tecnicas_nv.js, id cuspeTralha mantido p/ saves; pedido do usuário): substitui o Cuspe de Tralha. O baú é
+   baú de masmorra: escolhe um MATERIAL guardado (G.mat), conjura uma arma temporária dele e ataca UM alvo (25T, anel de
+   crítico). NÃO gasta o material. Dano pelo valor/raridade (x0,85 comum ... x2,2 raríssimo; LOOT2/grauLoot2) e TIPO por
+   material: Corte quebra 1 escudo, Fogo queima, Gelo gela, Luz deixa tonto, Impacto atrasa a vez. Raros sempre aplicam.
+   Técnica com pick() (battle2: escolher o tesouro antes do alvo) e need() (sem tesouro = indisponível).
+=====================================================================
+ INVOCAÇÕES — ORGANIZAÇÃO FINAL (decisão do usuário, 04/12/2026; SUBSTITUI a lista "OUTRAS INVOCAÇÕES" do Baú Domador)
+ - INVOCAÇÃO = SÓ AS CRIATURAS ENGOLIDAS (capturar, inventário vivo, soltar para lutar, cuidar/treinar: sobem de nível
+   lutando; se caírem vezes demais vão embora; coleção no Catálogo). Fora: Tralha Viva, Círculo de Invocação, luzinhas.
+ - BATIZAR: o baú escreve um NOME no Grimório para uma criatura capturada; ela evolui para uma forma nomeada (mais forte,
+   personalidade e falas). Custo alto (PM máximo menor por um tempo), poucas vagas: cada escolha pesa. Paralelo com o
+   Rimuru nomeando. Na T4 as batizadas viram GENERAIS da Legião da Tampa (cada uma com tropa).
+ - HABILIDADES EM SINCRONIA do baú com as criaturas: curar, fortalecer, trocar de lugar, ordens, golpes combinados.
+ - O FILHOTE DE DRAGÃO continua especial: não é capturado, é da família (mas segue as regras de cuidado e sincronia).
+ - TRALHA VIRA LOOT: o lado "baú de masmorra que guarda tesouro" é o ARSENAL (feito na T2, v132): conjura armas
+   TEMPORÁRIAS dos tesouros guardados, sem gastar; raros batem mais; cada tesouro tem tipo de dano. Na T3 o Arsenal
+   continua e cresce (alcance/área na grade por tipo de arma; tesouros novos da T3).
+=====================================================================
 -->
 <style>
 :root{
@@ -2911,12 +2955,13 @@ async function doCommand(m, k) {
     endTurn(m, 'leve'); return true;
   }
   if (k === 'tecnica') {
-    const ts = m.techs.map(tk => { const T = TECH2[tk]; return { k: tk, label: T.nm, right: T.cost + 'T', disabled: BT.tension < T.cost, why: 'Precisa de ' + T.cost + ' de Tensão', d: T.d }; });
+    const ts = m.techs.map(tk => { const T = TECH2[tk], semN = T.need && !T.need(m); return { k: tk, label: T.nm, right: T.cost + 'T', disabled: BT.tension < T.cost || semN, why: semN ? T.why : 'Precisa de ' + T.cost + ' de Tensão', d: T.d }; });
     const i = await subList('Técnicas', ts); if (i < 0) return false;
     const T = TECH2[ts[i].k];
+    let ex; if (T.pick) { ex = await T.pick(m); if (ex == null) return false; }
     const t = T.tgt === 'self' ? m : T.tgt === 'all' ? 'all' : T.tgt === 'ally' ? await pickTarget('p', { pref: m }) : await pickTarget('e', { pref: BT.lastTarget });
     if (!t) return false;
-    BT.tension -= T.cost; await act(m, () => T.run(m, t)); endTurn(m, T.w || 'normal'); return true;
+    BT.tension -= T.cost; await act(m, () => T.run(m, t, ex)); endTurn(m, T.w || 'normal'); return true;
   }
   if (k === 'runas') {
     const rs = m.runas.map(rk => { const S = RUNA2[rk]; return { k: rk, label: S.nm, right: S.mp + 'PM', disabled: m.mp < S.mp, why: 'PM insuficiente', d: S.d }; });
@@ -3219,7 +3264,7 @@ function drawHUD(OX, lados) {
 function drawComandos(M, OX, lados) {
   const m = M.m, S = BT.sub;
   const w = lados ? Math.min(126, OX - 10) : 100, x = lados ? W - w - 6 : OX + 240 - w - 2, y = lados ? 32 : 26;
-  const items = S ? S.items.map(it => ({ label: it.label, right: it.right, dis: it.disabled, ic: null }))
+  const items = S ? S.items.map(it => ({ label: it.label, right: it.right, dis: it.disabled, ic: null, col: it.col }))
     : cmdsFor(m).map(c => ({ label: c.k === 'atacar' ? (m.atkNm || 'Atacar') : c.nmF ? c.nmF(m) : c.nm, ic: c.ic(m), dis: c.need && !c.need(), sup: c.k === 'super' }));
   const idx = S ? S.idx : M.idx, maxV = lados ? 9 : 7;
   if (S) { if (idx < S.scroll) S.scroll = idx; if (idx >= S.scroll + maxV) S.scroll = idx - maxV + 1; }
@@ -3232,7 +3277,7 @@ function drawComandos(M, OX, lados) {
     if (sel) { bx.fillStyle = UIC.sel; bx.fillRect(x + 2, yy - 1, w - 4, 13); setaSel(x + 3, yy); }
     let tx = x + 10;
     if (it.ic && ICON[it.ic]) { bx.globalAlpha = it.dis ? 0.35 : 1; bx.drawImage(ICON[it.ic], tx, yy); bx.globalAlpha = 1; tx += 15; }
-    txt(it.label, tx, yy, { col: it.dis ? '#5a6070' : sel ? '#ffffff' : '#b8c8d0' });
+    txt(it.label, tx, yy, { col: it.dis ? '#5a6070' : sel ? '#ffffff' : (it.col || '#b8c8d0') });
     if (it.right) txt(it.right, x + w - 5, yy, { align: 'right', col: it.dis ? '#5a6070' : '#ffb86a' });
     if (it.sup && !it.dis && BT.t % 20 < 10) { bx.fillStyle = '#ffe066'; bx.fillRect(x + w - 8, yy + 4, 3, 3); }
   }
@@ -11197,6 +11242,49 @@ async function bilheteCeleste() {
 // (pedido do usuário: "subir de nível deve ser bem importante, como qualquer bom RPG".)
 // Cada membro aprende uma TÉCNICA nova nos níveis 5, 9, 13, 17, 22 e 27, e ganha PASSIVAS nos níveis 10, 20 e 30.
 // Cada técnica tem a sua animação (regra da bíblia). Aprendeu = aparece na tela de vitória e numa fala depois da luta.
+// ---------- tesouros do Arsenal (material -> nome curto, tipo de dano, arma conjurada) ----------
+const LOOT2 = {
+  lodo: ['Lodo', 'mordida', 'Bola de Lodo'], telha: ['Telha', 'corte', 'Disco de Telha'], sininho: ['Sininho', 'luz', 'Sino de Luz'],
+  apito: ['Apito', 'mordida', 'Apito-Clava'], pena: ['Pena', 'corte', 'Pena-Dardo'], bronze: ['Bronze', 'mordida', 'Sino de Bronze'],
+  carimbo: ['Carimbo', 'mordida', 'Carimbo Gigante'], poLampiao: ['Lampião', 'fogo', 'Faísca Dourada'], lenco: ['Lenço', 'corte', 'Chicote de Lenço'],
+  fuligemM: ['Fuligem', 'fogo', 'Brasa de Fuligem'], pavioM: ['Pavio', 'fogo', 'Pavio-Lança'], linho: ['Fiapo', 'corte', 'Fio de Pesadelo'],
+  orvalhoN: ['Orvalho', 'gelo', 'Agulha de Névoa'], minerio: ['Minério', 'mordida', 'Picão de Pedra'], cacoVidro: ['Vidro Real', 'corte', 'Lâmina de Vidro'],
+  botaoReal: ['Botão', 'mordida', 'Chuva de Botões'], cera: ['Cera', 'fogo', 'Cera Fervente'], cacoFrasco: ['Caco Âmbar', 'corte', 'Adaga de Âmbar'],
+  pavioVivo: ['Pavio Vivo', 'fogo', 'Lança Acesa'], latao: ['Latão', 'mordida', 'Escudo-Martelo'], ambarLasca: ['Lasca Âmb.', 'luz', 'Ponta de Âmbar'],
+  geloEterno: ['Gelo Eter.', 'gelo', 'Estaca de Gelo'], abafador: ['Abafador', 'mordida', 'Sino Abafador'], penaGralha: ['Gralha', 'corte', 'Asa-Navalha'],
+  ecoCristal: ['Cristal', 'luz', 'Grito de Cristal'], asaRainha: ['Asa-Rainha', 'fogo', 'Asa em Chamas'], coracaoFuligem: ['Brasa Viva', 'fogo', 'Fornalha Viva'],
+  engrenagemV: ['Engrenagem', 'corte', 'Serra de Plantão'], picareta: ['Picareta', 'corte', 'Picareta do Capataz'], vitralM: ['Vitral', 'luz', 'Lança de Vitral'],
+  lenteG: ['Holofote', 'luz', 'Raio do Holofote'], sinete: ['Sinete', 'mordida', 'Selo da Coroa'], ambarBruto: ['Âmbar Vivo', 'luz', 'Coração de Âmbar'],
+  sementeMusgo: ['Semente', 'mordida', 'Raiz-Martelo'], nucleoExtrator: ['Núcleo', 'fogo', 'Núcleo em Fúria'], insignia: ['Insígnia', 'corte', 'Sabre do Capitão'],
+  coracaoGelo: ['Friagem', 'gelo', 'Inverno no Punho'], palhaEnc: ['Palha', 'corte', 'Foice de Palha'], escamaFarol: ['Escama', 'corte', 'Escama-Gládio'],
+  lenteFarol: ['Lente', 'luz', 'Olho do Farol'], pesoBronze: ['Contrapeso', 'mordida', 'Contrapeso']
+};
+const ELNOME2 = { corte: 'Corte', fogo: 'Fogo', gelo: 'Gelo', luz: 'Luz', mordida: 'Impacto' };
+const ELFX2 = { corte: 'quebra 1 de escudo.', fogo: 'pode queimar.', gelo: 'pode gelar (deixa lento).', luz: 'pode deixar tonto.', mordida: 'atrasa a vez do alvo.' };
+const ELCOR2 = { corte: ['#e8f0ff', '#9be5ff'], fogo: ['#ffa94d', '#ffe066'], gelo: ['#8fe3ff', '#e8ffff'], luz: ['#ffe080', '#fff8d0'], mordida: ['#c8a070', '#e8e0d0'] };
+const GRAU2 = ['Comum', 'Bom', 'Valioso', 'RARO', 'RARÍSSIMO'];
+function grauLoot2(k) { const M = MAT2[k], c = M.preco || 5; return M.raro ? (c >= 110 ? 4 : 3) : c >= 30 ? 2 : c >= 15 ? 1 : 0; }
+function lootDisp2() {
+  const out = [];
+  for (const k of Object.keys(G.mat || {})) {
+    if (!(G.mat[k] > 0) || !MAT2[k]) continue;
+    const L = LOOT2[k] || [MAT2[k].nm.slice(0, 10), 'mordida', 'Tralha Pesada'], g = grauLoot2(k), c = MAT2[k].preco || 5;
+    const pow = Math.min(2.2, (MAT2[k].raro ? 1.5 + (c - 40) / 110 * 0.6 : 0.85 + c / 30 * 0.4));
+    out.push({ k, nome: MAT2[k].nm, curto: L[0], el: L[1], arma: L[2], grau: g, pow, cor: ELCOR2[L[1]] });
+  }
+  return out.sort((a, b) => b.pow - a.pow);
+}
+// a arma conjurada, desenhada em pixel (forma pelo tipo de dano)
+function desenhaArma2(o, x, y, rot, a) {
+  const [c1, c2] = o.cor, g = o.grau; bx.save(); bx.translate(Math.round(x), Math.round(y)); bx.rotate(rot); bx.globalAlpha *= a;
+  if (g >= 3) { bx.globalAlpha *= 0.35; bx.fillStyle = c2; bx.fillRect(-9, -9, 18, 18); bx.globalAlpha /= 0.35; }
+  if (o.el === 'corte') { bx.fillStyle = c1; bx.fillRect(-1, -11, 3, 15); bx.fillStyle = c2; bx.fillRect(0, -11, 1, 13); bx.fillStyle = '#8a5a3a'; bx.fillRect(-3, 4, 7, 2); bx.fillRect(0, 6, 1, 4); }
+  else if (o.el === 'fogo') { bx.fillStyle = '#8a5a3a'; bx.fillRect(0, -4, 1, 14); bx.fillStyle = c1; bx.fillRect(-2, -10, 5, 6); bx.fillStyle = c2; bx.fillRect(-1, -12, 3, 5); }
+  else if (o.el === 'gelo') { bx.fillStyle = c1; bx.fillRect(-2, -10, 5, 4); bx.fillRect(-1, -6, 3, 10); bx.fillRect(0, 4, 1, 5); bx.fillStyle = c2; bx.fillRect(-1, -9, 1, 9); }
+  else if (o.el === 'luz') { bx.fillStyle = c1; bx.fillRect(-1, -12, 3, 22); bx.fillStyle = c2; bx.fillRect(0, -12, 1, 22); bx.fillRect(-4, -2, 9, 1); }
+  else { bx.fillStyle = '#8a5a3a'; bx.fillRect(0, -2, 2, 12); bx.fillStyle = c1; bx.fillRect(-4, -9, 10, 7); bx.fillStyle = c2; bx.fillRect(-3, -8, 8, 2); }
+  bx.restore();
+}
 const TEC_NV = {
   bau: [[5, 'mordidaGulosa'], [9, 'cuspeTralha'], [13, 'tampaRefletora'], [17, 'mastigar'], [22, 'inventario'], [27, 'bocaVao']],
   lume: [[5, 'acordar'], [9, 'lanternaAmpla'], [13, 'faiscaTripla'], [17, 'ninar'], [22, 'coroVelas'], [27, 'aurora']],
@@ -11291,18 +11379,37 @@ Object.assign(TECH2, {
     await tw(16, p => { for (let i = 0; i < 2; i++) part({ x: x + (bx0 - x) * p, y: y + (by0 - y) * p - Math.sin(p * Math.PI) * 14, vy: -0.2, life: 10, col: '#9be58a' }); });
     if (d > 0) healUnit(m, Math.round(d / 3)); m.pose = null; await dashBack(m, 12);
   } },
-  cuspeTralha: { nm: 'Cuspe de Tralha', cost: 25, tgt: 'all', d: 'Cospe o que tem guardado (botão, meia, colher) em todos os inimigos. Pode deixar tonto.', run: async (m) => {
-    m.pose = 'front'; sfx('rune'); const [x0, y0] = unitCenter(m);
-    await tw(10, p => { m.sy = 1 - p * 0.15; m.sx = 1 + p * 0.1; });
-    const TRALHA = [['#e8e0d0', 3, 3], ['#8a5a3a', 4, 2], ['#c8c8d8', 5, 1], ['#e86050', 3, 2], ['#4a6ab8', 2, 2]];
-    for (const t of alive(BT.foes)) {
-      const [tx, ty] = unitCenter(t), it = pickOne(TRALHA);
-      sfx('move');
-      await tw(12, p => { const q = ease.io(p); bx.fillStyle = it[0]; bx.save(); bx.translate(x0 + (tx - x0) * q, y0 - 6 + (ty - y0 + 6) * q - Math.sin(q * Math.PI) * 26); bx.rotate(p * 9); bx.fillRect(-it[1] / 2, -it[2] / 2, it[1], it[2]); bx.restore(); });
-      burst(tx, ty, 8, [it[0], '#ffffff']); hitFoe(m, t, 0.8, { el: 'mordida' }); if (Math.random() < 0.35 && t.hp > 0) { t.st.tonto = 1; t.ct = Math.max(0, t.ct - 25); popNum(tx, ty - 20, 'TONTO', '#d0a8ff'); }
-    }
-    m.sx = 1; m.sy = 1; m.pose = null;
-  } },
+  // ARSENAL DO TESOURO (pedido do usuário; substitui o Cuspe de Tralha): o baú é baú de masmorra, GUARDA TESOURO.
+  // Escolhe um material guardado (G.mat), conjura uma arma temporária feita dele e ataca. NÃO gasta o material.
+  // Quanto mais raro/valioso, mais dano; cada material tem um TIPO de dano (e um efeito do tipo). Ver LOOT2.
+  cuspeTralha: { nm: 'Arsenal', cost: 25, tgt: 'enemy', d: 'Conjura uma arma feita de um tesouro guardado e ataca. O tesouro não é gasto; os mais raros batem mais forte, cada um com seu tipo de dano.',
+    need: () => lootDisp2().length > 0, why: 'Nenhum tesouro guardado ainda',
+    pick: async (m) => {
+      const L = lootDisp2(); if (!L.length) return null;
+      const i = await subList('Tesouro', L.map(o => ({ label: o.curto, right: ELNOME2[o.el], col: o.grau >= 3 ? '#ffd060' : o.grau === 2 ? '#9be5ff' : undefined, d: o.arma + ' de ' + o.nome + '. ' + GRAU2[o.grau] + ', dano x' + o.pow.toFixed(2).replace('.', ',') + ', tipo ' + ELNOME2[o.el] + ': ' + ELFX2[o.el] + ' Não é gasto.' })));
+      return i < 0 ? null : L[i];
+    },
+    run: async (m, t, o) => {
+      o = o || lootDisp2()[0] || { el: 'mordida', pow: 0.9, cor: ['#c8c8d8', '#ffffff'], arma: 'Tralha', grau: 0, curto: 'Tralha' };
+      const [x0, y0] = unitCenter(m), [tx, ty] = unitCenter(t), C = o.cor;
+      m.pose = 'front'; sfx('item'); callout(o.arma.toUpperCase() + '!', C[0], 50);
+      // a arma sobe de dentro da tampa, girando e brilhando
+      await tw(22, (p, k) => { const yy = y0 - 10 - p * 26; desenhaArma2(o, x0, yy, p * 7, 1); if (k % 2 === 0) part({ x: x0 + rand(-5, 5), y: y0 - 8, vx: rand(-1, 1), vy: -rand(1, 2), life: 14, col: pickOne(C) }); });
+      const ok = await timedPrompt(t, 18);
+      await tw(10, p => { const q = ease.io(p); desenhaArma2(o, x0 + (tx - x0) * q, (y0 - 36) + (ty - y0 + 36) * q - Math.sin(q * Math.PI) * 18, 7 + p * 6, 1); });
+      sfx(o.el === 'corte' ? 'crit' : o.el === 'fogo' ? 'brasa' : o.el === 'gelo' ? 'geada' : o.el === 'luz' ? 'rune' : 'hit');
+      hitstop(o.grau >= 3 ? 8 : 5); bshake(o.grau >= 3 ? 8 : 5, 2); burst(tx, ty, 10 + o.grau * 5, [...C, '#ffffff']);
+      const d = hitFoe(m, t, o.pow, { el: o.el, crit: ok, brk: o.el === 'corte' ? 1 : 0 }); if (ok) BT.stats.crit++;
+      if (d > 0 && t.hp > 0) {
+        const forte = o.grau >= 3 || ok;
+        if (o.el === 'fogo' && (forte || Math.random() < 0.5)) { t.st.queimado = 2; popNum(tx, ty - 20, 'QUEIMADO', '#ffa94d'); }
+        if (o.el === 'gelo' && (forte || Math.random() < 0.5)) { t.st.frio = 2; popNum(tx, ty - 20, 'GELADO', '#8fe3ff'); }
+        if (o.el === 'luz' && (forte || Math.random() < 0.35)) { t.st.tonto = 1; t.ct = Math.max(0, t.ct - 25); popNum(tx, ty - 20, 'TONTO', '#ffe080'); }
+        if (o.el === 'mordida') { t.ct = Math.max(0, t.ct - (forte ? 30 : 15)); popNum(tx, ty - 20, 'ATRASA', '#d0a8ff'); }
+      }
+      await tw(12, p => { bx.globalAlpha = 1 - p; desenhaArma2(o, tx, ty - p * 10, 13 + p * 4, 1 - p * 0.5); bx.globalAlpha = 1; for (let i = 0; i < 2; i++) part({ x: tx + rand(-6, 6), y: ty + rand(-6, 6), vy: -0.5, life: 10, col: pickOne(C) }); });
+      m.pose = null;
+    } },
   tampaRefletora: { nm: 'Tampa Refletora', cost: 25, tgt: 'self', w: 'leve', d: 'A tampa vira espelho: o próximo golpe no baú (até 2 vezes) faz metade do dano e volta como mordida de luz. Leve.', run: async (m) => {
     sfx('buff'); const [x, y] = unitCenter(m);
     await tw(26, (p, k) => { bx.globalAlpha = 0.7 * (1 - p * 0.5); bx.fillStyle = '#fff0c0'; bx.fillRect(Math.round(x - 12 + p * 24), y - 16, 2, 22); bx.globalAlpha = 1; fxRing(x, y, 10 + Math.sin(k * 0.4) * 2, '#ffe8a0', 1 - p * 0.3); });

@@ -2,6 +2,49 @@
 // (pedido do usuário: "subir de nível deve ser bem importante, como qualquer bom RPG".)
 // Cada membro aprende uma TÉCNICA nova nos níveis 5, 9, 13, 17, 22 e 27, e ganha PASSIVAS nos níveis 10, 20 e 30.
 // Cada técnica tem a sua animação (regra da bíblia). Aprendeu = aparece na tela de vitória e numa fala depois da luta.
+// ---------- tesouros do Arsenal (material -> nome curto, tipo de dano, arma conjurada) ----------
+const LOOT2 = {
+  lodo: ['Lodo', 'mordida', 'Bola de Lodo'], telha: ['Telha', 'corte', 'Disco de Telha'], sininho: ['Sininho', 'luz', 'Sino de Luz'],
+  apito: ['Apito', 'mordida', 'Apito-Clava'], pena: ['Pena', 'corte', 'Pena-Dardo'], bronze: ['Bronze', 'mordida', 'Sino de Bronze'],
+  carimbo: ['Carimbo', 'mordida', 'Carimbo Gigante'], poLampiao: ['Lampião', 'fogo', 'Faísca Dourada'], lenco: ['Lenço', 'corte', 'Chicote de Lenço'],
+  fuligemM: ['Fuligem', 'fogo', 'Brasa de Fuligem'], pavioM: ['Pavio', 'fogo', 'Pavio-Lança'], linho: ['Fiapo', 'corte', 'Fio de Pesadelo'],
+  orvalhoN: ['Orvalho', 'gelo', 'Agulha de Névoa'], minerio: ['Minério', 'mordida', 'Picão de Pedra'], cacoVidro: ['Vidro Real', 'corte', 'Lâmina de Vidro'],
+  botaoReal: ['Botão', 'mordida', 'Chuva de Botões'], cera: ['Cera', 'fogo', 'Cera Fervente'], cacoFrasco: ['Caco Âmbar', 'corte', 'Adaga de Âmbar'],
+  pavioVivo: ['Pavio Vivo', 'fogo', 'Lança Acesa'], latao: ['Latão', 'mordida', 'Escudo-Martelo'], ambarLasca: ['Lasca Âmb.', 'luz', 'Ponta de Âmbar'],
+  geloEterno: ['Gelo Eter.', 'gelo', 'Estaca de Gelo'], abafador: ['Abafador', 'mordida', 'Sino Abafador'], penaGralha: ['Gralha', 'corte', 'Asa-Navalha'],
+  ecoCristal: ['Cristal', 'luz', 'Grito de Cristal'], asaRainha: ['Asa-Rainha', 'fogo', 'Asa em Chamas'], coracaoFuligem: ['Brasa Viva', 'fogo', 'Fornalha Viva'],
+  engrenagemV: ['Engrenagem', 'corte', 'Serra de Plantão'], picareta: ['Picareta', 'corte', 'Picareta do Capataz'], vitralM: ['Vitral', 'luz', 'Lança de Vitral'],
+  lenteG: ['Holofote', 'luz', 'Raio do Holofote'], sinete: ['Sinete', 'mordida', 'Selo da Coroa'], ambarBruto: ['Âmbar Vivo', 'luz', 'Coração de Âmbar'],
+  sementeMusgo: ['Semente', 'mordida', 'Raiz-Martelo'], nucleoExtrator: ['Núcleo', 'fogo', 'Núcleo em Fúria'], insignia: ['Insígnia', 'corte', 'Sabre do Capitão'],
+  coracaoGelo: ['Friagem', 'gelo', 'Inverno no Punho'], palhaEnc: ['Palha', 'corte', 'Foice de Palha'], escamaFarol: ['Escama', 'corte', 'Escama-Gládio'],
+  lenteFarol: ['Lente', 'luz', 'Olho do Farol'], pesoBronze: ['Contrapeso', 'mordida', 'Contrapeso']
+};
+const ELNOME2 = { corte: 'Corte', fogo: 'Fogo', gelo: 'Gelo', luz: 'Luz', mordida: 'Impacto' };
+const ELFX2 = { corte: 'quebra 1 de escudo.', fogo: 'pode queimar.', gelo: 'pode gelar (deixa lento).', luz: 'pode deixar tonto.', mordida: 'atrasa a vez do alvo.' };
+const ELCOR2 = { corte: ['#e8f0ff', '#9be5ff'], fogo: ['#ffa94d', '#ffe066'], gelo: ['#8fe3ff', '#e8ffff'], luz: ['#ffe080', '#fff8d0'], mordida: ['#c8a070', '#e8e0d0'] };
+const GRAU2 = ['Comum', 'Bom', 'Valioso', 'RARO', 'RARÍSSIMO'];
+function grauLoot2(k) { const M = MAT2[k], c = M.preco || 5; return M.raro ? (c >= 110 ? 4 : 3) : c >= 30 ? 2 : c >= 15 ? 1 : 0; }
+function lootDisp2() {
+  const out = [];
+  for (const k of Object.keys(G.mat || {})) {
+    if (!(G.mat[k] > 0) || !MAT2[k]) continue;
+    const L = LOOT2[k] || [MAT2[k].nm.slice(0, 10), 'mordida', 'Tralha Pesada'], g = grauLoot2(k), c = MAT2[k].preco || 5;
+    const pow = Math.min(2.2, (MAT2[k].raro ? 1.5 + (c - 40) / 110 * 0.6 : 0.85 + c / 30 * 0.4));
+    out.push({ k, nome: MAT2[k].nm, curto: L[0], el: L[1], arma: L[2], grau: g, pow, cor: ELCOR2[L[1]] });
+  }
+  return out.sort((a, b) => b.pow - a.pow);
+}
+// a arma conjurada, desenhada em pixel (forma pelo tipo de dano)
+function desenhaArma2(o, x, y, rot, a) {
+  const [c1, c2] = o.cor, g = o.grau; bx.save(); bx.translate(Math.round(x), Math.round(y)); bx.rotate(rot); bx.globalAlpha *= a;
+  if (g >= 3) { bx.globalAlpha *= 0.35; bx.fillStyle = c2; bx.fillRect(-9, -9, 18, 18); bx.globalAlpha /= 0.35; }
+  if (o.el === 'corte') { bx.fillStyle = c1; bx.fillRect(-1, -11, 3, 15); bx.fillStyle = c2; bx.fillRect(0, -11, 1, 13); bx.fillStyle = '#8a5a3a'; bx.fillRect(-3, 4, 7, 2); bx.fillRect(0, 6, 1, 4); }
+  else if (o.el === 'fogo') { bx.fillStyle = '#8a5a3a'; bx.fillRect(0, -4, 1, 14); bx.fillStyle = c1; bx.fillRect(-2, -10, 5, 6); bx.fillStyle = c2; bx.fillRect(-1, -12, 3, 5); }
+  else if (o.el === 'gelo') { bx.fillStyle = c1; bx.fillRect(-2, -10, 5, 4); bx.fillRect(-1, -6, 3, 10); bx.fillRect(0, 4, 1, 5); bx.fillStyle = c2; bx.fillRect(-1, -9, 1, 9); }
+  else if (o.el === 'luz') { bx.fillStyle = c1; bx.fillRect(-1, -12, 3, 22); bx.fillStyle = c2; bx.fillRect(0, -12, 1, 22); bx.fillRect(-4, -2, 9, 1); }
+  else { bx.fillStyle = '#8a5a3a'; bx.fillRect(0, -2, 2, 12); bx.fillStyle = c1; bx.fillRect(-4, -9, 10, 7); bx.fillStyle = c2; bx.fillRect(-3, -8, 8, 2); }
+  bx.restore();
+}
 const TEC_NV = {
   bau: [[5, 'mordidaGulosa'], [9, 'cuspeTralha'], [13, 'tampaRefletora'], [17, 'mastigar'], [22, 'inventario'], [27, 'bocaVao']],
   lume: [[5, 'acordar'], [9, 'lanternaAmpla'], [13, 'faiscaTripla'], [17, 'ninar'], [22, 'coroVelas'], [27, 'aurora']],
@@ -96,18 +139,37 @@ Object.assign(TECH2, {
     await tw(16, p => { for (let i = 0; i < 2; i++) part({ x: x + (bx0 - x) * p, y: y + (by0 - y) * p - Math.sin(p * Math.PI) * 14, vy: -0.2, life: 10, col: '#9be58a' }); });
     if (d > 0) healUnit(m, Math.round(d / 3)); m.pose = null; await dashBack(m, 12);
   } },
-  cuspeTralha: { nm: 'Cuspe de Tralha', cost: 25, tgt: 'all', d: 'Cospe o que tem guardado (botão, meia, colher) em todos os inimigos. Pode deixar tonto.', run: async (m) => {
-    m.pose = 'front'; sfx('rune'); const [x0, y0] = unitCenter(m);
-    await tw(10, p => { m.sy = 1 - p * 0.15; m.sx = 1 + p * 0.1; });
-    const TRALHA = [['#e8e0d0', 3, 3], ['#8a5a3a', 4, 2], ['#c8c8d8', 5, 1], ['#e86050', 3, 2], ['#4a6ab8', 2, 2]];
-    for (const t of alive(BT.foes)) {
-      const [tx, ty] = unitCenter(t), it = pickOne(TRALHA);
-      sfx('move');
-      await tw(12, p => { const q = ease.io(p); bx.fillStyle = it[0]; bx.save(); bx.translate(x0 + (tx - x0) * q, y0 - 6 + (ty - y0 + 6) * q - Math.sin(q * Math.PI) * 26); bx.rotate(p * 9); bx.fillRect(-it[1] / 2, -it[2] / 2, it[1], it[2]); bx.restore(); });
-      burst(tx, ty, 8, [it[0], '#ffffff']); hitFoe(m, t, 0.8, { el: 'mordida' }); if (Math.random() < 0.35 && t.hp > 0) { t.st.tonto = 1; t.ct = Math.max(0, t.ct - 25); popNum(tx, ty - 20, 'TONTO', '#d0a8ff'); }
-    }
-    m.sx = 1; m.sy = 1; m.pose = null;
-  } },
+  // ARSENAL DO TESOURO (pedido do usuário; substitui o Cuspe de Tralha): o baú é baú de masmorra, GUARDA TESOURO.
+  // Escolhe um material guardado (G.mat), conjura uma arma temporária feita dele e ataca. NÃO gasta o material.
+  // Quanto mais raro/valioso, mais dano; cada material tem um TIPO de dano (e um efeito do tipo). Ver LOOT2.
+  cuspeTralha: { nm: 'Arsenal', cost: 25, tgt: 'enemy', d: 'Conjura uma arma feita de um tesouro guardado e ataca. O tesouro não é gasto; os mais raros batem mais forte, cada um com seu tipo de dano.',
+    need: () => lootDisp2().length > 0, why: 'Nenhum tesouro guardado ainda',
+    pick: async (m) => {
+      const L = lootDisp2(); if (!L.length) return null;
+      const i = await subList('Tesouro', L.map(o => ({ label: o.curto, right: ELNOME2[o.el], col: o.grau >= 3 ? '#ffd060' : o.grau === 2 ? '#9be5ff' : undefined, d: o.arma + ' de ' + o.nome + '. ' + GRAU2[o.grau] + ', dano x' + o.pow.toFixed(2).replace('.', ',') + ', tipo ' + ELNOME2[o.el] + ': ' + ELFX2[o.el] + ' Não é gasto.' })));
+      return i < 0 ? null : L[i];
+    },
+    run: async (m, t, o) => {
+      o = o || lootDisp2()[0] || { el: 'mordida', pow: 0.9, cor: ['#c8c8d8', '#ffffff'], arma: 'Tralha', grau: 0, curto: 'Tralha' };
+      const [x0, y0] = unitCenter(m), [tx, ty] = unitCenter(t), C = o.cor;
+      m.pose = 'front'; sfx('item'); callout(o.arma.toUpperCase() + '!', C[0], 50);
+      // a arma sobe de dentro da tampa, girando e brilhando
+      await tw(22, (p, k) => { const yy = y0 - 10 - p * 26; desenhaArma2(o, x0, yy, p * 7, 1); if (k % 2 === 0) part({ x: x0 + rand(-5, 5), y: y0 - 8, vx: rand(-1, 1), vy: -rand(1, 2), life: 14, col: pickOne(C) }); });
+      const ok = await timedPrompt(t, 18);
+      await tw(10, p => { const q = ease.io(p); desenhaArma2(o, x0 + (tx - x0) * q, (y0 - 36) + (ty - y0 + 36) * q - Math.sin(q * Math.PI) * 18, 7 + p * 6, 1); });
+      sfx(o.el === 'corte' ? 'crit' : o.el === 'fogo' ? 'brasa' : o.el === 'gelo' ? 'geada' : o.el === 'luz' ? 'rune' : 'hit');
+      hitstop(o.grau >= 3 ? 8 : 5); bshake(o.grau >= 3 ? 8 : 5, 2); burst(tx, ty, 10 + o.grau * 5, [...C, '#ffffff']);
+      const d = hitFoe(m, t, o.pow, { el: o.el, crit: ok, brk: o.el === 'corte' ? 1 : 0 }); if (ok) BT.stats.crit++;
+      if (d > 0 && t.hp > 0) {
+        const forte = o.grau >= 3 || ok;
+        if (o.el === 'fogo' && (forte || Math.random() < 0.5)) { t.st.queimado = 2; popNum(tx, ty - 20, 'QUEIMADO', '#ffa94d'); }
+        if (o.el === 'gelo' && (forte || Math.random() < 0.5)) { t.st.frio = 2; popNum(tx, ty - 20, 'GELADO', '#8fe3ff'); }
+        if (o.el === 'luz' && (forte || Math.random() < 0.35)) { t.st.tonto = 1; t.ct = Math.max(0, t.ct - 25); popNum(tx, ty - 20, 'TONTO', '#ffe080'); }
+        if (o.el === 'mordida') { t.ct = Math.max(0, t.ct - (forte ? 30 : 15)); popNum(tx, ty - 20, 'ATRASA', '#d0a8ff'); }
+      }
+      await tw(12, p => { bx.globalAlpha = 1 - p; desenhaArma2(o, tx, ty - p * 10, 13 + p * 4, 1 - p * 0.5); bx.globalAlpha = 1; for (let i = 0; i < 2; i++) part({ x: tx + rand(-6, 6), y: ty + rand(-6, 6), vy: -0.5, life: 10, col: pickOne(C) }); });
+      m.pose = null;
+    } },
   tampaRefletora: { nm: 'Tampa Refletora', cost: 25, tgt: 'self', w: 'leve', d: 'A tampa vira espelho: o próximo golpe no baú (até 2 vezes) faz metade do dano e volta como mordida de luz. Leve.', run: async (m) => {
     sfx('buff'); const [x, y] = unitCenter(m);
     await tw(26, (p, k) => { bx.globalAlpha = 0.7 * (1 - p * 0.5); bx.fillStyle = '#fff0c0'; bx.fillRect(Math.round(x - 12 + p * 24), y - 16, 2, 22); bx.globalAlpha = 1; fxRing(x, y, 10 + Math.sin(k * 0.4) * 2, '#ffe8a0', 1 - p * 0.3); });

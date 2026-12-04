@@ -277,12 +277,13 @@ async function doCommand(m, k) {
     endTurn(m, 'leve'); return true;
   }
   if (k === 'tecnica') {
-    const ts = m.techs.map(tk => { const T = TECH2[tk]; return { k: tk, label: T.nm, right: T.cost + 'T', disabled: BT.tension < T.cost, why: 'Precisa de ' + T.cost + ' de Tensão', d: T.d }; });
+    const ts = m.techs.map(tk => { const T = TECH2[tk], semN = T.need && !T.need(m); return { k: tk, label: T.nm, right: T.cost + 'T', disabled: BT.tension < T.cost || semN, why: semN ? T.why : 'Precisa de ' + T.cost + ' de Tensão', d: T.d }; });
     const i = await subList('Técnicas', ts); if (i < 0) return false;
     const T = TECH2[ts[i].k];
+    let ex; if (T.pick) { ex = await T.pick(m); if (ex == null) return false; }
     const t = T.tgt === 'self' ? m : T.tgt === 'all' ? 'all' : T.tgt === 'ally' ? await pickTarget('p', { pref: m }) : await pickTarget('e', { pref: BT.lastTarget });
     if (!t) return false;
-    BT.tension -= T.cost; await act(m, () => T.run(m, t)); endTurn(m, T.w || 'normal'); return true;
+    BT.tension -= T.cost; await act(m, () => T.run(m, t, ex)); endTurn(m, T.w || 'normal'); return true;
   }
   if (k === 'runas') {
     const rs = m.runas.map(rk => { const S = RUNA2[rk]; return { k: rk, label: S.nm, right: S.mp + 'PM', disabled: m.mp < S.mp, why: 'PM insuficiente', d: S.d }; });
@@ -585,7 +586,7 @@ function drawHUD(OX, lados) {
 function drawComandos(M, OX, lados) {
   const m = M.m, S = BT.sub;
   const w = lados ? Math.min(126, OX - 10) : 100, x = lados ? W - w - 6 : OX + 240 - w - 2, y = lados ? 32 : 26;
-  const items = S ? S.items.map(it => ({ label: it.label, right: it.right, dis: it.disabled, ic: null }))
+  const items = S ? S.items.map(it => ({ label: it.label, right: it.right, dis: it.disabled, ic: null, col: it.col }))
     : cmdsFor(m).map(c => ({ label: c.k === 'atacar' ? (m.atkNm || 'Atacar') : c.nmF ? c.nmF(m) : c.nm, ic: c.ic(m), dis: c.need && !c.need(), sup: c.k === 'super' }));
   const idx = S ? S.idx : M.idx, maxV = lados ? 9 : 7;
   if (S) { if (idx < S.scroll) S.scroll = idx; if (idx >= S.scroll + maxV) S.scroll = idx - maxV + 1; }
@@ -598,7 +599,7 @@ function drawComandos(M, OX, lados) {
     if (sel) { bx.fillStyle = UIC.sel; bx.fillRect(x + 2, yy - 1, w - 4, 13); setaSel(x + 3, yy); }
     let tx = x + 10;
     if (it.ic && ICON[it.ic]) { bx.globalAlpha = it.dis ? 0.35 : 1; bx.drawImage(ICON[it.ic], tx, yy); bx.globalAlpha = 1; tx += 15; }
-    txt(it.label, tx, yy, { col: it.dis ? '#5a6070' : sel ? '#ffffff' : '#b8c8d0' });
+    txt(it.label, tx, yy, { col: it.dis ? '#5a6070' : sel ? '#ffffff' : (it.col || '#b8c8d0') });
     if (it.right) txt(it.right, x + w - 5, yy, { align: 'right', col: it.dis ? '#5a6070' : '#ffb86a' });
     if (it.sup && !it.dis && BT.t % 20 < 10) { bx.fillStyle = '#ffe066'; bx.fillRect(x + w - 8, yy + 4, 3, 3); }
   }
