@@ -17,19 +17,48 @@ function palPronto2() {
 }
 function aplicaPal2() {
   const T = IMG_CHEST_T['evo_palimpsesto']; if (!T || !PAL2.ok || T._ia) return;
-  const F = PAL2.f, fr = F.b_frente, ab = F.b_frente_abre;
+  const F = PAL2.f, fr = F.b_frente, ab = F.b_frente_abre, vivo = respira2(F.b_expr[1]);
   Object.defineProperties(T, {
     _ia: { value: true },
     closed: { get: () => fr[0], configurable: true },
     closedSmall: { get: () => fr[0], configurable: true },
-    // parado: respira (os 4 quadros da frente)
-    three: { get: () => fr[Math.floor(((typeof BT !== 'undefined' && BT.on ? BT.t : FRAME) || 0) / 14) % fr.length], configurable: true },
-    idle: { get: () => fr[Math.floor(((typeof BT !== 'undefined' && BT.on ? BT.t : FRAME) || 0) / 14) % fr.length], configurable: true },
-    three_l: { get: () => fr[0], configurable: true },
+    // parado: tampa entreaberta, OLHOS VERMELHOS à mostra (pedido: "só fica de olhos fechados"), respirando;
+    // o piscar (closed) continua vindo do bauFrame de sempre, de vez em quando
+    three: { get: () => vivo[Math.floor(((typeof BT !== 'undefined' && BT.on ? BT.t : FRAME) || 0) / 16) % vivo.length], configurable: true },
+    idle: { get: () => vivo[Math.floor(((typeof BT !== 'undefined' && BT.on ? BT.t : FRAME) || 0) / 16) % vivo.length], configurable: true },
+    three_l: { get: () => vivo[0], configurable: true },
     // tampa aberta de verdade; na luta a boca "mastiga" entre os dois quadros mais abertos
     front: { get: () => (typeof BT !== 'undefined' && BT.on) ? ab[1 + (Math.floor(BT.t / 6) % 2)] : ab[2], configurable: true }
   });
 }
+// respiração: o mesmo quadro, achatado 1 px na expiração (ancorado no chão)
+function respira2(c) {
+  const ach = mk(c.width, c.height), x = ach.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(c, 0, 0, c.width, c.height, 0, 1, c.width, c.height - 1);
+  return [c, c, ach, ach];
+}
+// cache dos retratos amarrado à forma e à arte carregada (antes podia ficar o retrato velho guardado)
+let PAL2_RK = '';
+{ const _PT = PT; PT = function (k) {
+  if (k === 'me') { let rk = ''; try { rk = (typeof formaArca === 'function' ? formaArca() : '') + '|' + PAL2.ok + '|' + IMG.ready; } catch (e) { }
+    if (rk !== PAL2_RK) { PAL2_RK = rk; delete PTC.me; try { for (const q in PT_FECHADO) delete PT_FECHADO[q]; } catch (e) { } } }
+  return _PT(k);
+}; }
+// ---------- no mapa: o baú pequeno também vira a arte nova (meia escala, andar de 6 quadros em 3 direções) ----------
+function palMapa2() { return PAL2.ok && !deRosto() && typeof formaArca === 'function' && formaArca() === 'palimpsesto' && PAL2.f.m_frente; }
+{ const _dpP = drawPlayer; drawPlayer = function (ox, oy) {
+  if (!palMapa2() || (typeof TP !== 'undefined' && TP.on && TP.semBau)) return _dpP(ox, oy);
+  const D = IMG_MAP_T['evo_palimpsesto'], guard = D ? { ...D } : null, VZ = mk(1, 1);
+  if (D) for (const d of Object.keys(guard)) D[d] = guard[d].map(() => VZ);   // a base desenha só a sombra
+  try { _dpP(ox, oy); } finally { if (D) Object.assign(D, guard); }
+  const F = PAL2.f, dir = W2.dir || 'down', moving = !!W2.mv;
+  const base = dir === 'up' ? 'costas' : dir === 'down' ? 'frente' : 'lado';
+  const L = moving ? F['m_' + base + '_andar'] : F['m_' + base];
+  let fr = L[Math.floor(W2.t / (moving ? 5 : 16)) % L.length];
+  if (dir === 'right') fr = flipC(fr);   // a arte de lado olha para a esquerda
+  const x = Math.round(W2.px - ox + 8 - fr.width / 2), y = Math.round(W2.py - oy);
+  if (W2.float) { const b = Math.sin(W2.t / 12) * 1.5, hv = fr.height - 9; bx.drawImage(fr, 0, 0, fr.width, hv, x, Math.round(y + 13 - hv + b), fr.width, hv); return; }
+  bx.drawImage(fr, x, y + 17 - fr.height);
+}; }
 { const _ga = garantirArca; garantirArca = function (k) { _ga(k); if (k === 'palimpsesto') aplicaPal2(); }; }
 { const _bfP = bauFrame; bauFrame = function (u) {
   try {
