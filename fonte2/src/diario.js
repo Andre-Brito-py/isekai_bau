@@ -1,7 +1,7 @@
 // ================= DIÁRIO DE MISSÕES (menu > Missões) =================
 // Pedido do usuário: "uma lista de missões, dando detalhes sobre a missão e o andamento dela".
 // Abas EM ANDAMENTO / CONCLUÍDAS. Cada missão: capítulo ou quem pediu, descrição, onde, horário, recompensa, etapas
-// (as feitas com visto, a atual com seta; as futuras ficam escondidas, "+N etapas", para não estragar a história)
+// (TODAS visíveis: feitas com visto, a atual com seta, as que faltam com quadradinho vazio)
 // e barra de andamento. Ao criar um capítulo novo: acrescentar a missão principal e as paralelas em DIARIO.
 const fl = (k) => !!(G.flags || {})[k], fn = (k) => (G.flags || {})[k] || 0;
 const DIARIO = [
@@ -87,9 +87,9 @@ function telaDiario() {
       const nA = this._cnt[0], nC = this._cnt[1];
       [['EM ANDAMENTO', nA], ['CONCLUÍDAS', nC]].forEach(([nm, n], j) => { const x = X + 8 + j * 104, on = j === aba; bx.fillStyle = on ? UIC.accent : 'rgba(143,227,216,0.18)'; bx.fillRect(x, Y + 6, 100, 14); if (!on) { bx.fillStyle = '#0e0a1a'; bx.fillRect(x + 1, Y + 7, 98, 12); } txt(nm + ' ' + n, x + 50, Y + 7, { align: 'center', col: on ? '#ffffff' : '#8fe3d8' }); });
       // lista
-      const LY = Y + 26, VIS = 5;
+      const LY = Y + 26, VIS = L[sel] && (L[sel].passos || []).length > 4 ? 3 : 5;   // missão com muitas etapas: a lista encolhe para caberem todas
       if (!L.length) { txt(aba === 0 ? 'Nenhuma missão em andamento.' : 'Nenhuma missão concluída ainda.', X + 10, LY + 4, { col: '#8a8099' }); return; }
-      const sc = Math.max(0, Math.min(sel - 2, L.length - VIS));
+      const sc = Math.max(0, Math.min(sel - Math.floor(VIS / 2), L.length - VIS));
       for (let i = 0; i < VIS && i + sc < L.length; i++) {
         const k = i + sc, m = L[k], yy = LY + i * 12, on = k === sel; if (!m._cache || m._cacheT !== this._abre) { m._cache = { a: andamento(m), f: m.feita() }; m._cacheT = this._abre; } const a = m._cache.a, feita = m._cache.f;
         if (on) { bx.fillStyle = UIC.sel; bx.fillRect(X + 4, yy - 1, Wd - 8, 12); setaSel(X + 5, yy); }
@@ -112,13 +112,25 @@ function telaDiario() {
       let y = DY + 4;
       txt((m.tipo === 'main' ? 'PRINCIPAL' : m.repete ? 'REPETÍVEL' : 'OPCIONAL') + ' · ' + (m.tipo === 'main' ? m.cap : 'pedido de ' + m.quem), X + 8, y, { col: cor }); y += 12;
       y += txt(m.desc, X + 8, y, { w: Math.floor((Wd - 16) / 6), col: '#d8d0e0', lh: 10 }) * 10 + 4;
-      // etapas: a última feita (com visto) e a atual (com seta); as futuras ficam escondidas
-      const feitas = (m.passos || []).filter(p => p[1]());
+      // etapas (pedido do usuário): TODAS visíveis. Feitas com visto (apagadas), a atual com seta, as que faltam com
+      // quadradinho vazio. Uma linha cada; se não couber, as feitas viram "N feitas" e as do fim viram "+N".
+      const ps = m.passos || [], cw = Math.floor((Wd - 28) / 6), corta = s2 => [...s2].length > cw ? [...s2].slice(0, cw - 1).join('') + '.' : s2;
       const visto = (yy) => { bx.fillStyle = '#5aa870'; bx.fillRect(X + 10, yy + 2, 6, 6); bx.fillStyle = '#0e0a1a'; bx.fillRect(X + 11, yy + 5, 1, 1); bx.fillRect(X + 12, yy + 6, 1, 1); bx.fillRect(X + 13, yy + 5, 1, 1); bx.fillRect(X + 14, yy + 4, 1, 1); };
-      if (feitas.length && (!m.repete || feitas.length)) for (const [s2] of (feita && !m.repete ? feitas.slice(-2) : feitas.slice(-1))) { visto(y); y += txt(s2, X + 20, y, { w: Math.floor((Wd - 28) / 6), col: '#7a9a82', lh: 10 }) * 10; }
-      if (a.atual && !feita) {
-        const o = Math.floor(FRAME / 10) % 2; bx.fillStyle = cor; bx.fillRect(X + 11 + o, y + 2, 1, 7); bx.fillRect(X + 12 + o, y + 3, 1, 5); bx.fillRect(X + 13 + o, y + 4, 1, 3); bx.fillRect(X + 14 + o, y + 5, 1, 1);
-        y += txt(a.atual[0], X + 20, y, { w: Math.floor((Wd - 28) / 6), col: '#ffffff', lh: 10 }) * 10;
+      const vazio = (yy) => { bx.fillStyle = '#6a6078'; bx.fillRect(X + 10, yy + 2, 6, 1); bx.fillRect(X + 10, yy + 7, 6, 1); bx.fillRect(X + 10, yy + 2, 1, 6); bx.fillRect(X + 15, yy + 2, 1, 6); };
+      const semRec = !m.recompensa || feita, LH = 9, linhas = Math.max(1, Math.floor((Y + Hd - 24 - (semRec ? 13 : 24) - y) / LH));
+      let rows = ps.map(p => ({ t: p[0], ok: !!p[1]() })); { const i0 = rows.findIndex(r => !r.ok); if (i0 >= 0 && !feita) rows[i0].at = true; }
+      if (m.repete && feita) rows = rows.slice(-1);
+      if (rows.length > linhas) {
+        const nf = rows.filter(r => r.ok).length, pend = rows.filter(r => !r.ok);
+        rows = [...(nf ? [{ t: nf + (nf > 1 ? ' etapas feitas' : ' etapa feita'), ok: true, resumo: true }] : []), ...pend];
+        if (rows.length > linhas) { const sob = rows.length - (linhas - 1); rows = [...rows.slice(0, linhas - 1), { t: '+' + sob + (sob > 1 ? ' etapas' : ' etapa'), mais: true }]; }
+      }
+      for (const r of rows) {
+        if (r.mais) { txt(r.t, X + 20, y, { col: '#6a6078' }); y += LH; continue; }
+        if (r.ok) visto(y);
+        else if (r.at) { const o = Math.floor(FRAME / 10) % 2; bx.fillStyle = cor; bx.fillRect(X + 11 + o, y + 2, 1, 7); bx.fillRect(X + 12 + o, y + 3, 1, 5); bx.fillRect(X + 13 + o, y + 4, 1, 3); bx.fillRect(X + 14 + o, y + 5, 1, 1); }
+        else vazio(y);
+        txt(corta(r.t), X + 20, y, { col: r.ok ? '#7a9a82' : r.at ? '#ffffff' : '#a8a0b8' }); y += LH;
       }
       // rodapé: onde e quando, recompensa, barra de andamento
       if (this._ondeK !== sel + '/' + aba) { this._ondeK = sel + '/' + aba; try { this._onde = ondeMissao(m); } catch (e) { console.error(e); this._onde = null; } }
@@ -128,8 +140,9 @@ function telaDiario() {
         if (q) { const [s2, c] = SELO[q], ok = seloOk(q); sl = s2 + (ok ? ' (agora!)' : ''); if (ok) sc2 = c; }
         const cab = Math.floor((Wd - 16 - (sl ? [...sl].length * 6 + 8 : 0)) / 6);
         let ond = 'Onde: ' + (onde ? nomeMapa(onde.map) : m.cap); if ([...ond].length > cab) ond = [...ond].slice(0, cab - 1).join('') + '.';
-        txt(ond, X + 8, FY - 22, { col: '#a8a0b8' });
-        if (sl) txt(sl, X + Wd - 8, FY - 22, { align: 'right', col: sc2 });
+        const oy = m.recompensa ? FY - 22 : FY - 11;
+        txt(ond, X + 8, oy, { col: '#a8a0b8' });
+        if (sl) txt(sl, X + Wd - 8, oy, { align: 'right', col: sc2 });
         if (m.recompensa) txt('Recompensa: ' + m.recompensa, X + 8, FY - 11, { col: '#c8b070' });
       } else txt(m.recompensa && m.recompensa !== '?' ? 'Concluída. Recompensa: ' + m.recompensa : 'Concluída.', X + 8, FY - 11, { col: '#5aa870', w: Math.floor((Wd - 16) / 6) });
       const BW = Wd - 70, pr = feita ? 1 : a.f / a.n;
