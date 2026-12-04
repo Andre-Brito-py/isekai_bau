@@ -158,12 +158,25 @@ async function falaJorgePavio() {
   return _fIo8();
 }; }
 // ---------- a Noite da Música ----------
+// o que ainda falta em cada bairro (fogo = braseiros acesos, gente = escoltados entregues); usado pelo Seu Lúcio e pelo diário
+function faltaBairro8(id) {
+  const B = brasDe(id), a = B.filter((_, i) => brasAceso(id, i)).length, E = BAIRRO_ESC[id] || [], e = E.filter(escEntregue).length;
+  return { fogo: a, fogoN: B.length, gente: e, genteN: E.length, quem: E.filter(k => !escEntregue(k)).map(k => (ESC8[k] && ESC8[k].nm) || k) };
+}
+// v134: o Seu Lúcio fala SÓ do que falta (antes listava músicos 3/3 e bairros 3/4 juntos e parecia faltar músico)
+function falaLucio8(n) {
+  const nm = ['zefa', 'lino', 'osvaldoM'].filter(escEntregue).length, falta = BAIRROS8.filter(b => !G.flags['c8B_' + b]);
+  const bairros = falta.map(b => { const f = faltaBairro8(b), o = []; if (f.fogo < f.fogoN) o.push('braseiros ' + f.fogo + '/' + f.fogoN); if (f.quem.length) o.push('levar ' + f.quem.join(' e ')); return BAIRRO_NM[b] + (o.length ? ' (' + o.join('; ') + ')' : ''); });
+  if (nm < 3 && falta.length) return `Música sozinha não esquenta ninguém, mala. Ainda falta músico (${nm}/3) e falta acender: ${bairros.join(', ')}.`;
+  if (nm < 3) return `A cidade tá acesa, mala. Só falta músico: um de cada bairro (${nm}/3).`;
+  return `Os músicos tão todos aqui, mala (3/3). Mas ninguém vem escutar no escuro. Falta acender: ${bairros.join(', ')}.`;
+}
 function musicosProntos() { return ['zefa', 'lino', 'osvaldoM'].every(escEntregue); }
 { const _pt8 = palcoTiago; palcoTiago = async function () {
   if (!c8Ativo()) return _pt8();
   if (G.flags.c8P1) { await say('* O palco do Festival. As cadeiras viradas, os braseiros ainda acesos. Alguém esqueceu um tambor.'); return; }
   const n = BAIRROS8.filter(b => G.flags['c8B_' + b]).length;
-  if (n < 4 || !musicosProntos()) { await say('* O palco do Festival, vazio e escuro. O Seu Lúcio está sentado na beira, de sanfona fechada no colo.'); await say(`Música sozinha não esquenta ninguém, mala. Preciso de gente: um músico de cada bairro (${['zefa', 'lino', 'osvaldoM'].filter(escEntregue).length}/3), e a cidade acesa pra vir escutar (${n}/4 bairros).`, 'lucio'); return; }
+  if (n < 4 || !musicosProntos()) { await say('* O palco do Festival, vazio e escuro. O Seu Lúcio está sentado na beira, de sanfona fechada no colo.'); await say(falaLucio8(n), 'lucio'); return; }
   if (!ehNoite()) { await say('O show é de noite. É de noite que precisa.', 'lucio'); return; }
   await noiteDaMusica();
 }; }

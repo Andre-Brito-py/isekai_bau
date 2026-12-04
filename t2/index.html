@@ -1452,6 +1452,9 @@ v105 — RETRATO GRANDE DA RITA (o usuário decidiu que 32 px perde detalhe): WH
    Técnica com pick() (battle2: escolher o tesouro antes do alvo) e need() (sem tesouro = indisponível).
   v133: DIÁRIO mostra TODAS as etapas (pedido do usuário): feitas com visto, a atual com seta, as que faltam com quadradinho
    vazio; missão com mais de 4 etapas encolhe a lista para 3 linhas; se ainda não couber, as feitas viram 'N feitas' e o fim '+N'.
+  v134: Cap. 8: o Seu Lúcio fala SÓ do que falta (falaLucio8; antes listava 'músicos 3/3' junto com 'bairros 3/4' e parecia
+   faltar músico) e diz QUAL bairro e o quê (braseiros a/b, quem falta levar). No diário, as etapas de bairro não feitas
+   mostram 'fogo a/b, gente a/b' (faltaBairro8).
 =====================================================================
  INVOCAÇÕES — ORGANIZAÇÃO FINAL (decisão do usuário, 04/12/2026; SUBSTITUI a lista "OUTRAS INVOCAÇÕES" do Baú Domador)
  - INVOCAÇÃO = SÓ AS CRIATURAS ENGOLIDAS (capturar, inventário vivo, soltar para lutar, cuidar/treinar: sobem de nível
@@ -17909,12 +17912,25 @@ async function falaJorgePavio() {
   return _fIo8();
 }; }
 // ---------- a Noite da Música ----------
+// o que ainda falta em cada bairro (fogo = braseiros acesos, gente = escoltados entregues); usado pelo Seu Lúcio e pelo diário
+function faltaBairro8(id) {
+  const B = brasDe(id), a = B.filter((_, i) => brasAceso(id, i)).length, E = BAIRRO_ESC[id] || [], e = E.filter(escEntregue).length;
+  return { fogo: a, fogoN: B.length, gente: e, genteN: E.length, quem: E.filter(k => !escEntregue(k)).map(k => (ESC8[k] && ESC8[k].nm) || k) };
+}
+// v134: o Seu Lúcio fala SÓ do que falta (antes listava músicos 3/3 e bairros 3/4 juntos e parecia faltar músico)
+function falaLucio8(n) {
+  const nm = ['zefa', 'lino', 'osvaldoM'].filter(escEntregue).length, falta = BAIRROS8.filter(b => !G.flags['c8B_' + b]);
+  const bairros = falta.map(b => { const f = faltaBairro8(b), o = []; if (f.fogo < f.fogoN) o.push('braseiros ' + f.fogo + '/' + f.fogoN); if (f.quem.length) o.push('levar ' + f.quem.join(' e ')); return BAIRRO_NM[b] + (o.length ? ' (' + o.join('; ') + ')' : ''); });
+  if (nm < 3 && falta.length) return `Música sozinha não esquenta ninguém, mala. Ainda falta músico (${nm}/3) e falta acender: ${bairros.join(', ')}.`;
+  if (nm < 3) return `A cidade tá acesa, mala. Só falta músico: um de cada bairro (${nm}/3).`;
+  return `Os músicos tão todos aqui, mala (3/3). Mas ninguém vem escutar no escuro. Falta acender: ${bairros.join(', ')}.`;
+}
 function musicosProntos() { return ['zefa', 'lino', 'osvaldoM'].every(escEntregue); }
 { const _pt8 = palcoTiago; palcoTiago = async function () {
   if (!c8Ativo()) return _pt8();
   if (G.flags.c8P1) { await say('* O palco do Festival. As cadeiras viradas, os braseiros ainda acesos. Alguém esqueceu um tambor.'); return; }
   const n = BAIRROS8.filter(b => G.flags['c8B_' + b]).length;
-  if (n < 4 || !musicosProntos()) { await say('* O palco do Festival, vazio e escuro. O Seu Lúcio está sentado na beira, de sanfona fechada no colo.'); await say(`Música sozinha não esquenta ninguém, mala. Preciso de gente: um músico de cada bairro (${['zefa', 'lino', 'osvaldoM'].filter(escEntregue).length}/3), e a cidade acesa pra vir escutar (${n}/4 bairros).`, 'lucio'); return; }
+  if (n < 4 || !musicosProntos()) { await say('* O palco do Festival, vazio e escuro. O Seu Lúcio está sentado na beira, de sanfona fechada no colo.'); await say(falaLucio8(n), 'lucio'); return; }
   if (!ehNoite()) { await say('O show é de noite. É de noite que precisa.', 'lucio'); return; }
   await noiteDaMusica();
 }; }
@@ -18217,8 +18233,9 @@ Object.assign(LIGA_EXTRA_FIXA, { cisternas: [[...CI8.saida[0], 'largo'], [...CI8
 }; }
 DIARIO.splice(6, 0, { tipo: 'main', cap: 'Capítulo 8 · Auren', tit: 'O Inverno Escuro', vis: () => fl('c8Init'), feita: () => fl('c8Fim'),
   desc: 'Sete noites sem âmbar, "para lembrarem". A Lume diz que vela não precisa de âmbar.',
-  passos: [['Acender o Bairro Baixo', () => fl('c8B_auren')], ['Acender o Largo', () => fl('c8B_largo')], ['Acender a Vila dos Pavios', () => fl('c8B_ruaPavios')], ['Acender o Festival', () => fl('c8B_festival')],
-    ['A Noite da Música', () => fl('c8P1')], ['Achar a Nina', () => fl('c8Nina')], ['A Friagem', () => fl('c8Friagem')], ['Amanhecer', () => fl('c8Fim')]] });
+  get passos() { const sb = (id, nm) => { if (fl('c8B_' + id) || typeof faltaBairro8 !== 'function') return 'Acender ' + nm; try { const f = faltaBairro8(id), o = ['fogo ' + f.fogo + '/' + f.fogoN]; if (f.genteN) o.push((id === 'festival' ? 'músicos ' : 'gente ') + f.gente + '/' + f.genteN); return nm.replace(/^(o|a) /, '') + ': ' + o.join(', '); } catch (e) { return 'Acender ' + nm; } };
+    return [[sb('auren', 'o Bairro Baixo'), () => fl('c8B_auren')], [sb('largo', 'o Largo'), () => fl('c8B_largo')], [sb('ruaPavios', 'a Vila dos Pavios'), () => fl('c8B_ruaPavios')], [sb('festival', 'o Festival'), () => fl('c8B_festival')],
+    ['A Noite da Música', () => fl('c8P1')], ['Achar a Nina', () => fl('c8Nina')], ['A Friagem', () => fl('c8Friagem')], ['Amanhecer', () => fl('c8Fim')]]; } });
 DIARIO.push(
   { tipo: 'side', cap: 'Inverno Escuro', quem: 'o sacristão', tit: 'Velas de procissão', vis: () => fl('c8Init'), feita: () => fl('c8VelasVelhagua'), recompensa: '10 velas e +20 de chama máxima', desc: 'Velhágua guardou velas para o dia em que a luz faltasse.', passos: [['Igreja do Sino, Velhágua', () => fl('c8VelasVelhagua')]] },
   { tipo: 'side', cap: 'Inverno Escuro', quem: 'Dona Ilda', tit: 'Os lampiões de Candeia', vis: () => fl('c8Init'), feita: () => fl('c8Lampiao'), recompensa: 'braseiro custa 15', desc: 'A vila que apagou primeiro sabe acender melhor.', passos: [['Falar com a Dona Ilda, em Candeia', () => fl('c8Lampiao')]] },

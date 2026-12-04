@@ -28,8 +28,9 @@ Object.assign(LIGA_EXTRA_FIXA, { cisternas: [[...CI8.saida[0], 'largo'], [...CI8
 }; }
 DIARIO.splice(6, 0, { tipo: 'main', cap: 'Capítulo 8 · Auren', tit: 'O Inverno Escuro', vis: () => fl('c8Init'), feita: () => fl('c8Fim'),
   desc: 'Sete noites sem âmbar, "para lembrarem". A Lume diz que vela não precisa de âmbar.',
-  passos: [['Acender o Bairro Baixo', () => fl('c8B_auren')], ['Acender o Largo', () => fl('c8B_largo')], ['Acender a Vila dos Pavios', () => fl('c8B_ruaPavios')], ['Acender o Festival', () => fl('c8B_festival')],
-    ['A Noite da Música', () => fl('c8P1')], ['Achar a Nina', () => fl('c8Nina')], ['A Friagem', () => fl('c8Friagem')], ['Amanhecer', () => fl('c8Fim')]] });
+  get passos() { const sb = (id, nm) => { if (fl('c8B_' + id) || typeof faltaBairro8 !== 'function') return 'Acender ' + nm; try { const f = faltaBairro8(id), o = ['fogo ' + f.fogo + '/' + f.fogoN]; if (f.genteN) o.push((id === 'festival' ? 'músicos ' : 'gente ') + f.gente + '/' + f.genteN); return nm.replace(/^(o|a) /, '') + ': ' + o.join(', '); } catch (e) { return 'Acender ' + nm; } };
+    return [[sb('auren', 'o Bairro Baixo'), () => fl('c8B_auren')], [sb('largo', 'o Largo'), () => fl('c8B_largo')], [sb('ruaPavios', 'a Vila dos Pavios'), () => fl('c8B_ruaPavios')], [sb('festival', 'o Festival'), () => fl('c8B_festival')],
+    ['A Noite da Música', () => fl('c8P1')], ['Achar a Nina', () => fl('c8Nina')], ['A Friagem', () => fl('c8Friagem')], ['Amanhecer', () => fl('c8Fim')]]; } });
 DIARIO.push(
   { tipo: 'side', cap: 'Inverno Escuro', quem: 'o sacristão', tit: 'Velas de procissão', vis: () => fl('c8Init'), feita: () => fl('c8VelasVelhagua'), recompensa: '10 velas e +20 de chama máxima', desc: 'Velhágua guardou velas para o dia em que a luz faltasse.', passos: [['Igreja do Sino, Velhágua', () => fl('c8VelasVelhagua')]] },
   { tipo: 'side', cap: 'Inverno Escuro', quem: 'Dona Ilda', tit: 'Os lampiões de Candeia', vis: () => fl('c8Init'), feita: () => fl('c8Lampiao'), recompensa: 'braseiro custa 15', desc: 'A vila que apagou primeiro sabe acender melhor.', passos: [['Falar com a Dona Ilda, em Candeia', () => fl('c8Lampiao')]] },
