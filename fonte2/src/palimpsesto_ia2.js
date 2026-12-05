@@ -52,15 +52,19 @@ function palMapa2() { return PAL2.ok && !deRosto() && typeof formaArca === 'func
   try { _dpP(ox, oy); } finally { if (D) Object.assign(D, guard); }
   const F = PAL2.f, dir = W2.dir || 'down', moving = !!W2.mv;
   const base = dir === 'up' ? 'costas' : dir === 'down' ? 'frente' : 'lado';
-  const L = F['m_' + base];
-  let fr = L[moving ? 0 : Math.floor(W2.t / 16) % L.length];
+  // de frente e de lado: tampa entreaberta com os OLHOS vermelhos (pedido: "só com a tampa fechada, sem os olhos");
+  // pisca (tampa fechada) de vez em quando; de costas não tem olho
+  const pisca = !moving && (W2.t % 190) < 7;
+  let fr = base === 'costas' ? F.m_costas[moving ? 0 : Math.floor(W2.t / 16) % F.m_costas.length]
+    : pisca ? F['m_' + base][0] : (base === 'frente' ? F.m_olho_f[0] : F.m_olho_l[0]);
   if (dir === 'right') fr = flipC(fr);   // a arte de lado olha para a esquerda
   const x = Math.round(W2.px - ox + 8 - fr.width / 2), y = Math.round(W2.py - oy);
   if (W2.float) { const b = Math.sin(W2.t / 12) * 1.5, hv = fr.height - 9; bx.drawImage(fr, 0, 0, fr.width, hv, x, Math.round(y + 13 - hv + b), fr.width, hv); return; }
   // pulinhos como o baú antigo: sobe no meio do passo, estica no ar, achata ao pousar e inclina para onde vai
   const k = moving ? W2.mv.k / 8 : 1, hop = moving ? -Math.abs(Math.sin(k * Math.PI)) * 4 : 0;
   const sq = moving ? (k < 0.15 || k > 0.9 ? 1 : 0) : 0, air = moving ? Math.abs(Math.sin(k * Math.PI)) : 0;
-  const sx = 1 + sq * 0.14 - air * 0.06, sy = 1 - sq * 0.12 + air * 0.08, lean = moving ? (dir === 'left' ? -1 : dir === 'right' ? 1 : 0) : 0;
+  const resp = moving ? 0 : (Math.floor(W2.t / 24) % 2) * 0.04;   // respiração parado
+  const sx = 1 + sq * 0.14 - air * 0.06, sy = 1 - sq * 0.12 + air * 0.08 - resp, lean = moving ? (dir === 'left' ? -1 : dir === 'right' ? 1 : 0) : 0;
   const w = Math.round(fr.width * sx), h = Math.round(fr.height * sy);
   bx.save(); bx.translate(Math.round(W2.px - ox + 8), Math.round(y + 17 + hop)); if (lean) bx.transform(1, 0, -lean * 0.12, 1, 0, 0);
   bx.drawImage(fr, -Math.round(w / 2), -h, w, h); bx.restore();
