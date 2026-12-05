@@ -63,7 +63,7 @@ Object.assign(TECH2, {
 { const _fsL = folSprite; folSprite = function (f) {
   const fr = _fsL(f);
   if (f.k !== 'lume' || !G.evoLume || !fr) return fr;
-  if (typeof LUSTRE_ON === 'function' && LUSTRE_ON() && !G.flags.lumeCoberta) return lustreEvoArt(G.evoLume, Math.floor(W2.t / 8));
+  if (typeof LUSTRE_ON === 'function' && LUSTRE_ON() && !G.flags.lumeCoberta) return lustreEvoArt(G.evoLume, Math.floor(W2.t / 8), f.dir || 'down');
   const key = '_ad' + G.evoLume; if (fr[key]) return fr[key];
   const c = mk(fr.width, fr.height + 3), x = c.getContext('2d'); x.drawImage(fr, 0, 3); x.drawImage(aderecoLumeArt(G.evoLume), Math.round(fr.width / 2 - 11), 0); return (fr[key] = c);
 }; }
