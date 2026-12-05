@@ -55,7 +55,7 @@ BRAZ8 = Object.assign({}, ...Object.entries(CI8.gelo1.braz).map(([k, v]) => ({ [
   // a escada no Largo (aparece na Parte 2)
   const L = MAPS2.largo; if (L && !L._cist8) { L._cist8 = true; const [x, y] = escadaLargo(); L.ents.push({ t: 'trig', x, y: y + 1, w: 1, h: 1, passa: true, gone: () => !G.flags.c8P1, run: async () => { W2.mv = null; if (!ehNoite() && !G.flags.c8Cist) await say('* A escada de gelo debaixo da fonte rachada.'); sfx('door'); await fadeOut(12); loadMap2('cisternas', ...CI8.entra, 'down'); await fadeIn(12); if (MAPS2.cisternas.onEnter) await MAPS2.cisternas.onEnter(); } }); L.props.push({ img: caroçoGeloArt, x: x - 0.1, y: y + 1, get by() { return G.flags.c8P1 ? (y + 1) * TS : -9999; } }); }
   // a escolta da Nina (dentro das Cisternas): a volta pelo corredor escuro
-  montaEscolta('nina', { nm: 'Nina', hum: 'nina', who: 'nina', map: 'cisternas', at: CI8.nina, dest: { map: 'cisternas', at: CI8.pai, r: 2 }, destNm: 'o pai dela', fala: 'Vocês vieram me buscar? O gato fugiu pro gelo e eu fui atrás. Agora eu não acho a volta. Tá muito escuro lá.', chegou: chegouNina });
+  montaEscolta('nina', { nm: 'Nina', hum: 'nina', who: 'nina', map: 'cisternas', at: CI8.nina, dest: { map: 'cisternas', at: CI8.pai, r: 2 }, destNm: 'o pai dela', semMorador: true, qualquerHora: true, fala: 'Vocês vieram me buscar? O gato fugiu pro gelo e eu fui atrás. Agora eu não acho a volta. Tá muito escuro lá.', chegou: chegouNina });
   // voltas: Igreja do Sino (Velhágua)
   const Ig = MAPS2.igreja; if (Ig && !Ig._c8) { Ig._c8 = true; const p = chaoLivre8(Ig, 6, 6) || [6, 6]; Ig.ents.push({ t: 'sign', x: p[0], y: p[1], h: 20, spr: () => velaChaoArt(Math.floor(W2.t / 8)), gone: () => !c8Ativo() || !!G.flags.c8VelasVelhagua, talk: velasIgreja }); }
 }; }

@@ -1455,6 +1455,8 @@ v105 — RETRATO GRANDE DA RITA (o usuário decidiu que 32 px perde detalhe): WH
   v134: Cap. 8: o Seu Lúcio fala SÓ do que falta (falaLucio8; antes listava 'músicos 3/3' junto com 'bairros 3/4' e parecia
    faltar músico) e diz QUAL bairro e o quê (braseiros a/b, quem falta levar). No diário, as etapas de bairro não feitas
    mostram 'fogo a/b, gente a/b' (faltaBairro8).
+  v135: Cap. 8, a Nina: havia DUAS Ninas (o morador da câmara + o morador automático da escolta) e a escolta só aceitava de NOITE,
+   mas as Cisternas são subterrâneas (de dia ela recusava). montaEscolta ganhou semMorador e qualquerHora; a Nina usa os dois.
 =====================================================================
  INVOCAÇÕES — ORGANIZAÇÃO FINAL (decisão do usuário, 04/12/2026; SUBSTITUI a lista "OUTRAS INVOCAÇÕES" do Baú Domador)
  - INVOCAÇÃO = SÓ AS CRIATURAS ENGOLIDAS (capturar, inventário vivo, soltar para lutar, cuidar/treinar: sobem de nível
@@ -17454,11 +17456,12 @@ function montaEscolta(id, o) {
   ESC8[id] = o;
   const m = MAPS2[o.map]; if (!m || m['_esc_' + id]) return; m['_esc_' + id] = true;
   const pos = chaoLivre8(m, o.at[0], o.at[1]) || o.at; o.casa = pos;
+  if (o.semMorador) return;   // quem já tem morador próprio no mapa (a Nina) não ganha um segundo (antes: duas Ninas)
   m.ents.push(morador(o.hum, pos[0], pos[1], { id: 'esc_' + id, dir: 'down', gone: () => escAtivo(id) || escEntregue(id) || !c8Ativo(), talk: () => pedirEscolta(id) }));
 }
 async function pedirEscolta(id) {
   const o = ESC8[id];
-  if (!ehNoite()) { await say(o.dia || 'De dia dá pra ver a rua, mas tá todo mundo trancado. De noite a gente tem medo. Volta quando escurecer e a rua tiver luz?', o.who || 'n'); return; }
+  if (!ehNoite() && !o.qualquerHora) { await say(o.dia || 'De dia dá pra ver a rua, mas tá todo mundo trancado. De noite a gente tem medo. Volta quando escurecer e a rua tiver luz?', o.who || 'n'); return; }
   if (escSt().length >= 3) { await say('Vocês já tão levando gente demais. Leva esses primeiro.', o.who || 'n'); return; }
   await say(o.fala || 'Vocês levam a gente? Mas tem que ter luz no caminho. Eu não ando no escuro.', o.who || 'n');
   const c = await choose('* Levar até ' + o.destNm + '?', ['Vamos juntos', 'Ainda não'], 'me', 1); if (c !== 0) return;
@@ -18022,7 +18025,7 @@ BRAZ8 = Object.assign({}, ...Object.entries(CI8.gelo1.braz).map(([k, v]) => ({ [
   // a escada no Largo (aparece na Parte 2)
   const L = MAPS2.largo; if (L && !L._cist8) { L._cist8 = true; const [x, y] = escadaLargo(); L.ents.push({ t: 'trig', x, y: y + 1, w: 1, h: 1, passa: true, gone: () => !G.flags.c8P1, run: async () => { W2.mv = null; if (!ehNoite() && !G.flags.c8Cist) await say('* A escada de gelo debaixo da fonte rachada.'); sfx('door'); await fadeOut(12); loadMap2('cisternas', ...CI8.entra, 'down'); await fadeIn(12); if (MAPS2.cisternas.onEnter) await MAPS2.cisternas.onEnter(); } }); L.props.push({ img: caroçoGeloArt, x: x - 0.1, y: y + 1, get by() { return G.flags.c8P1 ? (y + 1) * TS : -9999; } }); }
   // a escolta da Nina (dentro das Cisternas): a volta pelo corredor escuro
-  montaEscolta('nina', { nm: 'Nina', hum: 'nina', who: 'nina', map: 'cisternas', at: CI8.nina, dest: { map: 'cisternas', at: CI8.pai, r: 2 }, destNm: 'o pai dela', fala: 'Vocês vieram me buscar? O gato fugiu pro gelo e eu fui atrás. Agora eu não acho a volta. Tá muito escuro lá.', chegou: chegouNina });
+  montaEscolta('nina', { nm: 'Nina', hum: 'nina', who: 'nina', map: 'cisternas', at: CI8.nina, dest: { map: 'cisternas', at: CI8.pai, r: 2 }, destNm: 'o pai dela', semMorador: true, qualquerHora: true, fala: 'Vocês vieram me buscar? O gato fugiu pro gelo e eu fui atrás. Agora eu não acho a volta. Tá muito escuro lá.', chegou: chegouNina });
   // voltas: Igreja do Sino (Velhágua)
   const Ig = MAPS2.igreja; if (Ig && !Ig._c8) { Ig._c8 = true; const p = chaoLivre8(Ig, 6, 6) || [6, 6]; Ig.ents.push({ t: 'sign', x: p[0], y: p[1], h: 20, spr: () => velaChaoArt(Math.floor(W2.t / 8)), gone: () => !c8Ativo() || !!G.flags.c8VelasVelhagua, talk: velasIgreja }); }
 }; }

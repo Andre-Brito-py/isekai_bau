@@ -81,11 +81,12 @@ function montaEscolta(id, o) {
   ESC8[id] = o;
   const m = MAPS2[o.map]; if (!m || m['_esc_' + id]) return; m['_esc_' + id] = true;
   const pos = chaoLivre8(m, o.at[0], o.at[1]) || o.at; o.casa = pos;
+  if (o.semMorador) return;   // quem já tem morador próprio no mapa (a Nina) não ganha um segundo (antes: duas Ninas)
   m.ents.push(morador(o.hum, pos[0], pos[1], { id: 'esc_' + id, dir: 'down', gone: () => escAtivo(id) || escEntregue(id) || !c8Ativo(), talk: () => pedirEscolta(id) }));
 }
 async function pedirEscolta(id) {
   const o = ESC8[id];
-  if (!ehNoite()) { await say(o.dia || 'De dia dá pra ver a rua, mas tá todo mundo trancado. De noite a gente tem medo. Volta quando escurecer e a rua tiver luz?', o.who || 'n'); return; }
+  if (!ehNoite() && !o.qualquerHora) { await say(o.dia || 'De dia dá pra ver a rua, mas tá todo mundo trancado. De noite a gente tem medo. Volta quando escurecer e a rua tiver luz?', o.who || 'n'); return; }
   if (escSt().length >= 3) { await say('Vocês já tão levando gente demais. Leva esses primeiro.', o.who || 'n'); return; }
   await say(o.fala || 'Vocês levam a gente? Mas tem que ter luz no caminho. Eu não ando no escuro.', o.who || 'n');
   const c = await choose('* Levar até ' + o.destNm + '?', ['Vamos juntos', 'Ainda não'], 'me', 1); if (c !== 0) return;
