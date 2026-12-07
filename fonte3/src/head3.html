@@ -252,6 +252,49 @@
      (baú e Lume caem no robô, que não usa técnicas); Cinza: filhote termina com ~12-15% sem Interpor.
    - PRÓXIMO (Cap. 5): o filhote cresce (nv 12 = grande; Batizar evolui); volta a Auren com o Brann; a cadeira riscada
      (Vesper se movendo nas sombras); o Guardado da AMPULHETA entra pela história; o Sino fica como superchefe opcional.
+ v1.3 CAPÍTULO 5 — A HORA GUARDADA (t3_cap5.js) + A VILA EXPLORÁVEL (t3_vilamapa.js).
+   - BATIZAR (sede; Otávio: "nome vira alguém; os magos antigos faziam com familiares"): criatura engolida ganha NOME
+     (textInput) = PV x1,4, ATQ x1,3, nome próprio na luta; custa 6% do PM máximo do baú PARA SEMPRE; 2 vagas na T3.
+     Criaturas SOBEM DE NÍVEL lutando (a cada 2+nv lutas em que foram soltas). Treino do filhote com javalis.
+   - A CADEIRA RISCADA: o Brann PROPÔS o baú para a oitava cadeira no Conselho ("cadeira de Pilar não se dá: se toma ou se
+     ganha"). À meia-noite, quem risca é o VESPER: magro, grisalho, lanterna apagada; escreve "VESPER" e risca, toda noite
+     ("a luz que me escreveu a carta prometeu esta cadeira"); desvia de todos os "BAÚ" do povo. Conta que a luz "tem medo de
+     UMA coisa: de relógio" (c5Medo3) e que o ALMIRANTE desceu na Cisterna antes de sumir. A fala muda com c10Escolha.
+   - OS PILARES SE MEXEM: Conselho com Brann, KAARVO (o Lobo do Inverno; homem-fera cinza-gelo, cicatriz no focinho,
+     "não voto em quem eu não mordi") e o Chanceler pela Lanterna (vota NÃO se o baú recusou o título; "observa" se aceitou).
+     DUELO com um Pilar até ELE sangrar metade (cfg.rende). Kaarvo vota SIM + Presa do Lobo. G.flags.votos5 = [brann, kaarvo].
+     Faltam: a Santa, a Sentinela, o Martelo, o Dobrador; e um FEITO que o mundo inteiro ouça.
+   - A CISTERNA DO RELÓGIO (debaixo do Salão): mapa de caminhos com AREIA (12; -1 por passo, -1 extra por luta; zero = A HORA
+     VIRA: +1 Ponteiro em toda luta). Nós: Banco do relojoeiro (descansar/acertar areia +4/remendar), SALA PARADA (roubar tempo
+     +3 / EMBOSCADA = inimigos lentos / ler), tesouro (Relógio Adiantado), elite SENTINELA DE BRONZE (Engrenagem-Mestra),
+     evento do ALMIRANTE (baú de marinheiro com a concha; folha: "O relógio da cidade anda para todos. Para a Luz, não. Ela
+     não envelhece. Guardei a prova onde o relógio dela não chega... — A." + Bússola do Almirante; a página seguinte
+     arrancada), evento do RELOJOEIRO DE AREIA. Inimigos: Engrenagem-Vigia, Ponteiro, Cuco de Guarda (capturáveis),
+     Sentinela de Bronze. ARENA DO RELÓGIO (piso com engaste de latão, colunas com pêndulo, engrenagens ao fundo).
+   - A AMPULHETA (Guardado nº 1): chefe; a cada 3 rodadas a AREIA VIRA (cura 10% / grupo LENTO); para a 40%. Mordomo
+     obcecado ("um recipiente VIVO"; "a ficha aberta"). Conta a GUERRA DA HORA ROUBADA (se perguntarem com sucesso). O baú
+     ENGOLE e BATIZA (padrão "Horácio"; G.flags.nomeAmp3). Técnica do baú "Chamar <nome>" (50 Tensão + 20 PM, 1x por luta,
+     3 rodadas; chega com HORA ROUBADA: inimigos lentos 2, aliados Passo Ligeiro + Seiva). Ele arruma a estante da voz de
+     âmbar sem pedir (rivalidade cômica) e monta um ARMÁRIO dentro do baú.
+   - SE O BAÚ ACEITOU O TÍTULO (c3Aceitou3 = titulo): o Chanceler cobra "qualquer achado" = a Ampulheta. Recusar (perde o
+     título) / enganar / deixar a Ampulheta responder ("o reino é que foi um achado MEU"). G.flags.c5Achado3.
+   - O VALE VIRA VILA (faseVila3 = 2): prédios novos NINHO (filhote +50% XP) e RELÓGIO DA PRAÇA (expedição 2 h; descansar +1
+     Insp.). Cartão final: alguém em Auren manda tirar todos os relógios da cidade.
+   - A VILA EXPLORÁVEL (pedido do usuário): a sede agora é um MAPA de 46x30 casas para ANDAR (humano de dia, baú à noite;
+     o relógio anda 1 min a cada meio segundo). Rio com ponte, praça de pedra com a fogueira, trilhas, hortas, bosque em
+     volta, paliçada e portão se construídos; prédios aparecem quando construídos (barracão, tenda do Otávio, cozinha do
+     Afonso, mesa comprida, poço, varal, forja, torre, relógio, ninho; barracas -> casas na fase vila). MORADORES COM ROTINA
+     (Lume no rio/horta, Rita na forja, Tiago guarda o portão de noite, Otávio na tenda, Afonso na cozinha, Zélia no rio e no
+     varal, o menino corre, aldeões passeiam; ao entardecer TODO MUNDO na fogueira; à noite vão para casa; galinhas; o FILHOTE
+     segue você). Noite de verdade: escuro com janelas acesas, fogueira, a chama da Lume, vagalumes. Z: falar (cada morador
+     tem fala própria) ou usar (QUADRO DE AVISOS = história, com "!" no HUD; MESA DE OBRAS = construir; PORTÃO/descer pela
+     saída = expedição; BARRACÃO = descansar/equipamento/formação/salvar; NINHO = ovo/filhote; TENDA = batizar; FORJA =
+     equipamento). X: o menu antigo do vale. Menu do vale encurtado (Formação, Filhote e Batizar num submenu).
+   - BALANÇO (robô): Cisterna comuns 18-100% (o filhote às vezes cai); Sentinela 60-100%; KAARVO até metade: 19-54% e 1-3
+     frascos; Ampulheta até 40%: 42-56%, 2 frascos, 12 rodadas.
+   - PRÓXIMO (Cap. 6): as outras cadeiras (a SANTA de Salgema como aliada natural; o MARTELO pede anos de vida; a SENTINELA
+     na Floresta de Vidro; o DOBRADOR como mentor/rival); a moça mostra as LEMBRANÇAS GUARDADAS (meio da T3: a confissão,
+     "eu escolhi o seu corpo"); a ordem dos relógios em Auren; o SINO como superchefe opcional no campanário.
 
 =====================================================================
  A SAGA VIRA QUADRILOGIA (decisão do usuário, 04/12/2026): HAVERÁ UMA TEMPORADA 4
@@ -292,6 +335,23 @@
    nomeando o Diablo). Sem nome, um Guardado obedece mal e pode agir por conta própria.
  - NA LUTA: invocação cara (muito PM/Tensão), fica poucas rodadas, tem um golpe-lenda por luta. Conversam com o grupo e
    têm opinião sobre tudo (alívio cômico raro, mas assustador quando sério).
+ - LORE DAS GUERRAS (pedido do usuário, 07/12/2026: "lore parecida com a dos Darkin... selados por terem sido motivos de
+   guerras imensas no passado"; só a IDEIA, nada copiado): antes da Coroa, cada um dos Sete foi o MOTIVO de uma guerra
+   imensa — ou a começou, ou foi o prêmio dela. As pessoas não se matam por ouro: se matam pelo que o ouro não compra
+   (tempo, voz, rosto, nome, sono, memória, céu), e os Sete ERAM essas coisas. No fim de cada guerra não sobrava quem
+   lembrasse como tinha começado. Os sobreviventes (a "gente de antes da Coroa", uma aliança de povos já extintos) juraram
+   "nunca mais" e FECHARAM cada um num objeto, em lugares onde ninguém pudesse tê-los. Por isso o mundo os teme sem saber
+   por quê, e por isso juntá-los de novo é o pesadelo da T4 ("se alguém juntar os sete..." — a Ampulheta não termina a frase).
+   AS SETE GUERRAS (nomes de época; podem aparecer em pistas, livros, ruínas, falas dos próprios Guardados):
+   1. Ampulheta — A GUERRA DA HORA ROUBADA (31 anos): quem a tinha roubava tempo dos outros para não envelhecer (uma cidade
+      envelhecia numa noite para um rei acordar mais moço); os outros reis vieram tomá-la, e depois tomá-la de quem tomou.
+      (ECO DE SEGREDO, nunca explicar: alguém hoje também não envelhece às custas dos outros.)
+   2. Sino — A GUERRA DO CHAMADO: ele tocava e exércitos inteiros marchavam sem saber por quê. Ele tem ORGULHO disso.
+   3. Espelho — A GUERRA DOS REIS REPETIDOS: devolvia o rosto e a voz de qualquer um; três reinos coroaram o rei errado.
+   4. Tinteiro — A GUERRA DOS NOMES RISCADOS: reescrevia tratados e apagava linhagens; ninguém sabia mais quem era herdeiro.
+   5. Caixa de Música — A GUERRA DO SONO: uma canção pôs uma capital inteira para dormir, e os vizinhos a saquearam dormindo.
+   6. Urna — A GUERRA DAS CINZAS: guardava o fogo dos mortos; quem a tinha queimava sem parar e curava os seus com o resto.
+   7. Gaiola — A GUERRA DO CÉU FECHADO: segurava os ventos; sem ela nenhum navio saía, com ela nenhum inimigo chegava.
  - OS SETE (títulos provisórios; o nome verdadeiro vem do Batizar):
    1. A AMPULHETA: refinado, mordomo, educado demais. Mexe nas vezes (adianta aliados, atrasa inimigos). Fica OBCECADO
       pelo baú e quer servi-lo. O mais próximo do papel do Diablo.

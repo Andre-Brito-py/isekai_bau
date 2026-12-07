@@ -1,0 +1,6 @@
+[["engPon", {"inimigos": ["engrenagem","ponteiro"], "seed": 61, "bioma": "pedreira", "relogio": true, "hora": 720, "tensao": 20}, "()=>{nasceFilhote3('T');G.flags.filhote3=1;filhote3().lv=14;}"],
+ ["cucos", {"inimigos": ["cuco","cuco","ponteiro"], "seed": 62, "bioma": "pedreira", "relogio": true, "hora": 720, "tensao": 20}, "()=>{nasceFilhote3('T');G.flags.filhote3=1;}"],
+ ["trio", {"inimigos": ["engrenagem","cuco","ponteiro","ponteiro"], "seed": 63, "bioma": "pedreira", "relogio": true, "hora": 720, "tensao": 20}, "()=>{nasceFilhote3('T');G.flags.filhote3=1;}"],
+ ["sentinela", {"inimigos": ["sentinela","ponteiro"], "seed": 64, "bioma": "pedreira", "relogio": true, "hora": 720, "tensao": 20}, "()=>{nasceFilhote3('T');G.flags.filhote3=1;}"],
+ ["kaarvo", {"inimigos": ["kaarvo"], "seed": 5201, "bioma": "pedreira", "cidade": true, "hora": 540, "rende": {"kaarvo": 0.5}, "tensao": 20}, "()=>{nasceFilhote3('T');G.flags.filhote3=1;}"],
+ ["ampulheta", {"inimigos": ["ampulheta","ponteiro","ponteiro"], "seed": 5301, "bioma": "pedreira", "relogio": true, "hora": 720, "rende": {"ampulheta": 0.4}, "tensao": 30}, "()=>{nasceFilhote3('T');G.flags.filhote3=1;}"]]

@@ -384,11 +384,11 @@ async function descansar3() {
 }
 
 // ---------- conversar ----------
-async function conversar3() {
+async function conversar3(kF) {
   const ops = [{ k: 'lume', label: 'Lume' }, { k: 'rita', label: 'Rita' }, { k: 'sis', label: G.nomeMoca || 'A voz' }, { k: 'afonso', label: 'Seu Afonso' }, { k: 'zelia', label: 'Dona Zélia' }];
   if (!G.flags.c2Fim3 || G.flags.c3Init3) ops.splice(2, 0, { k: 'otavio', label: 'Otávio' });
   if (typeof CONV_EXTRA3 !== 'undefined') for (const c of CONV_EXTRA3) if (!c.cond || c.cond()) ops.push(c);
-  const i = await list({ x: -OXW() + Math.max(6, (W - 140) / 2), y: 70, w: 140, title: 'Falar com', items: ops }); if (i < 0) return;
+  const i = kF ? ops.findIndex(o => o.k === kF) : await list({ x: -OXW() + Math.max(6, (W - 140) / 2), y: 70, w: 140, title: 'Falar com', items: ops }); if (i < 0) return;
   const k = ops[i].k, F = G.flags, n = (F['conv_' + k] = (F['conv_' + k] || 0) + 1);
   const L = {
     lume: [['Você sabe o que eu gosto daqui? Ninguém pede pra eu brilhar mais forte. Eles só querem que eu fique.', 'lume'], ['...Quando o vale tiver muro, a gente pode plantar alguma coisa? Uma árvore. Uma só. Pra ver crescer.', 'lume'], [F.c2Ovo3 ? 'Ele mexeu de novo. O ovo. Eu senti pela tampa. — Não ri. Eu SENTI.' : 'Eu fico pensando no cartaz. "Vivo." — Não deixa eles chegarem perto de você. Por favor.', 'lume']],
