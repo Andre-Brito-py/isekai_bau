@@ -68,8 +68,9 @@ function bgVale3(t, hora = horaCena3()) {
     bx.fillStyle = '#4a3018'; bx.fillRect(0, 214, W / 2 - 34, 2); bx.fillRect(W / 2 + 34, 214, W, 2);
   }
   if (vila3().nome) {   // placa com o nome do vale
-    const x = O + 18, y = 196; bx.fillStyle = '#5a3a20'; bx.fillRect(x + 12, y - 4, 2, 16); bx.fillStyle = '#a07848'; bx.fillRect(x - 6, y - 12, 40, 10); bx.fillStyle = '#6a4a28'; bx.fillRect(x - 6, y - 3, 40, 1);
-    txt(vila3().nome.slice(0, 9), x + 14, y - 11, { align: 'center', col: '#2a1808' });
+    const nm = vila3().nome, tw = lineW(rich(nm)) + 8, x = Math.max(O + 22, Math.ceil(tw / 2) + 4), y = 198;
+    bx.fillStyle = '#5a3a20'; bx.fillRect(x - 1, y - 4, 2, 16); bx.fillStyle = '#a07848'; bx.fillRect(x - tw / 2, y - 13, tw, 11); bx.fillStyle = '#6a4a28'; bx.fillRect(x - tw / 2, y - 3, tw, 1);
+    txt(nm, x, y - 12, { align: 'center', col: '#2a1808' });
   }
 }
 function bgBosque3(t, hora = horaCena3()) {
@@ -232,8 +233,11 @@ async function sede3() {
   }
 }
 function hudVila3() {   // materiais no canto (o que dá para construir)
-  const M = vila3().mat, x0 = 6; let x = x0; bx.fillStyle = 'rgba(10,8,20,0.72)'; bx.fillRect(4, 4, Math.min(W - 8, 236), 13);
-  for (const k of Object.keys(MAT3)) { bx.fillStyle = MAT3[k].cor; bx.fillRect(x, 8, 5, 5); txt(MAT3[k].nm + ' ' + (M[k] || 0), x + 8, 5, { col: '#e8e0f0' }); x += 58; }
+  const M = vila3().mat, curto = W < 330, ws = []; let x = 8;
+  const L = Object.keys(MAT3).map(k => [k, (curto ? MAT3[k].nm.slice(0, 3) : MAT3[k].nm) + ' ' + (M[k] || 0)]);
+  const tot = L.reduce((s, [, t]) => s + 8 + lineW(rich(t)) + 10, 0);
+  bx.fillStyle = 'rgba(10,8,20,0.72)'; bx.fillRect(4, 4, tot + 6, 13);
+  for (const [k, t] of L) { bx.fillStyle = MAT3[k].cor; bx.fillRect(x, 8, 5, 5); txt(t, x + 8, 5, { col: '#e8e0f0' }); x += 8 + lineW(rich(t)) + 10; }
 }
 function metaTxt3() {
   const falta = ['fogueira', 'palicada', 'torre'].filter(k => !temPred3(k));

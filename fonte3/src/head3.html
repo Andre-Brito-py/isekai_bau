@@ -161,6 +161,32 @@
    lustre evoluído da T2 (Alvorada/Lareira; nome 'Lume-Alvorada'/'Lume-Lareira'); passivos da T2 (Alvorada: luz +20%; Lareira:
    cura 3% a até 3 no começo da vez dela); técnicas Raio da Alvorada / Lareira Viva (AQUECIDO) e Verso Novo (se c8Verso).
    Os números (PV, MAG...) já vinham na ficha do grupo. Sem evolução, nada muda.
+ v0.9 CAPÍTULO 2 — O VALE SEM NOME (t3_cap2.js). O prólogo agora segue direto para o Cap. 2.
+   - A SEDE (vilarejo, fase 1 acampamento): tela do vale que MUDA com os prédios (fogueira comunal com bancos, paliçada
+     com portão, torre de vigia com lampião, forja da Rita com chaminé, placa com o NOME do vale escolhido pelo jogador).
+     Menu: Seguir a história (aparece quando os requisitos estão prontos), Expedição, Construir, Conversar, Descansar,
+     Grupo e equipamento, Salvar. Materiais no alto: madeira, pedra, ferro, couro (G.vila3 {nome, mat, pred}).
+   - EXPEDIÇÕES (3 h no relógio): Bosque Velho (madeira, couro), Pedreira Abandonada (pedra, ferro), Estrada de Auren
+     (ferro, couro). Cada uma: um TESTE DE DADO com 3-4 escolhas (carvalho caído, veio de ferro sob teto rachado,
+     mercador que reconhece o cartaz) + uma luta na grade (de noite, escura). Perder = volta sem material, sem castigo.
+   - PRÉDIOS: Fogueira (descansar +1 Inspiração), Paliçada (defesa do vale com +30 Tensão e 1 inimigo a menos), Torre
+     (expedições com inimigos LIDOS, Percepção com VANTAGEM), Forja (ATQ físico +8%).
+   - INIMIGOS NOVOS: JAVALI-DE-ESPINHO (capturável; Chifrada, Estouro que derruba, Espinhos em sequência) e SABRE, a
+     Mestra-Caçadora (chefe; 2100 PV; Duas Correntes, Gancho Duplo, Rede de Chumbo que sela o Vão, Corte do Cartaz
+     preparado; resiste a Vão, fraca a faísca). Criatura solta usa a arte "mansa" de cada espécie (INIM3.manso).
+   - HISTÓRIA: o Afonso (o cozinheiro da T2) e a Dona Zélia (a lavadeira) moram no vale; NOME DO VALE (textInput);
+     O CADERNO DO OTÁVIO (1º degrau do porquê: "a sua ficha continua sendo escrita... ficha não fica aberta"; a voz só
+     diz "porque eu não deixei", sem explicar); A NOITE DA ESTRADA (2 ondas na defesa + Sabre; dado antes do portão);
+     depois: deixar a Sabre ir / ler o medo dela / oferecer lugar (G.flags.sabreFica3); a CAIXA DE CHUMBO com lacre de
+     cera dourada sem assinatura (G.flags.c2Cera3 = pista de quem paga) e o OVO DE DRAGÃO dentro: esfria, a Lume
+     percebe, o baú guarda ("é quentinho"; ele bateu por dentro). Cartões de fim do Cap. 2; o vale continua aberto.
+   - SAVE: salvar3 agora guarda também eq3, itens3, cobres3, inspira3, grim3, hora3, vila3 (antes se perdiam).
+   - FLAGS: c2Init3, c2Nome3, c2Exp3 (contagem), c2Estudo3, c2Pergunta3, c2Ataque3, c2Sabre3, c2Cera3, sabreFica3,
+     c2Ovo3, c2Fim3, c2FimCard3.
+   - APP: a T3 abre pelo menu da T1 ("Temporada 3") e da T2 ("Ir para a Temporada 3"); da T3 dá para voltar ("Outras
+     temporadas").
+   - PRÓXIMO (Cap. 3): o ovo como mecânica (calor: carregar, aquecer na fogueira/forja); Tiago jogável; a Sabre se ficou;
+     a viagem para a capital (o convite da Coroa); pista do Sino (Guardado) num campanário vazio.
 =====================================================================
  A SAGA VIRA QUADRILOGIA (decisão do usuário, 04/12/2026): HAVERÁ UMA TEMPORADA 4
  - Meta do usuário: no fim da história o baú deve ser tão poderoso quanto o Rimuru no final (que chega ao nível de

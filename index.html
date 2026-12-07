@@ -3451,11 +3451,13 @@ async function titleFlow() {
   // v2.19: escolher a temporada (pedido do usuário). A T2 mora em /t2/, dentro do mesmo app instalado.
   const T2OK = location.hostname === 'andre-brito-py.github.io' || location.hostname === 'localhost';
   if (T2OK) items.push({ label: 'Temporada 2', col: '#ff8fa8' });
+  if (T2OK) items.push({ label: 'Temporada 3', col: '#ffd060' });   // v2.20: a T3 mora em /t3/ (pedido do usuário: testar pelo app)
   let r, slot = SLOT;
   while (true) {
-    r = await list({ x: 70, y: items.length > 3 ? 166 : 176, w: 100, items, cancel: false });
+    r = await list({ x: 70, y: items.length > 4 ? 156 : items.length > 3 ? 166 : 176, w: 100, items, cancel: false });
     const lb = items[r].label;
     if (lb === 'Temporada 2') { await fadeOut(24); playMusic(null); location.href = 't2/'; return; }
+    if (lb === 'Temporada 3') { await fadeOut(24); playMusic(null); location.href = 't3/'; return; }
     if (lb === 'Carregar') { const k = await pickSlot('Carregar qual save?', 'load'); if (k < 0) continue; slot = k; break; }
     if (lb === 'Novo jogo' && has) { const k = await pickSlot('Novo jogo em qual espaço?', 'new'); if (k < 0) continue; slot = k; break; }
     break;
