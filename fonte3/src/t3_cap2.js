@@ -131,7 +131,7 @@ function retratoGente3(k, pele, cab, roupa, extra) {
 }
 Object.assign(INIM3, {
   javali: { nome: 'Javali-de-Espinho', mhp: 420, atkF: 70, efeito: ['fraco', 2, 35], atkM: 8, defF: 30, defM: 14, vel: 12, ten: 10, des: 8, ps: 5, ia: 'cao', cap: true, spr: (t, s) => javaliArt(Math.floor(t / 10), s), manso: javaliMansoArt, xp: 30 },
-  sabre: { nome: 'Sabre, a Mestra-Caçadora', chefe: true, mhp: 3300, atkF: 132, efeito: ['enraizado', 1, 55], atkM: 44, defF: 50, defM: 40, vel: 14, ten: 20, des: 16, ps: 5, ia: 'cacador', alcance: 5, spr: (t, s) => sabreArt(Math.floor(t / 20), s), xp: 220 }
+  sabre: { nome: 'Sabre, a Mestra-Caçadora', chefe: true, mhp: 3300, atkF: 124, efeito: ['enraizado', 1, 55], atkM: 44, defF: 50, defM: 40, vel: 14, ten: 20, des: 16, ps: 5, ia: 'cacador', alcance: 5, spr: (t, s) => sabreArt(Math.floor(t / 20), s), xp: 220 }
 });
 Object.assign(RES3, { javali: { fisico: 15, brasa: -25 }, sabre: { fisico: 25, vao: 60, faisca: -25 } });
 Object.assign(MOVES3, {

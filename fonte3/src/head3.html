@@ -190,6 +190,42 @@
  v1.0 ESCOLHER QUAL T2 CONTINUAR (t3_base.js): no 'Começar', se houver mais de uma T2 terminada no mesmo app (uma por slot),
    a T3 mostra a lista (slot, nome, horas, forma do baú e da Lume) e o jogador escolhe; com uma só, usa direto. 'Começar de
    novo' com save da T3 agora pede confirmação.
+ v1.1 CAPÍTULO 3 — A CADEIRA DO MAR (t3_ovo.js + t3_cap3.js).
+   - O OVO (mecânica permanente; t3_ovo.js): G.ovo3 { calor 0-100, af {brasa, luz, geada, faisca, ambar}, cuidado, frio,
+     hoje }. Cai -12 por expedição/viagem; sobe na sede ("O ovo"): Forja +35 (brasa +2; 2 madeira), Luz da Lume à noite
+     +25 (luz +2), Pedras da fogueira +20 (brasa +1; 1 madeira), Contar história +6 (âmbar +1; 1x/dia); Descansar +12
+     (+8 com fogueira; âmbar +1). Na luta, golpe de elemento NO BAÚ = +1 na afinidade (máx. 3/luta; brasa +3 calor,
+     geada -4). Chegou a 0 = "ficou quieto": frio +1, geada +2, volta a 20 (NUNCA morre). O ELEMENTO DO FILHOTE = a maior
+     afinidade quando nascer (empate: âmbar); frio > 0 = filhote mais calado e com gelo. HUD do ovo na sede (barra).
+     Em Auren: carvão real (+40, brasa +2) e vela de cera (+25, luz +1, âmbar +1) no Mercado.
+   - TIAGO JOGÁVEL: entra no Cap. 3 com o nível médio do grupo (PV ~ Rita x1,04, DEF x1,12). Técnicas (Tensão): INTERPOR
+     (15T: golpe em aliado colado vem nele, x0,7, 2 vezes até a vez dele), GOLPE DO TRINTA (25T: x1,1 e -2 de escudo
+     fraco ou não), BANDEIRA RASGADA (35T: aliados a até 2 curam 12% e ganham Vela), INVESTIDA DO HERÓI (45T: corre em
+     linha 2-3 casas, x1,5, empurra, derruba). Equip: Espada do Número Trinta (+9 ATQ), Tampa de Panela Reforçada; usa
+     cabeça/roupa/amuleto que a Rita usa. FORMAÇÃO na sede/Auren: baú fixo + 2.
+   - SEDE EXTENSÍVEL: SEDE_EXTRA3 (opções), HIST_EXTRA3 (passos de história), SEDE_HUD3, SEDE_ATORES3, CONV_EXTRA3.
+   - HISTÓRIA: H1 O ovo e o frio (Otávio: calor sempre; "ele nasce com o que esquentou ele") · H2 O Número Trinta (Tiago
+     devolveu a farda; raspou o número da espada; treino com javalis) · H3 A estrada de Auren (exige ovo 40+; o PEDÁGIO
+     DO BAÚ: imitadores em caixotes + o "Baú do Pedágio", chefe cômico; dado: abrir a tampa toda / pagar / desmascarar a
+     fivela; a peça de teatro "o baú engole um dragão" = a voz nota que acertaram uma coisa) · AUREN (hub: Rua das
+     Lanternas = fama: bardo dos "três metros", menino do pão de baú, bonecos, "O BAÚ É NOSSO"; Mercado; Campanário à
+     noite = PISTA DO SINO GUARDADO: o bronze rachado "pigarreia", "o recipiente que anda" (c3SinoLido3); Estalagem) ·
+     A AUDIÊNCIA (Chanceler Ilídio Vaz fala "pela Lanterna"; a cortina com uma luz âmbar que NÃO TREMULA; oferta: terra
+     protegida + título de Mago do Reino em troca de ficha na Cátedra e "qualquer achado"; escolha G.flags.c3Aceitou3 =
+     titulo | nao | recusou | tempo) · O SALÃO DOS PILARES (a oitava cadeira com conchas; "BAÚ" riscado no chão por mãos
+     diferentes = "uma reza"; BRANN ESCAMA-DE-CHUMBO sente o ovo, NÃO toma, promete levar à MONTANHA DO NORTE quando
+     nascer; o ovo foi roubado de um ninho do Norte) · A FEIRA NOTURNA: BENEDITO LANCE-ALTO (chefe; vendeu a caixa de
+     chumbo; paga os capangas abaixo de 50%; "Lote Fechado" sela; "VENDIDO!" preparado; fraco a luz): o pedido vem com
+     cera dourada SEM DESENHO e CHEIRO DE ÂMBAR VERDADEIRO (monopólio da Coroa: pista, sem nome) · volta ao vale.
+   - INIMIGOS: Imitador de Baú, "Baú do Pedágio" (chefe), Capanga do Leilão, Benedito Lance-Alto (chefe). ARENA DE
+     CIDADE (cfg.cidade): calçada, caixotes no lugar de pedras, postes de lampião no lugar de árvores, telhados ao fundo.
+   - FÚRIA DE CHEFE: abaixo de 50% todo chefe age 2 vezes por vez (aviso "FÚRIA").
+   - BALANCEAMENTO (robô t3test/bot.js: só ataque básico, defesa ~60%, frascos abaixo de 30%): lutas comuns terminam
+     com o grupo em 45-100%; chefes (Sabre, Leiloeiro) com 15-60%. O jogador de verdade tem técnicas, círculos e super.
+   - PRÓXIMO (Cap. 4): o ovo perto de chocar (marcos de calor/cuidado); a MONTANHA DO NORTE com o Brann (reino dos
+     dragões; o juiz rabugento; provas); o FILHOTE nasce (nome escolhido pelo jogador; elemento = afinidade maior) e
+     vira a criatura-estrela do Baú Domador; quem pagou manda alguém "que não perde" (capa cinza).
+
 =====================================================================
  A SAGA VIRA QUADRILOGIA (decisão do usuário, 04/12/2026): HAVERÁ UMA TEMPORADA 4
  - Meta do usuário: no fim da história o baú deve ser tão poderoso quanto o Rimuru no final (que chega ao nível de

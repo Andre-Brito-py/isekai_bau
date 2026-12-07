@@ -1,0 +1,8 @@
+[["pedreira",{"inimigos":["cacador","besteiro","javali","cao"],"seed":21,"bioma":"pedreira","hora":600},null],
+ ["estrada",{"inimigos":["cacador","cao","cao","besteiro","cao"],"seed":31,"bioma":"clareira","hora":900},null],
+ ["onda1",{"inimigos":["cao","cao","besteiro","cacador","cao"],"seed":2203,"bioma":"clareira","hora":1320,"tensao":30},null],
+ ["sabre",{"inimigos":["sabre","cacador","cao"],"seed":2204,"bioma":"clareira","hora":1340,"tensao":20},null],
+ ["treinoTiago",{"inimigos":["javali","javali","javali"],"seed":3101,"bioma":"bosque","hora":600},"()=>{entraTiago3();const b=G.grupo3.find(m=>m.id==='bau'),t=G.grupo3.find(m=>m.id==='tiago'),r=G.grupo3.find(m=>m.id==='rita');G.grupo3=[b,t,r,...G.grupo3.filter(m=>![b,t,r].includes(m))];}"],
+ ["imitadores",{"inimigos":["bauPedagio","imitador","imitador","imitador","imitador"],"seed":3203,"bioma":"estrada","hora":960},null],
+ ["leiloeiroBTR",{"inimigos":["leiloeiro","capanga","capanga","besteiro"],"seed":3301,"bioma":"clareira","cidade":true,"hora":1320,"tensao":15},null],
+ ["leiloeiroBLR",{"inimigos":["leiloeiro","capanga","capanga","besteiro"],"seed":3301,"bioma":"clareira","cidade":true,"hora":1320,"tensao":15},"()=>{const b=G.grupo3.find(m=>m.id==='bau'),l=G.grupo3.find(m=>m.id==='lume'),r=G.grupo3.find(m=>m.id==='rita');G.grupo3=[b,l,r,...G.grupo3.filter(m=>![b,l,r].includes(m))];}"]]
