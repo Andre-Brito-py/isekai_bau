@@ -300,7 +300,7 @@ async function lutaVila3(cfg) {
     const r = await p; await fadeOut(16); AR = null;
     if (r === 'win') return r;
     for (const m of G.grupo3) m.hp = m.mhp;
-    cena3(t => bgVale3(t), [atorEu(110, 172)]); await fadeIn(12);
+    cena3(t => (cfg.bgPerda || bgVale3)(t), [atorEu(110, 172)]); await fadeIn(12);
     if (!cfg.obrigatoria) return r;
     await say('[De novo. Dica: ' + (tent % 2 ? 'mantenha a Lume atrás do baú e use o Guardar quando o golpe preparado brilhar.' : 'derrube primeiro quem bate de longe; o escudo dela quebra com Corte do Arsenal ou estocada da Rita.') + ']', 'sis');
   }

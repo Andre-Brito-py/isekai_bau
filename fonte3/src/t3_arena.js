@@ -185,14 +185,16 @@ function arena3(cfg) {
     tamanhoArena3();
     AR = { m: null, u: [], vez: null, fila: [], rodada: 0, cur: { x: 2, y: 4 }, modo: null, msg: [], res, fx: [], hitstop: 0, tut: cfg.tut, tk: 0, capturados: [], fogo: {} };
     gerarBioma3(cfg.bioma || 'clareira', cfg.seed || 7);
-    const ps = cfg.party || G.grupo3.slice(0, 3), mid = Math.floor(ROWS / 2);
+    const ps = cfg.party || partyPadrao3(), mid = Math.floor(ROWS / 2);
     const posP = [[2, mid], [1, mid - 2], [1, mid + 2], [2, mid + 3]];
-    ps.forEach((m, i) => { const sp = m.id === 'bau' ? sprBau3 : m.id === 'lume' ? sprLume3 : m.id === 'tiago' ? sprTiago3 : sprRita3; const [x, y] = livrePerto3(posP[i][0], posP[i][1]); AR.u.push(novaUnidade(Object.assign({}, m, { spr: sp }), 'p', x, y)); });
+    ps.forEach((m, i) => { const sp = m.id === 'bau' ? sprBau3 : m.id === 'lume' ? sprLume3 : m.id === 'tiago' ? sprTiago3 : m.id === 'filhote' ? sprFilhote3 : m.id === 'brann' ? sprBrann3 : sprRita3; const [x, y] = livrePerto3(posP[i][0], posP[i][1]); AR.u.push(novaUnidade(Object.assign({}, m, { spr: sp }), 'p', x, y)); });
     // inimigos: espalhados no lado direito, em leque
     cfg.inimigos.forEach((id, i) => { const b = INIM3[id]; const col = COLS - 3 - (i % 3) - (id === 'cacador' ? 1 : 0), row = clamp(mid + Math.round((i - (cfg.inimigos.length - 1) / 2) * 1.6), 0, ROWS - 1); const [x, y] = livrePerto3(col, row); AR.u.push(novaUnidade(Object.assign({ id }, b), 'e', x, y)); });
     V.scene = 'arena'; novaRodada();
   });
 }
+// quem luta: o baú e os dois primeiros da formação (sem o filhote), e o filhote sempre junto se já nasceu
+function partyPadrao3() { const L = G.grupo3.filter(m => m.id !== 'filhote').slice(0, 3), f = G.grupo3.find(m => m.id === 'filhote'); return f ? [...L, f] : L; }
 function livrePerto3(x, y) { for (let r = 0; r < 8; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { const a = x + dx, b = y + dy; if (andavel(a, b) && !unidadeEm(a, b)) return [a, b]; } return [x, y]; }
 function novaRodada() {
   AR.rodada++;

@@ -129,10 +129,10 @@ Object.assign(EST3, { interpor: { nm: 'Na frente', c: '#d8e8ff', d: 'Golpes em a
 PASSOS3.tiago = 3;
 
 // ================= FORMAÇÃO: baú fixo + 2 (bíblia) =================
-const FORMA_OK3 = () => (G.grupo3 || []).length > 3;
+const FORMA_OK3 = () => (G.grupo3 || []).filter(m => m.id !== 'filhote').length > 3;
 SEDE_EXTRA3.push({ k: 'formacao', label: 'Formação', d: 'Quem sai com o baú: ele vai sempre, mais dois.', cond: FORMA_OK3, run: telaFormacao3 });
 async function telaFormacao3() {
-  const outros = G.grupo3.filter(m => m.id !== 'bau'), esc = G.grupo3.slice(1, 3).map(m => m.id);
+  const outros = G.grupo3.filter(m => m.id !== 'bau' && m.id !== 'filhote'), esc = outros.slice(0, 2).map(m => m.id);
   for (;;) {
     const ops = outros.map(m => ({ label: (esc.includes(m.id) ? '[x] ' : '[ ] ') + m.nome, right: 'Nv ' + m.lv, d: m.papel || '' }));
     ops.push({ label: 'Pronto', d: esc.length === 2 ? 'Sair com: baú, ' + esc.map(k => G.grupo3.find(m => m.id === k).nome).join(' e ') + '.' : 'Escolha dois.' , disabled: esc.length !== 2 });
@@ -142,5 +142,5 @@ async function telaFormacao3() {
     sfx('item');
   }
   const bau = G.grupo3.find(m => m.id === 'bau'), sel = esc.map(k => G.grupo3.find(m => m.id === k)), resto = G.grupo3.filter(m => m !== bau && !sel.includes(m));
-  G.grupo3 = [bau, ...sel, ...resto];
+  G.grupo3 = [bau, ...sel, ...resto];   // o filhote, se existir, vai junto sempre (partyPadrao3)
 }
