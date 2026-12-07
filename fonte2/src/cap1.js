@@ -648,11 +648,12 @@ async function titleFlow2() {
   while (true) {
     // no site (e no app da T1 instalado) dá para voltar à Temporada 1; a T2 abre pelo menu da T1, sem app separado
     const ops = ['Jogar', 'Colar código da Temporada 1'], inst = noSite();
-    if (inst) ops.push('Voltar à Temporada 1');
+    if (inst) ops.push('Voltar à Temporada 1', 'Ir para a Temporada 3');   // v139: a T3 também abre daqui
     const c = await choose(`* Herança: ${G.her ? G.her.name + ', ' + (HARTE.species[G.species] ? HARTE.species[G.species].name : '') : 'nenhuma'}.`, ops);
     if (c === 0) break;
     if (c === 1) await colarHeranca();
     if (c === 2) { await fadeOut(24); playMusic(null); location.href = '../'; return; }
+    if (c === 3) { await fadeOut(24); playMusic(null); location.href = '../t3/'; return; }
   }
   let novo = true;
   { const r = await escolherEspaco(); if (r === 'continuar') { Object.assign(G, load2()); novo = false; } }
