@@ -15,7 +15,7 @@
 //  - O ELEMENTO do filhote = a maior afinidade quando ele nascer (meio da T3). Empate: âmbar.
 const AF3 = { brasa: { nm: 'Brasa', c: '#ff8a40' }, luz: { nm: 'Luz', c: '#ffe080' }, geada: { nm: 'Geada', c: '#8fe3ff' }, faisca: { nm: 'Faísca', c: '#c8a0ff' }, ambar: { nm: 'Âmbar', c: '#ffb848' } };
 function ovo3() { if (!G.ovo3) G.ovo3 = { calor: 70, af: { brasa: 1, luz: 0, geada: 0, faisca: 0, ambar: 1 }, cuidado: 0, frio: 0, hoje: -1 }; return G.ovo3; }
-const temOvo3 = () => !!(G.flags && G.flags.c2Ovo3);
+const temOvo3 = () => !!(G.flags && G.flags.c2Ovo3 && !G.flags.filhote3);
 function afMaior3() { const A = ovo3().af; let k = 'ambar', v = -1; for (const [e, n] of Object.entries(A)) if (n > v || (n === v && e === 'ambar')) { k = e; v = n; } return k; }
 async function mudaCalor3(d, quieto) {
   if (!temOvo3()) return; const O = ovo3(), a = O.calor;

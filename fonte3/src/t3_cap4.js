@@ -56,7 +56,7 @@
   const P = new Pix(CEL, CEL), R = ramp(t === 'terra' ? '#3a2a2a' : '#2e2830');
   for (let y = 0; y < CEL; y++) for (let x = 0; x < CEL; x++) P.p(x, y, P.tone(R, 0.5 + ((hash(x, y, v + 9) % 9) - 4) * 0.02, x, y));
   for (let i = 0; i < 4; i++) P.p(hash(i, v, 61) % 16, hash(i, v, 62) % 16, '#4a3a40');
-  if (t === 'terra' || v === 2) { const c = f % 2 ? '#ffb040' : '#ff7a30'; let x = hash(v, 1, 63) % 10 + 3; for (let y = 2; y < 14; y++) { P.p(x, y, c); if (y % 3 === 0) x += (hash(y, v, 64) % 3) - 1; } }
+  if (t === 'terra') { const c = f % 2 ? '#ffb040' : '#ff7a30'; let x = hash(v, 1, 63) % 10 + 3; for (let y = 2; y < 14; y++) { P.p(x, y, c); if (y % 3 === 0) x += (hash(y, v, 64) % 3) - 1; } }
   return T3C[k] = P.canvas();
 }; }
 { const _tpK = tileParede; tileParede = function (h, t) { if (!(AR && AR.ninho)) return _tpK.apply(this, arguments); const k = 'parK' + h; if (T3C[k]) return T3C[k];
@@ -145,13 +145,20 @@ function bgNinho3(t, juiz = true) {   // a caverna-ninho: basalto, veios de lava
   bx.fillStyle = '#140c10'; bx.fillRect(0, 0, W, H);
   for (let i = 0; i < W / 18 + 1; i++) { const x = i * 18, h = 30 + hash(i, 2, 51) % 40; bx.fillStyle = i % 2 ? '#241418' : '#2a181c'; bx.fillRect(x, 0, 18, h); bx.fillStyle = '#1a1014'; bx.fillRect(x, h - 3, 18, 3); }
   for (let i = 0; i < 5; i++) { const x = (i * 97) % W, p = (Math.sin(t / 20 + i) + 1) / 2; bx.strokeStyle = `rgba(255,${110 + Math.round(p * 60)},40,0.8)`; bx.lineWidth = 2; bx.beginPath(); bx.moveTo(x, 40); bx.lineTo(x + 10, 90); bx.lineTo(x - 6, 140); bx.stroke(); bx.lineWidth = 1; luz3(x + 4, 90, 30, '#ff7030', 0.18 + p * 0.1); }
-  if (juiz) {   // o juiz: cabeça gigante de ardósia ao fundo, maior que a tela, um olho dourado que abre e fecha devagar
-    const cx = W / 2 + 40, cy = 90; bx.fillStyle = '#3a3a48'; bx.beginPath(); bx.ellipse(cx, cy, 120, 64, -0.08, 0, 7); bx.fill();
-    for (let i = 0; i < 40; i++) { const a = i / 40 * 6.28, r = 50 + (i % 3) * 18; bx.fillStyle = i % 2 ? '#2e2e3a' : '#44445a'; bx.fillRect(cx + Math.cos(a) * r * 1.6 - 4, cy + Math.sin(a) * r * 0.6 - 2, 8, 4); }
-    bx.fillStyle = '#c8c0a8'; bx.beginPath(); bx.moveTo(cx - 90, cy - 40); bx.lineTo(cx - 140, cy - 100); bx.lineTo(cx - 70, cy - 50); bx.fill();
-    const ab = Math.max(0, Math.sin(t / 90)); bx.fillStyle = '#1a1418'; bx.beginPath(); bx.ellipse(cx - 30, cy - 10, 16, 2 + ab * 8, 0, 0, 7); bx.fill();
-    if (ab > 0.2) { bx.fillStyle = '#ffc040'; bx.beginPath(); bx.ellipse(cx - 30, cy - 10, 12, ab * 7, 0, 0, 7); bx.fill(); bx.fillStyle = '#1a1418'; bx.fillRect(cx - 31, cy - 10 - ab * 6, 3, ab * 12); luz3(cx - 30, cy - 10, 40, '#ffc040', 0.25 * ab); }
-    if (t % 120 < 60) poeira3(cx + 100, cy + 10, 1, 'rgba(200,190,180,0.4)', { g: -0.02, v: 0.3, life: 120, s: 3 });   // o bafo
+  if (juiz) {   // o juiz: cabeça gigante de ardósia ao fundo, maior que a tela; um olho dourado que abre e fecha devagar
+    const cx = W / 2 + 30, cy = 96, resp = Math.sin(t / 60) * 1.5;
+    const P = (pts, c) => { bx.fillStyle = c; bx.beginPath(); pts.forEach(([x, y], i) => i ? bx.lineTo(cx + x, cy + y + resp) : bx.moveTo(cx + x, cy + y + resp)); bx.fill(); };
+    P([[-150, -20], [-110, -70], [-30, -84], [40, -70], [70, -40], [170, -10], [200, 30], [180, 56], [60, 62], [-80, 70], [-150, 40]], '#33333f');   // crânio + focinho
+    P([[60, 30], [180, 40], [190, 58], [60, 64]], '#2a2a34');                                                                                   // mandíbula
+    P([[-90, -60], [-30, -76], [20, -64], [-10, -40], [-70, -36]], '#3e3e4c');                                                                  // arcada do olho
+    P([[-110, -64], [-190, -130], [-120, -100], [-80, -70]], '#b8b098'); P([[-60, -78], [-90, -150], [-40, -100], [-20, -80]], '#a8a088');     // chifres
+    for (let r = 0; r < 4; r++) for (let i = 0; i < 12; i++) { const x = -130 + i * 26 + (r % 2) * 13, y = -10 + r * 16 - Math.abs(i - 5) * 2; bx.fillStyle = (i + r) % 3 ? '#2c2c38' : '#40404e'; bx.beginPath(); bx.arc(cx + x, cy + y + resp, 8, 3.14, 6.28); bx.fill(); }   // escamas
+    for (let i = 0; i < 7; i++) { bx.fillStyle = '#d8d0b8'; bx.beginPath(); bx.moveTo(cx + 74 + i * 16, cy + 31 + resp); bx.lineTo(cx + 80 + i * 16, cy + 42 + resp); bx.lineTo(cx + 86 + i * 16, cy + 31 + resp); bx.fill(); }   // dentes
+    bx.fillStyle = '#14101a'; bx.beginPath(); bx.ellipse(cx + 176, cy + 4 + resp, 6, 3, 0.4, 0, 7); bx.fill();                                  // narina
+    const ab = Math.max(0, Math.sin(t / 90)), ex = cx - 40, ey = cy - 46 + resp;
+    bx.fillStyle = '#14101a'; bx.beginPath(); bx.ellipse(ex, ey, 20, 3 + ab * 9, 0, 0, 7); bx.fill();
+    if (ab > 0.15) { bx.fillStyle = '#ffc040'; bx.beginPath(); bx.ellipse(ex, ey, 16, ab * 8, 0, 0, 7); bx.fill(); bx.fillStyle = '#ffe890'; bx.fillRect(ex - 10, ey - 2, 4, 2); bx.fillStyle = '#14101a'; bx.fillRect(ex - 2, ey - ab * 7, 4, ab * 14); luz3(ex, ey, 46, '#ffc040', 0.25 * ab); }
+    if (t % 140 < 70) poeira3(cx + 180, cy + 2 + resp, 1, 'rgba(200,180,170,0.35)', { g: -0.03, v: 0.4, life: 90, s: 3 });   // o bafo pela narina
   }
   bx.fillStyle = '#2a1a1a'; bx.fillRect(0, 186, W, 54); for (let i = 0; i < W / 12; i++) { bx.fillStyle = '#3a2420'; bx.fillRect(i * 12 + (i % 3), 188 + (i * 5) % 40, 8, 2); }
   vinheta3(0.7);
@@ -159,9 +166,9 @@ function bgNinho3(t, juiz = true) {   // a caverna-ninho: basalto, veios de lava
 
 // ---------- inimigos do capítulo ----------
 Object.assign(INIM3, {
-  loboGeada: { nome: 'Lobo-de-Geada', mhp: 520, atkF: 92, atkM: 30, defF: 32, defM: 30, vel: 16, ten: 10, des: 16, ps: 6, ia: 'cao', cap: true, spr: (t, s) => loboGeadaArt(Math.floor(t / 10), s), manso: f => loboGeadaArt(f, ''), xp: 46 },
-  vigia: { nome: 'Vigia de Capa Cinza', mhp: 640, atkF: 98, atkM: 40, defF: 44, defM: 44, vel: 12, ten: 18, des: 12, ps: 4, ia: 'cacador', alcance: 3, efeito: ['selado', 1, 45], spr: (t, s) => vigiaArt(Math.floor(t / 24), s), xp: 60 },
-  wyrm: { nome: 'Wyrm de Geada', mhp: 2600, atkF: 118, atkM: 60, defF: 50, defM: 40, vel: 11, ten: 22, des: 10, ps: 3, ia: 'cao', spr: (t, s) => wyrmArt(Math.floor(t / 20), s), xp: 200 },
+  loboGeada: { nome: 'Lobo-de-Geada', mhp: 600, atkF: 110, atkM: 30, defF: 32, defM: 30, vel: 16, ten: 10, des: 16, ps: 6, ia: 'cao', cap: true, spr: (t, s) => loboGeadaArt(Math.floor(t / 10), s), manso: f => loboGeadaArt(f, ''), xp: 46 },
+  vigia: { nome: 'Vigia de Capa Cinza', mhp: 740, atkF: 114, atkM: 40, defF: 44, defM: 44, vel: 12, ten: 18, des: 12, ps: 4, ia: 'cacador', alcance: 3, efeito: ['selado', 1, 45], spr: (t, s) => vigiaArt(Math.floor(t / 24), s), xp: 60 },
+  wyrm: { nome: 'Wyrm de Geada', mhp: 3000, atkF: 136, atkM: 60, defF: 50, defM: 40, vel: 11, ten: 22, des: 10, ps: 3, ia: 'cao', spr: (t, s) => wyrmArt(Math.floor(t / 20), s), xp: 200 },
   sarca: { nome: 'Sarça, a Guardiã', chefe: true, mhp: 4600, atkF: 124, atkM: 110, defF: 52, defM: 46, vel: 14, ten: 22, des: 14, ps: 4, ia: 'cao', spr: (t, s) => sarcaArt(Math.floor(t / 18), s), xp: 380 },
   cinza: { nome: 'O Cinza', mhp: 9999, atkF: 120, atkM: 120, defF: 999, defM: 999, vel: 13, ten: 99, des: 20, ps: 4, ia: 'cacador', alcance: 2, spr: (t, s) => cinzaArt(0, s), xp: 0 }
 });
@@ -346,7 +353,7 @@ async function eventoTrav3(ev) {
     const r = await escolhaD20('* Uma ponte de gelo sobre uma fenda sem fundo. Ela estala. A nevasca empurra de lado.', [
       { curto: 'Atravessar correndo', txt: 'Um de cada vez, correndo.', teste: { pericia: 'acrobacia', cd: 13 } },
       { curto: 'Dobrar o Vão', txt: '(Dobrar o espaço e pular a fenda inteira.)', teste: { pericia: 'arcanismo', cd: 15, so: ['bau'] } },
-      { curto: 'Achar outro caminho', txt: 'Procurar um caminho mais seguro em volta.', teste: { pericia: 'sobrevivencia', cd: 12 } }], 'n');
+      { curto: 'Achar outro caminho', txt: 'Procurar um caminho mais seguro em volta.', teste: { pericia: 'percepcao', cd: 12 } }], 'n');
     if (r.r && r.r.ok) await say(r.i === 1 ? '* O mundo dobra. Vocês aparecem do outro lado com neve até o joelho e o estômago no lugar errado. A ponte cai logo depois, sozinha.' : '* Do outro lado, inteiros. A ponte cai atrás de vocês como se estivesse esperando.');
     else { fere(0.15); if (temOvo3() && !filhote3()) await mudaCalor3(-8); await say('* A ponte cede. Vocês se seguram na borda, na corda, uns nos outros. Todo mundo sobe. Todo mundo sobe machucado e molhado de neve.'); }
     return 'ok';
@@ -357,7 +364,7 @@ async function eventoTrav3(ev) {
     const r = await escolhaD20('* O ovo bate forte quando a luz da aurora encosta na sua tampa.', [
       { curto: 'Abrir a tampa', txt: '(Deixar a aurora entrar e tocar o ovo.)' },
       { curto: 'Ler o céu', txt: '(Ler a aurora com o Vão.)', teste: { pericia: 'arcanismo', cd: 14, so: ['bau'] } },
-      { curto: 'A Lume canta', txt: 'A Lume canta para a aurora.', teste: { pericia: 'atuacao', cd: 12, so: ['lume'] } }], 'n');
+      { curto: 'A Lume canta', txt: 'A Lume canta para a aurora.', teste: { pericia: 'persuasao', cd: 12, so: ['lume'] } }], 'n');
     if (r.i === 0) { if (temOvo3() && !filhote3()) { ovo3().af.luz += 2; ovo3().af.faisca += 1; await mudaCalor3(10, true); } await say('* A aurora entra. Por um momento, o seu interior inteiro fica verde. O ovo bate três vezes, rápido. Ele GOSTOU. (Luz +2, Faísca +1)'); }
     else if (r.r && r.r.ok) { if (r.i === 1) { await say('[...Isso não é aurora. É uma PELE. Uma pele enorme de luz que alguém largou no céu há muito tempo, e que ainda brilha.]', 'sis'); G.flags.pistaPele3 = true; } else { G.inspira3 = Math.min(4, (G.inspira3 || 0) + 2); await say('* A Lume canta, e a aurora, juro, desce um pouco para ouvir. (+2 Inspiração)'); } }
     else if (r.r) await say('* A aurora some antes de vocês entenderem qualquer coisa. Fica só o frio, e a sensação de ter sido OLHADO de muito alto.');
@@ -454,7 +461,7 @@ async function provaPalavra3() {
   const q = [
     ['Por que um baú choca o ovo de outro povo?', [{ curto: 'Porque ele estava com frio', txt: '"Porque ele estava com frio. E eu tinha onde guardar."', teste: { pericia: 'intuicao', cd: 12 } }, { curto: 'Porque eu escolhi', txt: '"Porque eu escolhi. Ninguém me mandou."', teste: { pericia: 'persuasao', cd: 14 } }, { curto: 'Não sei', txt: '"Eu não sei. Eu só não consegui não fazer."', teste: { pericia: 'vigor', cd: 13 } }]],
     ['Quando ele crescer, ele vai ser seu, ou do meu povo?', [{ curto: 'Dele mesmo', txt: '"Dele mesmo. Ele escolhe."', teste: { pericia: 'persuasao', cd: 13 } }, { curto: 'Da família', txt: '"Da família. E família pode ser dois povos."', teste: { pericia: 'intuicao', cd: 14 } }, { curto: 'Meu', txt: '"Meu. Eu chocou. Quer dizer. Eu choquei."', teste: { pericia: 'intimidacao', cd: 17 } }]],
-    ['O que você é, mímico?', [{ curto: 'Um baú', txt: '"Um baú. Com gente dentro."', teste: { pericia: 'intuicao', cd: 13 } }, { curto: 'Ainda não sei', txt: '"Ainda não sei. Eu continuo mudando."', teste: { pericia: 'arcanismo', cd: 15 } }, { curto: 'Um pai', txt: '"Hoje? Um pai nervoso."', teste: { pericia: 'atuacao', cd: 12 } }]]];
+    ['O que você é, mímico?', [{ curto: 'Um baú', txt: '"Um baú. Com gente dentro."', teste: { pericia: 'intuicao', cd: 13 } }, { curto: 'Ainda não sei', txt: '"Ainda não sei. Eu continuo mudando."', teste: { pericia: 'arcanismo', cd: 15 } }, { curto: 'Um pai', txt: '"Hoje? Um pai nervoso."', teste: { pericia: 'persuasao', cd: 12 } }]]];
   for (const [p, ops] of q) {
     await say(p, 'juiz');
     const r = await escolhaD20('* O olho do tamanho de uma porta espera.', ops, 'n');
@@ -473,7 +480,7 @@ async function provaForca3() {
   await say('A terceira prova é a da FORÇA. Não precisa vencer, mímico. Precisa NÃO SOLTAR. — Mas seria bom vencer.', 'juiz');
   await say('[CHEFE: Sarça é de BRASA: resiste a fogo, é FRACA A GEADA. O Sopro de Brasa queima em área; "Coração do Vulcão" é preparado: saia das casas vermelhas. Golpe de fogo no baú AQUECE o ovo... e conta na afinidade.]', 'sis');
   for (const m of G.grupo3) { m.hp = m.mhp; m.mp = m.mmp; }
-  const r = await lutaVila3({ inimigos: ['sarca'], seed: 4401, bioma: 'pedreira', ninho: true, bgPerda: t => bgNinho3(t), hora: hora3(), obrigatoria: true, tensao: 10 });
+  const r = await lutaVila3({ inimigos: ['sarca'], seed: 4401, bioma: 'pedreira', ninho: true, bgPerda: t => bgNinho3(t), hora: 13 * 60, obrigatoria: true, tensao: 10 });
   cena3(t => bgNinho3(t), [atorEu(96, 178), atorLume3(132, 176), { x: 186, y: 188, img: t => sarcaArt(0, '') }]); await fadeIn(14);
   await say('* A Sarça pousa, ofegante, com a cauda enrolada em volta das patas. Ela olha para você por muito tempo.');
   await say('...Você não soltou. Nem quando eu queimei a sua tampa. — Tá. Tá bom. Passou.', 'sarca');
@@ -547,3 +554,5 @@ async function fimCap4_3() {
 // conversas
 CONV_EXTRA3.push({ k: 'filhote', label: 'O filhote', cond: () => !!filhote3(), run: async n => { const nm = filhote3().nome, L = ['* ' + nm + ' sobe na sua tampa e dorme. Isso não é uma conversa. Você não se importa.', '* ' + nm + ' traz uma pedra, larga aos seus pés, e espera. Você não sabe o que fazer com a pedra. Ele também não. Vocês ficam felizes assim.', '* Você conta para ' + nm + ' do dia em que ele era um ovo e um homem de cartola tentou vender ele. Ele morde o ar, bravo, do tamanho dele.']; await say(L[(n - 1) % L.length]); } });
 CONV_EXTRA3.push({ k: 'brannV', label: 'Brann', cond: () => !!G.flags.c4Brann3 && !G.flags.c4Fim3, run: async n => { const L = ['Eu dormi numa ponte uma vez. Acabou uma guerra. Não foi de propósito. Eu só estava cansado.', 'O Juiz é meu tataravô. Ou tatatataravô. Ele perdeu a conta. Eu perdi o respeito por ele aos quinhentos anos.', 'Gente de capa cinza no meu Norte. Eu não gosto. Eu não gosto de coisa que não faz barulho.']; await say(L[(n - 1) % L.length], 'brann'); } });
+// ---------- save: o ovo (bug antigo: o calor/afinidade não iam para o save) e a travessia ----------
+{ const _sv4 = salvar3; salvar3 = function () { _sv4.apply(this, arguments); try { const o = JSON.parse(localStorage.getItem(SAVE3) || '{}'); o.ovo3 = G.ovo3; o.trav3 = G.trav3; localStorage.setItem(SAVE3, JSON.stringify(o)); } catch (e) { } }; }

@@ -225,6 +225,33 @@
    - PRÓXIMO (Cap. 4): o ovo perto de chocar (marcos de calor/cuidado); a MONTANHA DO NORTE com o Brann (reino dos
      dragões; o juiz rabugento; provas); o FILHOTE nasce (nome escolhido pelo jogador; elemento = afinidade maior) e
      vira a criatura-estrela do Baú Domador; quem pagou manda alguém "que não perde" (capa cinza).
+ v1.2 CAPÍTULO 4 — O NINHO DO NORTE (t3_filhote.js + t3_cap4.js).
+   - A CASCA RACHOU (4h da manhã); o Brann vem buscar: "filhote que nasce fora do Ninho não sabe quem é". Sair exige
+     calor >= 60.
+   - A TRAVESSIA (mecânica nova): o Passo Gelado é um MAPA DE CAMINHOS (12 nós: luta, evento de dado, fogueira, tesouro,
+     ELITE, portão). A vida NÃO enche entre as lutas; o frio tira 6 de calor por passo (10 na nevasca). Perder = o Brann
+     carrega o grupo à última fogueira (vida 50%). Fogueira: descansar 40% / aquecer o ovo +30 / remendar (+1 Insp, 20%).
+     Eventos: PONTE de gelo (Dobrar o Vão pula a fenda), AURORA (abrir a tampa: luz/faísca; ler com o Vão: "é uma PELE
+     que alguém largou no céu"), a PELE VELHA (geleira com escamas; o Brann tira o capacete — PISTA DOS SOPROS).
+     Tesouro: a CAPA CINZA de um vigia ("eles vieram antes de nós"). Elite: Wyrm de Geada → Escama de Wyrm.
+   - Arenas novas: NEVE (pinheiros nevados, rochas de gelo, água vira gelo, nevasca) e NINHO (basalto, veios de lava,
+     agulhas de obsidiana, o olho do Juiz no fundo). Golpes de inimigo agora têm ELEMENTO (M.tipo): geada no baú esfria
+     o ovo.
+   - O JUIZ: ARDÓSIA, 2300 anos, cabeça maior que o barracão. Três provas: CALOR (como o ovo chegou), PALAVRA (3 testes;
+     "o que você é?" → "ainda não sei, continuo mudando" → "eu conheci coisas assim, antes de nós" — PISTA), FORÇA
+     (SARÇA, a Guardiã: dragoa jovem de brasa, chefe, fraca a geada). G.flags.favor4 >= 5 → Dente de Ardósia.
+   - O FILHOTE nasce: nome do jogador, elemento = afinidade maior, entra na luta sempre (fora da formação). Entra
+     DENTRO da tampa — conhece a voz do Catálogo.
+   - O CINZA: capa que não reflete luz, máscara lisa; "eu não perco". Não leva dano (NADA). Luta de SOBREVIVER 6
+     rodadas protegendo o filhote; na 4ª o BRANN chega como aliado controlado. Sai com "eu não perco, eu ADIO" e,
+     perguntado quem manda: "A LUZ." (SEGREDO: nada além disso; a Lanterna ouve e tremula no cartão final.)
+   - Dragões do Norte: "não entram em briga de gente. Mas um dos nossos está no seu vale: se tocarem nele, a montanha
+     DESCE." O Brann volta a Auren: "tem uma cadeira que alguém anda riscando".
+   - CORREÇÃO: o estado do OVO não ia para o save (agora vai, junto com a travessia).
+   - BALANÇO (robô): travessia comum 50-100% por luta (mas a vida acumula); Wyrm 33-100%; Sarça: vence com 1 de pé
+     (baú e Lume caem no robô, que não usa técnicas); Cinza: filhote termina com ~12-15% sem Interpor.
+   - PRÓXIMO (Cap. 5): o filhote cresce (nv 12 = grande; Batizar evolui); volta a Auren com o Brann; a cadeira riscada
+     (Vesper se movendo nas sombras); o Guardado da AMPULHETA entra pela história; o Sino fica como superchefe opcional.
 
 =====================================================================
  A SAGA VIRA QUADRILOGIA (decisão do usuário, 04/12/2026): HAVERÁ UMA TEMPORADA 4

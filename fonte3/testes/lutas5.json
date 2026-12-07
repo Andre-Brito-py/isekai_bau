@@ -1,0 +1,6 @@
+[["lobos", {"inimigos": ["loboGeada","loboGeada","loboGeada"], "seed": 51, "bioma": "clareira", "neve": true, "hora": 660, "tensao": 20}, null],
+ ["vigiaLobos", {"inimigos": ["vigia","loboGeada","loboGeada"], "seed": 52, "bioma": "clareira", "neve": true, "nevasca": true, "hora": 900, "tensao": 20}, null],
+ ["wyrm", {"inimigos": ["wyrm","loboGeada"], "seed": 53, "bioma": "clareira", "neve": true, "nevasca": true, "hora": 960, "tensao": 20}, null],
+ ["vigias", {"inimigos": ["vigia","vigia","loboGeada"], "seed": 54, "bioma": "clareira", "neve": true, "hora": 1300, "tensao": 20}, null],
+ ["sarca", {"inimigos": ["sarca"], "seed": 4401, "bioma": "pedreira", "ninho": true, "hora": 780, "tensao": 10}, null],
+ ["cinza", {"inimigos": ["cinza","vigia","vigia"], "seed": 4501, "bioma": "pedreira", "ninho": true, "hora": 1380, "sobreviver": 6, "brann": 4, "protege": "filhote", "tensao": 20}, "()=>{ovo3().cuidado=200;nasceFilhote3('Tição');}"]]
