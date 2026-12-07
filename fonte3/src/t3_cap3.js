@@ -94,10 +94,10 @@ Object.assign(WHO, {
 
 // ---------- inimigos do capítulo ----------
 Object.assign(INIM3, {
-  imitador: { nome: 'Imitador de Baú', mhp: 420, atkF: 62, atkM: 10, defF: 34, defM: 18, vel: 11, ten: 12, des: 9, ps: 3, ia: 'cao', spr: (t, s) => imitadorArt(Math.floor(t / 16), s), xp: 34 },
-  bauPedagio: { nome: 'O "Baú do Pedágio"', chefe: true, mhp: 1350, atkF: 74, atkM: 20, defF: 46, defM: 26, vel: 12, ten: 18, des: 12, ps: 3, ia: 'cao', spr: (t, s) => bauPedagioArt(Math.floor(t / 18), s), xp: 140 },
-  capanga: { nome: 'Capanga do Leilão', mhp: 560, atkF: 70, atkM: 14, defF: 40, defM: 24, vel: 12, ten: 14, des: 11, ps: 3, ia: 'cacador', alcance: 3, efeito: ['lento', 1, 45], spr: (t, s) => capangaArt(Math.floor(t / 20), s), xp: 46 },
-  leiloeiro: { nome: 'Benedito Lance-Alto', chefe: true, mhp: 2600, atkF: 70, atkM: 58, defF: 40, defM: 44, vel: 13, ten: 20, des: 14, ps: 3, ia: 'longe', alcance: 4, spr: (t, s) => leiloeiroArt(Math.floor(t / 20), s), xp: 300 }
+  imitador: { nome: 'Imitador de Baú', mhp: 500, atkF: 84, atkM: 10, defF: 34, defM: 18, vel: 11, ten: 12, des: 9, ps: 3, ia: 'cao', spr: (t, s) => imitadorArt(Math.floor(t / 16), s), xp: 34 },
+  bauPedagio: { nome: 'O "Baú do Pedágio"', chefe: true, mhp: 2000, atkF: 124, atkM: 20, defF: 46, defM: 26, vel: 12, ten: 18, des: 12, ps: 3, ia: 'cao', spr: (t, s) => bauPedagioArt(Math.floor(t / 18), s), xp: 140 },
+  capanga: { nome: 'Capanga do Leilão', mhp: 760, atkF: 108, atkM: 14, defF: 40, defM: 24, vel: 12, ten: 14, des: 11, ps: 3, ia: 'cacador', alcance: 3, efeito: ['lento', 1, 45], spr: (t, s) => capangaArt(Math.floor(t / 20), s), xp: 46 },
+  leiloeiro: { nome: 'Benedito Lance-Alto', chefe: true, mhp: 4300, atkF: 132, atkM: 110, defF: 48, defM: 50, vel: 13, ten: 20, des: 14, ps: 3, ia: 'longe', alcance: 4, spr: (t, s) => leiloeiroArt(Math.floor(t / 20), s), xp: 300 }
 });
 Object.assign(RES3, { imitador: { fisico: 0, brasa: -30 }, bauPedagio: { fisico: 15, brasa: -30, vao: 20 }, capanga: { fisico: 15, faisca: -20 }, leiloeiro: { fisico: 10, luz: -25, vao: 40, brasa: 15 } });
 Object.assign(ESC3, { imitador: 3, bauPedagio: 6, capanga: 4, leiloeiro: 8 });
@@ -125,6 +125,15 @@ Object.assign(DROP3, { imitador: [['frasco', 0.15]], bauPedagio: [['tinta', 1]],
 { const _iaL = iaTurno; iaTurno = async function (e) {
   if (e.id === 'leiloeiro' && !e._pagou && e.hp < e.mhp * 0.5) { const C = AR.u.filter(q => q.id === 'capanga' && q.hp > 0); if (C.length) { e._pagou = true; falaArena('Benedito: "Dobro o pagamento de quem me trouxer aquela tampa!"'); sfx('item'); for (const q of C) { const h = Math.round(q.mhp * 0.25); q.hp = Math.min(q.mhp, q.hp + h); num(q, '+' + h, '#ffd860'); aplicarEst3(q, 'grito', 2); } await wait(30); return; } }
   return _iaL.apply(this, arguments);
+}; }
+
+// FÚRIA DE CHEFE (como no jogo 1): abaixo de metade da vida, todo chefe age DUAS vezes por vez
+{ const _iaF = iaTurno; iaTurno = async function (e) {
+  await _iaF.apply(this, arguments);
+  if (e && e.chefe && e.hp > 0 && e.hp < e.mhp * 0.5 && AR && !AR.fimFeito && AR.u.some(o => o.lado === 'p' && o.hp > 0)) {
+    if (!e._furia) { e._furia = true; falaArena(e.nome + ' entra em FÚRIA: age duas vezes!'); num(e, 'FÚRIA', '#ff4a4a'); sfx('crit'); shake(6); await wait(30); }
+    e.ap = Math.max(e.ap, 3); await wait(10); await _iaF.apply(this, arguments);
+  }
 }; }
 
 // ---------- arena de cidade (calçada, caixotes, postes de lampião, telhados ao fundo) ----------
@@ -369,7 +378,7 @@ async function aurenHub3(chegada) {
 async function chegadaAuren3() {
   G.humano3 = true; G.hora3 = Math.floor(hora3() / 1440) * 1440 + 17 * 60;
   await fadeOut(16);
-  cena3(t => bgAurenPortao3(t, 'tarde'), [atorEu(110, 184), atorLume3(146, 180), atorSp('rita', 76, 180), atorSp('tiago', 180, 182)]); await fadeIn(24);
+  cena3(t => bgAurenPortao3(t, 'tarde'), [atorEu(110, 178), atorLume3(146, 176), atorSp('rita', 76, 176), atorSp('tiago', 180, 178)]); await fadeIn(24);
   await say('* AUREN. A Capital Acesa. A muralha tem uma lanterna em cima de cada torre, e todas acendem na mesma hora, como se alguém respirasse.');
   await say('* No portão, os guardas olham a sua forma de gente, depois olham de novo, depois um deles cutuca o outro e aponta para o cartaz pregado na guarita. Ninguém se mexe.');
   await say('Eles não vão prender você. — Você tem convite. E eles têm medo. As duas coisas ao mesmo tempo, isso é Auren inteira.', 'tiago');
@@ -379,7 +388,7 @@ async function chegadaAuren3() {
 }
 async function ruaLanternas3() {
   const noite = ['noite', 'madrugada'].includes(fase3()), n = (G.flags.c3Rua3 = (G.flags.c3Rua3 || 0) + 1);
-  cena3(t => bgAurenRua3(t), [atorEu(100, 180), atorLume3(136, 176), { x: 196, y: 186, img: t => imitadorArt(Math.floor(t / 20), '') }]);
+  cena3(t => bgAurenRua3(t), [atorEu(100, 176), atorLume3(136, 174), { x: 168, y: 178, img: t => imitadorArt(Math.floor(t / 20), '') }]);
   if (n === 1) {
     await say('* O bardo da esquina reconhece você na primeira nota. Ele não para de tocar. Ele toca MAIS ALTO.');
     await say('🎵 "E o baú de TRÊS METROS abriu a tampa pro mar, e o farol, de vergonha, voltou a brilhar!" 🎵'.replace(/🎵/g, '~'), 'bardo');
@@ -440,7 +449,7 @@ async function esperarAuren3(noite) {
 }
 async function campanario3() {
   G.humano3 = false;
-  cena3(t => bgCampanario3(t), [atorEu(96, 200), atorLume3(150, 198)]); await fadeIn(16);
+  cena3(t => bgCampanario3(t), [atorEu(96, 178), atorLume3(150, 176)]); await fadeIn(16);
   if (!G.flags.c3Sino3) {
     await say('* A torre está fechada há anos. O padre de Auren diz que o sino rachou numa noite de inverno, sozinho, sem ninguém tocar. Desde então, ele não toca. Quase.');
     await say('* Três da manhã. O sino não balança. Mas ele SOA. Baixo. Grave. Como alguém que pigarreia no escuro.');
@@ -463,7 +472,7 @@ async function campanario3() {
 // ---------- a Audiência ----------
 async function audiencia3() {
   G.humano3 = true;
-  cena3(t => bgAudiencia3(t), [atorEu(110, 206), atorLume3(146, 204), { x: 120, y: 128, img: t => chancelerArt(Math.floor(t / 30)) }]); await fadeIn(24);
+  cena3(t => bgAudiencia3(t), [atorEu(110, 178), atorLume3(146, 176), { x: 120, y: 118, img: t => chancelerArt(Math.floor(t / 30)) }]); await fadeIn(24);
   await say('* O Palácio da Lanterna. Colunas que somem no escuro, tapete vermelho, tochas que tremulam com o vento das portas. No alto dos degraus, uma cortina grossa. E atrás dela, uma luz.');
   await say('* As tochas tremulam. A luz atrás da cortina não. Nem uma vez.');
   await say('Portador do Vão. — Sua Majestade, a Lanterna Que Não Se Apaga, agradece a sua vinda. Eu sou o Chanceler Ilídio Vaz. Ela fala por mim, hoje.', 'chanceler');
@@ -503,7 +512,7 @@ async function audiencia3() {
 // ---------- o Salão dos Pilares ----------
 async function salaoPilares3() {
   G.humano3 = true;
-  cena3(t => bgSalao3(t), [atorEu(110, 206), atorLume3(146, 204), atorSp('rita', 76, 204)]); await fadeIn(24);
+  cena3(t => bgSalao3(t), [atorEu(110, 178), atorLume3(146, 176), atorSp('rita', 76, 176)]); await fadeIn(24);
   await say('* O Salão dos Pilares. Oito cadeiras em meia-lua, cada uma com um estandarte. Sete estão gastas de uso. A oitava tem poeira, conchas esculpidas no espaldar, e um estandarte azul desbotado.');
   await say('A cadeira do mar. Vazia há trezentos anos. O último que sentou ali sumiu numa viagem. — Ninguém fala o nome dele.', 'tiago');
   await say('* No chão, gravado na pedra, na frente da oitava cadeira, alguém riscou com faca, muitas vezes, uma palavra só. Riscos de mãos diferentes. Uns velhos. Uns desta semana.');
@@ -511,7 +520,7 @@ async function salaoPilares3() {
   await say('[...Eles estão escrevendo você na cadeira. Os guardas, os criados, as crianças que entram escondidas. Isso não é um título. É uma reza.]', 'sis');
   await say('* Uma voz grave, de dentro da sombra atrás das cadeiras, como uma pedra rolando morro abaixo devagar:');
   await say('Eu pedi para o deixarem entrar. — Não vim ver você, mímico. Vim ver o que você CARREGA.', 'brann');
-  cena3(t => bgSalao3(t), [atorEu(100, 206), atorLume3(136, 204), atorSp('rita', 66, 204), { x: 186, y: 214, img: t => brannArt(Math.floor(t / 40)) }]);
+  cena3(t => bgSalao3(t), [atorEu(96, 178), atorLume3(130, 176), atorSp('rita', 62, 176), { x: 184, y: 182, img: t => brannArt(Math.floor(t / 40)) }]);
   await say('* Ele é enorme. Escamas cor de chumbo, chifres de osso velho, asas pequenas demais para voar. O chão range quando ele se apoia. É BRANN ESCAMA-DE-CHUMBO. O Guerreiro Dragão Pesado. Um dos Oito.');
   await say('Ele dormiu numa ponte e acabou uma guerra. — É ele. É ELE MESMO.', 'tiago');
   await say('Eu sinto o cheiro do meu povo em você, mímico. Uma casca. Quente. Batendo.', 'brann');
@@ -523,7 +532,7 @@ async function salaoPilares3() {
   if (r.i === 1 && r.r && r.r.ok) await say('...Você mente bem para um baú. Mas o ovo bateu enquanto você mentia. Ele não sabe mentir ainda. — Abre.', 'brann');
   if (r.i === 2 && r.r && r.r.ok) { await say('Sei que foi roubado de um ninho do Norte há uma estação, e que nenhum dragão vende filho. Sei que alguém em Auren comprou. E sei que quem vendeu mora na feira noturna e usa chapéu alto.', 'brann'); G.flags.c3PistaLeilao3 = true; }
   G.humano3 = false;
-  cena3(t => bgSalao3(t), [atorEu(100, 214), { x: 118, y: 208, img: t => ovoArtG3(t, 1) }, atorLume3(136, 204), { x: 186, y: 214, img: t => brannArt(Math.floor(t / 40)) }]);
+  cena3(t => bgSalao3(t), [atorEu(96, 180), { x: 114, y: 182, img: t => ovoArtG3(t, 2) }, atorLume3(130, 176), { x: 184, y: 182, img: t => brannArt(Math.floor(t / 40)) }]);
   await say('* A tampa abre. O ovo está lá dentro, ' + (ovo3().calor >= 50 ? 'quente e brilhando em ' + AF3[afMaior3()].nm.toLowerCase() + '.' : 'morno demais, com os veios fracos.'));
   await say('* Brann fica muito tempo olhando. Quando fala de novo, a voz dele é mais baixa. Quase um avô.');
   if (ovo3().calor >= 50) await say('Você está cuidando. — Bem. Do seu jeito estranho, mas bem. Ele vai nascer forte.', 'brann');
@@ -540,7 +549,7 @@ async function salaoPilares3() {
 // ---------- a feira noturna e o Leiloeiro ----------
 async function feiraNoturna3() {
   G.humano3 = true;
-  cena3(t => bgMercado3(t), [atorEu(100, 196), atorLume3(136, 192), atorSp('rita', 66, 192), { x: 196, y: 196, img: t => leiloeiroArt(Math.floor(t / 30), '') }]); await fadeIn(20);
+  cena3(t => bgMercado3(t), [atorEu(100, 178), atorLume3(136, 176), atorSp('rita', 66, 176), { x: 192, y: 176, img: t => leiloeiroArt(Math.floor(t / 30), '') }]); await fadeIn(20);
   await say('* A feira noturna de Auren vende o que a feira do dia finge que não existe. Lâmpadas de âmbar sem selo, mapas de masmorra, dentes de coisa grande. E, num palco de madeira, um homem de cartola e casaca de veludo vermelho, com um martelo de leilão.');
   await say('Senhoras e senhores, o lote da noite! Esperem! — Esperem. Ora, ora, ORA. Será possível? O DOBRADOR, em pessoa, na minha feira!', 'leiloeiro');
   await say('Benedito Lance-Alto, ao seu dispor. Eu vendo de tudo. Eu VENDI de tudo. Inclusive uma caixa de chumbo, quentinha, para um cliente que paga em cera dourada.', 'leiloeiro');
@@ -551,7 +560,7 @@ async function feiraNoturna3() {
   await say('* Capangas de broche dourado saem de trás das barracas. Um besteiro no telhado. As lanternas da feira se apagam uma por uma, menos as do palco.');
   await say('[CHEFE. Ele PAGA os capangas quando fica abaixo da metade (cura e Grito neles). Derrube os capangas antes. "LOTE FECHADO" sela o Vão; "VENDIDO!" é golpe preparado: saia das casas vermelhas. Fraco a LUZ.]', 'sis');
   await lutaVila3({ inimigos: ['leiloeiro', 'capanga', 'capanga', 'besteiro'], seed: 3301, bioma: 'clareira', cidade: true, hora: hora3(), obrigatoria: true, tensao: 15 });
-  cena3(t => bgMercado3(t), [atorEu(100, 196), atorLume3(136, 192), atorSp('rita', 66, 192), { x: 196, y: 204, img: t => leiloeiroArt(0, '') }]); await fadeIn(16);
+  cena3(t => bgMercado3(t), [atorEu(100, 178), atorLume3(136, 176), atorSp('rita', 66, 176), { x: 192, y: 182, img: t => leiloeiroArt(0, '') }]); await fadeIn(16);
   await say('* Benedito está sentado no próprio palco, com a cartola amassada e o martelo partido ao meio.');
   await say('Tá bom. Tá bom! Eu não sei quem é! Ninguém sabe! — O pedido chega por baixo da porta, com cera dourada sem desenho. O pagamento chega do mesmo jeito. E sempre, SEMPRE, com cheiro de âmbar.', 'leiloeiro');
   await say('Cheiro de âmbar bom. Âmbar de verdade. Não de farmácia. — Isso é tudo o que eu sei, juro pela minha cartola.', 'leiloeiro');

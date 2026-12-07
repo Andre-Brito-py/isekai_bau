@@ -130,8 +130,8 @@ function retratoGente3(k, pele, cab, roupa, extra) {
     if (extra) extra(P); return P.outline().canvas(); });
 }
 Object.assign(INIM3, {
-  javali: { nome: 'Javali-de-Espinho', mhp: 360, atkF: 56, efeito: ['fraco', 2, 35], atkM: 8, defF: 30, defM: 14, vel: 12, ten: 10, des: 8, ps: 5, ia: 'cao', cap: true, spr: (t, s) => javaliArt(Math.floor(t / 10), s), manso: javaliMansoArt, xp: 30 },
-  sabre: { nome: 'Sabre, a Mestra-Caçadora', chefe: true, mhp: 2100, atkF: 78, efeito: ['enraizado', 1, 55], atkM: 30, defF: 44, defM: 36, vel: 14, ten: 20, des: 16, ps: 5, ia: 'cacador', alcance: 5, spr: (t, s) => sabreArt(Math.floor(t / 20), s), xp: 220 }
+  javali: { nome: 'Javali-de-Espinho', mhp: 420, atkF: 70, efeito: ['fraco', 2, 35], atkM: 8, defF: 30, defM: 14, vel: 12, ten: 10, des: 8, ps: 5, ia: 'cao', cap: true, spr: (t, s) => javaliArt(Math.floor(t / 10), s), manso: javaliMansoArt, xp: 30 },
+  sabre: { nome: 'Sabre, a Mestra-Caçadora', chefe: true, mhp: 3300, atkF: 132, efeito: ['enraizado', 1, 55], atkM: 44, defF: 50, defM: 40, vel: 14, ten: 20, des: 16, ps: 5, ia: 'cacador', alcance: 5, spr: (t, s) => sabreArt(Math.floor(t / 20), s), xp: 220 }
 });
 Object.assign(RES3, { javali: { fisico: 15, brasa: -25 }, sabre: { fisico: 25, vao: 60, faisca: -25 } });
 Object.assign(MOVES3, {
@@ -461,7 +461,7 @@ async function noiteAtaque3() {
   await say('Eu vou com eles. Você fica. — Não, sério: dessa vez você fica, baú. Eu entro.', 'sabre');
   await say('[Chefe: ela PRENDE com a Rede de Chumbo (sela o Vão) e prepara o Corte do Cartaz. Quando ela brilhar: Guardar. O chumbo resiste ao Vão; corte e faísca entram.]', 'sis');
   for (const m of G.grupo3) m.hp = Math.max(m.hp, Math.round(m.mhp * 0.6));
-  await lutaVila3({ inimigos: ['sabre', 'cacador', 'cao'], seed: 2204, bioma: 'clareira', hora: hora3(), obrigatoria: true, tensao: 20 });
+  await lutaVila3({ inimigos: ['sabre', 'cacador', 'cao', 'besteiro'], seed: 2204, bioma: 'clareira', hora: hora3(), obrigatoria: true, tensao: 20 });
   G.flags.c2Ataque3 = true; G.flags.c2Sabre3 = true; salvar3();
   await depoisSabre3();
 }
