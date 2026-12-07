@@ -198,7 +198,7 @@ iaTurno = async function (e) {
   for (const k in e.recM) if (e.recM[k] > 0) e.recM[k]--;
   const alvos = AR.u.filter(o => o.lado === 'p' && o.hp > 0);
   if (!alvos.length) return;
-  const peso = o => ad(o, e) + (o.invocada ? -3 : 0) + (o.hp / o.mhp) * 2 + (e.id === 'cacador' && o.id === 'bau' ? -1.5 : 0);
+  const peso = o => ad(o, e) + (o.invocada ? (e.chefe ? 1.5 : -1.5) : 0) + (o.hp / o.mhp) * 2 + (e.id === 'cacador' && o.id === 'bau' ? -1.5 : 0);
   const L = (MOVES3[e.id] || [{ nm: 'Golpe', alc: [1, 1], pow: 1, def: { k: 'anel' }, p: 1 }]);
   const escolher = () => { const op = []; for (const M of L) { if (e.recM[M.nm] > 0) continue; for (const o of alvos) if (podeMove3(e, M, o.x, o.y) && (!M.quer || o.id === M.quer || Math.random() < 0.3)) op.push({ M, o, sc: M.p * 2 - peso(o) * 0.5 + (M.rec ? 1.5 : 0) + Math.random() * 1.5 }); } op.sort((a, b) => b.sc - a.sc); return op[0]; };
   let ch = escolher();
@@ -232,7 +232,7 @@ const DUPLA3 = {
 };
 const SUPER3 = {
   bau: { nm: 'Engolir o Mundo', d: 'A tampa abre até o céu: todo inimigo a até 3 é PUXADO e mordido (Vão x1.6); quem estiver fraco e couber é ENGOLIDO.',
-    run: async (u) => { TIPO3 = 'vao'; AR._brk = 1; for (const o of AR.u.slice()) if (o.lado === 'e' && o.hp > 0 && ad(o, u) <= 3) { puxarPara3(o, u.x, u.y); await golpe(u, o, 1.6, true, true); if (o.hp > 0 && o.cap && o.hp <= o.mhp * 0.4 && G.criaturas.length < 4) await engolir(u, o); } AR._brk = 0; TIPO3 = 'fisico'; } },
+    run: async (u) => { TIPO3 = 'vao'; AR._brk = 1; for (const o of AR.u.slice()) if (o.lado === 'e' && o.hp > 0 && ad(o, u) <= 3) { puxarPara3(o, u.x, u.y); await golpe(u, o, 1.6, true, true); if (o.hp > 0 && o.cap && o.hp <= o.mhp * 0.4 && G.criaturas.length < vagasVivo3()) await engolir(u, o); } AR._brk = 0; TIPO3 = 'fisico'; } },
   bauH: { nm: 'Vão de Dentes', d: 'Some num Vão, reaparece colado no alvo a até 5 e fecha o aro (x2.4) + corte em volta. Tira 3 de escudo.', alvo: 'ini', alc: [1, 5],
     run: async (u, o) => { const viz = vizinhos(o.x, o.y).filter(([a, b]) => andavel(a, b) && !unidadeEm(a, b))[0]; if (viz) { AR.fx.push({ k: 'vao', x: u.x, y: u.y, t: 0 }); await wait(10); u.x = viz[0]; u.y = viz[1]; AR.fx.push({ k: 'vao', x: u.x, y: u.y, t: 0 }); } shake(10); AR._brk = 3; await golpe(u, o, 2.4); AR._brk = 0; for (const q of AR.u) if (q.hp > 0 && q.lado !== u.lado && q !== o && ad(q, u) === 1) await golpe(u, q, 0.7); } },
   lume: { nm: 'Lustre de Mil Velas', d: 'Mil velas acendem: luz x1.4 em todo inimigo a até 6, VELA em todos os aliados.',
@@ -283,7 +283,7 @@ menuVez3 = async function (u) {
   return menuVez3b(u);
 };
 async function menuVez3b(u) {
-  const A = armaDe(u), tecs = tecsDe3(u).filter(() => !u.invocada), T = AR.tensao || 0;
+  const A = armaDe(u), tecs = tecsDe3(u), T = AR.tensao || 0;
   const itens = [];
   itens.push({ k: 'andar', label: 'Andar', right: u.ps + '/' + (u.psMax || u.ps) + ' passos', disabled: u.ps <= 0 || !!u.st.enraizado, d: 'Limite por vez: ' + (u.psMax || u.ps) + ' passos. Subir degrau custa +1. Sair do lado de inimigo custa +1 por inimigo (TRAVAR); pelas COSTAS dele é de graça.' });
   itens.push({ k: 'golpe', label: A.nm, right: '3 AÇ', disabled: u.ap < 3, d: A.nm + ': alcance ' + (A.min === A.max ? A.max : A.min + '-' + A.max) + (A.reta ? ' (reto)' : '') + ', ' + { unico: 'um alvo', perfura: 'atravessa', largo: 'varre 3 casas' }[A.forma] + '. Anel amarelo: CERTEIRO x1.5. Costas +30%, lado +12%, do alto +15%.' });
@@ -293,7 +293,7 @@ async function menuVez3b(u) {
   if (u.id === 'bau') {
     if (!u.humano) {
       itens.push({ k: 'engolir', label: 'Engolir', right: '4 AÇ', disabled: u.ap < 4, d: 'Engole inimigo vizinho FRACO (40% ou menos, capturável).' });
-      itens.push({ k: 'soltar', label: 'Soltar', right: '3 AÇ', disabled: u.ap < 3 || !G.criaturas.length || AR.u.some(o => o.invocada && o.hp > 0), d: 'Solta uma criatura numa casa vizinha. Age logo depois do baú.' });
+      itens.push({ k: 'soltar', label: 'Soltar', right: '3 AÇ', disabled: u.ap < 3 || !podeSoltar3(), d: 'Solta uma criatura a até 2 casas (em campo ' + emCampo3().length + '/' + controle3(u) + '; prontas ' + criaturasLivres3().length + '). Ela age logo depois do baú e tem golpes próprios.' });
       itens.push({ k: 'guardar', label: 'Guardar', right: '2 AÇ', disabled: u.ap < 2, d: 'Aliado vizinho leva metade do dano até a próxima vez do baú.' });
     }
     itens.push({ k: 'dobra', label: 'Dobra do Vão', right: '4 AÇ 8 PM', disabled: u.ap < 4 || u.mp < 8 || !!u.st.selado, d: u.st.selado ? 'SELADO: a rede de dobra não deixa dobrar.' : 'Reaparece numa casa livre a até 5, sem travar e ignorando degraus.' });
@@ -311,8 +311,8 @@ async function menuVez3b(u) {
   if (k === 'guarda') { await guarda3(u); return proximaVez(); }
   if (k === 'esp') { await menuEspecial3(u); return depoisAcao(u); }
   if (k === 'tec') {
-    const L = tecs.map(t => { const T2 = TEC3[t], r = (u.rec || {})[t] || 0; const custo = T2.t ? T2.t + 'T' : (T2.pm || 0) + 'PM'; return { t, label: T2.nm, right: r ? 'recarga ' + r : T2.ac + 'AÇ ' + custo, disabled: r > 0 || u.ap < T2.ac || u.mp < (T2.pm || 0) || (T2.t && T < T2.t), d: T2.d + (T2.alc ? ' Alcance ' + T2.alc[0] + '-' + T2.alc[1] + (T2.visao ? ', visão' : '') + '.' : '') + (T2.brk ? ' Tira +' + T2.brk + ' de escudo.' : '') + (T2.rec ? ' Recarga ' + T2.rec + '.' : '') }; });
-    const j = await list({ x: mx3(u), y: 40, w: 140, maxVis: 10, title: (u.id === 'lume' ? 'Técnicas/Cantigas' : 'Técnicas') + '  T ' + T, items: L, desc: n => L[n].d, descY: 196 });
+    const L = tecs.map(t => { const T2 = TEC3[t], r = (u.rec || {})[t] || 0; const custo = T2.t ? T2.t + 'T' : T2.pm ? T2.pm + 'PM' : ''; return { t, label: T2.nm, right: r ? 'recarga ' + r : T2.ac + 'AÇ ' + custo, disabled: r > 0 || u.ap < T2.ac || u.mp < (T2.pm || 0) || (T2.t && T < T2.t), d: T2.d + (T2.alc ? ' Alcance ' + T2.alc[0] + '-' + T2.alc[1] + (T2.visao ? ', visão' : '') + '.' : '') + (T2.brk ? ' Tira +' + T2.brk + ' de escudo.' : '') + (T2.rec ? ' Recarga ' + T2.rec + '.' : '') }; });
+    const j = await list({ x: Math.min(mx3(u), W - OXW() - 146), y: 40, w: 140, maxVis: 10, title: (u.id === 'lume' ? 'Técnicas/Cantigas' : 'Técnicas') + '  T ' + T, items: L, desc: n => L[n].d, descY: 196 });
     if (j >= 0 && !L[j].disabled) await usarTec3(u, L[j].t);
     return depoisAcao(u);
   }
@@ -332,7 +332,7 @@ async function _menuV4Exec(u, k) {
   if (k === 'forma') { u.ap -= 2; await virarForma3(u); u.psMax = u.humano ? 4 : 3; u.ps = Math.min(u.ps + (u.humano ? 1 : 0), u.psMax); return depoisAcao(u); }
   if (k === 'ambar') { await menuAmbar3(u); return depoisAcao(u); }
   if (k === 'engolir') { const a = await escolherCasa(u, (x, y) => { const o = unidadeEm(x, y); return o && o.lado === 'e' && corpo3(o, u); }, '#ffd890'); if (a) { u.ap -= 4; await engolir(u, unidadeEm(a.x, a.y)); ambar3(12); } return depoisAcao(u); }
-  if (k === 'soltar') { const a = await escolherCasa(u, (x, y) => ad({ x, y }, u) === 1 && andavel(x, y) && !unidadeEm(x, y), '#ffd890'); if (a) { u.ap -= 3; await soltar(u, a.x, a.y); } return depoisAcao(u); }
+  if (k === 'soltar') { const a = await escolherCasa(u, (x, y) => ad({ x, y }, u) >= 1 && ad({ x, y }, u) <= 2 && andavel(x, y) && !unidadeEm(x, y), '#ffd890'); if (a) { u.ap -= 3; await soltar(u, a.x, a.y); } return depoisAcao(u); }
   if (k === 'guardar') { const a = await escolherCasa(u, (x, y) => { const o = unidadeEm(x, y); return o && o.lado === 'p' && o !== u && ad(o, u) === 1; }, '#8fe3d8'); if (a) { u.ap -= 2; const o = unidadeEm(a.x, a.y); o.st.coberto = u; u.st.guarda = 1; falaArena(u.nome + ' cobre ' + o.nome + '.'); sfx('item'); } return depoisAcao(u); }
   if (k === 'dobra') { const a = await escolherCasa(u, (x, y) => ad({ x, y }, u) <= 5 && ad({ x, y }, u) > 0 && andavel(x, y) && !unidadeEm(x, y), '#c890ff'); if (a) { u.ap -= 4; u.mp -= 8; await dobra(u, a.x, a.y); await checarMinas3(u); } return depoisAcao(u); }
   return menuVez3b(u);
@@ -386,6 +386,6 @@ async function vitoria3(A) {
   const L = ['XP +' + xp + '   Cobres +' + cobre + '  (total ' + G.cobres3 + ')'];
   for (const m of G.grupo3) { const vivo = A.u.find(u => u.id === m.id && u.lado === 'p'); if (!vivo) continue; const ganho = vivo.hp > 0 ? xp : Math.round(xp / 2); m.xp3 = (m.xp3 || 0) + ganho; let subiu = 0; while (m.xp3 >= xpProx3(m.lv)) { m.xp3 -= xpProx3(m.lv); m.lv++; subiu++; m.mhp = Math.round(m.mhp * 1.04 + 4); m.mmp = Math.round((m.mmp || 0) * 1.03 + 2); m.atkF += 2; m.atkM += 2; m.defF += 1; m.defM += 1; } L.push(m.nome + '  nv ' + m.lv + (subiu ? '  SUBIU! (+PV +ATQ +MAG)' : '  (' + m.xp3 + '/' + xpProx3(m.lv) + ' XP)')); }
   if (achou.length) L.push('Caiu: ' + achou.join(', '));
-  if (A.capturados.length) L.push('Engolido: ' + A.capturados.map(k => INIM3[k].nome).join(', ') + ' (inventário vivo ' + G.criaturas.length + '/4)');
+  if (A.capturados.length) L.push('Engolido: ' + A.capturados.map(k => INIM3[k].nome).join(', ') + ' (inventário vivo ' + G.criaturas.length + '/' + vagasVivo3() + ')');
   sfx('item'); await panel(L, { title: 'VITÓRIA', x: -OXW() + Math.max(8, (W - 300) / 2), y: 60, w: Math.min(W - 16, 300) });
 }

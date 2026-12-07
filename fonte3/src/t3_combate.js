@@ -512,7 +512,7 @@ async function menuVez3(u) {
   if (u.id === 'bau') {
     if (!u.humano) {
       itens.push({ k: 'engolir', label: 'Engolir', right: '4 AÇ', disabled: u.ap < 4, d: 'Engole inimigo vizinho FRACO (40% ou menos, capturável).' });
-      itens.push({ k: 'soltar', label: 'Soltar', right: '3 AÇ', disabled: u.ap < 3 || !G.criaturas.length || AR.u.some(o => o.invocada && o.hp > 0), d: 'Solta uma criatura numa casa vizinha. Age logo depois do baú.' });
+      itens.push({ k: 'soltar', label: 'Soltar', right: '3 AÇ', disabled: u.ap < 3 || !podeSoltar3(), d: 'Solta uma criatura a até 2 casas (em campo ' + emCampo3().length + '/' + controle3(u) + '; prontas ' + criaturasLivres3().length + '). Ela age logo depois do baú e tem golpes próprios.' });
       itens.push({ k: 'guardar', label: 'Guardar', right: '2 AÇ', disabled: u.ap < 2, d: 'Aliado vizinho leva metade do dano até a próxima vez do baú.' });
     }
     itens.push({ k: 'dobra', label: 'Dobra do Vão', right: '4 AÇ 8 PM', disabled: u.ap < 4 || u.mp < 8, d: 'Reaparece numa casa livre a até 5, sem travar e ignorando degraus.' });

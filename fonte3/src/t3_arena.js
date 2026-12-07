@@ -247,7 +247,7 @@ async function menuVez(u) {
   if (!u.invocada) itens.push({ k: 'magia', label: 'Círculo', right: 'PM', disabled: u.ap < 4 || u.mp < 5, d: 'Círculo de área (Brasa, Geada, Faísca, Seiva) p/m/g. Muda o terreno.' });
   if (u.id === 'bau') {
     itens.push({ k: 'engolir', label: 'Engolir', right: '4 AÇ', disabled: u.ap < 4, d: 'Engole inimigo vizinho FRACO (40% ou menos, capturável).' });
-    itens.push({ k: 'soltar', label: 'Soltar', right: '3 AÇ', disabled: u.ap < 3 || !G.criaturas.length || AR.u.some(o => o.invocada && o.hp > 0), d: 'Solta uma criatura numa casa vizinha. Age logo depois do baú.' });
+    itens.push({ k: 'soltar', label: 'Soltar', right: '3 AÇ', disabled: u.ap < 3 || !podeSoltar3(), d: 'Solta uma criatura a até 2 casas (em campo ' + emCampo3().length + '/' + controle3(u) + '; prontas ' + criaturasLivres3().length + '). Ela age logo depois do baú e tem golpes próprios.' });
     itens.push({ k: 'guardar', label: 'Guardar', right: '2 AÇ', disabled: u.ap < 2, d: 'Aliado vizinho leva metade do dano até a próxima vez do baú.' });
     itens.push({ k: 'dobra', label: 'Dobra do Vão', right: '4 AÇ 8 PM', disabled: u.ap < 4 || u.mp < 8, d: 'Reaparece numa casa livre a até 5, sem travar e ignorando degraus.' });
   }
@@ -409,13 +409,13 @@ async function engolir(u, o) {
   u.dir = [Math.sign(o.x - u.x), Math.sign(o.y - u.y)];
   if (!o.cap) { falaArena('Grande demais para caber (ou não quer).'); sfx('cancel'); u.st.atk = 12; await wait(20); return; }
   if (o.hp > o.mhp * 0.4) { falaArena(o.nome + ' ainda está forte demais (40%).'); sfx('cancel'); u.st.atk = 12; await wait(20); return; }
-  if (G.criaturas.length >= 4) { falaArena('O inventário vivo está cheio (4).'); return; }
+  if (G.criaturas.length >= vagasVivo3()) { falaArena('O inventário vivo está cheio (' + vagasVivo3() + ').'); return; }
   u.st.atk = 30; sfx('chomp');
   const dx = cxu(u) - cxu(o), dy = cyu(u) - cyu(o);
   for (let i = 0; i < 14; i++) { o.anim.dx = dx * i / 14; o.anim.dy = dy * i / 14 - Math.sin(i / 14 * Math.PI) * 8; o.anim.esc = 1 - i / 14; await wait(1); }
   o.hp = 0; o.capturado = true; AR.capturados.push(o.id);
   G.criaturas.push({ id: o.id, nome: o.nome, lv: 1, xp: 0 });
-  falaArena(o.nome + ' foi ENGOLIDO (' + G.criaturas.length + '/4).'); sfx('item'); poeira3(cxu(u), cyu(u) - 12, 12, '#ffd890', { g: -0.03 });
+  falaArena(o.nome + ' foi ENGOLIDO (' + G.criaturas.length + '/' + vagasVivo3() + ').'); sfx('item'); poeira3(cxu(u), cyu(u) - 12, 12, '#ffd890', { g: -0.03 });
   await wait(28);
   if (!G.flags.tutEngolir3) { G.flags.tutEngolir3 = true; await say('[Registrado. ' + o.nome + ' agora mora aqui dentro. Ele está bravo. Ele vai se acostumar. Todo mundo se acostuma com você.]', 'sis'); }
 }
@@ -438,7 +438,7 @@ async function dobra(u, x, y) {
 async function iaTurno(e) {
   const alvos = AR.u.filter(o => o.lado === 'p' && o.hp > 0);
   if (!alvos.length) return;
-  const peso = o => ad(o, e) + (o.invocada ? -3 : 0) + (o.hp / o.mhp) * 2 + (e.id === 'cacador' && o.id === 'bau' ? -1 : 0);
+  const peso = o => ad(o, e) + (o.invocada ? (e.chefe ? 1.5 : -1.5) : 0) + (o.hp / o.mhp) * 2 + (e.id === 'cacador' && o.id === 'bau' ? -1 : 0);
   alvos.sort((a, b) => peso(a) - peso(b));
   const alvo = alvos[0];
   if (e.ia === 'cacador' && ad(e, alvo) > 1 && ad(e, alvo) <= e.alcance && (e.x === alvo.x || e.y === alvo.y) && e.ap >= 4 && livreEntre(e, alvo)) {
