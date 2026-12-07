@@ -192,6 +192,9 @@
      temporadas").
    - PRÓXIMO (Cap. 3): o ovo como mecânica (calor: carregar, aquecer na fogueira/forja); Tiago jogável; a Sabre se ficou;
      a viagem para a capital (o convite da Coroa); pista do Sino (Guardado) num campanário vazio.
+ v1.0 ESCOLHER QUAL T2 CONTINUAR (t3_base.js): no 'Começar', se houver mais de uma T2 terminada no mesmo app (uma por slot),
+   a T3 mostra a lista (slot, nome, horas, forma do baú e da Lume) e o jogador escolhe; com uma só, usa direto. 'Começar de
+   novo' com save da T3 agora pede confirmação.
 =====================================================================
  A SAGA VIRA QUADRILOGIA (decisão do usuário, 04/12/2026): HAVERÁ UMA TEMPORADA 4
  - Meta do usuário: no fim da história o baú deve ser tão poderoso quanto o Rimuru no final (que chega ao nível de
@@ -1482,6 +1485,23 @@ const HER2_PADRAO = { v: 2, padrao: true, name: 'André', species: 'arca', evo3:
   flags: { c10Fim: true, coretoVeio: true }, t1: { name: 'André', esc: { marlene: 'conosco' } },
   grupo: [{ id: 'bau', lv: 38, mhp: 720, mmp: 110, atk: 52, mag: 66, def: 40, mdef: 38, spd: 12 }, { id: 'lume', lv: 37, mhp: 520, mmp: 140, atk: 30, mag: 70, def: 28, mdef: 44, spd: 15 }, { id: 'rita', lv: 37, mhp: 780, mmp: 40, atk: 70, mag: 20, def: 50, mdef: 30, spd: 13 }] };
 function b64json3(b) { return JSON.parse(decodeURIComponent(escape(atob(b)))); }
+// v1.0 (pedido do usuário): toda T2 TERMINADA no mesmo app aparece aqui para escolher (uma por slot da T2).
+function lerHer2Todas() {
+  const L = [];
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^renasci_heranca2_s\d+$/.test(k)) { const h = JSON.parse(localStorage.getItem(k)); if (h) L.push(h); } } } catch (e) { }
+  L.sort((a, b) => ((b._meta || {}).quando || 0) - ((a._meta || {}).quando || 0));
+  if (!L.length) { const h = lerHer2Local(); if (h) L.push(h); }
+  return L;
+}
+const NOME_FORMA3 = { guardiao: 'Farol-Guardião', tempestade: 'Farol-Tempestade', labirinto: 'Vão-Labirinto', boca: 'Vão-Boca', bibliotecario: 'Escriba-Bibliotecário', palimpsesto: 'Escriba-Palimpsesto' };
+async function escolherHer3() {   // null = sem herança (padrão); false = cancelou
+  const L = lerHer2Todas(); if (L.length <= 1) return L[0] || null;
+  const hrs = t => Math.floor((t || 0) / 3600) + 'h' + String(Math.floor(((t || 0) % 3600) / 60)).padStart(2, '0');
+  const ops = L.map(h => { const m = h._meta || {}; return { label: (m.slot ? 'Slot ' + m.slot + ' · ' : '') + (h.name || 'Sem nome'), right: hrs(m.tempo || h.tempo), d: 'Forma: ' + (NOME_FORMA3[h.evo7] || h.evo7 || h.evo3 || '?') + (h.evoLume ? ' · Lume-' + (h.evoLume === 'alvorada' ? 'Alvorada' : 'Lareira') : '') + (h.lv ? ' · Nv ' + h.lv : '') + '. Terminou a T2 neste aparelho.' }; });
+  ops.push({ label: 'Sem herança', d: 'Começa com o grupo padrão.' });
+  const i = await list({ x: 44, y: 80, w: 152, title: 'Qual T2 continuar?', items: ops, desc: n => ops[n] && ops[n].d, descY: 196 });
+  if (i < 0) return false; return i === L.length ? null : L[i];
+}
 function lerHer2Local() { try { const s = localStorage.getItem('renasci_heranca2'); if (s) return JSON.parse(s); } catch (e) { } return null; }
 function her2DeCodigo(code) {
   code = (code || '').trim().replace(/\s+/g, '');
@@ -1631,9 +1651,10 @@ async function titleFlow3() {
     const tem = temSave3(), local = lerHer2Local();
     const ops = [{ label: tem ? 'Continuar' : 'Começar', d: tem ? 'Volta de onde parou.' : 'Começa a última temporada.' }, { label: 'Começar de novo', d: 'Lê a herança e começa do início.' }, { label: 'Colar código de herança', d: 'RCB-H2 (fim da T2) ou RCB-H1 (fim da T1). No site, a herança da T2 já é lida sozinha.' }, { label: 'Arena de teste', d: 'Uma luta de treino na grade, com o grupo herdado.' }, { label: 'Grupo e equipamento', d: 'Monte as builds: arma, roupa, cabeça, amuleto e relíquia de cada um. Os itens da T2 e os novos da T3.' }, { label: 'Opções', d: 'Dados na luta: rolam sozinhos (rápido) ou você rola os ataques do grupo.' }];
     if (location.hostname === 'andre-brito-py.github.io' || location.hostname === 'localhost') ops.push({ label: 'Outras temporadas', d: 'Volta para a Temporada 1 ou para a Temporada 2, no mesmo app.' });
-    const i = await list({ x: 54, y: ops.length > 6 ? 86 : 96, w: 132, title: local ? 'Herança da T2 achada' : 'Sem herança da T2 aqui', items: ops, desc: n => ops[n] && ops[n].d, descY: 196 });
+    const i = await list({ x: 54, y: ops.length > 6 ? 86 : 96, w: 132, title: local ? (lerHer2Todas().length > 1 ? lerHer2Todas().length + ' T2 terminadas aqui' : 'Herança da T2 achada') : 'Sem herança da T2 aqui', items: ops, desc: n => ops[n] && ops[n].d, descY: 196 });
     if (i === 0 && tem) { carregar3(); return continuar3(); }
-    if (i === 0 || i === 1) { aplicarHer2(lerHer2Local() || HER2_PADRAO); G.flags = Object.assign({}, G.flags, { t3: 1 }); G.cap3 = 1; await resumoHeranca3(); return capitulo1_3(); }
+    if (i === 1 && tem) { const q = await choose('* Começar de novo apaga o seu progresso na T3. Tem certeza?', ['Não', 'Sim, começar de novo'], 'n'); if (q !== 1) continue; }
+    if (i === 0 || i === 1) { const Hs = await escolherHer3(); if (Hs === false) continue; aplicarHer2(Hs || HER2_PADRAO); G.flags = Object.assign({}, G.flags, { t3: 1 }); G.cap3 = 1; await resumoHeranca3(); return capitulo1_3(); }
     if (i === 2) { const code = await textInput('Código de herança', '', 4000, 'Cole aqui o código RCB-H2 (fim da Temporada 2) ou RCB-H1 (fim da Temporada 1).'); const H = her2DeCodigo(code); if (!H) { await say('* Esse código não abriu. Confira se copiou inteiro, começando por RCB-H2 ou RCB-H1.'); continue; } try { localStorage.setItem('renasci_heranca2', JSON.stringify(H)); } catch (e) { } aplicarHer2(H); G.cap3 = 1; await resumoHeranca3(); return capitulo1_3(); }
     if (i === 3) { if (!G.grupo3) aplicarHer2(lerHer2Local() || HER2_PADRAO); await arenaTeste3(); continue; }
     if (i === 5) { G.op3 = G.op3 || {}; const q = await choose('* Dados na luta? (agora: ' + (G.op3.dadoLuta === 'manual' ? 'eu rolo' : 'automático') + ')', ['Automático (rápido)', 'Eu rolo os ataques do grupo'], 'n'); if (q >= 0) G.op3.dadoLuta = q ? 'manual' : 'auto'; try { localStorage.setItem('renasci_t3_op', JSON.stringify(G.op3)); } catch (e) { } continue; }

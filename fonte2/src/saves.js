@@ -64,6 +64,24 @@ function heranca2() {
 }
 function codigoHeranca2() { return 'RCB-H2.' + btoa(unescape(encodeURIComponent(JSON.stringify(heranca2())))); }
 { const _svH = save2; save2 = function () { _svH(); if (G.flags && G.flags.c10Fim) { try { localStorage.setItem('renasci_heranca2', JSON.stringify(heranca2())); } catch (e) { } } }; }
+// v140 (pedido do usuário: "quando um save da T2 acabar, a T3 já dar a opção de escolher aquele save"): além da herança
+// geral, cada SLOT terminado grava a sua própria herança ('renasci_heranca2_s<n>') com um resumo para a T3 listar.
+function herancaComMeta2(n) { const h = heranca2(); h._meta = { slot: n, nome: G.name, tempo: G.time || 0, evo7: G.evo7 || null, evoLume: G.evoLume || null, quando: Date.now() }; return h; }
+{ const _svS = save2; save2 = function () { _svS(); if (G.flags && G.flags.c10Fim) { try { localStorage.setItem('renasci_heranca2_s' + SLOT2, JSON.stringify(herancaComMeta2(SLOT2))); } catch (e) { } } }; }
+// saves que já tinham terminado antes desta versão: na tela de título, monta a herança deles uma vez (carrega o slot de
+// mentirinha, calcula, devolve tudo como estava)
+function preencherHerancas2() {
+  for (let n = 1; n <= 3; n++) {
+    try {
+      if (localStorage.getItem('renasci_heranca2_s' + n)) continue;
+      const d = load2(n); if (!d || !d.flags || !d.flags.c10Fim) continue;
+      const bak = JSON.parse(JSON.stringify(G)), slotBak = SLOT2;
+      try { for (const k of Object.keys(G)) delete G[k]; Object.assign(G, d); SLOT2 = n; localStorage.setItem('renasci_heranca2_s' + n, JSON.stringify(herancaComMeta2(n))); }
+      finally { for (const k of Object.keys(G)) delete G[k]; Object.assign(G, bak); SLOT2 = slotBak; }
+    } catch (e) { }
+  }
+}
+{ const _tf = titleFlow2; titleFlow2 = async function () { preencherHerancas2(); return _tf.apply(this, arguments); }; }
 function mostrarCodigo(titulo, txt0, code) {
   return new Promise(res => {
     OVB.innerHTML = `<h2>${titulo}</h2><p>${txt0}</p><textarea id="ci" readonly></textarea><div class="row"><button class="ok" id="cok">Copiar</button><button id="cx">Fechar</button></div>`;
