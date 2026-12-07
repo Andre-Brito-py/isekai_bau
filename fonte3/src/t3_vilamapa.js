@@ -14,7 +14,7 @@ let VMG = { t: [], solido: [], chao: null, objs: [], spots: [], casas: [] };
 
 // ---------- o lugar (tiles) ----------
 function vmRio(y) { return 33 + Math.round(Math.sin(y / 4) * 1.2); }
-function vmAssinatura() { const P = vila3().pred || {}; return JSON.stringify([P, G.flags.faseVila3 || 1, !!filhote3(), !!G.flags.c5Fim3, !!G.flags.sabreFica3]); }
+function vmAssinatura() { const P = vila3().pred || {}; return JSON.stringify([P, G.flags.faseVila3 || 1, !!filhote3(), !!G.flags.c5Fim3, !!G.flags.sabreFica3, !!G.flags.lampioes5, !!G.flags.bancada5, !!G.flags.c3Fim3, !!G.flags.c2Fim3]); }
 function vmConstruir() {
   const P = vila3().pred || {}, vila = (G.flags.faseVila3 || 1) >= 2;
   const T = []; for (let y = 0; y < VMH; y++) { T.push([]); for (let x = 0; x < VMW; x++) T[y].push('grama'); }
@@ -53,6 +53,8 @@ function vmConstruir() {
   const moradias = vila ? [[4, 11], [4, 16], [4, 21], [9, 24], [14, 24], [37, 26]] : [[4, 12], [4, 17], [9, 24]];
   VMG.casas = [];
   moradias.forEach(([x, y], i) => { if (vila) { obj('casa', x, y, 4, 3, { porta: [x + 1, y + 3], v: i, nome: 'Casa' }); VMG.casas.push([x + 1, y + 3]); } else { obj('barraca', x, y, 3, 2, { porta: [x + 1, y + 2], v: i, nome: 'Barraca' }); VMG.casas.push([x + 1, y + 2]); } });
+  if (G.flags.lampioes5 && typeof LAMP5 !== 'undefined') for (const [x, y] of LAMP5) obj('lampiao', x, y, 1, 1, { nome: 'Lampião' });
+  if (G.flags.bancada5) { obj('banco', 18, 15, 1, 1, { passa: true }); obj('banco', 26, 15, 1, 1, { passa: true }); }
   if (P.palicada) { for (let x = 3; x <= 31; x++) { if (x < 20 || x > 24) { obj('estaca', x, 3, 1, 1); obj('estaca', x, 27, 1, 1); } } for (let y = 4; y <= 26; y++) { obj('estaca', 3, y, 1, 1); if (y < 14 || y > 16) obj('estaca', 31, y, 1, 1); } obj('portao', 20, 27, 5, 1, { nome: 'Portão', passa: true }); }
   else obj('portao', 21, 28, 3, 1, { nome: 'Saída do vale', passa: true });
   VMG.objs = O;
@@ -114,6 +116,7 @@ function vmArt(o, noite) {
   else if (o.k === 'banco') { x.fillStyle = '#7a5a3a'; x.fillRect(1, 8, 14, 3); x.fillStyle = '#5a3a1a'; x.fillRect(2, 11, 2, 3); x.fillRect(12, 11, 2, 3); }
   else if (o.k === 'estaca') { x.fillStyle = '#7a5a32'; x.fillRect(5, 2, 6, 14); x.fillStyle = '#9a7a4a'; x.beginPath(); x.moveTo(5, 2); x.lineTo(8, -2); x.lineTo(11, 2); x.fill(); x.fillStyle = '#5a3a1a'; x.fillRect(5, 10, 6, 1); }
   else if (o.k === 'portao') { if (vila3().pred.palicada) { x.fillStyle = '#6a4a2a'; x.fillRect(0, 0, 6, 16); x.fillRect(w - 6, 0, 6, 16); x.fillRect(0, 0, w, 3); } }
+  else if (o.k === 'lampiao') { x.fillStyle = '#3a3a44'; x.fillRect(7, 2, 2, 14); x.fillStyle = '#2a2a34'; x.fillRect(5, 0, 6, 5); x.fillStyle = noite ? '#ffd070' : '#8a8a70'; x.fillRect(6, 1, 4, 3); }
   else if (o.k === 'varal') { x.fillStyle = '#5a3a1a'; x.fillRect(0, 0, 2, 16); x.fillRect(w - 2, 0, 2, 16); x.strokeStyle = '#d8d8d0'; x.beginPath(); x.moveTo(1, 3); x.quadraticCurveTo(w / 2, 7, w - 1, 3); x.stroke(); }
   return A3[k] = c;
 }
@@ -147,7 +150,11 @@ const VMLUG = {
   tenda: [[10, 10], [12, 10], [8, 10]], barracao: [[21, 11], [19, 11], [23, 11]], portao: [[22, 26], [21, 25], [23, 25]], ponte: [[31, 15], [37, 15]], varal: [[38, 10], [39, 10]]
 };
 function vmCasa(i) { const L = VMG.casas; return L[i % L.length] || [21, 11]; }
-function vmAgenda(n) {   // devolve [lugar, sumir?] para a hora atual
+function vmAgenda(n) {   // devolve [lugar, sumir?, atividade] para a hora atual
+  if (n.def) {
+    if (n.k === 'tonico' && G.flags.buscaTonico5 && !G.flags.tonico5) return ['esconde', false, 'sentado'];
+    const [lug, at] = n.def.rot(H5()); return [lug, lug === 'casa', at];
+  }
   const h = ((hora3() % 1440) + 1440) % 1440 / 60, P = vila3().pred || {};
   const noite = h >= 22 || h < 6, tarde = h >= 18 && h < 22;
   switch (n.k) {
@@ -172,19 +179,18 @@ function vmMontarNPCs() {
   add('rita', { nome: 'Rita', conv: 'rita' });
   if (G.grupo3.some(m => m.id === 'tiago')) add('tiago', { nome: 'Tiago', conv: 'tiago' });
   if (!G.flags.c2Fim3 || G.flags.c3Init3) add('otavio', { nome: 'Otávio', conv: 'otavio' });
-  add('afonso', { nome: 'Seu Afonso', conv: 'afonso', casa: 0 });
-  add('zelia', { nome: 'Dona Zélia', conv: 'zelia', casa: 1 });
-  add('menino', { nome: 'O menino da colher', casa: 2 });
+  if (typeof MORADORES3 !== 'undefined') for (const D of MORADORES3) if (!D.cond || D.cond()) add(D.k, { nome: D.nome, def: D, casa: D.casa });
   if (G.flags.sabreFica3) add('sabre', { nome: 'Sabre', conv: 'sabre' });
   if (G.flags.c5Fim3) add('amp', { nome: G.flags.nomeAmp3 || 'A Ampulheta', conv: 'amp' });
   if (filhote3()) add('filhote', { nome: filhote3().nome });
-  const nAld = (G.flags.faseVila3 || 1) >= 2 ? 8 : 4; for (let i = 0; i < nAld; i++) add('aldeao', { nome: 'Morador', semente: 11 + i * 7, casa: i + 3 });
+  const nAld = (G.flags.faseVila3 || 1) >= 2 ? 3 : (G.flags.c3Fim3 ? 1 : 0); for (let i = 0; i < nAld; i++) add('aldeao', { nome: 'Visitante de Auren', semente: 11 + i * 7, casa: i + 3 });
   for (let i = 0; i < 3; i++) add('galinha', { nome: 'Galinha', semente: i });
   for (const n of L) { const [lug, some] = vmAgenda(n); const [tx, ty] = vmLugarTile(n, lug); n.x = tx * 16 + 8; n.y = ty * 16 + 12; n.sumiu = !!some; n.lug = lug; }
   VM.npcs = L;
 }
 function vmLugarTile(n, lug) {
   if (lug === 'casa') return vmCasa(n.casa || 0);
+  if (lug === 'esconde') return vila3().pred.ninho ? vmPerto(28, 10) : vmPerto(30, 9);
   if (lug === 'qualquer') { for (let i = 0; i < 30; i++) { const x = ri5(5, 42), y = ri5(5, 26); if (vmLivre(x, y) && vmTile(x, y) !== 'ponte') return [x, y]; } return [22, 15]; }
   if (lug === 'segue') return [Math.floor(VM.px / 16), Math.floor(VM.py / 16)];
   const A = VMLUG[lug] || VMLUG.praca; const p = A[(hash(n.semente || n.k.length, FRAME >> 9, 3) + (n.k.charCodeAt(0) || 0)) % A.length]; return vmLivre(p[0], p[1]) ? p : vmPerto(p[0], p[1]);
@@ -200,7 +206,7 @@ function vmCaminho(x0, y0, x1, y1) {   // BFS na grade (46x30 é pequeno)
 }
 function vmAtualizaNPC(n) {
   if (VM.tk % 60 === (n.k.length * 7) % 60) {   // revê a agenda
-    const [lug, some] = vmAgenda(n);
+    const [lug, some, at] = vmAgenda(n); n.ativ = at;
     if (lug !== n.lug || (lug === 'segue')) { n.lug = lug; n.alvoSome = !!some; if (lug !== 'segue') { const [tx, ty] = vmLugarTile(n, lug); n.cam = vmCaminho(Math.floor(n.x / 16), Math.floor(n.y / 16), tx, ty); if (n.sumiu && !some) n.sumiu = false; } }
   }
   if (n.k === 'filhote') {   // segue você de perto; quando você para, ele fareja em volta
@@ -216,7 +222,9 @@ function vmAtualizaNPC(n) {
     n.anda = true; n.f++;
   } else {
     n.anda = false;
-    if (--n.espera <= 0 && !n.sumiu) {   // vida: dá uma voltinha perto de onde está
+    if (n.def && n.lug === 'lampioes' && --n.espera <= 0) { n.espera = 40; n.lampI = ((n.lampI || 0) + 1) % VMLUG.lampioes.length; const [tx, ty] = VMLUG.lampioes[n.lampI]; n.cam = vmCaminho(Math.floor(n.x / 16), Math.floor(n.y / 16), tx, ty); }
+    else if (n.def && n.ativ && n.ativ !== 'correr' && n.lug !== 'qualquer') { if (--n.espera <= 0) { n.espera = ri5(200, 500); if (n.ativ === 'sentado' || n.ativ === 'contar') n.dir = [0, 1]; } }
+    else if (--n.espera <= 0 && !n.sumiu) {   // vida: dá uma voltinha perto de onde está
       n.espera = ri5(120, 360);
       const lugarVolta = n.lug === 'qualquer' ? 'qualquer' : n.lug;
       const [tx, ty] = lugarVolta === 'qualquer' ? vmLugarTile(n, 'qualquer') : vmPerto(Math.floor(n.x / 16) + ri5(-2, 2), Math.floor(n.y / 16) + ri5(-1, 1));
@@ -226,6 +234,7 @@ function vmAtualizaNPC(n) {
   }
 }
 function vmSprNPC(n, t) {
+  if (n.def) { const d0 = n.dir[1] < 0 && !n.dir[0] ? 'c' : n.dir[1] > 0 && !n.dir[0] ? 'f' : 'l'; return pessoa5(n.def, n.anda ? Math.floor(t / 9) : (['martelar', 'treinar', 'acender'].includes(n.ativ) ? Math.floor(t / 10) : 0), d0, n.anda ? '' : n.ativ); }
   const pu = { dir: n.dir, andando: n.anda, st: {}, lado: 'p' }, d = n.dir[1] < 0 && !n.dir[0] ? 'c' : n.dir[1] > 0 && !n.dir[0] ? 'f' : 'l';
   switch (n.k) {
     case 'lume': return meia(sprLume3(t, '', pu));
@@ -262,6 +271,13 @@ async function vmFalar(n) {
   if (n.k === 'filhote') { const X = (typeof SEDE_SUB3 !== 'undefined' && SEDE_SUB3.filhoteV) || SEDE_EXTRA3.find(q => q.k === 'filhoteV'); if (X) await X.run(); return; }
   if (n.k === 'menino') { await say(['Eu tô treinando pra ser baú quando crescer. Já sei abrir a boca.', 'A galinha preta é minha amiga. As outras não sabem disso.', 'Quando eu crescer eu vou ter um dragão também. Ou uma galinha grande.'][(G.flags.vmMen = (G.flags.vmMen || 0) + 1) % 3], 'menino'); return; }
   if (n.k === 'aldeao') { await say(vmFalaMorador(n)); return; }
+  if (n.def) {
+    if (n.k === 'tonico' && G.flags.buscaTonico5 && !G.flags.tonico5) { await say('Shhh! O ' + ((filhote3() || {}).nome || 'dragão') + ' tá dormindo e eu tô de GUARDA. — A mãe tá brava? ...A mãe tá brava.', 'tonico'); G.flags.tonico5 = true; G.flags.buscaTonico5 = false; const Pd = PEDIDO5.marieta; await say(Pd.fim, 'marieta'); const pr = Pd.premio(); if (pr) await say('[' + pr + ']', 'sis'); salvar3(); return; }
+    if (n.k === 'quirino' && n.ativ === 'contar') { const r = await escolhaD20('* O Vô Quirino bate a bengala no chão: "Senta, menino. Qual vai ser?"', [{ curto: 'Ouvir uma história', txt: 'Sentar perto do fogo.' }, { curto: 'Só conversar', txt: 'Dois dedos de prosa.' }], 'n'); if (r.i === 0) { await quirinoConta5(); return; } }
+    await say(falaMorador5(n.k), n.k);
+    if (typeof PEDIDO5 !== 'undefined' && PEDIDO5[n.k] && !G.flags[PEDIDO5[n.k].flag]) await pedido5(n.k);
+    return;
+  }
   if (n.conv) { try { await conversar3(n.conv); } catch (e) { await say('...'); } }
 }
 
@@ -302,7 +318,7 @@ async function vmUsar(o) {
     case 'torre': await say('* Da torre dá para ver a estrada de Auren inteira. Por enquanto, ninguém vindo. Por enquanto.'); return;
     case 'placa': await say('* A placa diz "' + nomeVila3() + '". Alguém desenhou um baú com dentes embaixo. Bem desenhado, até.'); return;
     case 'varal': await say('* Lençóis secando ao vento. Um deles tem um rasgo em forma de tampa.'); return;
-    case 'casa': case 'barraca': await say('* Uma ' + (o.k === 'casa' ? 'casa' : 'barraca') + ' de alguém que chegou sem nada e agora tem uma porta para fechar.'); return;
+    case 'casa': case 'barraca': { const donos = (typeof MORADORES3 !== 'undefined' ? MORADORES3 : []).filter(D => D.casa === o.v && (!D.cond || D.cond())).map(D => D.nome); await say('* ' + (o.k === 'casa' ? 'Casa' : 'Barraca') + ' número ' + (o.v + 1) + (o.v === 6 ? '' : '') + (donos.length ? ', de ' + donos.join(' e ') : '') + '.' + (G.flags.c3Fim3 ? ' O número na porta foi pintado pelo Juvenal. O ' + (o.v === 6 ? '7' : (o.v + 1)) + ' está torto. Todos os setes estão tortos.' : ' Alguém que chegou sem nada e agora tem uma porta para fechar.')); return; }
     case 'mesa': await say('* A mesa comprida onde todo mundo almoça junto. Tem um lugar marcado com uma tampa desenhada a giz. É o seu.'); return;
   }
 }
@@ -331,6 +347,7 @@ async function vmMenu() {
 }
 
 // ---------- desenho ----------
+function vmLampAceso(o) { const h = H5(), i = (typeof LAMP5 !== 'undefined') ? LAMP5.findIndex(([x, y]) => x === o.x && y === o.y) : 0; return (h >= 18 + i * 0.12 || h < 6); }
 function vmLuzes(noite, cx, cy) {   // de noite: escuro de verdade com buracos de luz (janelas, fogueira, lampiões, a chama da Lume)
   if (!noite) return;
   const c = VM.escuro || (VM.escuro = mk(520, 240)), x = c.getContext('2d'); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W, H);
@@ -341,6 +358,7 @@ function vmLuzes(noite, cx, cy) {   // de noite: escuro de verdade com buracos d
   furo(22 * 16 + 8, 15 * 16 + 8, 70 + Math.sin(VM.tk / 7) * 3);
   for (const o of VMG.objs) { if (['barracao', 'casa', 'cozinha', 'forja', 'torre', 'tenda'].includes(o.k)) furo(o.x * 16 + o.w * 8, (o.y + o.h) * 16 - 6, o.k === 'forja' ? 50 : 34, 0.85); }
   furo(VM.px, VM.py - 8, 30, 0.6);
+  for (const o of VMG.objs) if (o.k === 'lampiao' && vmLampAceso(o)) furo(o.x * 16 + 8, o.y * 16 + 2, 40, 0.85);
   for (const n of VM.npcs) if (!n.sumiu && (n.k === 'lume' || n.k === 'tiago')) furo(n.x, n.y - 10, n.k === 'lume' ? 54 : 30, 0.9);
   x.globalCompositeOperation = 'source-over';
   bx.drawImage(c, 0, 0, W, H, 0, 0, W, H);
@@ -360,7 +378,7 @@ function vmDesenha(t) {
   for (const o of VMG.objs) {
     const ox = o.x * 16 - cx, oy = o.y * 16 - cy; if (ox > W + 40 || ox + o.w * 16 < -40 || oy > H + 60 || oy + o.h * 16 < -60) continue;
     D.push({ y: (o.y + o.h) * 16 - (o.k === 'varal' || o.k === 'ninho' || o.k === 'ninhoP' ? 8 : 1), d: () => {
-      const c = vmArt(o, noiteJan); bx.drawImage(c, ox, (o.y + o.h) * 16 - c.height - cy);
+      const c = vmArt(o, o.k === 'lampiao' ? vmLampAceso(o) : noiteJan); bx.drawImage(c, ox, (o.y + o.h) * 16 - c.height - cy);
       if (o.k === 'fogueira') fogueira3(t, ox + 8, oy + 14, true);
       if ((o.k === 'barracao' || o.k === 'cozinha' || o.k === 'forja') && t % 14 === 0) VM.part.push({ x: o.x * 16 + (o.k === 'barracao' ? o.w * 16 - 19 : o.k === 'forja' ? 11 : o.w * 16 - 12), y: (o.y + o.h) * 16 - c.height + 2, vx: 0.1, vy: -0.25, life: 90, c: 'rgba(210,210,220,0.5)', s: 2 });
       if (o.k === 'forja' && t % 6 === 0 && hora3() % 1440 > 7 * 60 && hora3() % 1440 < 19 * 60) VM.part.push({ x: o.x * 16 + o.w * 8 + ri5(-4, 4), y: (o.y + o.h) * 16 - 8, vx: ri5(-3, 3) / 10, vy: -0.6, life: 20, c: '#ffb040', s: 1 });
@@ -369,12 +387,14 @@ function vmDesenha(t) {
       if (o.k === 'quadro' && proximaHistoria3()) { const b = Math.round(Math.sin(t / 8) * 2); bx.fillStyle = '#ffd040'; bx.fillRect(ox + 6, oy - 16 + b, 4, 8); bx.fillRect(ox + 6, oy - 6 + b, 4, 3); }
     } });
   }
-  for (const n of VM.npcs) { if (n.sumiu) continue; const sx = Math.round(n.x - cx), sy = Math.round(n.y - cy); if (sx < -30 || sx > W + 30 || sy < -40 || sy > H + 40) continue; D.push({ y: n.y, d: () => { const c = vmSprNPC(n, t + n.k.length * 9); if (!c) return; const esq = c._esq === true, face = n.dir[0], flip = n.dir[0] && (esq ? face > 0 : face < 0); bx.fillStyle = 'rgba(0,0,0,0.25)'; bx.beginPath(); bx.ellipse(sx, sy, c.width / 3, 2, 0, 0, 7); bx.fill(); const by = sy - c.height + (n.anda ? -(Math.floor(t / 6) % 2) : 0); if (flip) { bx.save(); bx.translate(sx, 0); bx.scale(-1, 1); bx.drawImage(c, -Math.round(c.width / 2), by); bx.restore(); } else bx.drawImage(c, sx - Math.round(c.width / 2), by); } }); }
+  for (const n of VM.npcs) { if (n.sumiu) continue; const sx = Math.round(n.x - cx), sy = Math.round(n.y - cy); if (sx < -30 || sx > W + 30 || sy < -40 || sy > H + 40) continue; D.push({ y: n.y, d: () => { const c = vmSprNPC(n, t + n.k.length * 9); if (!c) return; const esq = c._esq === true, face = n.dir[0], flip = n.dir[0] && (esq ? face > 0 : face < 0); bx.fillStyle = 'rgba(0,0,0,0.25)'; bx.beginPath(); bx.ellipse(sx, sy, c.width / 3, 2, 0, 0, 7); bx.fill(); const by = sy - c.height + (n.anda ? -(Math.floor(t / 6) % 2) : 0); if (flip) { bx.save(); bx.translate(sx, 0); bx.scale(-1, 1); bx.drawImage(c, -Math.round(c.width / 2), by); bx.restore(); } else bx.drawImage(c, sx - Math.round(c.width / 2), by); if (n.def && typeof ativ5 === 'function') ativ5(n, sx, sy, t); } }); }
   // você
   D.push({ y: VM.py, d: () => { const pu = { dir: VM.dir, andando: VM.andando, st: {}, lado: 'p', humano: G.humano3 }; const c0 = G.humano3 ? sprHumano3(VM.passo, '', pu) : sprBau3(VM.passo, '', pu), c = meia(c0); if (!c) return; if (c0 && c0._esq !== undefined) c._esq = c0._esq; const sx = Math.round(VM.px - cx), sy = Math.round(VM.py - cy), esq = c._esq === true, flip = VM.dir[0] && (esq ? VM.dir[0] > 0 : VM.dir[0] < 0); bx.fillStyle = 'rgba(0,0,0,0.3)'; bx.beginPath(); bx.ellipse(sx, sy, c.width / 3, 2, 0, 0, 7); bx.fill(); if (flip) { bx.save(); bx.translate(sx, 0); bx.scale(-1, 1); bx.drawImage(c, -Math.round(c.width / 2), sy - c.height); bx.restore(); } else bx.drawImage(c, sx - Math.round(c.width / 2), sy - c.height); } });
+  if (typeof vida5 === 'function') vida5(t, cx, cy, false);
   D.sort((a, b) => a.y - b.y); for (const q of D) q.d();
+  if (typeof vida5 === 'function') vida5(t, cx, cy, true);
   // partículas do mundo
-  for (let i = VM.part.length - 1; i >= 0; i--) { const p = VM.part[i]; p.x += p.vx; p.y += p.vy; if (--p.life <= 0) { VM.part.splice(i, 1); continue; } bx.fillStyle = p.c; bx.fillRect(Math.round(p.x - cx), Math.round(p.y - cy), p.s, p.s); }
+  for (let i = VM.part.length - 1; i >= 0; i--) { const p = VM.part[i]; p.x += p.vx; p.y += p.vy; if (p.g) p.vy += p.g; if (--p.life <= 0) { VM.part.splice(i, 1); continue; } bx.fillStyle = p.c; bx.fillRect(Math.round(p.x - cx), Math.round(p.y - cy), p.s, p.s); }
   if (VM.part.length > 200) VM.part.splice(0, VM.part.length - 200);
   // céu: tom da hora e o escuro com luzes
   const f = fase3(); if (f === 'entardecer') { bx.fillStyle = 'rgba(255,120,60,0.12)'; bx.fillRect(0, 0, W, H); } if (f === 'amanhecer') { bx.fillStyle = 'rgba(255,200,170,0.10)'; bx.fillRect(0, 0, W, H); }
