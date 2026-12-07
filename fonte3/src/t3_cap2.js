@@ -145,6 +145,7 @@ Object.assign(MOVES3, {
     { nm: 'Rede de Chumbo', alc: [2, 4], pow: 0.35, def: { k: 'agarrao' }, st: ['selado', 2, 100], prende: true, p: 2, rec: 3, quer: 'bau' },
     { nm: 'Corte do Cartaz', alc: [1, 2], pow: 2.0, def: { k: 'anel' }, prep: true, p: 2, rec: 3 }]
 });
+Object.assign(ESC3, { javali: 3, sabre: 7 }); Object.assign(FRAQ_FIS3, { javali: ['corte'], sabre: [] });
 Object.assign(XP3, { javali: 32, sabre: 260 }); Object.assign(COBRE3, { javali: 4, sabre: 120 });
 Object.assign(DROP3, { javali: [['frasco', 0.12]], sabre: [['frasco', 1], ['pluma', 1]] });
 Object.assign(WHO, {
@@ -209,8 +210,9 @@ async function sede3() {
     const atores = [atorEu(110, 172)];
     if (G.flags.c2Ovo3) atores.push({ x: 128, y: 176, img: t => ovoArt3(t) });
     atores.push(atorLume3(146, 170), atorSp('rita', 70, 170));
-    if (!G.flags.c2Fim3) atores.push({ x: 196, y: 174, img: t => otavioArt(Math.floor(t / 24)) });
-    cena3(t => { bgVale3(t); hudVila3(); }, atores); if (V.fade > 0.5) await fadeIn(16);
+    if (!G.flags.c2Fim3 || G.flags.c3Init3) atores.push({ x: 196, y: 174, img: t => otavioArt(Math.floor(t / 24)) });
+    for (const f of SEDE_ATORES3) f(atores);
+    cena3(t => { bgVale3(t); hudVila3(); for (const h of SEDE_HUD3) h(t); }, atores); if (V.fade > 0.5) await fadeIn(16);
     const hist = proximaHistoria3();
     const ops = [
       { k: 'hist', label: hist ? '> ' + hist.nm : 'Seguir a história', d: hist ? hist.d : 'Nada urgente agora. ' + metaTxt3(), disabled: !hist },
@@ -220,6 +222,7 @@ async function sede3() {
       { k: 'desc', label: 'Descansar', d: 'Dormir até de manhã. Cura todo mundo' + (temPred3('fogueira') ? ' e a fogueira dá +1 Inspiração.' : '.') },
       { k: 'equip', label: 'Grupo e equipamento', d: 'Trocar equipamento antes de sair.' },
       { k: 'salvar', label: 'Salvar', d: 'Guardar o jogo aqui.' }];
+    for (const X of SEDE_EXTRA3) if (!X.cond || X.cond()) ops.splice(ops.length - 1, 0, X);
     const i = await list({ x: -OXW() + Math.max(6, W - 150), y: 52, w: 140, title: nomeVila3() + ' · ' + horaFmt3(), items: ops, desc: n => ops[n] && ops[n].d, descY: 200, allowDisabled: false });
     if (i < 0) continue;
     const k = ops[i].k;
@@ -229,6 +232,7 @@ async function sede3() {
     if (k === 'conv') { await conversar3(); continue; }
     if (k === 'desc') { await descansar3(); salvar3(); continue; }
     if (k === 'equip') { await telaEquip3(); salvar3(); continue; }
+    { const X = SEDE_EXTRA3.find(q => q.k === k); if (X) { await X.run(); salvar3(); continue; } }
     if (k === 'salvar') { salvar3(); sfx('item'); await say('* Salvo. ' + nomeVila3() + ', ' + horaFmt3() + '.'); }
   }
 }
@@ -245,8 +249,11 @@ function metaTxt3() {
   return '';
 }
 // a história anda quando os requisitos estão prontos
+const SEDE_EXTRA3 = [], SEDE_ATORES3 = [], SEDE_HUD3 = [];   // capítulos seguintes penduram opções novas na sede: { k, label, d, cond, run }
+const HIST_EXTRA3 = [];   // e passos novos de história: funções que devolvem { nm, d, run } ou null
 function proximaHistoria3() {
   const F = G.flags;
+  for (const f of HIST_EXTRA3) { const h = f(); if (h) return h; }
   if (!F.c2Estudo3 && (F.c2Exp3 || 0) >= 1) return { nm: 'O caderno do Otávio', d: 'O Otávio quer "medir" você. Ele trouxe régua.', run: estudoOtavio3 };
   if (!F.c2Ataque3 && temPred3('fogueira') && temPred3('palicada') && temPred3('torre')) return { nm: 'A noite da estrada', d: 'A torre viu luzes na estrada. Muitas.', run: noiteAtaque3 };
   return null;
@@ -379,7 +386,8 @@ async function descansar3() {
 // ---------- conversar ----------
 async function conversar3() {
   const ops = [{ k: 'lume', label: 'Lume' }, { k: 'rita', label: 'Rita' }, { k: 'sis', label: G.nomeMoca || 'A voz' }, { k: 'afonso', label: 'Seu Afonso' }, { k: 'zelia', label: 'Dona Zélia' }];
-  if (!G.flags.c2Fim3) ops.splice(2, 0, { k: 'otavio', label: 'Otávio' });
+  if (!G.flags.c2Fim3 || G.flags.c3Init3) ops.splice(2, 0, { k: 'otavio', label: 'Otávio' });
+  if (typeof CONV_EXTRA3 !== 'undefined') for (const c of CONV_EXTRA3) if (!c.cond || c.cond()) ops.push(c);
   const i = await list({ x: -OXW() + Math.max(6, (W - 140) / 2), y: 70, w: 140, title: 'Falar com', items: ops }); if (i < 0) return;
   const k = ops[i].k, F = G.flags, n = (F['conv_' + k] = (F['conv_' + k] || 0) + 1);
   const L = {
@@ -390,6 +398,7 @@ async function conversar3() {
     afonso: [['A sopa de amanhã é de cogumelo do Bosque Velho. Se o senhor trouxer cogumelo. E se não for dos que falam.', 'afonso'], ['Eu assobiava pra não esquecer quem eu era. Agora eu assobio porque dá vontade. É diferente, Tio.', 'afonso'], ['O padre perguntou se o senhor tem alma. Eu disse que o senhor tem várias. Ele foi rezar.', 'afonso']],
     zelia: [['Lavar roupa no riacho é bom. A água daqui não tem gosto de âmbar. O senhor sabia que a água de Auren tinha?', 'zelia'], ['Para que serve um dedal? Pra não furar o dedo. Eu aprendi de novo. Obrigada.', 'zelia'], ['Vinte e dois, Tio. Chegaram mais três ontem. Um deles é ferreiro. Um deles diz que é poeta.', 'zelia']]
   }[k];
+  if (!L) { const c = CONV_EXTRA3.find(q => q.k === k); if (c) await c.run(n); return; }
   const [txt_, who] = L[(n - 1) % L.length]; await say(txt_, who);
 }
 
