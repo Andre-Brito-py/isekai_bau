@@ -148,11 +148,12 @@ async function entrarCasaBau6_() {
   cena3(t => bgCasaBau6(t), atores); await fadeIn(12);
   if (!G.flags.casaDentro6) { G.flags.casaDentro6 = true; await say('* Cheiro de madeira nova, de cera de vela e da sopa que alguém deixou na lareira "só para esquentar a casa".'); }
   for (;;) {
-    const ops = [{ k: 'dormir', label: 'Descansar', d: 'Dormir até de manhã na cama-tampa.' }, { k: 'lume', label: 'Falar com a Lume', d: comLume ? 'Ela está em casa.' : 'Ela não está em casa agora (volta à noite).', disabled: !comLume }, { k: 'lemb', label: 'A estante das lembranças', d: 'O que a viagem deixou.' }, { k: 'equip', label: 'Grupo e equipamento', d: 'Trocar equipamento.' }, { k: 'form', label: 'Formação e criaturas', d: 'Quem sai com o baú; o filhote; Batizar.' }, { k: 'salvar', label: 'Salvar', d: '' }, { k: 'sair', label: 'Sair', d: '' }];
+    const ops = [{ k: 'dormir', label: 'Descansar', d: 'Dormir até de manhã na cama-tampa.' }, { k: 'lume', label: 'Falar com a Lume', d: comLume ? 'Ela está em casa.' : 'Ela não está em casa agora (volta à noite).', disabled: !comLume }, ...((G.flags.formaDragao6 || G.flags.formaPandora6) ? [{ k: 'formas6', label: 'Formas do baú', d: 'Trocar de forma (agora: ' + F6().curto + ').' }] : []), { k: 'lemb', label: 'A estante das lembranças', d: 'O que a viagem deixou.' }, { k: 'equip', label: 'Grupo e equipamento', d: 'Trocar equipamento.' }, { k: 'form', label: 'Formação e criaturas', d: 'Quem sai com o baú; o filhote; Batizar.' }, { k: 'salvar', label: 'Salvar', d: '' }, { k: 'sair', label: 'Sair', d: '' }];
     const i = await list({ x: -OXW() + Math.max(6, W - 170), y: 40, w: 160, title: 'Casa do Baú', items: ops, desc: n => ops[n] && ops[n].d, descY: 210, allowDisabled: true });
     const k = i < 0 ? 'sair' : ops[i].k;
     if (k === 'sair') break;
     if (k === 'dormir') { if (comLume && temBeijo3()) { await say(['* A Lume apaga a vela da mesa. A lareira cuida do resto. Você deixa a forma de gente acesa só mais um pouco, porque ela pediu.', '* "Fica de gente hoje?", ela pergunta, já sabendo a resposta. A porta do quarto grande fecha devagar.', '* A casa range, se acomoda, fica quieta. Lá fora, os olhos vermelhos da porta apagam sozinhos. Até a casa sabe a hora de não olhar.'][(G.flags.lumeCasaN6 || 0) % 3]); } await descansar3(); return 'saiu'; }
+    if (k === 'formas6') await telaFormas6();
     if (k === 'equip') await telaEquip3();
     if (k === 'form') { const X = SEDE_EXTRA3.find(q => q.k === 'grupoC'); if (X) await X.run(); }
     if (k === 'salvar') { salvar3(); sfx('item'); await say('* Salvo. Em casa.'); }

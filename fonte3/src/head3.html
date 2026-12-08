@@ -394,12 +394,27 @@
      Daqui para frente: tratar Lume e baú SEMPRE como casal em falas de moradores e da própria Lume.
    - FORMAS DO BAÚ NA T3 (pedido do usuário: "capriche o máximo possível... depois delas só falta a mais forte, na T4"; e
      "antes de fazer as evoluções, me peça para criar a imagem com minha IA de imagens"; descrições "bem poderosas para
-     aquele universo"; AURA própria de cada uma, no estilo das letras flutuantes). ESTADO: PEDIDO DE ARTE ENVIADO, aguardando
-     as folhas do usuário (mesmo layout de bau_sheet.png, extraídas por extrai_bau.py). Só implementar depois das imagens.
-     . ARCA DO TESOURO DO DRAGÃO (Cap. 6, arco do dragão/Ardósia): aura = MOEDAS-RUNA de ouro orbitando, cada uma com uma
-       letra dracônica em brasa; ao atacar, as moedas viram uma chuva. 
-     . CAIXA DE PANDORA (Cap. 8, a forma do Pilar): aura = letras PRESAS EM CORRENTES orbitando, escuras, que se soltam uma
-       a uma em névoa; no fim de cada volta UMA letra dourada fica (a Esperança).
+     aquele universo"; AURA própria de cada uma, no estilo das letras flutuantes). FEITO (t3_formas6.js +
+     t3_arte_formas6.js, gerado por arte_ia/extrai_formas.py das folhas dragao_sheet.png e pandora_sheet.png do usuário;
+     Pandora clareada, com mediana e contorno violeta para ler no tamanho do mapa). A arte d_*/p_* entra no lugar de b_*
+     quando G.flags.forma6 está ativa (syncForma6). Parado = quadro 1 do "abrindo" (tampa entreaberta, olhos), pisca no 0.
+     As formas ficam GUARDADAS: "Formas do baú" na Casa do Baú troca entre Escriba, Arca e Pandora.
+     . ARCA DO TESOURO DO DRAGÃO (FEITA): passo "Um recado do Norte" (depois de c5Fim3 + filhote + Casa do Baú). O Brann
+       tira o capacete; no Ninho, atrás do Juiz, o TESOURO: o tributo que os povos pagavam aos dragões, que os dragões
+       REPASSAVAM a "coisas que abriam e fechavam, parecidas com você" (a última fechou a tampa há 2000 anos — PISTA, sem
+       explicar). "O ouro vai atrás do dragão": o filhote escolheu a tampa dele. PROVA: Sarça, Guardiã do Tributo (8400 PV,
+       rende a 50%) + Wyrm do Tributo (3000). Robô: vence 3/3 com perdas pesadas. Evolução: o ouro entra em enxame, a
+       madeira racha em ESCAMA, flash; Lume: "você tá quente igual eu"; o filhote dorme no ouro. ATRIBUTOS: PV x1.18, ATQ
+       x1.16, MAG x1.12, DEF x1.22, RES x1.12, Ten +4. PASSIVAS: SANGUE DE TRIBUTO (fogo nela pela metade), NINHO (filhote
+       colado nela +15%). TÉCNICAS: Chuva de Tributo (3x3 fogo, queima), Hálito da Fechadura (linha 4, queima forte),
+       Guarda de Ouro (aliados a até 2: metade do próximo golpe; reflete 1), Ninho Morno (filhote cura 35% + grito + seiva).
+       AURA: moedas de ouro girando + letras em brasa + brasas subindo.
+     . CAIXA DE PANDORA (PRONTA, falta a cena do Cap. 8: ligar G.flags.formaPandora6 e forma6='pandora' na ascensão a
+       Pilar). ATRIBUTOS: PV x1.26, ATQ x1.2, MAG x1.3, DEF x1.16, RES x1.26, Ten +7. PASSIVA: ESPERANÇA (1x por luta,
+       levanta com 40%). TÉCNICAS: Soltar os Males (todos a até 4: dois estados ruins), Corrente do Primeiro Selo
+       (enraizado + selado), Tampa do Fim (SUPER x2.6; x3.4 com 2+ males), O Que Ficou no Fundo (grupo cura 22% e limpa).
+       AURA: letras acorrentadas que se soltam em névoa + o E dourado da Esperança que nunca some.
+     . T4: falta só a forma MAIS FORTE (pedido do usuário). Não gastar o "teto" antes.
    - O ATAQUE AO VALE (pedido do usuário: "um ataque à vila/cidade/país, como aconteceu em Tempest"). PLANO, NÃO FEITO AINDA:
      é o "FALMUTH" do baú já previsto na curva de poder (T3 = de potência regional a PILAR) e o FEITO que falta para a oitava
      cadeira. Por isso os moradores ganharam nome e rosto AGORA: para o jogador conhecê-los antes.

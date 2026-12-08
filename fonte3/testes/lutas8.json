@@ -1,0 +1,1 @@
+[["tributo", {"inimigos": ["sarcaAdulta","wyrmTributo"], "seed": 6601, "bioma": "pedreira", "ninho": true, "hora": 780, "tensao": 10, "rende": {"sarcaAdulta": 0.5}}, "()=>{nasceFilhote3('T');G.flags.filhote3=1;G.flags.formaDragao6=1;G.flags.forma6='dragao';}"]]
