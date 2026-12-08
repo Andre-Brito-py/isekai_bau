@@ -199,7 +199,7 @@ async function evoluirDragao6() {
   await say('Você... ficou ENORME. E VERMELHO. E... — Você tá quente. Você tá quente igual eu.', 'lume');
   await say('* ' + nf + ' pula para dentro da tampa sem pedir licença, se enrola no ouro e dorme na hora. Ninho morno.');
   await say('Agora sim, um tesouro com dragão dentro. — Do jeito certo. Do jeito antigo.', 'juiz');
-  await say('[NOVA FORMA: técnicas CHUVA DE TRIBUTO (ouro em brasa, 3x3), HÁLITO DA FECHADURA (fogo em linha), GUARDA DE OURO (escudo de moedas) e NINHO MORNO (o filhote cura e bate mais). SANGUE DE TRIBUTO: fogo nela sai pela metade. Na CASA DO BAÚ, "Formas do baú" troca de forma quando quiser.]', 'sis');
+  await say('[A sua forma nova, e eu já sei de cor: CHUVA DE TRIBUTO (ouro em brasa, 3x3), HÁLITO DA FECHADURA (fogo em linha), GUARDA DE OURO (escudo de moedas) e NINHO MORNO (o filhote cura e bate mais). SANGUE DE TRIBUTO: fogo nela sai pela metade. Na CASA DO BAÚ, "Formas do baú" troca de forma quando quiser.]', 'sis');
   await fadeOut(16); salvar3();
   return 'saiu';
 }

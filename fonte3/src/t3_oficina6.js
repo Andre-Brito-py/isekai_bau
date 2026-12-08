@@ -141,7 +141,7 @@ async function usarOficina6() {
     if (j < 0) continue; const q = os[j].k; if (!podeInv6(q)) { sfx('cancel'); await say('[Ainda não dá: ' + os[j].d.split(') ')[1] + ']', 'sis'); continue; }
     const V3 = vila3(); for (const [m, n] of Object.entries(INV6[q].custo)) V3.mat[m] -= n;
     O.atual = { k: q, fim: dia5() + diasInv6(q) }; vmConstruir(); sfx('item');
-    await say('* ' + INV6[q].d.split('. ')[0] + '.'); await say('[ESTUDO COMEÇADO: ' + INV6[q].nm + '. Fica pronto em ' + diasInv6(q) + ' dia' + (diasInv6(q) > 1 ? 's' : '') + ' (descansando).]', 'sis'); salvar3(); return;
+    await say('* ' + INV6[q].d.split('. ')[0] + '.'); await say('[Anotei: ' + INV6[q].nm + ', pronto em ' + diasInv6(q) + ' dia' + (diasInv6(q) > 1 ? 's' : '') + ' (contam quando você descansa). — E eu vou ficar de olho na bancada. Alguém precisa garantir que ninguém encoste no banco do motorista.]', 'sis'); salvar3(); return;
   }
 }
 { const _vu6 = vmUsar; vmUsar = async function (o) { if (o.k === 'oficina6') return usarOficina6(); if (o.k === 'moinho6') { await say('* A roda gira, o eixo range, e lá dentro duas pedras moem pedra para a estrada e uma serra corta tora sozinha. O mordomo vem conferir a velocidade TODO DIA. Está exata.'); return; } if (o.k === 'carroca6') { await say('* Roda preta, macia, que não racha na pedra. O Zacarias passa a mão nela como quem passa a mão num cavalo.'); return; } return _vu6.apply(this, arguments); }; }
@@ -246,7 +246,7 @@ async function cenaConselho6() {
   cena3(t => bgVale3(t, 'manha'), [atorEu(100, 176), atorLume3(134, 172)]); await fadeIn(16);
   await say('* Três dias depois, do lado do ônibus: a OFICINA DO 31. Galpão de tábua com telhado de ardósia, portão que abre inteiro e, pendurado na fachada, um PNEU velho com "31" pintado pelo Juvenal. O 1 está reto. O 3 está torto.');
   await say('* Na porta, uma tabuleta: "AQUI SE APRENDE COM O DRAGÃO DE FERRO. Não sentar no banco do motorista."');
-  await say('[OFICINA DO 31: escolha uma peça do ônibus para estudar. Custa material e DIAS (contam ao descansar). Cada invenção muda o vale e ajuda nas lutas. Uma de cada vez na bancada.]', 'sis');
+  await say('[A OFICINA DO 31 é sua. Você escolhe a peça do ônibus, eles estudam. Custa material e DIAS, que contam quando você descansa, e é uma de cada vez na bancada. — Cada invenção muda o vale e ajuda nas lutas. Eu sei porque eu já li as anotações da Neide. Todas. Com a letra dela, levou a noite inteira.]', 'sis');
   await fadeOut(12); salvar3();
   return 'saiu';
 }

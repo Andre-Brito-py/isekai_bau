@@ -229,7 +229,7 @@ async function entrarCasaBau6Primeira() {
   await say('* Ela senta na beirada. Passa a mão no lençol. Olha para você.');
   if (temBeijo3()) { await say('O quarto de estrelas é meu, para quando eu quiser ler, ou ficar brava, ou guardar as minhas coisas. — Mas dormir... eu durmo onde você dorme. Isso não muda com casa nenhuma.', 'lume'); await say('* Ela atravessa a sala, encosta a testa na sua tampa e fica ali. A casa fica quieta em volta de vocês dois, como se tivesse sido feita para isso.'); }
   await say('Boa noite, baú. — Eu sei que é de manhã. Eu só queria dizer isso numa casa nossa.', 'lume');
-  await say('[A CASA DO BAÚ: entre pela porta-boca. Descansar, falar com a Lume (à noite ela está em casa), ver a ESTANTE DAS LEMBRANÇAS (cresce com a história) e salvar.]', 'sis');
+  await say('[A CASA DO BAÚ: pela porta-boca você descansa, fala com a Lume (à noite ela está em casa), vê a ESTANTE DAS LEMBRANÇAS (cresce com a história) e salva. — Ninguém fez um quarto para mim. Tudo bem. Eu moro em você. É o melhor quarto da casa.]', 'sis');
   G.flags.lumeEmCasaSempre6 = false;
   await fadeOut(12);
 }
