@@ -275,6 +275,7 @@ async function correRota6(R) {
     const i = await list({ x: -OXW() + Math.max(6, (W - 220) / 2), y: 176, w: 220, title: 'Para onde?', items: ops, desc: n => { sel = ids[n] || sel; return ops[n] && ops[n].d; }, descY: 120, cancel: false });
     if (i === ids.length) { await telaEquip3(); continue; }
     const id = ids[i], n = N[id]; S.no = id; if (!S.feitos.includes(id)) S.feitos.push(id); salvar3();
+    if (typeof trecho7 === 'function') await trecho7(R.key, id);
     let ok = true;
     if (n.tipo === 'luta' || n.tipo === 'elite' || n.tipo === 'mini' || n.tipo === 'chefe') { if (n.antes) await n.antes(); ok = await lutaRota6(R, n.luta); if (ok && n.depois) await n.depois(); }
     else if (n.tipo === 'descanso') { S.fog = id; await (n.run ? n.run() : descansoRota6(R)); }

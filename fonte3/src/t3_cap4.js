@@ -298,6 +298,7 @@ async function travessia3() {
     // o frio do caminho
     if (temOvo3() && !filhote3()) await mudaCalor3(n.neve ? -10 : -6);
     T.no = id; if (!T.feitos.includes(id)) T.feitos.push(id); salvar3();
+    if (typeof trecho7 === 'function') await trecho7('passo', id);   // o d20 pelo caminho (t3_d20mapas7.js)
     const ok = await resolveNo3(id, n);
     if (ok === 'recuo') { T.no = T.fog; for (const m of partyPadrao3()) T.pv[m.id] = Math.round(m.mhp * 0.5); await say('[O Brann carregou vocês de volta até a última fogueira. Ninguém ficou para trás. Vida pela metade.]', 'sis'); }
     salvar3();

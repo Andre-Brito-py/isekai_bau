@@ -373,6 +373,7 @@ async function cisterna5() {
     const id = ids[i], n = N[id];
     const a0 = T.areia; T.areia = Math.max(0, T.areia - 1 - ((n.tipo === 'luta' || n.tipo === 'elite') ? 1 : 0));
     T.no = id; if (!T.feitos.includes(id)) T.feitos.push(id); salvar3();
+    if (typeof trecho7 === 'function') await trecho7('cisterna', id);
     if (a0 > 0 && T.areia === 0) { cena3(t => bgCisterna5(t), [atorEu(110, 178), atorLume3(146, 176)]); await fadeIn(10); shake(10); sfx('crit'); await say('* Um estalo enorme, lá do fundo. Todas as engrenagens da parede param ao mesmo tempo... e voltam a girar AO CONTRÁRIO.'); await say('[A hora virou. Daqui para a frente, cada luta tem um Ponteiro a mais. — Andem.]', 'sis'); }
     const ok = await resolveNo5(id, n);
     if (ok === 'recuo') { T.no = T.banco; for (const m of partyPadrao3()) T.pv[m.id] = Math.round(m.mhp * 0.5); await say('[Vocês acordam no último banco de relojoeiro, sem saber como. A areia não voltou. A vida voltou pela metade.]', 'sis'); }
