@@ -160,7 +160,6 @@ function desenhaMenuBatalha6(w) {
 mx3 = function (u) { const OX = OXW(); return cxu(u) < W / 2 ? W - OX - 156 : -OX + (cartoes6() ? 88 : 4); };
 
 // ---------- PM: toda luta começa com a mana cheia ----------
-{ const _a6m = arena3; arena3 = function (cfg) { const p = _a6m.apply(this, arguments); if (AR) for (const u of AR.u) if (u.lado === 'p') { if (!(u.mmp > 0)) u.mmp = 60 + (u.lv || 30); u.mp = u.mmp; } return p; }; }
 
 // ---------- O DADO DE AÇÃO ----------
 // Toda ação do grupo (golpe, técnica, página do grimório) rola um d20 em cima da cabeça de quem age. O número vale para
