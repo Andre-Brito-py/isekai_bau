@@ -274,6 +274,8 @@ async function escolherExpedicao3() {
 async function expedicao3(k) {
   const E = EXPED3[k], ganho = {};
   await fadeOut(16); G.humano3 = false;
+  // a trilha de verdade (t3_explora7.js): mapa para explorar, dado nos obstáculos, patrulhas, acampamento no fim
+  if (typeof exploraExp7 === 'function') { G.flags.c2Exp3 = (G.flags.c2Exp3 || 0) + 1; const res = await exploraExp7(k, ganho); return fimExp7(k, E, ganho, res); }
   cena3(t => E.bg(t), [atorEu(100, 176), atorLume3(130, 172), atorSp('rita', 70, 172)]); await fadeIn(16);
   await say('* ' + E.nm + '. ' + (fase3() === 'noite' || fase3() === 'madrugada' ? 'De noite tudo aqui parece maior. E mais perto.' : 'O caminho é bom de dia. Bom demais.'));
   G.flags.c2Exp3 = (G.flags.c2Exp3 || 0) + 1;
