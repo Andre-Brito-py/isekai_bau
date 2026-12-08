@@ -129,18 +129,19 @@ async function usarOficina6() {
   for (;;) {
     const A = O.atual, faltam = A ? Math.max(0, A.fim - dia5()) : 0;
     const ops = [{ k: 'est', label: 'Estudos do 31', d: A ? 'Na bancada: ' + INV6[A.k].nm + ' (' + (faltam ? 'faltam ' + faltam + ' dia' + (faltam > 1 ? 's' : '') : 'fica pronto amanhã cedo') + ').' : 'A bancada está livre. Escolher a próxima peça do ônibus para estudar.' },
-      { k: 'inv', label: 'O que já saiu daqui', d: Object.keys(O.feitos).length + ' de ' + ORD6.length + ' invenções.' }, { k: 'sair', label: 'Sair', d: '' }];
+      { k: 'reinos', label: 'Os reinos lá fora', d: 'O que cada reino diz da terra do baú.' }, { k: 'inv', label: 'O que já saiu daqui', d: Object.keys(O.feitos).length + ' de ' + ORD6.length + ' invenções. Fama do Domínio: ' + estrelas6() + '.' }, { k: 'sair', label: 'Sair', d: '' }];
     const i = await list({ x: -OXW() + Math.max(6, (W - 190) / 2), y: 60, w: 190, title: 'Oficina do 31', items: ops, desc: n => ops[n] && ops[n].d, descY: 190 });
     const k = i < 0 ? 'sair' : ops[i].k; if (k === 'sair') return;
+    if (k === 'reinos') { await telaReinos6(); continue; }
     if (k === 'inv') { const L = ORD6.filter(temInv6).map(q => ({ label: INV6[q].nm, d: '(' + INV6[q].peca + ') ' + INV6[q].ef })); if (!L.length) { await say('* Por enquanto, só serragem e esperança.'); continue; } await list({ x: -OXW() + Math.max(6, (W - 220) / 2), y: 40, w: 220, title: 'Invenções do vale', items: L, desc: n => L[n] && L[n].d, descY: 170 }); continue; }
     if (A) { await say('* ' + INV6[A.k].quem + (INV6[A.k].quem.includes(' e ') ? ' estão' : ' está') + ' debruçado' + (INV6[A.k].quem.includes(' e ') ? 's' : '') + ' na bancada. Ninguém tira o olho do que está fazendo. Só uma mão levanta: "AMANHÃ, chefe".'); continue; }
     const ks = ORD6.filter(q => !temInv6(q)); if (!ks.length) { await say('* A bancada está vazia e limpa. Em cima dela, alguém deixou um pano dobrado e escreveu a giz: "o resto é com o vale".'); continue; }
-    const os = ks.map(q => { const I = INV6[q], falta = (I.req || []).filter(r => !temInv6(r)); return { k: q, label: I.nm, right: I.dias + 'd', disabled: !podeInv6(q), d: '(' + I.peca + ' · ' + I.quem + ') ' + (falta.length ? 'Antes precisa de: ' + falta.map(r => INV6[r].nm).join(', ') + '. ' : '') + 'Custa ' + custoTxt3(I.custo) + '. ' + I.ef }; });
+    const os = ks.map(q => { const I = INV6[q], falta = (I.req || []).filter(r => !temInv6(r)); return { k: q, label: I.nm, right: diasInv6(q) + 'd', disabled: !podeInv6(q), d: '(' + I.peca + ' · ' + I.quem + ') ' + (falta.length ? 'Antes precisa de: ' + falta.map(r => INV6[r].nm).join(', ') + '. ' : '') + 'Custa ' + custoTxt3(I.custo) + '. ' + I.ef }; });
     const j = await list({ x: -OXW() + Math.max(6, (W - 230) / 2), y: 40, w: 230, title: 'Estudar qual peça?', items: os, desc: n => os[n] && os[n].d, descY: 170, allowDisabled: true });
     if (j < 0) continue; const q = os[j].k; if (!podeInv6(q)) { sfx('cancel'); await say('[Ainda não dá: ' + os[j].d.split(') ')[1] + ']', 'sis'); continue; }
     const V3 = vila3(); for (const [m, n] of Object.entries(INV6[q].custo)) V3.mat[m] -= n;
-    O.atual = { k: q, fim: dia5() + INV6[q].dias }; vmConstruir(); sfx('item');
-    await say('* ' + INV6[q].d.split('. ')[0] + '.'); await say('[ESTUDO COMEÇADO: ' + INV6[q].nm + '. Fica pronto em ' + INV6[q].dias + ' dias (descansando).]', 'sis'); salvar3(); return;
+    O.atual = { k: q, fim: dia5() + diasInv6(q) }; vmConstruir(); sfx('item');
+    await say('* ' + INV6[q].d.split('. ')[0] + '.'); await say('[ESTUDO COMEÇADO: ' + INV6[q].nm + '. Fica pronto em ' + diasInv6(q) + ' dia' + (diasInv6(q) > 1 ? 's' : '') + ' (descansando).]', 'sis'); salvar3(); return;
   }
 }
 { const _vu6 = vmUsar; vmUsar = async function (o) { if (o.k === 'oficina6') return usarOficina6(); if (o.k === 'moinho6') { await say('* A roda gira, o eixo range, e lá dentro duas pedras moem pedra para a estrada e uma serra corta tora sozinha. O mordomo vem conferir a velocidade TODO DIA. Está exata.'); return; } if (o.k === 'carroca6') { await say('* Roda preta, macia, que não racha na pedra. O Zacarias passa a mão nela como quem passa a mão num cavalo.'); return; } return _vu6.apply(this, arguments); }; }
