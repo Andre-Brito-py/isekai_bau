@@ -369,7 +369,7 @@ function vmLuzes(noite, cx, cy) {   // de noite: escuro de verdade com buracos d
   luz3(22 * 16 + 8 - cx, 15 * 16 + 4 - cy, 46, '#ff9a40', 0.22);
 }
 function vmDesenha(t) {
-  const cx = Math.round(Math.max(0, Math.min(VMW * 16 - W, VM.px - W / 2))), cy = Math.round(Math.max(0, Math.min(VMH * 16 - H, VM.py - H / 2 - 10)));
+  const cx = Math.round(Math.max(0, Math.min(VMW * 16 - W, VM.px - W / 2))), cy = VM.camY != null ? VM.camY : Math.round(Math.max(0, Math.min(VMH * 16 - H, VM.py - H / 2 - 10)));
   VM.cam = [cx, cy];
   bx.drawImage(vmChao(), cx, cy, W, H, 0, 0, W, H);
   // água animada
