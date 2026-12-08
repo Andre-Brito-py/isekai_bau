@@ -429,7 +429,7 @@ function vmAtualiza() {
     if (VM.py > 29 * 16 - 2) { VM.py = 29 * 16 - 4; VM.acao = { tipo: 'obj', o: VMG.objs.find(o => o.k === 'portao') }; }
   }
   if (btnp('a')) { const a = vmAlvo(); if (a) VM.acao = a; }
-  if (btnp('b')) VM.acao = { tipo: 'menu' };
+  if (btnp('b') || btnp('menu')) VM.acao = { tipo: 'menu' };   // B, C ou o botão ☰ da tela abrem o menu do vale
 }
 
 // ---------- a sede vira o mapa ----------

@@ -76,3 +76,31 @@ function viraPara6(n) { const dx = VM.px - n.x, dy = VM.py - n.y; n.dir = Math.a
   if (n.pausa6 > 0) { n.pausa6--; n.anda = false; return; }               // um respiro antes de voltar ao caminho
   return _va6.apply(this, arguments);
 }; }
+
+// ---------- A FORMA DE MONSTRO DA LUME = A QUE O JOGADOR ESCOLHEU NA T2 ----------
+// (pedido do usuário: "a forma de monstro da Lume deve ser a que o jogador escolheu na T2"). A herança da T2 já traz
+// her2.evoLume (Alvorada/Lareira) e a luta de noite já usa o lustre evoluído. Mas quem começa SEM save da T2 (padrão), com
+// código da T1 ou com save antigo ficava com o lustre do jogo 1. Agora, se a herança não diz, o jogo PERGUNTA uma vez qual
+// foi a escolha na T2 (mesmas opções e textos da T2) e guarda em G.her2.evoLume. E na VILA, de noite, a Lume também anda
+// como o lustre evoluído (antes ela ficava de gente no mapa).
+const EVOL6 = {
+  alvorada: { nm: 'Lume-Alvorada', d: 'O lustre vira estrela da manhã: a luz que machuca o escuro. Técnica: Raio da Alvorada. A luz dela bate 20% mais.' },
+  lareira: { nm: 'Lume-Lareira', d: 'O lustre vira lareira: aquece, cura, segura o grupo de pé. Técnica: Lareira Viva. No começo da vez dela, quem estiver perto cura 3%.' } };
+async function perguntaEvoLume6() {
+  if (!G.her2 || G.her2.evoLume || G.flags.evoLumePerg6) return;
+  const ks = ['alvorada', 'lareira'];
+  let ev = null;
+  while (!ev) {
+    const i = await list({ x: 20, y: 104, w: 200, title: 'Na T2, o que a Lume virou?', items: ks.map(k => ({ label: EVOL6[k].nm, col: k === 'alvorada' ? '#bff0ff' : '#ffb040' })), desc: j => EVOL6[ks[j]] && EVOL6[ks[j]].d, descY: 150 });
+    if (i < 0) continue;
+    const c = await choose('* ' + EVOL6[ks[i]].nm + '?', ['É ela.', 'Pensar de novo']); if (c === 0) ev = ks[i];
+  }
+  G.her2.evoLume = ev; G.flags.evoLumePerg6 = true; sfx('rune'); salvar3();
+}
+{ const _rh6 = resumoHeranca3; resumoHeranca3 = async function () { await perguntaEvoLume6(); return _rh6.apply(this, arguments); }; }
+{ const _ct6 = continuar3; continuar3 = async function () { await perguntaEvoLume6(); return _ct6.apply(this, arguments); }; }
+// na vila, de noite, ela é o lustre (o da forma escolhida)
+{ const _vs6 = vmSprNPC; vmSprNPC = function (n, t) {
+  if (n && n.k === 'lume' && !G.humano3 && lustreOk3()) { const ev = evoLume3(); if (ev) { const d = n.dir[1] < 0 && !n.dir[0] ? 'up' : n.dir[0] < 0 ? 'left' : n.dir[0] > 0 ? 'right' : 'down'; return meia(lustreEvoArt(ev, Math.floor(t / 8), d)); } return meia(sprLustre3(t, '', n)); }
+  return _vs6.apply(this, arguments);
+}; }

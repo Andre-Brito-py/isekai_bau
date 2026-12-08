@@ -533,6 +533,10 @@
    - AÇÕES À VISTA (pedido: "o número de ações não ficou claro"): no cabeçalho do menu, "AÇ" + losangos grandes; a opção
      marcada faz PISCAR os losangos que vai gastar; os mesmos losangos no chão de quem está agindo; "-3 AÇ" sobe ao gastar;
      o cartão do grupo mostra as ações só de quem está na vez.
+   - FORMA DE MONSTRO DA LUME = A DA T2 (pedido): a herança traz her2.evoLume; se não traz (padrão, código da T1, save
+     antigo), o jogo PERGUNTA uma vez "Na T2, o que a Lume virou?" (Alvorada / Lareira, textos da T2), no começo ou ao
+     continuar, e guarda (G.flags.evoLumePerg6). De noite: lustre evoluído na luta E andando na vila (t3_detalhes6).
+   - BOTÃO ☰ (toque) / tecla C abrem o menu do vale fora da luta (antes só o B abria; o ☰ não fazia nada).
    - VILA: quem você chama PARA, VIRA PARA VOCÊ (e você para ele) e só volta a andar ~1s depois da conversa (t3_detalhes6).
    - A VOZ DE ÂMBAR NA LUTA (t3_moca6.js; pedido: "a moça tinha mecânica e habilidades boas na T2, mantenha, no estilo novo; e o
      avaliar, que agora é ela quem faz"). Ela FALA na luta (rosto + frase no alto, não para a luta): pressentimento, golpe
@@ -8232,7 +8236,7 @@ function vmAtualiza() {
     if (VM.py > 29 * 16 - 2) { VM.py = 29 * 16 - 4; VM.acao = { tipo: 'obj', o: VMG.objs.find(o => o.k === 'portao') }; }
   }
   if (btnp('a')) { const a = vmAlvo(); if (a) VM.acao = a; }
-  if (btnp('b')) VM.acao = { tipo: 'menu' };
+  if (btnp('b') || btnp('menu')) VM.acao = { tipo: 'menu' };   // B, C ou o botão ☰ da tela abrem o menu do vale
 }
 
 // ---------- a sede vira o mapa ----------
@@ -9295,6 +9299,34 @@ function viraPara6(n) { const dx = VM.px - n.x, dy = VM.py - n.y; n.dir = Math.a
   if (n.conversa6) { n.anda = false; viraPara6(n); return; }               // parado, olhando para você
   if (n.pausa6 > 0) { n.pausa6--; n.anda = false; return; }               // um respiro antes de voltar ao caminho
   return _va6.apply(this, arguments);
+}; }
+
+// ---------- A FORMA DE MONSTRO DA LUME = A QUE O JOGADOR ESCOLHEU NA T2 ----------
+// (pedido do usuário: "a forma de monstro da Lume deve ser a que o jogador escolheu na T2"). A herança da T2 já traz
+// her2.evoLume (Alvorada/Lareira) e a luta de noite já usa o lustre evoluído. Mas quem começa SEM save da T2 (padrão), com
+// código da T1 ou com save antigo ficava com o lustre do jogo 1. Agora, se a herança não diz, o jogo PERGUNTA uma vez qual
+// foi a escolha na T2 (mesmas opções e textos da T2) e guarda em G.her2.evoLume. E na VILA, de noite, a Lume também anda
+// como o lustre evoluído (antes ela ficava de gente no mapa).
+const EVOL6 = {
+  alvorada: { nm: 'Lume-Alvorada', d: 'O lustre vira estrela da manhã: a luz que machuca o escuro. Técnica: Raio da Alvorada. A luz dela bate 20% mais.' },
+  lareira: { nm: 'Lume-Lareira', d: 'O lustre vira lareira: aquece, cura, segura o grupo de pé. Técnica: Lareira Viva. No começo da vez dela, quem estiver perto cura 3%.' } };
+async function perguntaEvoLume6() {
+  if (!G.her2 || G.her2.evoLume || G.flags.evoLumePerg6) return;
+  const ks = ['alvorada', 'lareira'];
+  let ev = null;
+  while (!ev) {
+    const i = await list({ x: 20, y: 104, w: 200, title: 'Na T2, o que a Lume virou?', items: ks.map(k => ({ label: EVOL6[k].nm, col: k === 'alvorada' ? '#bff0ff' : '#ffb040' })), desc: j => EVOL6[ks[j]] && EVOL6[ks[j]].d, descY: 150 });
+    if (i < 0) continue;
+    const c = await choose('* ' + EVOL6[ks[i]].nm + '?', ['É ela.', 'Pensar de novo']); if (c === 0) ev = ks[i];
+  }
+  G.her2.evoLume = ev; G.flags.evoLumePerg6 = true; sfx('rune'); salvar3();
+}
+{ const _rh6 = resumoHeranca3; resumoHeranca3 = async function () { await perguntaEvoLume6(); return _rh6.apply(this, arguments); }; }
+{ const _ct6 = continuar3; continuar3 = async function () { await perguntaEvoLume6(); return _ct6.apply(this, arguments); }; }
+// na vila, de noite, ela é o lustre (o da forma escolhida)
+{ const _vs6 = vmSprNPC; vmSprNPC = function (n, t) {
+  if (n && n.k === 'lume' && !G.humano3 && lustreOk3()) { const ev = evoLume3(); if (ev) { const d = n.dir[1] < 0 && !n.dir[0] ? 'up' : n.dir[0] < 0 ? 'left' : n.dir[0] > 0 ? 'right' : 'down'; return meia(lustreEvoArt(ev, Math.floor(t / 8), d)); } return meia(sprLustre3(t, '', n)); }
+  return _vs6.apply(this, arguments);
 }; }
 
 // ================= A CASA DO BAÚ (pedido do usuário: "trabalhe bem na casa do baú, já que ele é o líder do lugar, e o

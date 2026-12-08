@@ -1,0 +1,26 @@
+import asyncio
+from playwright.async_api import async_playwright
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1280,'height':580})
+    errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)+' '+(e.stack or '')[:300]))
+    await pg.goto('file:///home/claude/rpg3/out/index.html'); await pg.wait_for_timeout(3000)
+    await pg.evaluate("()=>{capitulo1_3=()=>new Promise(()=>{});}")
+    await pg.keyboard.press("KeyZ"); await pg.wait_for_timeout(400); await pg.keyboard.press("KeyZ"); await pg.wait_for_timeout(600)
+    await pg.evaluate("()=>{aplicarHer2(HER2_PADRAO);G.flags={t3:1};UI.stack.length=0;V.fade=0;window._p=perguntaEvoLume6();}")
+    await pg.wait_for_timeout(600); await pg.locator('#screen').screenshot(path='l7_perg.png')
+    await pg.keyboard.press('ArrowDown'); await pg.wait_for_timeout(200); await pg.keyboard.press('KeyZ'); await pg.wait_for_timeout(500); await pg.keyboard.press('KeyZ'); await pg.wait_for_timeout(600)
+    print('evo', await pg.evaluate("()=>[G.her2.evoLume, evoLume3()]"))
+    await pg.evaluate("()=>{G.flags={t3:1,tutTensao3:1,tutNoite3:1,tutQuebra3:1,tutPrep3:1,d20Primeiro3:1,tutTiago3:1,tutArena3:1};UI.stack.length=0; arena3({inimigos:['cacador','cao'],seed:3,bioma:'clareira',hora:23*60});}")
+    await pg.wait_for_timeout(1500); await pg.locator('#screen').screenshot(path='l7_luta.png')
+    print('lume', await pg.evaluate("()=>{const l=AR.u.find(u=>u.id==='lume'); return [l.nome,l.lustre]}"))
+    await pg.evaluate("()=>{G.flags={c1Fim3:1,t3:1,c2Init3:1,c2Nome3:1,c2Exp3:1,c3Fim3:1};G.hora3=19*60+50;vila3().nome='Vale do Baú';UI.stack.length=0;AR=null;V.fade=0;void sede3();}")
+    await pg.wait_for_timeout(2500)
+    await pg.evaluate("()=>{const n=VM.npcs.find(q=>q.k==='lume'); n.sumiu=false; n.cam=[]; VM.px=n.x-30; VM.py=n.y;}")
+    await pg.wait_for_timeout(100)
+    print('spr', await pg.evaluate("()=>{const n=VM.npcs.find(q=>q.k==='lume'); const c=vmSprNPC(n,5); G.humano3=true; const d=vmSprNPC(n,5); G.humano3=false; return [c.width,c.height,d.width,d.height,n.sumiu]}"))
+    await pg.evaluate("()=>{const n=VM.npcs.find(q=>q.k==='lume'); n.sumiu=false; n.alvoSome=false; n.lug='fogo'; n.pausa6=9999; VM.px=n.x-30; VM.py=n.y;}")
+    await pg.wait_for_timeout(800); await pg.locator('#screen').screenshot(path='l7_vila.png')
+    print('humano', await pg.evaluate("()=>[G.humano3, fase3()]"))
+    print(errs[:4]); await b.close()
+asyncio.run(main())
