@@ -11206,9 +11206,10 @@ function falaMoca6(s, chave, cd = 600) {
 { const _dh = desenhaHud6; desenhaHud6 = function () {
   _dh.apply(this, arguments);
   const F = AR.falaMoca, topo = UI.stack[UI.stack.length - 1], livre = !topo || (topo.o && topo.o.batalha6); if (F && !livre) F.t = Math.min(F.t, 20); if (F && livre) { F.t++; const al = F.t < 8 ? F.t / 8 : F.t > 170 ? Math.max(0, (190 - F.t) / 20) : 1; if (F.t > 190) AR.falaMoca = null; else {
-    const cx = cartoes6() ? (88 + W - 76) / 2 : W / 2, txw = Math.min(W - 180, lineW(rich(F.s)) + 12), w = txw + 30, x = Math.round(cx - w / 2), y = 54;
-    bx.globalAlpha = al; box(x, y, w, 26, { fill: 'rgba(36,24,10,0.94)', edge: '#ffd890' }); const P = WHO.sis.portrait(); if (P) bx.drawImage(P, x + 3, y + 3, 20, 20); bx.globalAlpha = 1;
-    const cols = Math.floor((txw - 6) / 6), L = wrapRich(rich(F.s, '#ffe8b0'), cols).slice(0, 2); L.forEach((ln, i) => TQ.push({ chars: ln, x: (x + 27 + TXO.x) / TXZ, y: (y + (L.length > 1 ? 2 : 7) + i * 11 + TXO.y) / TXZ, n: 1e9, sz: 1 / TXZ, alpha: al }));
+    const livre = cartoes6() ? (W - 76) - 88 - 8 : W - 12, cx = cartoes6() ? (88 + W - 76) / 2 : W / 2, txw = Math.min(livre - 30, lineW(rich(F.s)) + 12), cols = Math.floor((txw - 6) / 6);
+    const L = wrapRich(rich(F.s, '#ffe8b0'), cols).slice(0, 4), h = Math.max(26, 6 + L.length * 11), w = txw + 30, x = Math.round(cx - w / 2), y = 54;
+    bx.globalAlpha = al; box(x, y, w, h, { fill: 'rgba(36,24,10,0.94)', edge: '#ffd890' }); const P = WHO.sis.portrait(); if (P) bx.drawImage(P, x + 3, y + 3, 20, 20); bx.globalAlpha = 1;
+    L.forEach((ln, i) => TQ.push({ chars: ln, x: (x + 27 + TXO.x) / TXZ, y: (y + (L.length > 1 ? 3 : 7) + i * 11 + TXO.y) / TXZ, n: 1e9, sz: 1 / TXZ, alpha: al }));
   } }
   // a MIRA dos inimigos lidos: olho âmbar no inimigo, linha tracejada até o alvo, setinha no alvo
   const t = AR.tk;
@@ -11443,7 +11444,7 @@ telaEquip3 = function () {
         // abas com o rosto de cada um
         quem.forEach((q, j) => { const x = X + 8 + j * 28, y = Y + 7, sel = j === ci; bx.fillStyle = sel ? (COR_M7[q.id] || UIC.accent) : 'rgba(143,227,216,0.25)'; bx.fillRect(x - 1, y - 1, 26, 26); bx.fillStyle = '#0a0612'; bx.fillRect(x, y, 24, 24); bx.globalAlpha = sel ? 1 : 0.55; rosto6(unidFake7(q.id), x + 1, y + 1, 22); bx.globalAlpha = 1; });
         const nx = X + 12 + quem.length * 28;
-        txt(mm.nome, nx, Y + 6, { col: '#ffffff', sz: 1.5 }); txt('EQUIPAMENTO  ·  nv ' + mm.lv, nx, Y + 24, { col: UIC.line });
+        const nmW = X + Wd - 30 - nx; txtCabe7(mm.nome, nx, Y + 6, nmW / 1.5, { col: '#ffffff', sz: 1.5 }); txt(lineW(rich('EQUIPAMENTO  ·  nv ' + mm.lv)) <= nmW ? 'EQUIPAMENTO  ·  nv ' + mm.lv : cabe7('Equip. · nv ' + mm.lv, nmW), nx, Y + 24, { col: UIC.line });
         txt('< >', X + Wd - 10, Y + 10, { align: 'right', col: '#8a8099' });
         // o personagem no pedestal
         const cx = X + 56, cy = Y + 132; pedestal7(cx, cy, cor, t);
@@ -11456,31 +11457,31 @@ telaEquip3 = function () {
           bx.fillStyle = sel ? cor : 'rgba(143,227,216,0.35)'; bx.fillRect(ex, y, 18, 18); bx.fillStyle = '#0a0612'; bx.fillRect(ex + 1, y + 1, 16, 16);
           bx.drawImage(it ? iconeEq7(kk) : iconeVazio7(s), ex + 1, y + 1);
           if (brilho && brilho.si === j && t - brilho.t < 20) { bx.globalAlpha = 1 - (t - brilho.t) / 20; bx.fillStyle = '#ffffff'; bx.fillRect(ex, y, 18, 18); bx.globalAlpha = 1; }
-          if (modo === 'slot') { const cab = Math.floor((lw0 - 26) / 6); txt(NOME_SLOT3[s], ex + 22, y - 1, { col: '#8a8099' }); txt(it ? (it.nm.length > cab ? it.nm.slice(0, cab - 1) + '.' : it.nm) : '—', ex + 22, y + 8, { col: it ? (it.fx && it.fx.length ? '#ffb8d0' : '#ffe8b0') : '#5a5068' }); }
+          if (modo === 'slot') { txtCabe7(NOME_SLOT3[s], ex + 22, y - 1, lw0 - 24, { col: '#8a8099' }); txtCabe7(it ? it.nm : '—', ex + 22, y + 8, lw0 - 24, { col: it ? (it.fx && it.fx.length ? '#ffb8d0' : '#ffe8b0') : '#5a5068' }); }
         });
         // atributos com prévia
-        const sy = Y + 152, cols = Wd >= 330 ? 3 : 2, cw = Math.floor((Wd - 16) / cols);
+        const cols = Wd >= 330 ? 3 : 2, sy = Y + (cols === 3 ? 152 : 148), rh = cols === 3 ? 12 : 11, cw = Math.floor((Wd - 16) / cols);
         bx.fillStyle = 'rgba(143,227,216,0.25)'; bx.fillRect(X + 8, sy - 5, Wd - 16, 1);
         const MX = {}; for (const [s] of ST7) MX[s] = Math.max(1, ...quem.map(q => statsEq7(q)[s] || 0)) * 1.2;
-        ST7.forEach(([s, nm, c], j) => { const x = X + 8 + (j % cols) * cw, y = sy + Math.floor(j / cols) * 12, v = S0[s], pv = SP ? SP[s] : v, bw = cw - 84;
+        ST7.forEach(([s, nm, c], j) => { const x = X + 8 + (j % cols) * cw, y = sy + Math.floor(j / cols) * rh, v = S0[s], pv = SP ? SP[s] : v, bw = cw - 84;
           txt(nm, x, y, { col: '#b8aecb' }); txt(String(v), x + 50, y, { align: 'right', col: '#ffffff' });
           barraSt7(x + 54, y + 4, bw, v, pv, MX[s], c);
           if (pv !== v) txt((pv > v ? '+' : '') + (pv - v), x + 56 + bw, y, { col: pv > v ? '#9be58a' : '#ff6b6b' }); });
         // descrição embaixo
-        const dy = Y + Hd - 40; box(X + 4, dy, Wd - 8, 36, { bw: 1 });
+        const dh = cols === 3 ? 36 : 28, dy = Y + Hd - dh - 4; box(X + 4, dy, Wd - 8, dh, { bw: 1 });
         const kk = modo === 'item' ? opts[li] : E[SLOTS3[si]], it = kk && EQ3[kk], cols2 = Math.floor((Wd - 20) / 6);
         const dd = it ? it.d + ((it.fx || []).length ? ' [' + linhaMod3(it).split(' · ').slice(1).join(' · ') + ']' : '') : (modo === 'item' ? 'Deixar o espaço vazio.' : 'Vazio. A: escolher uma peça  ·  < >: outro personagem  ·  B: sair');
-        txt(dd, X + 10, dy + 3, { w: cols2, col: '#c8d4dc', lh: 11 });
+        void cols2; txtPaginas7(dd, X + 10, dy + 3, Wd - 24, cols === 3 ? 3 : 2, t - (this._dT || 0), { col: '#c8d4dc' }); if (this._dK !== kk + '|' + modo) { this._dK = kk + '|' + modo; this._dT = t; }
         // a lista de peças por cima dos encaixes
         if (modo === 'item') {
           const lx = ex - 4, ly = Y + 34, lw = lw0 + 8, nv = Math.min(6, opts.length);
           bx.fillStyle = '#120c22'; bx.fillRect(lx, ly, lw, 18 + nv * 15); box(lx, ly, lw, 18 + nv * 15, { bw: 1 });
-          txt(NOME_SLOT3[SLOTS3[si]], lx + 6, ly + 3, { col: cor });
+          txtCabe7(NOME_SLOT3[SLOTS3[si]], lx + 6, ly + 3, lw - 40, { col: cor });
           if (opts.length > 6) txt((li + 1) + '/' + opts.length, lx + lw - 6, ly + 3, { align: 'right', col: '#6a6078' });
           opts.slice(top, top + 6).forEach((k2, n) => { const j = top + n, y = ly + 16 + n * 15, sel = j === li, it2 = k2 && EQ3[k2], cab = Math.floor((lw - 30) / 6);
             if (sel) { bx.fillStyle = UIC.sel; bx.fillRect(lx + 3, y - 1, lw - 6, 15); }
             if (it2) bx.drawImage(iconeEq7(k2), lx + 5, y - 1, 13, 13);
-            txt(it2 ? (it2.nm.length > cab ? it2.nm.slice(0, cab - 1) + '.' : it2.nm) : '(tirar)', lx + 21, y + 1, { col: it2 ? (sel ? '#ffffff' : '#e0e0ec') : '#9aa8b4' }); });
+            void cab; txtCabe7(it2 ? it2.nm : '(tirar)', lx + 21, y + 1, lw - 26, { col: it2 ? (sel ? '#ffffff' : '#e0e0ec') : '#9aa8b4' }); });
         }
       } };
     openWin(w);
@@ -11516,60 +11517,94 @@ function coracoes7(x, y, n) { for (let i = 0; i < 3; i++) { const on = i < n, c 
 // a tela (no baú ou no Viveiro). Esquerda: cartões com o bicho animado. Direita: o escolhido grande + ficha.
 async function telaCriaturas7(noViveiro = false) {
   arrumaVagas7();
-  for (;;) {
-    const sel = await escolheCria7(noViveiro); if (!sel) return;
-    await acoesCria7(sel, noViveiro);
-  }
+  const fundo = { type: 'fundo7', update() {}, draw() { dimTela7(); } }; openWin(fundo);
+  try { for (;;) { const sel = await escolheCria7(noViveiro); if (!sel) return; await acoesCria7(sel, noViveiro); } }
+  finally { closeWin(fundo); }
 }
+// texto que NUNCA vaza: corta com reticências na largura dada, ou quebra em no máximo N linhas
+function cabe7(s, maxPx) { s = String(s); if (lineW(rich(s)) <= maxPx) return s; while (s.length > 1 && lineW(rich(s + '…')) > maxPx) s = s.slice(0, -1); return s.replace(/\s+$/, '') + '…'; }
+function txtCabe7(s, x, y, maxPx, o = {}) { txt(cabe7(s, maxPx), x, y, o); }
+function txtLinhas7(s, x, y, maxPx, maxL, o = {}) {
+  const cols = Math.max(4, Math.floor(maxPx / 6)), L = wrapRich(rich(String(s), o.col), cols), lh = o.lh || 11;
+  const vis = L.slice(0, maxL); if (L.length > maxL && vis.length) { const ult = vis[vis.length - 1]; vis[vis.length - 1] = ult.slice(0, Math.max(0, ult.length - 1)).concat(rich('…', o.col)); }
+  vis.forEach((ln, i) => TQ.push({ chars: ln, x: (x + TXO.x) / TXZ, y: (y + i * lh + TXO.y) / TXZ, n: 1e9, sz: 1 / TXZ, alpha: o.alpha }));
+  return vis.length;
+}
+// texto longo dentro de uma caixa: quebra e, se passar das linhas, vira PÁGINAS que trocam sozinhas
+function txtPaginas7(s, x, y, maxPx, maxL, t, o = {}) {
+  const cols = Math.max(4, Math.floor(maxPx / 6)), L = wrapRich(rich(String(s), o.col), cols), pags = Math.max(1, Math.ceil(L.length / maxL)), p = Math.floor(t / 200) % pags, lh = o.lh || 11;
+  L.slice(p * maxL, p * maxL + maxL).forEach((ln, i) => TQ.push({ chars: ln, x: (x + TXO.x) / TXZ, y: (y + i * lh + TXO.y) / TXZ, n: 1e9, sz: 1 / TXZ }));
+  if (pags > 1) for (let k = 0; k < pags; k++) { bx.fillStyle = k === p ? '#ffffff' : '#4a4258'; bx.fillRect(x + maxPx - (pags - k) * 4, y + maxL * lh - 1, 2, 2); }
+}
+
+// a FICHA de uma criatura dentro de um retângulo (usada ao lado da lista na tela larga, e sozinha na estreita)
+function fichaCria7(c, X0, Y0, w, h, t) {
+  const b = INIM3[c.id] || {}, S = statsCria7(c), larga = w >= 200;
+  const pw = larga ? Math.min(110, Math.floor(w * 0.45)) : w, cx = X0 + Math.floor(pw / 2), cy = Y0 + (larga ? 76 : 60);
+  pedestal7(cx, cy, c.batizado ? '#ffd890' : '#c8a8ff', t); desenhaCabe7(sprCria7(c, t), cx, cy, pw - 10, larga ? 66 : 50, t, 2.5);
+  // nome e estado (ao lado do pedestal na larga; embaixo dele na estreita)
+  const fx = larga ? X0 + pw + 6 : X0 + 4, fy = larga ? Y0 + 4 : cy + 8, fw = larga ? X0 + w - fx : w - 8;
+  const nm = criaNome3(c), big = lineW(rich(nm)) * 1.5 <= fw;
+  txtCabe7(nm, fx, fy, fw / (big ? 1.5 : 1), { col: '#ffffff', sz: big ? 1.5 : 1 });
+  let yy = fy + (big ? 18 : 12);
+  txtCabe7(c.batizado ? b.nome : (b.nome || ''), fx, yy, fw, { col: '#c8a8ff' }); yy += 12;
+  const xpN = 2 + c.lv, xpv = c.xp || 0; bx.fillStyle = 'rgba(255,216,144,0.15)'; bx.fillRect(fx, yy + 1, fw, 3); bx.fillStyle = '#ffd890'; bx.fillRect(fx, yy + 1, Math.round(fw * Math.min(1, xpv / xpN)), 3); yy += 5;
+  txtCabe7('nv ' + c.lv + ' · ' + xpv + '/' + xpN + ' lutas', fx, yy, fw, { col: '#ffe8b0' }); yy += 12;
+  coracoes7(fx, yy + 2, c.humor ?? 1); txtCabe7(HUM7[c.humor ?? 1] + (c.ferido ? ' · FERIDO' : '') + (c.quedas ? ' · quedas ' + c.quedas + '/3' : ''), fx + 28, yy, fw - 28, { col: c.ferido ? '#ff7a7a' : '#ff9ac0' }); yy += 12;
+  if (larga) yy += 2 + 11 * txtLinhas7(PAPEL_CRIA3[c.id] || '', fx, yy, fw, 3, { col: '#c8d4dc' });
+  else { txtCabe7(PAPEL_CRIA3[c.id] || '', fx, yy, fw, { col: '#c8d4dc' }); yy += 12; }
+  // números (como entra na luta)
+  const sy = Math.max(yy + 4, larga ? Y0 + 90 : yy + 4), cols = w >= 200 ? 3 : 2, cw = Math.floor(w / cols);
+  bx.fillStyle = 'rgba(143,227,216,0.25)'; bx.fillRect(X0, sy - 4, w, 1);
+  const NS = [['PV', S.mhp, '#9be58a'], ['ATQ', S.atkF, '#ff9a50'], ['MAG', S.atkM, '#d0a8ff'], ['DEF', S.defF, '#8fb0ff'], ['VEL', S.vel, '#ffe066'], ['PASSOS', S.ps, '#8fe3d8']];
+  NS.forEach(([n2, v, cc], j) => { const x = X0 + (j % cols) * cw, y = sy + Math.floor(j / cols) * 11; txt(n2, x, y, { col: '#b8aecb' }); txt(String(v), x + cw - 8, y, { align: 'right', col: cc }); });
+  // golpes
+  let gy = sy + Math.ceil(NS.length / cols) * 11 + 3; const fim = Y0 + h;
+  if (gy + 12 > fim) return; txt('GOLPES', X0, gy, { col: '#8fe3d8' }); gy += 11;
+  for (const k of Object.keys(TEC3).filter(k => TEC3[k].cria && TEC3[k].quem === c.id)) { if (gy + 11 > fim) break; const T = TEC3[k], tr = T.batiz && !c.batizado, dir = T.ac + ' AÇ' + (T.rec ? ' · rec ' + T.rec : ''), dw = lineW(rich(dir));
+    txtCabe7((tr ? '[nome] ' : '· ') + T.nm, X0, gy, w - dw - 8, { col: tr ? '#6a6078' : '#e0e0ec' }); txt(dir, X0 + w, gy, { align: 'right', col: tr ? '#5a5068' : '#a8a0b8' }); gy += 11; }
+}
+function moldura7() { const Wd = Math.min(W - 8, 400), X = -OXW() + Math.floor((W - Wd) / 2); return { Wd, Hd: 232, X, Y: 4 }; }
 function escolheCria7(noViveiro) {
   return new Promise(res => {
-    let aba = 0, i = 0, top = 0, t = 0;
-    const lista = () => aba === 0 ? G.criaturas : viveiro7();
+    let aba = 0, i = 0, top = 0, t = 0, ficha = false;
+    const lista = () => aba === 0 ? G.criaturas : viveiro7(), estreita = () => moldura7().Wd < 330;
+    const nVis = () => estreita() ? 5 : 5;
     const w = { type: 'cria7',
       update() { t++; const L = lista();
+        if (ficha) { if (btnp('b') || btnp('menu')) { ficha = false; sfx('cancel'); } else if (btnp('a')) { sfx('select'); closeWin(this); res({ c: L[i], lugar: aba === 0 ? 'bau' : 'viv' }); } return; }
         if (noViveiro && (btnp('left') || btnp('right'))) { aba = 1 - aba; i = 0; top = 0; sfx('select'); }
         if (L.length) { if (navp('up')) { i = (i + L.length - 1) % L.length; sfx('move'); } if (navp('down')) { i = (i + 1) % L.length; sfx('move'); } }
-        if (i < top) top = i; if (i > top + 4) top = i - 4;
-        if (btnp('a') && L[i]) { sfx('select'); closeWin(this); res({ c: L[i], lugar: aba === 0 ? 'bau' : 'viv' }); }
+        if (i < top) top = i; if (i > top + nVis() - 1) top = i - nVis() + 1;
+        if (btnp('a') && L[i]) { sfx('select'); if (estreita()) ficha = true; else { closeWin(this); res({ c: L[i], lugar: aba === 0 ? 'bau' : 'viv' }); } }
         if (btnp('b') || btnp('menu')) { sfx('cancel'); closeWin(this); res(null); } },
       draw() {
         dimTela7();
-        const Wd = Math.min(W - 8, 400), Hd = 232, X = -OXW() + Math.floor((W - Wd) / 2), Y = 4, L = lista(), c = L[i];
+        const { Wd, Hd, X, Y } = moldura7(), L = lista(), c = L[i], est = estreita();
         bx.fillStyle = '#0e0a1a'; bx.fillRect(X + 2, Y + 2, Wd - 4, Hd - 4); box(X, Y, Wd, Hd);
-        // abas
-        const abas = noViveiro ? ['Com o baú ' + G.criaturas.length + '/' + MAX_BAU7, 'Viveiro ' + viveiro7().length + '/' + capViveiro7()] : ['Inventário vivo ' + G.criaturas.length + '/' + MAX_BAU7];
-        let ax = X + 8; abas.forEach((s, j) => { const wv = lineW(rich(s)) + 12, on = j === aba; box(ax, Y + 6, wv, 15, { fill: on ? 'rgba(255,216,144,0.22)' : 'rgba(20,16,36,0.9)', edge: on ? '#ffd890' : '#4a4258', bw: 1 }); txt(s, ax + 6, Y + 8, { col: on ? '#ffe8b0' : '#8a8099' }); ax += wv + 4; });
-        if (noViveiro) txt('< >', X + Wd - 10, Y + 9, { align: 'right', col: '#8a8099' });
-        txt('Laço do Vão: ' + NOME_LACO7[nivelLaco7()] + ' (' + nivelLaco7() + ')', X + Wd - (noViveiro ? 30 : 10), Y + 9, { align: 'right', col: '#c8a8ff' });
+        if (ficha && c) { txtCabe7('Ficha', X + 8, Y + 7, Wd - 16, { col: '#ffe8b0' }); fichaCria7(c, X + 8, Y + 22, Wd - 16, Hd - 42, t); txtCabe7('A: ações   B: voltar à lista', X + Wd / 2 - Math.min(Wd - 16, lineW(rich('A: ações   B: voltar à lista'))) / 2, Y + Hd - 13, Wd - 16, { col: '#6a6078' }); return; }
+        // abas (encolhem para caber)
+        const nb = 'Baú ' + G.criaturas.length + '/' + MAX_BAU7, nv = 'Viveiro ' + viveiro7().length + '/' + capViveiro7();
+        const abas = noViveiro ? [nb, nv] : ['Inventário vivo ' + G.criaturas.length + '/' + MAX_BAU7];
+        let ax = X + 8; abas.forEach((s2, j) => { const wv = lineW(rich(s2)) + 12, on = j === aba; box(ax, Y + 6, wv, 15, { fill: on ? 'rgba(255,216,144,0.22)' : 'rgba(20,16,36,0.9)', edge: on ? '#ffd890' : '#4a4258', bw: 1 }); txt(s2, ax + 6, Y + 8, { col: on ? '#ffe8b0' : '#8a8099' }); ax += wv + 4; });
+        const dir = X + Wd - 8; let lacoX = dir; if (noViveiro) { txt('< >', dir, Y + 9, { align: 'right', col: '#8a8099' }); lacoX = dir - 24; }
+        const espaco = lacoX - ax - 4, sl = 'Laço: ' + NOME_LACO7[nivelLaco7()], sc = 'Laço ' + nivelLaco7() + '/5';
+        if (lineW(rich(sl)) <= espaco) txt(sl, lacoX, Y + 9, { align: 'right', col: '#c8a8ff' }); else if (lineW(rich(sc)) <= espaco) txt(sc, lacoX, Y + 9, { align: 'right', col: '#c8a8ff' });
         // cartões
-        const lx = X + 6, lw = Math.min(150, Math.floor(Wd * 0.42));
-        if (!L.length) txt(aba === 0 ? 'Ninguém dentro do baú. Engula uma criatura com 40% da vida ou menos.' : 'O Viveiro está vazio.', lx + 4, Y + 32, { w: Math.floor((lw - 8) / 6), col: '#8a8099' });
-        L.slice(top, top + 5).forEach((q, n) => { const j = top + n, y = Y + 26 + n * 34, on = j === i, b = INIM3[q.id] || {};
-          box(lx, y, lw, 31, { fill: on ? 'rgba(60,44,90,0.95)' : 'rgba(18,14,32,0.95)', edge: on ? '#ffd890' : q.ferido ? '#ff6a6a' : '#4a4258', bw: 1 });
+        const lx = X + 6, lw = est ? Wd - 12 : Math.min(150, Math.floor(Wd * 0.4)), ch = 34;
+        if (!L.length) txtLinhas7(aba === 0 ? 'Ninguém dentro do baú. Engula uma criatura com 40% da vida ou menos.' : 'O Viveiro está vazio.', lx + 4, Y + 32, lw - 8, 4, { col: '#8a8099' });
+        L.slice(top, top + nVis()).forEach((q, n) => { const j = top + n, y = Y + 26 + n * ch, on = j === i;
+          box(lx, y, lw, ch - 3, { fill: on ? 'rgba(60,44,90,0.95)' : 'rgba(18,14,32,0.95)', edge: on ? '#ffd890' : q.ferido ? '#ff6a6a' : '#4a4258', bw: 1 });
           bx.fillStyle = '#0a0612'; bx.fillRect(lx + 3, y + 3, 25, 25); desenhaCabe7(sprCria7(q, t + j * 17), lx + 15, y + 26, 24, 22, on ? t : 0, 1);
-          const cab = Math.floor((lw - 70) / 6), nm = criaNome3(q); txt(nm.length > cab ? nm.slice(0, cab - 1) + '.' : nm, lx + 32, y + 3, { col: on ? '#ffffff' : '#d8d0e8' });
-          txt('nv ' + q.lv, lx + lw - 5, y + 3, { align: 'right', col: '#ffe8b0' });
-          coracoes7(lx + 32, y + 17, q.humor ?? 1); if (q.ferido) txt('FERIDO', lx + lw - 5, y + 16, { align: 'right', col: '#ff7a7a' }); else if (aba === 0 && j === 0) txt('1ª', lx + lw - 5, y + 16, { align: 'right', col: '#8fe3d8' });
-          void b; });
-        if (L.length > 5) txt((i + 1) + '/' + L.length, lx + lw, Y + Hd - 12, { align: 'right', col: '#6a6078' });
-        // o escolhido, grande, e a ficha
-        if (c) { const b = INIM3[c.id] || {}, rx = lx + lw + 8, rw = X + Wd - rx - 8, cx = rx + Math.min(60, rw / 3), cy = Y + 102, S = statsCria7(c);
-          pedestal7(cx, cy, c.batizado ? '#ffd890' : '#c8a8ff', t); desenhaCabe7(sprCria7(c, t), cx, cy, 90, 70, t, 2.5);
-          const fx = rx + Math.min(124, rw * 0.66), fw = X + Wd - fx - 8;
-          const nm7 = criaNome3(c), big = lineW(rich(nm7)) * 1.5 < fw; txt(nm7, fx, Y + 28, { col: '#ffffff', sz: big ? 1.5 : 1 }); txt(c.batizado ? b.nome : 'nível ' + c.lv, fx, Y + (big ? 46 : 41), { col: c.batizado ? '#c8a8ff' : '#ffe8b0' });
-          const xpN = 2 + c.lv, xpv = c.xp || 0; bx.fillStyle = 'rgba(255,216,144,0.15)'; bx.fillRect(fx, Y + 60, fw, 3); bx.fillStyle = '#ffd890'; bx.fillRect(fx, Y + 60, Math.round(fw * Math.min(1, xpv / xpN)), 3);
-          txt('nv ' + c.lv + ' · ' + xpv + '/' + xpN + ' lutas', fx, Y + 64, { col: '#8a8099' }); coracoes7(fx, Y + 78, c.humor ?? 1); txt(HUM7[c.humor ?? 1] + (c.quedas ? '  quedas ' + c.quedas + '/3' : ''), fx + 28, Y + 76, { col: '#ff9ac0' });
-          txt(PAPEL_CRIA3[c.id] || '', fx, Y + 90, { w: Math.max(10, Math.floor(fw / 6)), col: '#c8d4dc', lh: 11 });
-          // números como entra na luta
-          const sy = Y + 128, NS = [['PV', S.mhp, '#9be58a'], ['ATQ', S.atkF, '#ff9a50'], ['MAG', S.atkM, '#d0a8ff'], ['DEF', S.defF, '#8fb0ff'], ['VEL', S.vel, '#ffe066'], ['PASSOS', S.ps, '#8fe3d8']];
-          bx.fillStyle = 'rgba(143,227,216,0.25)'; bx.fillRect(rx, sy - 4, X + Wd - rx - 8, 1);
-          const cw = Math.floor((X + Wd - rx - 8) / 3); NS.forEach(([nm, v, cc], j) => { const x = rx + (j % 3) * cw, y = sy + Math.floor(j / 3) * 12; txt(nm, x, y, { col: '#b8aecb' }); txt(String(v), x + cw - 6, y, { align: 'right', col: cc }); });
-          // golpes
-          const tecs = Object.keys(TEC3).filter(k => TEC3[k].cria && TEC3[k].quem === c.id); let gy = sy + 30;
-          txt('GOLPES', rx, gy, { col: '#8fe3d8' }); gy += 12;
-          tecs.slice(0, 4).forEach(k => { const T = TEC3[k], tr = T.batiz && !c.batizado; txt((tr ? '{p}[nome]{/} ' : '· ') + T.nm + '  {/}' + T.ac + ' AÇ' + (T.rec ? '  rec ' + T.rec : ''), rx, gy, { col: tr ? '#6a6078' : '#e0e0ec' }); gy += 11; });
-        }
-        txt('A: ' + (noViveiro ? 'ficha e trocas' : 'ficha e ações') + '   B: voltar', X + Wd / 2, Y + Hd - 12, { align: 'center', col: '#6a6078' });
+          const nvS = 'nv ' + q.lv, nvW = lineW(rich(nvS)); txtCabe7(criaNome3(q), lx + 32, y + 3, lw - 32 - nvW - 10, { col: on ? '#ffffff' : '#d8d0e8' }); txt(nvS, lx + lw - 5, y + 3, { align: 'right', col: '#ffe8b0' });
+          coracoes7(lx + 32, y + 17, q.humor ?? 1);
+          const tag = q.ferido ? ['FERIDO', '#ff7a7a'] : aba === 0 && j === 0 ? ['1ª a sair', '#8fe3d8'] : null; if (tag) txtCabe7(tag[0], lx + lw - 5 - Math.min(lw - 66, lineW(rich(tag[0]))), y + 16, lw - 66, { col: tag[1] });
+          if (est) txtCabe7(PAPEL_CRIA3[q.id] || '', lx + 64, y + 16, lw - 64 - (tag ? lineW(rich(tag[0])) + 10 : 6), { col: '#8a8099' }); });
+        if (L.length > nVis()) txt((i + 1) + '/' + L.length, lx + lw, Y + Hd - 26, { align: 'right', col: '#6a6078' });
+        // a ficha do marcado, ao lado (tela larga)
+        if (!est && c) fichaCria7(c, lx + lw + 10, Y + 26, X + Wd - (lx + lw + 10) - 8, Hd - 44, t);
+        const dica = est ? 'A: ficha   B: voltar' : 'A: ' + (noViveiro ? 'trocas e ações' : 'ações') + '   B: voltar';
+        txt(cabe7(dica, Wd - 16), X + Wd / 2, Y + Hd - 13, { align: 'center', col: '#6a6078' });
       } };
     openWin(w);
   });
@@ -11644,7 +11679,7 @@ function vaoDentro7() {
         TQ.length = 0; const O = OXW(), X = -O, N = nivelLaco7();
         // o escuro do Vão
         const g = bx.createLinearGradient(0, 0, 0, 240); g.addColorStop(0, '#0a0618'); g.addColorStop(1, '#1a0e30'); bx.fillStyle = g; bx.fillRect(X - 2, -2, W + 4, 244);
-        for (const L of letras) txt(L.l, X + L.x * W, L.y * 240, { col: '#ffd890', alpha: 0.18 + 0.15 * Math.sin(t * 0.03 + L.x * 9) });
+        for (const L of letras) if (L.y * 240 > 60 && L.y * 240 < 86) txt(L.l, X + L.x * W, L.y * 240, { col: '#ffd890', alpha: 0.18 + 0.15 * Math.sin(t * 0.03 + L.x * 9) });
         // a ilha (cresce com o laço)
         const icx = X + W / 2, icy = 150, rw = Math.min(W * 0.4, 170) + N * 6, rh = 46 + N * 3;
         bx.fillStyle = '#2a1a40'; bx.beginPath(); bx.ellipse(icx, icy + 10, rw, rh * 0.75, 0, 0, Math.PI); bx.fill();
@@ -11665,17 +11700,17 @@ function vaoDentro7() {
           if (k === i) { const ay = py - h2 - 6 + Math.sin(t * 0.15) * 2; bx.fillStyle = '#ffd890'; bx.fillRect(Math.round(px) - 2, Math.round(ay), 5, 1); bx.fillRect(Math.round(px) - 1, Math.round(ay) + 1, 3, 1); bx.fillRect(Math.round(px), Math.round(ay) + 2, 1, 1); }
           if (b.c.vao7 === dia) txt('♥', px + w2 / 2, py - h2, { col: '#ff9ac0' }); }
         // painel do laço
-        box(X + 6, 6, Math.min(W - 12, 300), 36, { fill: 'rgba(20,10,36,0.9)', edge: '#c8a8ff' });
+        const pw = Math.min(W - 12, 320); box(X + 6, 6, pw, 48, { fill: 'rgba(20,10,36,0.9)', edge: '#c8a8ff' });
         const prox = LACO7[N + 1], l = laco7();
-        txt('O VÃO DE DENTRO  ·  Laço: ' + NOME_LACO7[N] + ' (' + N + '/5)', X + 12, 9, { col: '#e8d8ff' });
-        bx.fillStyle = 'rgba(200,168,255,0.2)'; bx.fillRect(X + 12, 22, Math.min(W - 24, 288), 3); bx.fillStyle = '#c8a8ff'; bx.fillRect(X + 12, 22, Math.round(Math.min(W - 24, 288) * (prox ? (l - LACO7[N]) / (prox - LACO7[N]) : 1)), 3);
-        txt(prox ? 'Próximo (' + l + '/' + prox + '): ' + EFEITO_LACO7[N + 1] : 'Tudo aberto. O Vão é casa.', X + 12, 28, { col: '#a898c8' });
+        txtCabe7((pw > 270 ? 'O VÃO DE DENTRO  ·  ' : '') + 'Laço: ' + NOME_LACO7[N] + ' (' + N + '/5)', X + 12, 9, pw - 12, { col: '#e8d8ff' });
+        bx.fillStyle = 'rgba(200,168,255,0.2)'; bx.fillRect(X + 12, 22, pw - 12, 3); bx.fillStyle = '#c8a8ff'; bx.fillRect(X + 12, 22, Math.round((pw - 12) * (prox ? (l - LACO7[N]) / (prox - LACO7[N]) : 1)), 3);
+        txtLinhas7(prox ? 'Próximo (' + l + '/' + prox + '): ' + EFEITO_LACO7[N + 1] : 'Tudo aberto. O Vão é casa.', X + 12, 28, pw - 12, 2, { col: '#a898c8' });
         // quem está marcado
         const c = C[i];
-        if (!C.length) txt('Ninguém aqui dentro. Engula uma criatura e ela passa a morar no Vão.', X + W / 2, 210, { align: 'center', col: '#a898c8' });
-        else if (c) { box(X + 6, 206, W - 12, 28, { fill: 'rgba(20,10,36,0.9)', edge: '#4a3a68' }); txt(criaNome3(c) + '  nv ' + c.lv + '  ' + HUM7[c.humor ?? 1] + (c.ferido ? '  FERIDO' : ''), X + 12, 209, { col: '#ffffff' });
-          txt(c.vao7 === dia ? 'Já passou um tempo com você hoje.' : 'A: brincar, treinar ou cuidar (1 vez por dia)  ·  B: sair do Vão', X + 12, 220, { col: '#8a8099' }); }
-        if (msg) { const mw = Math.min(W - 40, lineW(rich(msg.s)) + 16); box(X + W / 2 - mw / 2, 184, mw, 16, { fill: 'rgba(40,24,10,0.94)', edge: '#ffd890' }); txt(msg.s, X + W / 2, 187, { align: 'center', col: '#ffe8b0', alpha: Math.min(1, msg.t / 20) }); }
+        if (!C.length) txtLinhas7('Ninguém aqui dentro. Engula uma criatura e ela passa a morar no Vão.', X + 12, 206, W - 24, 2, { col: '#a898c8' });
+        else if (c) { box(X + 6, 206, W - 12, 28, { fill: 'rgba(20,10,36,0.9)', edge: '#4a3a68' }); txtCabe7(criaNome3(c) + '  nv ' + c.lv + '  ' + HUM7[c.humor ?? 1] + (c.ferido ? '  FERIDO' : ''), X + 12, 209, W - 24, { col: '#ffffff' });
+          txtCabe7(c.vao7 === dia ? (W > 300 ? 'Já passou um tempo com você hoje.  B: sair do Vão' : 'Hoje já ficou com você.  B: sair') : (W > 300 ? 'A: brincar, treinar ou cuidar (1 vez por dia)  ·  B: sair do Vão' : 'A: interagir   B: sair'), X + 12, 220, W - 24, { col: '#8a8099' }); }
+        if (msg) { const mw = Math.min(W - 24, lineW(rich(msg.s)) + 16), nl = Math.min(2, wrapRich(rich(msg.s), Math.floor((mw - 12) / 6)).length), mh = 6 + nl * 11, my = 200 - mh; box(X + W / 2 - mw / 2, my, mw, mh, { fill: 'rgba(40,24,10,0.94)', edge: '#ffd890' }); txtLinhas7(msg.s, X + W / 2 - mw / 2 + 6, my + 3, mw - 12, 2, { col: '#ffe8b0', alpha: Math.min(1, msg.t / 20) }); }
       } };
     openWin(w);
   });

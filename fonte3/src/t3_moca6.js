@@ -36,9 +36,10 @@ function falaMoca6(s, chave, cd = 600) {
 { const _dh = desenhaHud6; desenhaHud6 = function () {
   _dh.apply(this, arguments);
   const F = AR.falaMoca, topo = UI.stack[UI.stack.length - 1], livre = !topo || (topo.o && topo.o.batalha6); if (F && !livre) F.t = Math.min(F.t, 20); if (F && livre) { F.t++; const al = F.t < 8 ? F.t / 8 : F.t > 170 ? Math.max(0, (190 - F.t) / 20) : 1; if (F.t > 190) AR.falaMoca = null; else {
-    const cx = cartoes6() ? (88 + W - 76) / 2 : W / 2, txw = Math.min(W - 180, lineW(rich(F.s)) + 12), w = txw + 30, x = Math.round(cx - w / 2), y = 54;
-    bx.globalAlpha = al; box(x, y, w, 26, { fill: 'rgba(36,24,10,0.94)', edge: '#ffd890' }); const P = WHO.sis.portrait(); if (P) bx.drawImage(P, x + 3, y + 3, 20, 20); bx.globalAlpha = 1;
-    const cols = Math.floor((txw - 6) / 6), L = wrapRich(rich(F.s, '#ffe8b0'), cols).slice(0, 2); L.forEach((ln, i) => TQ.push({ chars: ln, x: (x + 27 + TXO.x) / TXZ, y: (y + (L.length > 1 ? 2 : 7) + i * 11 + TXO.y) / TXZ, n: 1e9, sz: 1 / TXZ, alpha: al }));
+    const livre = cartoes6() ? (W - 76) - 88 - 8 : W - 12, cx = cartoes6() ? (88 + W - 76) / 2 : W / 2, txw = Math.min(livre - 30, lineW(rich(F.s)) + 12), cols = Math.floor((txw - 6) / 6);
+    const L = wrapRich(rich(F.s, '#ffe8b0'), cols).slice(0, 4), h = Math.max(26, 6 + L.length * 11), w = txw + 30, x = Math.round(cx - w / 2), y = 54;
+    bx.globalAlpha = al; box(x, y, w, h, { fill: 'rgba(36,24,10,0.94)', edge: '#ffd890' }); const P = WHO.sis.portrait(); if (P) bx.drawImage(P, x + 3, y + 3, 20, 20); bx.globalAlpha = 1;
+    L.forEach((ln, i) => TQ.push({ chars: ln, x: (x + 27 + TXO.x) / TXZ, y: (y + (L.length > 1 ? 3 : 7) + i * 11 + TXO.y) / TXZ, n: 1e9, sz: 1 / TXZ, alpha: al }));
   } }
   // a MIRA dos inimigos lidos: olho âmbar no inimigo, linha tracejada até o alvo, setinha no alvo
   const t = AR.tk;
