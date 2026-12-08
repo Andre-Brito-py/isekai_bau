@@ -62,3 +62,17 @@ function bauParado6(d, t) {
   return _sb6.apply(this, arguments);
 }; }
 { const _ae6 = atorEu; atorEu = function () { const a = _ae6.apply(this, arguments); if (a && a.img) { const f = a.img; a.img = t => (IA3ok && !G.humano3 && bauIA3()) ? (bauParado6('frente', t) || f(t)) : f(t); } return a; }; }
+
+// ---------- NA VILA: quem você chama PARA, VIRA PARA VOCÊ e só volta a andar depois da conversa ----------
+// (pedido do usuário: "quando você conversa com alguém, a pessoa continua andando; deveria se virar para você e só depois andar")
+function viraPara6(n) { const dx = VM.px - n.x, dy = VM.py - n.y; n.dir = Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx) || 1, 0] : [0, Math.sign(dy) || 1]; }
+{ const _vf6 = vmFalar; vmFalar = async function (n) {
+  if (!n) return _vf6.apply(this, arguments);
+  n.conversa6 = true; n.anda = false; viraPara6(n); VM.dir = Math.abs(n.x - VM.px) > Math.abs(n.y - VM.py) ? [Math.sign(n.x - VM.px) || 1, 0] : [0, Math.sign(n.y - VM.py) || 1];
+  try { return await _vf6.apply(this, arguments); } finally { n.conversa6 = false; n.pausa6 = 45; viraPara6(n); }
+}; }
+{ const _va6 = vmAtualizaNPC; vmAtualizaNPC = function (n) {
+  if (n.conversa6) { n.anda = false; viraPara6(n); return; }               // parado, olhando para você
+  if (n.pausa6 > 0) { n.pausa6--; n.anda = false; return; }               // um respiro antes de voltar ao caminho
+  return _va6.apply(this, arguments);
+}; }

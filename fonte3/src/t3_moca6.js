@@ -9,11 +9,11 @@
 //    inimigo LIDO mostra em quem vai bater (olho âmbar nele, linha tracejada até o alvo, setinha no alvo) e ELE BATE MESMO
 //    NESSE se puder (dá para se preparar, cobrir, guardar, tirar o alvo de lá).
 //  - BARRA DE ÂMBAR começa em 25 (como na T2) e enche também com dado 20 (+10) e inimigo derrubado (+8).
-//  - ÂMBAR CHEIO (100) agora aparece no menu de QUALQUER um do grupo (a voz alcança todos) e não gasta a vez:
+//  - ÂMBAR CHEIO (100) no menu do BAÚ (só ele fala com ela) e não gasta a vez:
 //      ECO DE PÁGINA · LEITURA TOTAL · AJUSTE FINO (os três da T2) + os dois novos da grade:
 //      ROTA CALCULADA: quem está agindo ganha +3 passos e anda sem TRAVAR nesta vez.
 //      DADO CORRIGIDO: o próximo dado desta vez não sai abaixo de 15 (e com vantagem: rola dois, fica o maior).
-//  - AVALIAR = A LEITURA DELA: escolhe alguém e ela lê; inimigo lido fica LIDO de vez (gasta 1 de ação só na primeira
+//  - AVALIAR (só no menu do baú) = A LEITURA DELA: escolhe alguém e ela lê; inimigo lido fica LIDO de vez (gasta 1 de ação só na primeira
 //    leitura de cada inimigo). A ficha mostra vida, escudo, passos, fraquezas, resistências, estados, A MIRA e os GOLPES
 //    com o tipo de defesa de cada um (anel, desvio, sequência, agarrão), mais um comentário dela.
 //  - PM: só a PRIMEIRA luta da T3 começa com a mana cheia; as outras seguem com a mana de antes (descansar enche).
@@ -73,23 +73,17 @@ function miraDe6(e) { const alvos = AR.u.filter(o => o.lado === 'p' && o.hp > 0)
   if (r && r.d === 1) falaMoca6(['...Vou fingir que não vi.', 'Um. Eu não vou comentar. Já comentei.', 'Respira. O dado não sabe quem você é.'][Math.floor(Math.random() * 3)], 'd1', 400);
   return AR && AR.acao6 || r;
 }; }
-{ const _amb6 = ambar3; ambar3 = function (n) { const a0 = AR ? AR.ambar || 0 : 0; _amb6.apply(this, arguments); if (AR && a0 < 100 && (AR.ambar || 0) >= 100) falaMoca6('Âmbar cheio. Me chama, em qualquer um de vocês.', 'cheio', 300); }; }
+{ const _amb6 = ambar3; ambar3 = function (n) { const a0 = AR ? AR.ambar || 0 : 0; _amb6.apply(this, arguments); if (AR && a0 < 100 && (AR.ambar || 0) >= 100) falaMoca6('Âmbar cheio. Me chama.', 'cheio', 300); }; }
 { const _dn6m = dano; dano = function (u, d) { const vivo = u && u.hp > 0; const r = _dn6m.apply(this, arguments);
   if (u && vivo && u.hp <= 0 && u.lado === 'e') ambar3(8);
   if (u && u.id === 'bau' && u.lado === 'p' && u.hp > 0 && u.hp < u.mhp * 0.3) falaMoca6('Você está quebrando. Recua, guarda, bebe alguma coisa. Por mim.', 'baixo', 900);
   return r; }; }
 
-// ---------- ÂMBAR no menu de todo mundo ----------
+// ---------- ÂMBAR e AVALIAR: só no menu do baú (é com ele que ela fala) ----------
 { const _ow6m = openWin; openWin = function (w) {
-  if (w && w.type === 'list' && w.o && w.o.batalha6 && mocaT3() && !w.o.items.some(i => i.k === 'ambar') && !w.o.batalha6.invocada) {
-    const it = w.o.items, i = Math.max(0, it.findIndex(q => q.k === 'item'));
-    it.splice(i, 0, { k: 'ambar', label: 'Âmbar', right: Math.floor(AR.ambar || 0) + '/100', disabled: (AR.ambar || 0) < 100, d: 'A Voz de Âmbar (' + G.nomeMoca + ') age por você, sem gastar a vez. Enche com golpes, páginas, dano, dado 20 e inimigo derrubado.' });
-  }
   if (w && w.type === 'list' && w.o && w.o.batalha6) { const a = w.o.items.find(q => q.k === 'ambar'); if (a) a.d = 'A Voz de Âmbar (' + G.nomeMoca + ') age por você, sem gastar a vez: Eco de Página, Leitura Total, Ajuste Fino, Rota Calculada, Dado Corrigido. PASSIVAS: páginas -20% PM; 1 vez por luta quem cairia fica com 1; avisa golpe preparado; inimigo LIDO mostra a MIRA.'; const l = w.o.items.find(q => q.k === 'ler'); if (l) { l.label = 'Avaliar (' + G.nomeMoca + ')'; l.d = G.nomeMoca + ' lê alguém: vida, escudo, fraquezas, resistências, estados, a MIRA e os golpes (com o tipo de defesa). Inimigo lido fica LIDO de vez; a primeira leitura de cada inimigo custa 1 de ação.'; } }
   return _ow6m.apply(this, arguments);
 }; }
-// o "ler" também para quem não é o baú
-{ const _ow6l = openWin; openWin = function (w) { if (w && w.type === 'list' && w.o && w.o.batalha6 && mocaT3() && !w.o.items.some(i => i.k === 'ler') && !w.o.batalha6.invocada) { const it = w.o.items, i = Math.max(0, it.findIndex(q => q.k === 'item')); it.splice(i, 0, { k: 'ler', label: 'Avaliar (' + G.nomeMoca + ')', d: '' }); } return _ow6l.apply(this, arguments); }; }
 menuAmbar3 = async function (u) {
   const pg = AR.ultPagina;
   const ops = [

@@ -63,7 +63,7 @@ function desenhaHud6() {
       barra6(27, y + 15, 54, 3, u.hp / u.mhp, u.hp / u.mhp < 0.3 ? '#ff6a5a' : HUDC6.pv);
       barra6(27, y + 20, 54, 2, (u.mmp || 0) ? u.mp / u.mmp : 0, HUDC6.pm);
       // pontos de ação (losangos) e passos
-      const apM = u.apMax || 6; for (let j = 0; j < apM; j++) { bx.fillStyle = j < (cur ? u.ap : apM) ? HUDC6.ac : '#3a3040'; bx.fillRect(27 + j * 4, y + 24, 3, 1); }
+      const apM = u.apMax || 6; if (cur) for (let j = 0; j < apM; j++) { const px = 27 + j * 5, py = y + 23; bx.fillStyle = j < u.ap ? HUDC6.ac : '#3a3040'; bx.fillRect(px + 1, py, 2, 1); bx.fillRect(px, py + 1, 4, 1); bx.fillRect(px + 1, py + 2, 2, 1); }
       if (!cobre) { txt(u.nome.length > 6 ? u.nome.slice(0, 6) : u.nome, 27, y + 2, { col: ko ? '#7a6a80' : '#f0ecf8' }); txt(ko ? 'KO' : String(u.hp), 81, y + 2, { align: 'right', col: ko ? '#ff6a6a' : '#c8f0d0' }); }
       const est = Object.keys(EST3).filter(k => u.st[k] && k !== 'revelado' && k !== 'veu').slice(0, 5); est.forEach((k, j) => { bx.fillStyle = '#05040a'; bx.fillRect(58 + j * 5, y + 23, 4, 3); bx.fillStyle = EST3[k].c; bx.fillRect(59 + j * 5, y + 24, 2, 2); });
     });
@@ -115,6 +115,8 @@ const ICO6 = {   // ícones 9x9 (linhas de um "desenho" em texto)
   cam: ['.........', '.#######.', '#.......#', '#..###..#', '#..###..#', '#.......#', '.#######.', '.........', '.........'],
   tesouro: ['.#######.', '#########', '#...#...#', '#########', '#..###..#', '#..#.#..#', '#.......#', '#########', '.........']
 };
+// losango 7x7 com contorno (pontos de AÇÃO)
+function losango6(x, y, cor, borda) { const L = [[3, 1], [2, 3], [1, 5], [0, 7], [1, 5], [2, 3], [3, 1]]; L.forEach(([a, n], j) => { bx.fillStyle = borda; bx.fillRect(x + a - 1, y + j, n + 2, 1); }); bx.fillStyle = borda; bx.fillRect(x + 3, y - 1, 1, 1); bx.fillRect(x + 3, y + 7, 1, 1); L.forEach(([a, n], j) => { bx.fillStyle = cor; bx.fillRect(x + a, y + j, n, 1); }); bx.fillStyle = 'rgba(255,255,255,0.55)'; bx.fillRect(x + 3, y + 1, 1, 2); }
 function icone6(k, x, y, cor) { const I = ICO6[k] || ICO6.tec; bx.fillStyle = cor; for (let j = 0; j < 9; j++) for (let i = 0; i < 9; i++) if (I[j][i] === '#') bx.fillRect(x + i, y + j, 1, 1); }
 function ficha6(x, y, s, cor) { const w = lineW(rich(s)) + 6; bx.fillStyle = cor; bx.globalAlpha = 0.2; bx.fillRect(Math.round(x - w), y - 1, Math.round(w), 12); bx.globalAlpha = 1; bx.fillStyle = cor; bx.fillRect(Math.round(x - w), y - 1, 1, 12); txt(s, x - 3, y, { align: 'right', col: cor }); return w + 2; }
 function fichasCusto6(right, x, y, dis) {
@@ -127,7 +129,7 @@ function fichasCusto6(right, x, y, dis) {
   if (!pm && !ac) put(s, /SUPER|dupla|T\s*\d/.test(s) ? HUDC6.ten : '#b8aecb');
 }
 function desenhaMenuBatalha6(w) {
-  const o = w.o, u = o.batalha6, it = o.items, wd = Math.max(150, o.w), mv = Math.min(it.length, o.maxVis || 10), hh = 36, foot = 42, h = hh + mv * 13 + 6 + foot;
+  const o = w.o, u = o.batalha6, it = o.items, wd = Math.max(150, o.w), mv = Math.min(it.length, o.maxVis || 10), hh = 40, foot = 42, h = hh + mv * 13 + 6 + foot;
   const x = o.x, y = Math.max(26, Math.min(o.y, 238 - h)); o.w = wd; o.h = h;
   const cor = u.lado === 'p' ? HUDC6.bord : HUDC6.ini;
   box(x, y, wd, h, { fill: 'rgba(10,12,26,0.95)', edge: cor });
@@ -135,8 +137,13 @@ function desenhaMenuBatalha6(w) {
   box(x + 4, y + 4, 26, 26, { fill: 'rgba(40,34,70,0.95)', edge: cor, bw: 1 }); rosto6(u, x + 5, y + 5, 24);
   txt(u.nome, x + 34, y + 3, { col: '#ffffff' }); txt(u.hp + ' PV', x + wd - 6, y + 3, { align: 'right', col: '#c8f0d0' });
   barra6(x + 34, y + 16, wd - 40, 3, u.hp / u.mhp, HUDC6.pv); barra6(x + 34, y + 21, wd - 40, 2, (u.mmp || 0) ? u.mp / u.mmp : 0, HUDC6.pm);
-  const apM = u.apMax || 6; for (let j = 0; j < apM; j++) { const px = x + 34 + j * 7, py = y + 27; bx.fillStyle = j < u.ap ? HUDC6.ac : '#3a3040'; bx.fillRect(px + 1, py, 3, 1); bx.fillRect(px, py + 1, 5, 1); bx.fillRect(px + 1, py + 2, 3, 1); }
-  txt(Math.floor(u.mp) + ' PM', x + wd - 6, y + 23, { align: 'right', col: '#a8d0ff' });
+  // AÇÕES bem à vista: losangos grandes + "AÇ 4/6"; o custo da opção marcada pisca nos losangos que ela vai gastar
+  { const sel = it[w.idx], mc = sel && !sel.disabled && String(sel.right || '').match(/(\d+)\s*AÇ/), custo = mc ? +mc[1] : 0, pis = Math.floor(AR.tk / 8) % 2;
+    txt('AÇ', x + 34, y + 25, { col: HUDC6.ac }); const apM = u.apMax || 6;
+    for (let j = 0; j < apM; j++) { const px = x + 50 + j * 10, py = y + 26, cheio = j < u.ap, vai = cheio && j >= u.ap - custo;
+      losango6(px, py, cheio ? (vai ? (pis ? '#ffffff' : '#ff9a50') : HUDC6.ac) : '#2a2434', cheio ? '#5a4010' : '#4a4258'); }
+  }
+  txt(Math.floor(u.mp) + ' PM', x + wd - 6, y + 25, { align: 'right', col: '#a8d0ff' });
   bx.fillStyle = cor; bx.globalAlpha = 0.3; bx.fillRect(x + 4, y + hh - 2, wd - 8, 1); bx.globalAlpha = 1;
   // itens
   for (let i = 0; i < mv && i + w.scroll < it.length; i++) {
@@ -155,6 +162,14 @@ function desenhaMenuBatalha6(w) {
     Ld.slice(w._dP * 3, w._dP * 3 + 3).forEach((ln, i) => TQ.push({ chars: ln, x: (x + 7 + TXO.x) / TXZ, y: (fy + 3 + i * 12 + TXO.y) / TXZ, n: 1e9, sz: 1 / TXZ }));
     if (pags > 1) for (let p = 0; p < pags; p++) { bx.fillStyle = p === w._dP ? '#ffffff' : '#4a4258'; bx.fillRect(x + wd - 8 - (pags - p) * 4, fy + foot - 7, 2, 2); } } }
 }
+// AÇÕES também no campo: losangos no chão de quem está agindo, e "-3 AÇ" sobe quando gasta
+{ const _dhA = desenhaHud6; desenhaHud6 = function () { _dhA.apply(this, arguments);
+  const u = AR.vez; if (!u || u.lado !== 'p' || u.hp <= 0) return; const apM = u.apMax || 6;
+  if (u._apV6 != null && u.ap < u._apV6 && AR.vez === u._apQ6) num(u, '-' + (u._apV6 - u.ap) + ' AÇ', HUDC6.ac); u._apV6 = u.ap; u._apQ6 = u;
+  const x0 = Math.round(cxu(u) - apM * 3 + 1), y0 = Math.round(cyu(u) + 5);
+  bx.fillStyle = 'rgba(8,6,16,0.65)'; bx.fillRect(x0 - 2, y0 - 1, apM * 6 + 3, 7);
+  for (let j = 0; j < apM; j++) { const px = x0 + j * 6; bx.fillStyle = j < u.ap ? HUDC6.ac : '#3a3040'; bx.fillRect(px + 1, y0, 3, 1); bx.fillRect(px, y0 + 1, 5, 3); bx.fillRect(px + 1, y0 + 4, 3, 1); }
+}; }
 { const _ow6 = openWin; openWin = function (w) { if (w && w.type === 'list' && w.o && w.o.batalha6) w.draw = function () { desenhaMenuBatalha6(this); }; return _ow6.apply(this, arguments); }; }
 // o menu nunca fica por cima dos cartões do grupo
 mx3 = function (u) { const OX = OXW(); return cxu(u) < W / 2 ? W - OX - 156 : -OX + (cartoes6() ? 88 : 4); };

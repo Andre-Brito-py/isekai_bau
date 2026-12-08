@@ -530,6 +530,21 @@
        A Espada-Ponte (varre 3, alcance 2, queima) / LENDÁRIA O Cetro do Primeiro Tributo (atravessa 4, mágico, sorte no
        dado). Vira a arma do baú por 2 rodadas (ícone flutuando em cima dele) e já ataca na hora o inimigo mais perto. Na
        Arca do Dragão, +3 na raridade. 25 de Tensão, recarga 2.
+   - AÇÕES À VISTA (pedido: "o número de ações não ficou claro"): no cabeçalho do menu, "AÇ" + losangos grandes; a opção
+     marcada faz PISCAR os losangos que vai gastar; os mesmos losangos no chão de quem está agindo; "-3 AÇ" sobe ao gastar;
+     o cartão do grupo mostra as ações só de quem está na vez.
+   - VILA: quem você chama PARA, VIRA PARA VOCÊ (e você para ele) e só volta a andar ~1s depois da conversa (t3_detalhes6).
+   - A VOZ DE ÂMBAR NA LUTA (t3_moca6.js; pedido: "a moça tinha mecânica e habilidades boas na T2, mantenha, no estilo novo; e o
+     avaliar, que agora é ela quem faz"). Ela FALA na luta (rosto + frase no alto, não para a luta): pressentimento, golpe
+     preparado, dado 20, dado 1, âmbar cheio, baú abaixo de 30%. PASSIVAS: Cálculo (páginas -20% PM), Pressentimento (1x/luta
+     fica com 1), aviso de golpe preparado (quem prepara fica LIDO), A MIRA (inimigo LIDO mostra olho âmbar, linha tracejada e
+     seta no alvo, e BATE MESMO nesse alvo se algum golpe alcança: podeMove3 recusa outros alvos durante o iaTurno dele).
+     Barra de Âmbar começa em 25; +10 no dado 20, +8 por inimigo derrubado. ÂMBAR só no menu do BAÚ (pedido: "só o baú deveria poder"): Eco de Página,
+     Leitura Total, Ajuste Fino (da T2) + Rota Calculada (+3 passos e sem TRAVAR nesta vez) + Dado Corrigido (próximo dado rola
+     2x, fica o maior, mínimo 15). AVALIAR = "Avaliar (nome dela)", só no menu do baú: lê qualquer um; inimigo lido fica LIDO de vez (a 1ª
+     leitura custa 1 AÇ); ficha com PV, escudo, passos, CA, fraquezas, resistências, MIRA, golpes com tipo de defesa, estados e
+     chance, mais um comentário dela. PM ENTRE LUTAS: só a primeira luta da T3 começa cheia (G.flags.mpPrimeira6); as outras
+     herdam a mana de antes (guardada em G.grupo3 ao fim da luta); descansar enche.
    - O ATAQUE AO VALE (pedido do usuário: "um ataque à vila/cidade/país, como aconteceu em Tempest"). PLANO, NÃO FEITO AINDA:
      é o "FALMUTH" do baú já previsto na curva de poder (T3 = de potência regional a PILAR) e o FEITO que falta para a oitava
      cadeira. Por isso os moradores ganharam nome e rosto AGORA: para o jogador conhecê-los antes.
@@ -9268,6 +9283,20 @@ function bauParado6(d, t) {
 }; }
 { const _ae6 = atorEu; atorEu = function () { const a = _ae6.apply(this, arguments); if (a && a.img) { const f = a.img; a.img = t => (IA3ok && !G.humano3 && bauIA3()) ? (bauParado6('frente', t) || f(t)) : f(t); } return a; }; }
 
+// ---------- NA VILA: quem você chama PARA, VIRA PARA VOCÊ e só volta a andar depois da conversa ----------
+// (pedido do usuário: "quando você conversa com alguém, a pessoa continua andando; deveria se virar para você e só depois andar")
+function viraPara6(n) { const dx = VM.px - n.x, dy = VM.py - n.y; n.dir = Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx) || 1, 0] : [0, Math.sign(dy) || 1]; }
+{ const _vf6 = vmFalar; vmFalar = async function (n) {
+  if (!n) return _vf6.apply(this, arguments);
+  n.conversa6 = true; n.anda = false; viraPara6(n); VM.dir = Math.abs(n.x - VM.px) > Math.abs(n.y - VM.py) ? [Math.sign(n.x - VM.px) || 1, 0] : [0, Math.sign(n.y - VM.py) || 1];
+  try { return await _vf6.apply(this, arguments); } finally { n.conversa6 = false; n.pausa6 = 45; viraPara6(n); }
+}; }
+{ const _va6 = vmAtualizaNPC; vmAtualizaNPC = function (n) {
+  if (n.conversa6) { n.anda = false; viraPara6(n); return; }               // parado, olhando para você
+  if (n.pausa6 > 0) { n.pausa6--; n.anda = false; return; }               // um respiro antes de voltar ao caminho
+  return _va6.apply(this, arguments);
+}; }
+
 // ================= A CASA DO BAÚ (pedido do usuário: "trabalhe bem na casa do baú, já que ele é o líder do lugar, e o
 // pessoal é muito leal e grato, criam uma boa casa para ele, e a Lume vive lá com nosso protagonista") =================
 // O vale, em segredo, transforma o velho barracão num SOLAR de dois andares: térreo de pedra com a PORTA EM FORMA DE BOCA
@@ -10918,7 +10947,7 @@ function desenhaHud6() {
       barra6(27, y + 15, 54, 3, u.hp / u.mhp, u.hp / u.mhp < 0.3 ? '#ff6a5a' : HUDC6.pv);
       barra6(27, y + 20, 54, 2, (u.mmp || 0) ? u.mp / u.mmp : 0, HUDC6.pm);
       // pontos de ação (losangos) e passos
-      const apM = u.apMax || 6; for (let j = 0; j < apM; j++) { bx.fillStyle = j < (cur ? u.ap : apM) ? HUDC6.ac : '#3a3040'; bx.fillRect(27 + j * 4, y + 24, 3, 1); }
+      const apM = u.apMax || 6; if (cur) for (let j = 0; j < apM; j++) { const px = 27 + j * 5, py = y + 23; bx.fillStyle = j < u.ap ? HUDC6.ac : '#3a3040'; bx.fillRect(px + 1, py, 2, 1); bx.fillRect(px, py + 1, 4, 1); bx.fillRect(px + 1, py + 2, 2, 1); }
       if (!cobre) { txt(u.nome.length > 6 ? u.nome.slice(0, 6) : u.nome, 27, y + 2, { col: ko ? '#7a6a80' : '#f0ecf8' }); txt(ko ? 'KO' : String(u.hp), 81, y + 2, { align: 'right', col: ko ? '#ff6a6a' : '#c8f0d0' }); }
       const est = Object.keys(EST3).filter(k => u.st[k] && k !== 'revelado' && k !== 'veu').slice(0, 5); est.forEach((k, j) => { bx.fillStyle = '#05040a'; bx.fillRect(58 + j * 5, y + 23, 4, 3); bx.fillStyle = EST3[k].c; bx.fillRect(59 + j * 5, y + 24, 2, 2); });
     });
@@ -10970,6 +10999,8 @@ const ICO6 = {   // ícones 9x9 (linhas de um "desenho" em texto)
   cam: ['.........', '.#######.', '#.......#', '#..###..#', '#..###..#', '#.......#', '.#######.', '.........', '.........'],
   tesouro: ['.#######.', '#########', '#...#...#', '#########', '#..###..#', '#..#.#..#', '#.......#', '#########', '.........']
 };
+// losango 7x7 com contorno (pontos de AÇÃO)
+function losango6(x, y, cor, borda) { const L = [[3, 1], [2, 3], [1, 5], [0, 7], [1, 5], [2, 3], [3, 1]]; L.forEach(([a, n], j) => { bx.fillStyle = borda; bx.fillRect(x + a - 1, y + j, n + 2, 1); }); bx.fillStyle = borda; bx.fillRect(x + 3, y - 1, 1, 1); bx.fillRect(x + 3, y + 7, 1, 1); L.forEach(([a, n], j) => { bx.fillStyle = cor; bx.fillRect(x + a, y + j, n, 1); }); bx.fillStyle = 'rgba(255,255,255,0.55)'; bx.fillRect(x + 3, y + 1, 1, 2); }
 function icone6(k, x, y, cor) { const I = ICO6[k] || ICO6.tec; bx.fillStyle = cor; for (let j = 0; j < 9; j++) for (let i = 0; i < 9; i++) if (I[j][i] === '#') bx.fillRect(x + i, y + j, 1, 1); }
 function ficha6(x, y, s, cor) { const w = lineW(rich(s)) + 6; bx.fillStyle = cor; bx.globalAlpha = 0.2; bx.fillRect(Math.round(x - w), y - 1, Math.round(w), 12); bx.globalAlpha = 1; bx.fillStyle = cor; bx.fillRect(Math.round(x - w), y - 1, 1, 12); txt(s, x - 3, y, { align: 'right', col: cor }); return w + 2; }
 function fichasCusto6(right, x, y, dis) {
@@ -10982,7 +11013,7 @@ function fichasCusto6(right, x, y, dis) {
   if (!pm && !ac) put(s, /SUPER|dupla|T\s*\d/.test(s) ? HUDC6.ten : '#b8aecb');
 }
 function desenhaMenuBatalha6(w) {
-  const o = w.o, u = o.batalha6, it = o.items, wd = Math.max(150, o.w), mv = Math.min(it.length, o.maxVis || 10), hh = 36, foot = 42, h = hh + mv * 13 + 6 + foot;
+  const o = w.o, u = o.batalha6, it = o.items, wd = Math.max(150, o.w), mv = Math.min(it.length, o.maxVis || 10), hh = 40, foot = 42, h = hh + mv * 13 + 6 + foot;
   const x = o.x, y = Math.max(26, Math.min(o.y, 238 - h)); o.w = wd; o.h = h;
   const cor = u.lado === 'p' ? HUDC6.bord : HUDC6.ini;
   box(x, y, wd, h, { fill: 'rgba(10,12,26,0.95)', edge: cor });
@@ -10990,8 +11021,13 @@ function desenhaMenuBatalha6(w) {
   box(x + 4, y + 4, 26, 26, { fill: 'rgba(40,34,70,0.95)', edge: cor, bw: 1 }); rosto6(u, x + 5, y + 5, 24);
   txt(u.nome, x + 34, y + 3, { col: '#ffffff' }); txt(u.hp + ' PV', x + wd - 6, y + 3, { align: 'right', col: '#c8f0d0' });
   barra6(x + 34, y + 16, wd - 40, 3, u.hp / u.mhp, HUDC6.pv); barra6(x + 34, y + 21, wd - 40, 2, (u.mmp || 0) ? u.mp / u.mmp : 0, HUDC6.pm);
-  const apM = u.apMax || 6; for (let j = 0; j < apM; j++) { const px = x + 34 + j * 7, py = y + 27; bx.fillStyle = j < u.ap ? HUDC6.ac : '#3a3040'; bx.fillRect(px + 1, py, 3, 1); bx.fillRect(px, py + 1, 5, 1); bx.fillRect(px + 1, py + 2, 3, 1); }
-  txt(Math.floor(u.mp) + ' PM', x + wd - 6, y + 23, { align: 'right', col: '#a8d0ff' });
+  // AÇÕES bem à vista: losangos grandes + "AÇ 4/6"; o custo da opção marcada pisca nos losangos que ela vai gastar
+  { const sel = it[w.idx], mc = sel && !sel.disabled && String(sel.right || '').match(/(\d+)\s*AÇ/), custo = mc ? +mc[1] : 0, pis = Math.floor(AR.tk / 8) % 2;
+    txt('AÇ', x + 34, y + 25, { col: HUDC6.ac }); const apM = u.apMax || 6;
+    for (let j = 0; j < apM; j++) { const px = x + 50 + j * 10, py = y + 26, cheio = j < u.ap, vai = cheio && j >= u.ap - custo;
+      losango6(px, py, cheio ? (vai ? (pis ? '#ffffff' : '#ff9a50') : HUDC6.ac) : '#2a2434', cheio ? '#5a4010' : '#4a4258'); }
+  }
+  txt(Math.floor(u.mp) + ' PM', x + wd - 6, y + 25, { align: 'right', col: '#a8d0ff' });
   bx.fillStyle = cor; bx.globalAlpha = 0.3; bx.fillRect(x + 4, y + hh - 2, wd - 8, 1); bx.globalAlpha = 1;
   // itens
   for (let i = 0; i < mv && i + w.scroll < it.length; i++) {
@@ -11010,6 +11046,14 @@ function desenhaMenuBatalha6(w) {
     Ld.slice(w._dP * 3, w._dP * 3 + 3).forEach((ln, i) => TQ.push({ chars: ln, x: (x + 7 + TXO.x) / TXZ, y: (fy + 3 + i * 12 + TXO.y) / TXZ, n: 1e9, sz: 1 / TXZ }));
     if (pags > 1) for (let p = 0; p < pags; p++) { bx.fillStyle = p === w._dP ? '#ffffff' : '#4a4258'; bx.fillRect(x + wd - 8 - (pags - p) * 4, fy + foot - 7, 2, 2); } } }
 }
+// AÇÕES também no campo: losangos no chão de quem está agindo, e "-3 AÇ" sobe quando gasta
+{ const _dhA = desenhaHud6; desenhaHud6 = function () { _dhA.apply(this, arguments);
+  const u = AR.vez; if (!u || u.lado !== 'p' || u.hp <= 0) return; const apM = u.apMax || 6;
+  if (u._apV6 != null && u.ap < u._apV6 && AR.vez === u._apQ6) num(u, '-' + (u._apV6 - u.ap) + ' AÇ', HUDC6.ac); u._apV6 = u.ap; u._apQ6 = u;
+  const x0 = Math.round(cxu(u) - apM * 3 + 1), y0 = Math.round(cyu(u) + 5);
+  bx.fillStyle = 'rgba(8,6,16,0.65)'; bx.fillRect(x0 - 2, y0 - 1, apM * 6 + 3, 7);
+  for (let j = 0; j < apM; j++) { const px = x0 + j * 6; bx.fillStyle = j < u.ap ? HUDC6.ac : '#3a3040'; bx.fillRect(px + 1, y0, 3, 1); bx.fillRect(px, y0 + 1, 5, 3); bx.fillRect(px + 1, y0 + 4, 3, 1); }
+}; }
 { const _ow6 = openWin; openWin = function (w) { if (w && w.type === 'list' && w.o && w.o.batalha6) w.draw = function () { desenhaMenuBatalha6(this); }; return _ow6.apply(this, arguments); }; }
 // o menu nunca fica por cima dos cartões do grupo
 mx3 = function (u) { const OX = OXW(); return cxu(u) < W / 2 ? W - OX - 156 : -OX + (cartoes6() ? 88 : 4); };
@@ -11088,11 +11132,11 @@ TEC3.tesouro6 = { quem: 'bau', lv: 9, nm: 'Tesouro do Baú', ac: 4, pm: 0, t: 25
 //    inimigo LIDO mostra em quem vai bater (olho âmbar nele, linha tracejada até o alvo, setinha no alvo) e ELE BATE MESMO
 //    NESSE se puder (dá para se preparar, cobrir, guardar, tirar o alvo de lá).
 //  - BARRA DE ÂMBAR começa em 25 (como na T2) e enche também com dado 20 (+10) e inimigo derrubado (+8).
-//  - ÂMBAR CHEIO (100) agora aparece no menu de QUALQUER um do grupo (a voz alcança todos) e não gasta a vez:
+//  - ÂMBAR CHEIO (100) no menu do BAÚ (só ele fala com ela) e não gasta a vez:
 //      ECO DE PÁGINA · LEITURA TOTAL · AJUSTE FINO (os três da T2) + os dois novos da grade:
 //      ROTA CALCULADA: quem está agindo ganha +3 passos e anda sem TRAVAR nesta vez.
 //      DADO CORRIGIDO: o próximo dado desta vez não sai abaixo de 15 (e com vantagem: rola dois, fica o maior).
-//  - AVALIAR = A LEITURA DELA: escolhe alguém e ela lê; inimigo lido fica LIDO de vez (gasta 1 de ação só na primeira
+//  - AVALIAR (só no menu do baú) = A LEITURA DELA: escolhe alguém e ela lê; inimigo lido fica LIDO de vez (gasta 1 de ação só na primeira
 //    leitura de cada inimigo). A ficha mostra vida, escudo, passos, fraquezas, resistências, estados, A MIRA e os GOLPES
 //    com o tipo de defesa de cada um (anel, desvio, sequência, agarrão), mais um comentário dela.
 //  - PM: só a PRIMEIRA luta da T3 começa com a mana cheia; as outras seguem com a mana de antes (descansar enche).
@@ -11152,23 +11196,17 @@ function miraDe6(e) { const alvos = AR.u.filter(o => o.lado === 'p' && o.hp > 0)
   if (r && r.d === 1) falaMoca6(['...Vou fingir que não vi.', 'Um. Eu não vou comentar. Já comentei.', 'Respira. O dado não sabe quem você é.'][Math.floor(Math.random() * 3)], 'd1', 400);
   return AR && AR.acao6 || r;
 }; }
-{ const _amb6 = ambar3; ambar3 = function (n) { const a0 = AR ? AR.ambar || 0 : 0; _amb6.apply(this, arguments); if (AR && a0 < 100 && (AR.ambar || 0) >= 100) falaMoca6('Âmbar cheio. Me chama, em qualquer um de vocês.', 'cheio', 300); }; }
+{ const _amb6 = ambar3; ambar3 = function (n) { const a0 = AR ? AR.ambar || 0 : 0; _amb6.apply(this, arguments); if (AR && a0 < 100 && (AR.ambar || 0) >= 100) falaMoca6('Âmbar cheio. Me chama.', 'cheio', 300); }; }
 { const _dn6m = dano; dano = function (u, d) { const vivo = u && u.hp > 0; const r = _dn6m.apply(this, arguments);
   if (u && vivo && u.hp <= 0 && u.lado === 'e') ambar3(8);
   if (u && u.id === 'bau' && u.lado === 'p' && u.hp > 0 && u.hp < u.mhp * 0.3) falaMoca6('Você está quebrando. Recua, guarda, bebe alguma coisa. Por mim.', 'baixo', 900);
   return r; }; }
 
-// ---------- ÂMBAR no menu de todo mundo ----------
+// ---------- ÂMBAR e AVALIAR: só no menu do baú (é com ele que ela fala) ----------
 { const _ow6m = openWin; openWin = function (w) {
-  if (w && w.type === 'list' && w.o && w.o.batalha6 && mocaT3() && !w.o.items.some(i => i.k === 'ambar') && !w.o.batalha6.invocada) {
-    const it = w.o.items, i = Math.max(0, it.findIndex(q => q.k === 'item'));
-    it.splice(i, 0, { k: 'ambar', label: 'Âmbar', right: Math.floor(AR.ambar || 0) + '/100', disabled: (AR.ambar || 0) < 100, d: 'A Voz de Âmbar (' + G.nomeMoca + ') age por você, sem gastar a vez. Enche com golpes, páginas, dano, dado 20 e inimigo derrubado.' });
-  }
   if (w && w.type === 'list' && w.o && w.o.batalha6) { const a = w.o.items.find(q => q.k === 'ambar'); if (a) a.d = 'A Voz de Âmbar (' + G.nomeMoca + ') age por você, sem gastar a vez: Eco de Página, Leitura Total, Ajuste Fino, Rota Calculada, Dado Corrigido. PASSIVAS: páginas -20% PM; 1 vez por luta quem cairia fica com 1; avisa golpe preparado; inimigo LIDO mostra a MIRA.'; const l = w.o.items.find(q => q.k === 'ler'); if (l) { l.label = 'Avaliar (' + G.nomeMoca + ')'; l.d = G.nomeMoca + ' lê alguém: vida, escudo, fraquezas, resistências, estados, a MIRA e os golpes (com o tipo de defesa). Inimigo lido fica LIDO de vez; a primeira leitura de cada inimigo custa 1 de ação.'; } }
   return _ow6m.apply(this, arguments);
 }; }
-// o "ler" também para quem não é o baú
-{ const _ow6l = openWin; openWin = function (w) { if (w && w.type === 'list' && w.o && w.o.batalha6 && mocaT3() && !w.o.items.some(i => i.k === 'ler') && !w.o.batalha6.invocada) { const it = w.o.items, i = Math.max(0, it.findIndex(q => q.k === 'item')); it.splice(i, 0, { k: 'ler', label: 'Avaliar (' + G.nomeMoca + ')', d: '' }); } return _ow6l.apply(this, arguments); }; }
 menuAmbar3 = async function (u) {
   const pg = AR.ultPagina;
   const ops = [
