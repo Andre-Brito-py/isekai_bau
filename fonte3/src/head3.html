@@ -550,6 +550,13 @@
    - REGRA DE TEXTO (pedido: "cuidado com textos vazados"): nas telas novas todo texto passa por cabe7 (corta com …
      na largura da caixa), txtLinhas7 (quebra em N linhas) ou txtPaginas7 (vira páginas). Testar SEMPRE em 3 larguras:
      1280x580, 844x390 e 390x844 (W=240, celular em pé). Criaturas no celular em pé: lista cheia, A abre a ficha.
+   - MISSÕES E MAPA no menu do vale (t3_diario7.js; pedido: "faltou a tela de missões da T2 e um mapa que abre com as
+     áreas"). MISSÕES: abas Em andamento / Concluídas; principais (só etapas feitas + a atual; o resto "· · ·", sem
+     spoiler), do vale (31 sai do Vão, Casa do Baú, Conselho, Estudos do 31, Recado do Norte), Laço do Vão, pedidos dos
+     moradores (ped5_*), reinos (depois dos sinais). Ao criar capítulo novo: acrescentar em PRINC7 (e REINO_FEITO7 quando
+     um reino fechar: flags c6Vidro/c6Forja/c6Norte/c6Sul). MAPA: aba do vale (tile a tile, "!" no quadro, "?" em quem tem
+     pedido, você, gente; lista de lugares) e aba do mundo (pergaminho do Vão; só o que o baú já viu tem nome; "!" nos
+     reinos com missão aberta).
    - BOTÃO ☰ (toque) / tecla C abrem o menu do vale fora da luta (antes só o B abria; o ☰ não fazia nada).
    - VILA: quem você chama PARA, VIRA PARA VOCÊ (e você para ele) e só volta a andar ~1s depois da conversa (t3_detalhes6).
    - A VOZ DE ÂMBAR NA LUTA (t3_moca6.js; pedido: "a moça tinha mecânica e habilidades boas na T2, mantenha, no estilo novo; e o

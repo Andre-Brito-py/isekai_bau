@@ -408,11 +408,11 @@ function vmDesenha(t) {
   if (f === 'noite' || f === 'madrugada') for (let i = 0; i < 10; i++) { const x = (i * 97 + Math.sin(t / 30 + i) * 20 + 600) % W, y = (i * 53 + Math.cos(t / 25 + i) * 14 + 400) % H; if ((t + i * 7) % 60 < 40) { bx.fillStyle = '#d8ff70'; bx.fillRect(Math.round(x), Math.round(y), 1, 1); } }   // vagalumes
   // HUD
   hudVila3(); for (const h of SEDE_HUD3) if (!h._bg) h(t);
-  const hora = nomeVila3() + ' · ' + horaFmt3(); const hw = lineW(rich(hora)) + 10; bx.fillStyle = 'rgba(10,8,20,0.72)'; bx.fillRect(W - hw - 4, 4, hw, 13); txt(hora, W - hw + 1, 5, { col: '#f0e8d0' });
-  const hist = proximaHistoria3(); if (hist) { const s = '! ' + hist.nm + ' (quadro de avisos)'; const w = lineW(rich(s)) + 10; bx.fillStyle = 'rgba(60,40,10,0.8)'; bx.fillRect(W - w - 4, 19, w, 13); txt(s, W - w + 1, 20, { col: '#ffd870' }); }
+  const hora = W < 330 ? horaFmt3() : nomeVila3() + ' · ' + horaFmt3(); const hw = lineW(rich(hora)) + 10; bx.fillStyle = 'rgba(10,8,20,0.72)'; bx.fillRect(W - hw - 4, 4, hw, 13); txt(hora, W - hw + 1, 5, { col: '#f0e8d0' });
+  const hist = proximaHistoria3(); if (hist) { const s = cabe7('! ' + hist.nm + (W < 330 ? '' : ' (quadro de avisos)'), W - 18); const w = lineW(rich(s)) + 10; bx.fillStyle = 'rgba(60,40,10,0.8)'; bx.fillRect(W - w - 4, 19, w, 13); txt(s, W - w + 1, 20, { col: '#ffd870' }); }
   const alvo = VM.ocup ? null : vmAlvo(); VM.aviso = alvo; if (UI.top()) return;
   const dica = alvo ? 'Z: ' + (alvo.tipo === 'npc' ? 'falar com ' + alvo.nome : alvo.nome) + '   X: menu' : 'Setas: andar   X: menu do vale';
-  const dw = lineW(rich(dica)) + 10; bx.fillStyle = 'rgba(10,8,20,0.75)'; bx.fillRect(Math.round(W / 2 - dw / 2), H - 16, dw, 13); txt(dica, Math.round(W / 2 - dw / 2) + 5, H - 15, { col: alvo ? '#ffe8a0' : '#c8c0d8' });
+  const dica7 = cabe7(dica, W - 20), dw = lineW(rich(dica7)) + 10; bx.fillStyle = 'rgba(10,8,20,0.75)'; bx.fillRect(Math.round(W / 2 - dw / 2), H - 16, dw, 13); txt(dica7, Math.round(W / 2 - dw / 2) + 5, H - 15, { col: alvo ? '#ffe8a0' : '#c8c0d8' });
 }
 function vmAtualiza() {
   VM.tk++;

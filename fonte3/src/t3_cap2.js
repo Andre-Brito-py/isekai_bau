@@ -239,9 +239,9 @@ async function sede3() {
 function hudVila3() {   // materiais no canto (o que dá para construir)
   const M = vila3().mat, curto = W < 330, ws = []; let x = 8;
   const L = Object.keys(MAT3).map(k => [k, (curto ? MAT3[k].nm.slice(0, 3) : MAT3[k].nm) + ' ' + (M[k] || 0)]);
-  const tot = L.reduce((s, [, t]) => s + 8 + lineW(rich(t)) + 10, 0);
+  const g = curto ? 4 : 10, tot = L.reduce((s, [, t]) => s + 8 + lineW(rich(t)) + g, 0);
   bx.fillStyle = 'rgba(10,8,20,0.72)'; bx.fillRect(4, 4, tot + 6, 13);
-  for (const [k, t] of L) { bx.fillStyle = MAT3[k].cor; bx.fillRect(x, 8, 5, 5); txt(t, x + 8, 5, { col: '#e8e0f0' }); x += 8 + lineW(rich(t)) + 10; }
+  for (const [k, t] of L) { bx.fillStyle = MAT3[k].cor; bx.fillRect(x, 8, 5, 5); txt(t, x + 8, 5, { col: '#e8e0f0' }); x += 8 + lineW(rich(t)) + g; }
 }
 function metaTxt3() {
   const falta = ['fogueira', 'palicada', 'torre'].filter(k => !temPred3(k));
