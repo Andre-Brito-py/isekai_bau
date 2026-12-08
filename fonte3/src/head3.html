@@ -532,6 +532,21 @@
    - FORMA DE MONSTRO DA LUME = A DA T2 (pedido): a herança traz her2.evoLume; se não traz (padrão, código da T1, save
      antigo), o jogo PERGUNTA uma vez "Na T2, o que a Lume virou?" (Alvorada / Lareira, textos da T2), no começo ou ao
      continuar, e guarda (G.flags.evoLumePerg6). De noite: lustre evoluído na luta E andando na vila (t3_detalhes6).
+   - TELAS NOVAS (t3_telas7.js; pedidos: "equipamento igual à T2, com sprites" / "ver os monstros animados e as
+     informações" / "o baú entrar no próprio Vão para interagir com os monstros, com vantagens progressivas" / "no máximo
+     4 monstros; os outros num local da vila, com espaço máximo, como a box do Pokémon"):
+     . EQUIPAMENTO estilo T2: abas com rosto, personagem animado no pedestal, 5 encaixes com ícone, lista por cima,
+       atributos com barras e prévia +/-, descrição embaixo.
+     . CRIATURAS: cartões com o bicho animado, o escolhido grande no pedestal, ficha (nível e lutas, humor em corações,
+       papel, PV/ATQ/MAG/DEF/VEL/passos como entra na luta, golpes). Ações: pôr na frente (1ª a sair), brincar, libertar.
+     . O BAÚ LEVA 4 (fixo). VIVEIRO DO BAÚ no mapa (cercado com galpão, ao norte, perto do varal; os bichos andam lá
+       dentro): 8 vagas, +4 com a Casa do Baú, +4 no Laço 4. Engolir com o baú cheio manda o novo para o Viveiro. No
+       Viveiro: levar, trocar (escolhe quem fica), guardar.
+     . O VÃO DE DENTRO ("Formação e criaturas" > Entrar no Vão): ilha no escuro com letras subindo; as criaturas do baú
+       andam soltas; 1x por dia cada uma: brincar (humor), treinar (+1 luta, +2 feliz), cuidar (tira ferido/quedas).
+       LAÇO (G.flags.laco7) 4/10/20/35/55: 1 Conhecido +10% PV/ATQ das soltas; 2 Morada +1 passo; 3 Ninho +1 em campo;
+       4 Jardim baú -10% dano com criatura em campo e Viveiro +4; 5 Coração do Vão: entram com GRITO e o baú cura 5% a
+       cada soltura. A ilha cresce junto (grama e flores, ninho, árvore, lago com vaga-lumes, coração de âmbar).
    - BOTÃO ☰ (toque) / tecla C abrem o menu do vale fora da luta (antes só o B abria; o ☰ não fazia nada).
    - VILA: quem você chama PARA, VIRA PARA VOCÊ (e você para ele) e só volta a andar ~1s depois da conversa (t3_detalhes6).
    - A VOZ DE ÂMBAR NA LUTA (t3_moca6.js; pedido: "a moça tinha mecânica e habilidades boas na T2, mantenha, no estilo novo; e o
