@@ -136,7 +136,7 @@ function cozinhaArt5(o, noite) {   // casa de pedra do Afonso, chaminé larga, f
 // fumaça das chaminés das casas (de manhã cedo e ao entardecer: tem gente cozinhando)
 { const _vdC = vmDesenha; vmDesenha = function (t) {
   const h = H5(), cozinhando = (h >= 6 && h < 9) || (h >= 17 && h < 21);
-  if (cozinhando && t % 16 === 0 && VMG.objs) for (const o of VMG.objs) if (o.k === 'casa' && o._cham && (hash(o.x, o.y, Math.floor(t / 300)) % 3)) { const c = vmArt(o, false); VM.part.push({ x: o.x * 16 + o._cham[0], y: (o.y + o.h) * 16 - c.height + o._cham[1], vx: 0.08 + Math.random() * 0.1, vy: -0.25, life: 80, c: 'rgba(215,215,225,0.45)', s: 2 }); }
+  if (cozinhando && t % 16 === 0 && VMG.objs) for (const o of VMG.objs) if (o.k === 'casa' && o._cham && (hash(o.x, o.y, Math.floor(t / 300)) % 3)) { const c = vmArt(o, false); VM.part.push({ x: o.x * 16 + o._cham[0], y: (o.y + o.h) * 16 - c.height + o._cham[1], vx: 0.08 + Math.random() * 0.1, vy: -0.25, life: 80, c: 'rgba(215,215,225,0.45)', s: 2, leve: true }); }
   const r = _vdC.apply(this, arguments);
   const f = fase3(); if ((f === 'noite' || f === 'madrugada' || f === 'entardecer') && VMG.objs) { const [cx, cy] = VM.cam, a = f === 'entardecer' ? 0.35 : 0.8;
     for (const o of VMG.objs) { if (!o._jan || !['casa', 'barracao', 'cozinha'].includes(o.k)) continue; const c = vmArt(o, true), ox = o.x * 16 - cx, oy = (o.y + o.h) * 16 - c.height - cy; if (ox > W || ox + c.width < 0 || oy > H || oy + c.height < 0) continue;

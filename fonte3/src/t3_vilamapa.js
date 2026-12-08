@@ -374,19 +374,20 @@ function vmDesenha(t) {
   bx.drawImage(vmChao(), cx, cy, W, H, 0, 0, W, H);
   // água animada
   for (let ty = Math.floor(cy / 16); ty <= Math.floor((cy + H) / 16); ty++) for (let tx = Math.floor(cx / 16); tx <= Math.floor((cx + W) / 16); tx++) if (vmTile(tx, ty) === 'agua') { for (let i = 0; i < 2; i++) { const yy = (ty * 16 + ((t * 0.4 + i * 8 + tx * 5) % 16)) - cy; bx.fillStyle = 'rgba(180,220,255,0.35)'; bx.fillRect(tx * 16 + 3 + i * 6 - cx, Math.round(yy), 4, 1); } }
+  if (typeof vmChaoVivo === 'function') vmChaoVivo(t, cx, cy);
   const noiteJan = ['noite', 'madrugada', 'entardecer'].includes(fase3());
   // tudo que tem altura, ordenado pelo pé
   const D = [];
-  for (let ty = Math.max(0, Math.floor(cy / 16) - 1); ty <= Math.min(VMH - 1, Math.floor((cy + H) / 16) + 2); ty++) for (let tx = Math.max(0, Math.floor(cx / 16) - 1); tx <= Math.min(VMW - 1, Math.floor((cx + W) / 16) + 1); tx++) if (vmTile(tx, ty) === 'arv') D.push({ y: ty * 16 + 15, d: () => { const v = hash(tx, ty, 1) % 3, sw = Math.round(Math.sin(t / 50 + tx) * 0.6); bx.drawImage(vmArvore(v), tx * 16 - 3 - cx + sw, ty * 16 - 14 - cy); } });
+  for (let ty = Math.max(0, Math.floor(cy / 16) - 1); ty <= Math.min(VMH - 1, Math.floor((cy + H) / 16) + 2); ty++) for (let tx = Math.max(0, Math.floor(cx / 16) - 1); tx <= Math.min(VMW - 1, Math.floor((cx + W) / 16) + 1); tx++) if (vmTile(tx, ty) === 'arv') D.push({ y: ty * 16 + 15, d: () => { const v = hash(tx, ty, 1) % 3, sw = Math.round(Math.sin(t / 50 + tx) * 0.6 + (VM.vento || 0) * (1.2 + Math.sin(t / 9 + tx + ty) * 0.6)); bx.drawImage(vmArvore(v), tx * 16 - 3 - cx + sw, ty * 16 - 14 - cy); } });
   for (const o of VMG.objs) {
     if (o.k === 'onibus' && VM.cut5 && VM.cut5.fase !== 'fora') continue;
     const ox = o.x * 16 - cx, oy = o.y * 16 - cy; if (ox > W + 40 || ox + o.w * 16 < -40 || oy > H + 60 || oy + o.h * 16 < -60) continue;
     D.push({ y: (o.y + o.h) * 16 - (o.k === 'varal' || o.k === 'ninho' || o.k === 'ninhoP' ? 8 : 1), d: () => {
       const c = vmArt(o, o.k === 'lampiao' ? vmLampAceso(o) : noiteJan); bx.drawImage(c, ox, (o.y + o.h) * 16 - c.height - cy);
       if (o.k === 'fogueira') fogueira3(t, ox + 8, oy + 14, true);
-      if ((o.k === 'barracao' || o.k === 'cozinha' || o.k === 'forja') && t % 14 === 0) VM.part.push({ x: o.x * 16 + (o.k === 'barracao' ? o.w * 16 - 19 : o.k === 'forja' ? 11 : o.w * 16 - 12), y: (o.y + o.h) * 16 - c.height + 2, vx: 0.1, vy: -0.25, life: 90, c: 'rgba(210,210,220,0.5)', s: 2 });
+      if ((o.k === 'barracao' || o.k === 'cozinha' || o.k === 'forja') && t % 14 === 0) VM.part.push({ x: o.x * 16 + (o.k === 'barracao' ? o.w * 16 - 19 : o.k === 'forja' ? 11 : o.w * 16 - 12), y: (o.y + o.h) * 16 - c.height + 2, vx: 0.1, vy: -0.25, life: 90, c: 'rgba(210,210,220,0.5)', s: 2, leve: true });
       if (o.k === 'forja' && t % 6 === 0 && hora3() % 1440 > 7 * 60 && hora3() % 1440 < 19 * 60) VM.part.push({ x: o.x * 16 + o.w * 8 + ri5(-4, 4), y: (o.y + o.h) * 16 - 8, vx: ri5(-3, 3) / 10, vy: -0.6, life: 20, c: '#ffb040', s: 1 });
-      if (o.k === 'varal') for (let i = 0; i < 3; i++) { const sw = Math.sin(t / 20 + i) * 2; bx.fillStyle = ['#e8e8f0', '#e8a0b0', '#a0c8e8'][i]; bx.fillRect(ox + 10 + i * 16 + sw, oy + 2 + (i % 2), 9, 10); }
+      if (o.k === 'varal') for (let i = 0; i < 3; i++) { const sw = Math.sin(t / 20 + i) * 2 + (VM.vento || 0) * 3; bx.fillStyle = ['#e8e8f0', '#e8a0b0', '#a0c8e8'][i]; bx.fillRect(ox + 10 + i * 16 + sw, oy + 2 + (i % 2), 9, 10); }
       if (o.k === 'relogio') { const hx = ox + o.w * 8, hy = (o.y + o.h) * 16 - c.height + 28 - cy, m = (hora3() % 720) / 720 * 6.283, mi = (hora3() % 60) / 60 * 6.283; bx.strokeStyle = '#1a1a22'; bx.beginPath(); bx.moveTo(hx, hy); bx.lineTo(hx + Math.sin(m) * 4, hy - Math.cos(m) * 4); bx.moveTo(hx, hy); bx.lineTo(hx + Math.sin(mi) * 6, hy - Math.cos(mi) * 6); bx.stroke(); }
       if (o.k === 'quadro' && proximaHistoria3()) { const b = Math.round(Math.sin(t / 8) * 2); bx.fillStyle = '#ffd040'; bx.fillRect(ox + 6, oy - 16 + b, 4, 8); bx.fillRect(ox + 6, oy - 6 + b, 4, 3); }
     } });
@@ -398,8 +399,9 @@ function vmDesenha(t) {
   D.sort((a, b) => a.y - b.y); for (const q of D) q.d();
   if (typeof vida5 === 'function') vida5(t, cx, cy, true);
   // partículas do mundo
-  for (let i = VM.part.length - 1; i >= 0; i--) { const p = VM.part[i]; p.x += p.vx; p.y += p.vy; if (p.g) p.vy += p.g; if (--p.life <= 0) { VM.part.splice(i, 1); continue; } bx.fillStyle = p.c; bx.fillRect(Math.round(p.x - cx), Math.round(p.y - cy), p.s, p.s); }
+  for (let i = VM.part.length - 1; i >= 0; i--) { const p = VM.part[i]; p.x += p.vx + (p.leve ? (VM.vento || 0) * 0.6 : 0); p.y += p.vy; if (p.g) p.vy += p.g; if (p.osc) p.x += Math.sin((p.life + i) / 8) * p.osc; if (--p.life <= 0) { VM.part.splice(i, 1); continue; } bx.fillStyle = p.c; bx.fillRect(Math.round(p.x - cx), Math.round(p.y - cy), p.s, p.s); }
   if (VM.part.length > 200) VM.part.splice(0, VM.part.length - 200);
+  if (typeof vmCeuVivo === 'function') vmCeuVivo(t, cx, cy);
   // céu: tom da hora e o escuro com luzes
   const f = fase3(); if (f === 'entardecer') { bx.fillStyle = 'rgba(255,120,60,0.12)'; bx.fillRect(0, 0, W, H); } if (f === 'amanhecer') { bx.fillStyle = 'rgba(255,200,170,0.10)'; bx.fillRect(0, 0, W, H); }
   vmLuzes(['noite', 'madrugada', 'entardecer', 'amanhecer'].includes(f), cx, cy);
