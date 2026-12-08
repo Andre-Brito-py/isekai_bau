@@ -561,6 +561,8 @@
      um reino fechar: flags c6Vidro/c6Forja/c6Norte/c6Sul). MAPA: aba do vale (tile a tile, "!" no quadro, "?" em quem tem
      pedido, você, gente; lista de lugares) e aba do mundo (pergaminho do Vão; só o que o baú já viu tem nome; "!" nos
      reinos com missão aberta).
+   - BALÃO DA MOÇA NA LUTA (pedido: "a letra está muito grande"): faixa baixa de 2 linhas (frase longa vira páginas) e
+     letra a 80% quando a tela tem densidade para isso (S >= 3, celulares); em monitor 1x fica no tamanho normal.
    - BOTÃO ☰ (toque) / tecla C abrem o menu do vale fora da luta (antes só o B abria; o ☰ não fazia nada).
    - VILA: quem você chama PARA, VIRA PARA VOCÊ (e você para ele) e só volta a andar ~1s depois da conversa (t3_detalhes6).
    - A VOZ DE ÂMBAR NA LUTA (t3_moca6.js; pedido: "a moça tinha mecânica e habilidades boas na T2, mantenha, no estilo novo; e o
@@ -11215,11 +11217,16 @@ function falaMoca6(s, chave, cd = 600) {
 }
 { const _dh = desenhaHud6; desenhaHud6 = function () {
   _dh.apply(this, arguments);
-  const F = AR.falaMoca, topo = UI.stack[UI.stack.length - 1], livre = !topo || (topo.o && topo.o.batalha6); if (F && !livre) F.t = Math.min(F.t, 20); if (F && livre) { F.t++; const al = F.t < 8 ? F.t / 8 : F.t > 170 ? Math.max(0, (190 - F.t) / 20) : 1; if (F.t > 190) AR.falaMoca = null; else {
-    const livre = cartoes6() ? (W - 76) - 88 - 8 : W - 12, cx = cartoes6() ? (88 + W - 76) / 2 : W / 2, txw = Math.min(livre - 30, lineW(rich(F.s)) + 12), cols = Math.floor((txw - 6) / 6);
-    const L = wrapRich(rich(F.s, '#ffe8b0'), cols).slice(0, 4), h = Math.max(26, 6 + L.length * 11), w = txw + 30, x = Math.round(cx - w / 2), y = 54;
-    bx.globalAlpha = al; box(x, y, w, h, { fill: 'rgba(36,24,10,0.94)', edge: '#ffd890' }); const P = WHO.sis.portrait(); if (P) bx.drawImage(P, x + 3, y + 3, 20, 20); bx.globalAlpha = 1;
-    L.forEach((ln, i) => TQ.push({ chars: ln, x: (x + 27 + TXO.x) / TXZ, y: (y + (L.length > 1 ? 3 : 7) + i * 11 + TXO.y) / TXZ, n: 1e9, sz: 1 / TXZ, alpha: al }));
+  const F = AR.falaMoca, topo = UI.stack[UI.stack.length - 1], livre = !topo || (topo.o && topo.o.batalha6); if (F && !livre) F.t = Math.min(F.t, 20); if (F && livre) { F.t++; const fimF = 190 + Math.max(0, (F.pags || 1) - 1) * 110, al = F.t < 8 ? F.t / 8 : F.t > fimF - 20 ? Math.max(0, (fimF - F.t) / 20) : 1; if (F.t > fimF) AR.falaMoca = null; else {
+    // faixa BAIXA e fixa (2 linhas, 24 px), na largura toda que sobra; frase longa vira páginas que trocam sozinhas
+    const livre = cartoes6() ? (W - 76) - 88 - 8 : W - 8, cx = cartoes6() ? (88 + W - 76) / 2 : W / 2, SZ = S >= 3 ? 0.8 : 1, txw = Math.min(livre - 26, lineW(rich(F.s), SZ) + 8), cols = Math.max(8, Math.floor((txw - 4) / (6 * SZ)));
+    const Lt = wrapRich(rich(F.s, '#ffe8b0'), cols), pags = Math.ceil(Lt.length / 2), pg = Math.min(pags - 1, Math.floor(F.t / 110)), L = Lt.slice(pg * 2, pg * 2 + 2);
+    F.pags = pags;
+    const h = 22, w = txw + 26, x = Math.round(cx - w / 2), y = 54;
+    bx.globalAlpha = al; box(x, y, w, h, { fill: 'rgba(36,24,10,0.94)', edge: '#ffd890' }); const P = WHO.sis.portrait(); if (P) { bx.save(); bx.beginPath(); bx.rect(x + 3, y + 3, 16, 16); bx.clip(); bx.drawImage(P, x + 3 - 2, y + 3 - 1, 20, 20 * P.height / P.width); bx.restore(); }
+    if (pags > 1) for (let k = 0; k < pags; k++) { bx.fillStyle = k === pg ? '#ffd890' : '#5a4020'; bx.fillRect(x + w - 4 - (pags - k) * 3, y + h - 3, 2, 1); }
+    bx.globalAlpha = 1;
+    L.forEach((ln, i) => TQ.push({ chars: ln, x: (x + 22 + TXO.x) / TXZ, y: (y + (L.length > 1 ? 1.5 : 6) + i * 9.5 + TXO.y) / TXZ, n: 1e9, sz: SZ / TXZ, alpha: al }));
   } }
   // a MIRA dos inimigos lidos: olho âmbar no inimigo, linha tracejada até o alvo, setinha no alvo
   const t = AR.tk;
