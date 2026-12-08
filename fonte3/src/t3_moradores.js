@@ -125,7 +125,7 @@ Object.assign(VMLUG, {
 const LAMP5 = [[19, 22], [25, 22], [17, 11], [27, 11], [30, 13], [14, 17], [36, 16]];
 
 // ---------- falas (mudam com a história) ----------
-const est5 = () => G.flags.c5Fim3 ? 5 : G.flags.c4Fim3 ? 4 : G.flags.c3Fim3 ? 3 : 2;
+function est5() { return G.flags.c5Fim3 ? 5 : G.flags.c4Fim3 ? 4 : G.flags.c3Fim3 ? 3 : 2; }
 const FALA5 = {
   afonso: {
     2: ['Eu assobiava para não esquecer quem eu era. O senhor me devolveu quem eu era. Agora eu assobio por gosto.', 'Sopa de raiz hoje. De novo. O vale ainda não tem outra coisa. Amanhã vai ter, se o senhor trouxer cogumelo.', 'A Dona Zélia diz que eu salgo demais. Eu salgo do jeito que eu lembrava. É bom lembrar de alguma coisa, mesmo que seja sal.'],
@@ -239,13 +239,13 @@ async function pedido5(k) {
   const Pd = PEDIDO5[k], F = G.flags; if (!Pd || F[Pd.flag]) return false;
   if (Pd.busca && F.buscaTonico5) { await say('Achou o Tonico? Ele se esconde onde tem bicho...', k); return true; }
   if (!F['ped5_' + k]) { F['ped5_' + k] = 1; await say(Pd.txt, k); }
-  const V3 = vila3(), temC = !Pd.custo || Object.entries(Pd.custo).every(([m, n]) => (V3.mat[m] || 0) >= n), temCob = !Pd.cobres || (G.cobres3 || 0) >= Pd.cobres, ok = (!Pd.cond || Pd.cond()) && temC && temCob;
-  const custoTxt = Pd.custo ? custoTxt3(Pd.custo) : Pd.cobres ? Pd.cobres + ' cobres' : Pd.condTxt || '';
+  const V3 = vila3(), temC = !Pd.custo || Object.entries(Pd.custo).every(([m, n]) => (V3.mat[m] || 0) >= n), comMaca = k === 'cotinha' && !!G.flags.macas5, temCob = !Pd.cobres || comMaca || (G.cobres3 || 0) >= Pd.cobres, ok = (!Pd.cond || Pd.cond()) && temC && temCob;
+  const custoTxt = Pd.custo ? custoTxt3(Pd.custo) : Pd.cobres ? (k === 'cotinha' && G.flags.macas5 ? 'as maçãs do Musgo' : Pd.cobres + ' cobres') : Pd.condTxt || '';
   const r = await escolhaD20('* ' + M3[k].nome + ' espera a resposta.' + (custoTxt ? ' (' + custoTxt + ')' : ''), [{ curto: Pd.busca ? 'Procurar' : 'Ajudar', txt: ok ? 'Sim.' : 'Ainda não dá: ' + (Pd.condTxt || 'falta ' + custoTxt) + '.' }, { curto: 'Depois', txt: 'Volto depois.' }], 'n');
   if (r.i !== 0) return true;
   if (Pd.busca) { F.buscaTonico5 = true; await say('[O Tonico. Ele gosta de bicho... e de dragão. Ande pelo vale e procure.]', 'sis'); return true; }
   if (!ok) { await say('Sem pressa. Eu espero. Espera eu sei fazer muito bem, faz tempo que eu sei.', k); return true; }
-  if (Pd.custo) for (const [m, n] of Object.entries(Pd.custo)) V3.mat[m] -= n; if (Pd.cobres) G.cobres3 -= Pd.cobres;
+  if (Pd.custo) for (const [m, n] of Object.entries(Pd.custo)) V3.mat[m] -= n; if (Pd.cobres && !comMaca) G.cobres3 -= Pd.cobres; if (comMaca) G.flags.macas5 = false;
   F[Pd.flag] = true; sfx('item'); await say(Pd.fim, k); const p = Pd.premio(); if (p) await say('[' + p + ']', 'sis');
   if (k === 'osvaldo' || k === 'zacarias') { VMG.sig = ''; }
   salvar3(); return true;

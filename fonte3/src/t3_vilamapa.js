@@ -8,7 +8,7 @@ const ri5 = (a, b) => Math.floor(a + Math.random() * (b - a + 1));
 // MESA DE OBRAS = construir; PORTÃO = expedição; BARRACÃO = descansar/salvar/equipamento; NINHO = ovo/filhote;
 // TENDA DO OTÁVIO = batizar; FORJA = equipamento. X abre o menu do vale (tudo o que a sede tinha).
 const VM = { px: 22 * 16 + 8, py: 21 * 16, dir: [0, 1], andando: false, passo: 0, npcs: null, sig: '', cam: [0, 0], part: [], tk: 0, ocup: false, aviso: null, msg: null };
-const VMW = 46, VMH = 30;
+const VMW = 56, VMH = 30;
 const vmTile = (x, y) => (VMG.t[y] && VMG.t[y][x]) || 'arv';
 let VMG = { t: [], solido: [], chao: null, objs: [], spots: [], casas: [] };
 
@@ -27,7 +27,7 @@ function vmConstruir() {
   // trilhas: portão -> praça -> barracão; praça -> ponte; praça -> cozinha; praça -> tenda; praça -> forja
   const trilha = (x0, y0, x1, y1) => { let x = x0, y = y0; while (x !== x1 || y !== y1) { if (T[y][x] === 'grama' || T[y][x] === 'arv') set(x, y, 'terra'); if (x !== x1 && (y === y1 || hash(x, y, 9) % 2)) x += Math.sign(x1 - x); else y += Math.sign(y1 - y); } };
   for (let y = 18; y < VMH; y++) { set(21, y, 'terra'); set(22, y, 'terra'); set(23, y, 'terra'); }
-  trilha(22, 15, 21, 10); trilha(22, 15, vmRio(15) - 1, 15); trilha(vmRio(15) + 2, 15, 40, 15); trilha(22, 15, 12, 19); trilha(22, 15, 11, 10); trilha(22, 15, 29, 21);
+  trilha(22, 15, 21, 10); trilha(22, 15, vmRio(15) - 1, 15); trilha(vmRio(15) + 2, 15, 50, 15); trilha(22, 15, 12, 19); trilha(22, 15, 11, 10); trilha(22, 15, 29, 21);
   for (let y = 12; y <= 18; y++) for (let x = 18; x <= 26; x++) if ((x - 22) ** 2 / 16 + (y - 15) ** 2 / 9 <= 1) set(x, y, 'praca');
   // hortas do outro lado do rio
   for (let y = 18; y <= 24; y++) for (let x = 37; x <= 42; x++) set(x, y, (y % 2) ? 'horta' : 'terra');
@@ -57,6 +57,7 @@ function vmConstruir() {
   if (G.flags.bancada5) { obj('banco', 18, 15, 1, 1, { passa: true }); obj('banco', 26, 15, 1, 1, { passa: true }); }
   if (P.palicada) { for (let x = 3; x <= 31; x++) { if (x < 20 || x > 24) { obj('estaca', x, 3, 1, 1); obj('estaca', x, 27, 1, 1); } } for (let y = 4; y <= 26; y++) { obj('estaca', 3, y, 1, 1); if (y < 14 || y > 16) obj('estaca', 31, y, 1, 1); } obj('portao', 20, 27, 5, 1, { nome: 'Portão', passa: true }); }
   else obj('portao', 21, 28, 3, 1, { nome: 'Saída do vale', passa: true });
+  if (typeof vmExtraObjs === 'function') vmExtraObjs(obj, set, T);
   VMG.objs = O;
   // sólidos
   const Sd = []; for (let y = 0; y < VMH; y++) { Sd.push([]); for (let x = 0; x < VMW; x++) { const k = T[y][x]; Sd[y].push(k === 'arv' || k === 'agua'); } }
@@ -153,7 +154,7 @@ function vmCasa(i) { const L = VMG.casas; return L[i % L.length] || [21, 11]; }
 function vmAgenda(n) {   // devolve [lugar, sumir?, atividade] para a hora atual
   if (n.def) {
     if (n.k === 'tonico' && G.flags.buscaTonico5 && !G.flags.tonico5) return ['esconde', false, 'sentado'];
-    const [lug, at] = n.def.rot(H5()); return [lug, lug === 'casa', at];
+    const [lug, at] = n.def.rot(H5()); return [lug, lug === 'casa' || lug === 'telhado', at];
   }
   const h = ((hora3() % 1440) + 1440) % 1440 / 60, P = vila3().pred || {};
   const noite = h >= 22 || h < 6, tarde = h >= 18 && h < 22;
@@ -234,6 +235,7 @@ function vmAtualizaNPC(n) {
   }
 }
 function vmSprNPC(n, t) {
+  if (n.def && n.def.spr) return n.def.spr(n, t);
   if (n.def) { const d0 = n.dir[1] < 0 && !n.dir[0] ? 'c' : n.dir[1] > 0 && !n.dir[0] ? 'f' : 'l'; return pessoa5(n.def, n.anda ? Math.floor(t / 9) : (['martelar', 'treinar', 'acender'].includes(n.ativ) ? Math.floor(t / 10) : 0), d0, n.anda ? '' : n.ativ); }
   const pu = { dir: n.dir, andando: n.anda, st: {}, lado: 'p' }, d = n.dir[1] < 0 && !n.dir[0] ? 'c' : n.dir[1] > 0 && !n.dir[0] ? 'f' : 'l';
   switch (n.k) {
@@ -359,7 +361,8 @@ function vmLuzes(noite, cx, cy) {   // de noite: escuro de verdade com buracos d
   for (const o of VMG.objs) { if (['barracao', 'casa', 'cozinha', 'forja', 'torre', 'tenda'].includes(o.k)) furo(o.x * 16 + o.w * 8, (o.y + o.h) * 16 - 6, o.k === 'forja' ? 50 : 34, 0.85); }
   furo(VM.px, VM.py - 8, 30, 0.6);
   for (const o of VMG.objs) if (o.k === 'lampiao' && vmLampAceso(o)) furo(o.x * 16 + 8, o.y * 16 + 2, 40, 0.85);
-  for (const n of VM.npcs) if (!n.sumiu && (n.k === 'lume' || n.k === 'tiago')) furo(n.x, n.y - 10, n.k === 'lume' ? 54 : 30, 0.9);
+  for (const n of VM.npcs) if (!n.sumiu && (n.k === 'lume' || n.k === 'tiago' || n.k === 'pavio')) furo(n.x, n.y - 10, n.k === 'lume' ? 54 : n.k === 'pavio' ? 40 : 30, 0.9);
+  if (typeof vmLuzesExtra === 'function') vmLuzesExtra(furo);
   x.globalCompositeOperation = 'source-over';
   bx.drawImage(c, 0, 0, W, H, 0, 0, W, H);
   // brilhos quentes por cima
@@ -376,6 +379,7 @@ function vmDesenha(t) {
   const D = [];
   for (let ty = Math.max(0, Math.floor(cy / 16) - 1); ty <= Math.min(VMH - 1, Math.floor((cy + H) / 16) + 2); ty++) for (let tx = Math.max(0, Math.floor(cx / 16) - 1); tx <= Math.min(VMW - 1, Math.floor((cx + W) / 16) + 1); tx++) if (vmTile(tx, ty) === 'arv') D.push({ y: ty * 16 + 15, d: () => { const v = hash(tx, ty, 1) % 3, sw = Math.round(Math.sin(t / 50 + tx) * 0.6); bx.drawImage(vmArvore(v), tx * 16 - 3 - cx + sw, ty * 16 - 14 - cy); } });
   for (const o of VMG.objs) {
+    if (o.k === 'onibus' && VM.cut5 && VM.cut5.fase !== 'fora') continue;
     const ox = o.x * 16 - cx, oy = o.y * 16 - cy; if (ox > W + 40 || ox + o.w * 16 < -40 || oy > H + 60 || oy + o.h * 16 < -60) continue;
     D.push({ y: (o.y + o.h) * 16 - (o.k === 'varal' || o.k === 'ninho' || o.k === 'ninhoP' ? 8 : 1), d: () => {
       const c = vmArt(o, o.k === 'lampiao' ? vmLampAceso(o) : noiteJan); bx.drawImage(c, ox, (o.y + o.h) * 16 - c.height - cy);
@@ -430,6 +434,7 @@ function vmAtualiza() {
 async function vilaMapa3() {
   if (VMG.sig !== vmAssinatura() || !VMG.t.length) { vmConstruir(); VM.npcs = null; }
   if (!VM.npcs) vmMontarNPCs();
+  { const V3 = vila3(); for (const m in V3.mat) V3.mat[m] = Math.floor(V3.mat[m] || 0); }
   if (!vmLivre(Math.floor(VM.px / 16), Math.floor(VM.py / 16))) { VM.px = 22 * 16 + 8; VM.py = 21 * 16; }
   for (;;) {
     G.humano3 = fase3() !== 'noite' && fase3() !== 'madrugada';

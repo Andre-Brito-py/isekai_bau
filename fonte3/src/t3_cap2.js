@@ -285,7 +285,7 @@ async function expedicao3(k) {
   const r = await lutaVila3(cfg);
   if (r !== 'win') { G.hora3 = hora3() + 180; await say('[Recuamos. Sem material desta vez. Ninguém ficou para trás.]', 'sis'); for (const m of G.grupo3) m.hp = m.mhp; return; }
   // 3) o material
-  for (const [m, [a, b]] of Object.entries(E.mat)) ganho[m] = (ganho[m] || 0) + rand(a, b);
+  for (const [m, [a, b]] of Object.entries(E.mat)) ganho[m] = (ganho[m] || 0) + Math.floor(rand(a, b + 1));
   const V3 = vila3(); for (const [m, n] of Object.entries(ganho)) V3.mat[m] = (V3.mat[m] || 0) + n;
   G.hora3 = hora3() + 180;
   cena3(t => E.bg(t), [atorEu(100, 176), atorLume3(130, 172), atorSp('rita', 70, 172)]); await fadeIn(12);
