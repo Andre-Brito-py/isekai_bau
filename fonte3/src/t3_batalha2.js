@@ -304,7 +304,7 @@ async function menuVez3b(u) {
   if (!u.invocada) itens.push({ k: 'item', label: 'Itens', right: Object.values(itens3()).reduce((a, b) => a + b, 0) + '', d: 'Frasco de Âmbar, Tinta Azul e Pena de Fênix?. Em você ou num aliado colado. 2 de ação.' });
   itens.push({ k: 'guarda', label: 'Guarda', d: 'Encerra a vez em postura: o próximo dano sai x0.7, as defesas ficam mais fáceis e ganha 10 de Tensão.' });
   itens.push({ k: 'fim', label: 'Encerrar vez', d: 'Passa a vez.' });
-  const i = await list({ x: mx3(u), y: 40, w: 126, maxVis: 11, title: u.nome + '  AÇ ' + u.ap + ' · PM ' + Math.floor(u.mp), items: itens, desc: n => itens[n] && itens[n].d, descY: 196 });
+  const i = await list({ x: mx3(u), y: 40, w: 150, maxVis: 10, batalha6: u, title: u.nome + '  AÇ ' + u.ap + ' · PM ' + Math.floor(u.mp), items: itens, desc: n => itens[n] && itens[n].d, descY: 196 });
   if (i < 0) return menuVez3b(u);
   const k = itens[i].k;
   if (itens[i].disabled) { sfx('cancel'); return menuVez3b(u); }
@@ -361,15 +361,6 @@ EST3.quebrado.nm = 'Rachado';
   for (const a of AR.avisos || []) { for (const [x, y] of a.casas) { bx.globalAlpha = 0.28 + Math.sin(t / 5) * 0.12; bx.fillStyle = '#ff3a3a'; bx.fillRect(GX + x * CEL + 1, GY + y * CEL - alt3(x, y) * HZ + 1, CEL - 2, CEL - 2); bx.globalAlpha = 1; } if (a.e.hp > 0) txt('!', cxu(a.e), cyu(a.e) - 36 - (t % 20 < 10 ? 1 : 0), { align: 'center', col: '#ff4a4a', shadow: true }); }
   // escudo (pontos brancos) em cima da vida dos inimigos
   for (const u of AR.u) if (u.lado === 'e' && u.hp > 0 && u.escMax) { const px = Math.round(cxu(u) - u.escMax * 1.5), py = Math.round(cyu(u) - 1); for (let i = 0; i < u.escMax; i++) { bx.fillStyle = '#120c1c'; bx.fillRect(px + i * 3 - 1, py - 1, 3, 3); bx.fillStyle = u.st.quebra ? '#ff6a6a' : i < u.esc ? '#ffffff' : '#4a4a5a'; bx.fillRect(px + i * 3, py, 2, 2); } }
-  // Tensão: barra vertical à esquerda, 4 gomos (T2)
-  const T = AR.tensao || 0, X = 4, Y = 60, Hh = 100;
-  box(X - 2, Y - 12, 12, Hh + 26, { fill: 'rgba(9,12,22,0.8)', edge: '#ffb040', bw: 1 });
-  for (let g = 0; g < 4; g++) { const gy = Y + Hh - (g + 1) * 25 + 1, f = clamp((T - g * 25) / 25, 0, 1); bx.fillStyle = '#2a1e30'; bx.fillRect(X, gy, 8, 23); bx.fillStyle = T >= 100 ? (t % 10 < 5 ? '#fff0a0' : '#ffb040') : '#ffb040'; bx.fillRect(X, gy + Math.round(23 * (1 - f)), 8, Math.round(23 * f)); }
-  txt('T', X + 4, Y - 10, { align: 'center', col: '#ffb040' }); txt(String(Math.floor(T)), X + 4, Y + Hh + 3, { align: 'center', col: '#ffe8b0' });
-  if (mocaT3()) { const a = AR.ambar || 0; bx.fillStyle = '#2a1e30'; bx.fillRect(X, Y + Hh + 13, 8, 3); bx.fillStyle = '#ffd890'; bx.fillRect(X, Y + Hh + 13, Math.round(8 * a / 100), 3); }
-  // "!" vermelho na linha do tempo para quem tem golpe preparado (T2)
-  const nT = Math.min(Math.floor((W - 60) / 18), 16), prox = AR.u.filter(u => u.hp > 0).sort((a, b) => b.vel - a.vel), fila = [AR.vez, ...AR.fila, ...prox, ...prox].filter(u => u && u.hp > 0).slice(0, nT);
-  fila.forEach((u, i) => { if (u.prep) txt('!', 4 + i * 18 + 13, 4, { col: '#ff4a4a', shadow: true }); if (u.st.quebra) txt('Q', 4 + i * 18 + 12, 4, { col: '#ffffff', shadow: true }); });
 }; }
 
 // ---------- FIM DA LUTA: vitória com XP, nível, cobres e o que caiu ----------

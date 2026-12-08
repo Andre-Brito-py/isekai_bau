@@ -61,7 +61,7 @@ function aplicarHer2(H) {
   G.magia3 = { elems: ((H.magia && H.magia.elems) || []).filter(e => ELEM3[e]) };
   for (const e of ['brasa', 'geada', 'seiva', 'faisca']) if (!G.magia3.elems.includes(e)) G.magia3.elems.push(e);
 }
-function salvar3() { try { localStorage.setItem(SAVE3, JSON.stringify({ name: G.name, species: G.species, nomeMoca: G.nomeMoca, her2: G.her2, flags: G.flags, grupo3: G.grupo3, criaturas: G.criaturas, magia3: G.magia3, cobres: G.cobres, time: G.time, cap: G.cap3 || 1 })); } catch (e) { } }
+function salvar3() { try { localStorage.setItem(SAVE3, JSON.stringify({ name: G.name, species: G.species, nomeMoca: G.nomeMoca, her2: G.her2, flags: G.flags, grupo3: G.grupo3, eq3: G.eq3, criaturas: G.criaturas, magia3: G.magia3, cobres: G.cobres, time: G.time, cap: G.cap3 || 1 })); } catch (e) { } }
 function carregar3() { try { const s = localStorage.getItem(SAVE3); if (!s) return false; Object.assign(G, JSON.parse(s)); return true; } catch (e) { return false; } }
 const temSave3 = () => { try { return !!localStorage.getItem(SAVE3); } catch (e) { return false; } };
 
@@ -107,7 +107,7 @@ function particulas3() {
 }
 function sombra3(x, y, rw) { bx.fillStyle = 'rgba(0,0,0,0.32)'; bx.beginPath(); bx.ellipse(Math.round(x), Math.round(y) - 1, Math.max(4, rw), Math.max(2, rw * 0.35), 0, 0, Math.PI * 2); bx.fill(); }
 function luz3(x, y, r, col, a = 0.5) { const g = bx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); bx.globalAlpha = a; bx.globalCompositeOperation = 'lighter'; bx.fillStyle = g; bx.fillRect(x - r, y - r, r * 2, r * 2); bx.globalCompositeOperation = 'source-over'; bx.globalAlpha = 1; }
-function vinheta3(a = 0.55) { const cx = W / 2, g = bx.createRadialGradient(cx, 120, 70, cx, 120, Math.max(175, W * 0.62)); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(6,4,14,${a})`); bx.fillStyle = g; bx.fillRect(0, 0, W, H); }
+const VIN3 = {}; function vinheta3(a = 0.55) { const k = W + 'x' + H + ':' + a; let c = VIN3[k]; if (!c) { c = VIN3[k] = mk(W, H); const x = c.getContext('2d'), cx = W / 2, g = x.createRadialGradient(cx, 120, 70, cx, 120, Math.max(175, W * 0.62)); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(6,4,14,${a})`); x.fillStyle = g; x.fillRect(0, 0, W, H); } bx.drawImage(c, 0, 0); }   // em cache (fps)
 
 // ---------- laço ----------
 // TELA CHEIA (pedido do usuário): as cenas e a arena usam a largura toda (W cresce no celular deitado, até 520);

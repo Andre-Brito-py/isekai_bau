@@ -89,7 +89,8 @@ function eq3() {
   if (!Object.keys(inv).length) { // sem herança de equipamento: o kit do fim da T2
     const kit = { bau: { arma: 'trancaAmbar', roupa: 'mantaBau', amuleto: 'pedraLua' }, lume: { arma: 'batutaLuz', roupa: 'xaleMorro', cabeca: 'veuEstrelas' }, rita: { arma: 'lancaFarol', roupa: 'couracaCerco', cabeca: 'elmoFarol' } };
     for (const [id, E] of Object.entries(kit)) { eq[id] = {}; for (const [s, k] of Object.entries(E)) { inv[k] = (inv[k] || 0) + 1; eq[id][s] = k; } }
-  } else for (const m of G.grupo3 || []) for (const k of Object.values(eq[m.id] || {})) descontar3(m, EQ3[k], -1); // atributos da herança já tinham o equipamento
+  } else if (!G.flags.eqDesc3 && !G.flags.d20Primeiro3) for (const m of G.grupo3 || []) for (const k of Object.values(eq[m.id] || {})) descontar3(m, EQ3[k], -1);
+  G.flags = G.flags || {}; G.flags.eqDesc3 = true; // atributos da herança já tinham o equipamento
   G.eq3 = { inv, eq };
   return G.eq3;
 }

@@ -231,6 +231,7 @@ function podeLancar3(u, p, x, y) {
 async function lancarPagina3(u, p, x, y, fator = 1, gratis = false) {
   const F = FORMA3G[p.f], M = p.m && MARCA3G[p.m], E1 = ELX3[p.e1], E2 = p.e2 && p.e2 !== p.e1 ? ELX3[p.e2] : null, nm = nomePagina3(p);
   if (!gratis) { const c = custoPagina3(p, u); u.ap -= c.ac; u.mp -= c.pm; }
+  if (typeof dadoAcao6 === 'function' && !gratis) await dadoAcao6(u);
   u.dir = [Math.sign(x - u.x) || u.dir[0], Math.sign(y - u.y)]; u.st.atk = 16;
   AR.ultPagina = { p, u }; ambar3(8);
   num(u, nm.toUpperCase() + '!', E1.c); sfx('rune');
@@ -426,7 +427,8 @@ async function usarTec3(u, k) {
   u.ap -= T.ac; u.mp -= T.pm || 0; if (T.rec) (u.rec = u.rec || {})[k] = T.rec + 1;
   u.dir = [Math.sign(x - u.x) || u.dir[0], Math.sign(y - u.y)]; u.st.atk = 14;
   num(u, T.nm.toUpperCase(), '#ffe8b0'); await wait(6);
-  if (T.area) await T.run(u, x, y, T.area(u, x, y)); else if (T.alvo === 'si') await T.run(u); else if (T.alvo === 'casa') await T.run(u, x, y); else await T.run(u, unidadeEm(x, y));
+  if (typeof dadoAcao6 === 'function') await dadoAcao6(u);
+  try { if (T.area) await T.run(u, x, y, T.area(u, x, y)); else if (T.alvo === 'si') await T.run(u); else if (T.alvo === 'casa') await T.run(u, x, y); else await T.run(u, unidadeEm(x, y)); } finally { if (AR) AR.acao6 = null; }
   return true;
 }
 

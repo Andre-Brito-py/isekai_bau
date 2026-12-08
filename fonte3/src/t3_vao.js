@@ -14,7 +14,7 @@
 // ---------- câmera ----------
 const CAM3 = { x: 0, y: 0, tx: 0, ty: 0, livre: false };
 tamanhoArena3 = function () { COLS = clamp(Math.floor((W - 20) / CEL) + 6, 18, 30); ROWS = 14; GX = 18; GY = 40; CAM3.x = CAM3.tx = 0; CAM3.y = CAM3.ty = 0; };
-const VIEW3 = () => ({ x0: 18, y0: 36, w: W - 22, h: 240 - 36 - 22 });
+const VIEW3 = () => ({ x0: W >= 330 ? 82 : 18, y0: 40, w: W - (W >= 330 ? 86 : 22), h: 240 - 40 - 16 });
 function aplicarCam3() {
   const V3 = VIEW3(), mw = COLS * CEL, mh = ROWS * CEL;
   const maxX = Math.max(0, mw - V3.w), maxY = Math.max(0, mh + 12 - V3.h);
@@ -37,7 +37,7 @@ function focarCam3(x, y, margem = 48) {
   _dr.apply(this, arguments);
   if (AR && CAM3.livre) { txt('OLHANDO O MAPA · direcional move · A/B volta', W / 2, 228, { align: 'center', col: '#8fe3d8', shadow: true }); }
   // mini-mapa (canto de baixo à direita): onde está cada um e o que a tela mostra
-  if (AR) { const s = 2, mw = COLS * s, mh = ROWS * s, X = W - mw - 6, Y = 240 - mh - 18; bx.fillStyle = 'rgba(9,12,22,0.75)'; bx.fillRect(X - 2, Y - 2, mw + 4, mh + 4);
+  if (AR) { const s = 2, mw = COLS * s, mh = ROWS * s, X = W - mw - 6, Y = 34; bx.fillStyle = 'rgba(9,12,22,0.75)'; bx.fillRect(X - 2, Y - 2, mw + 4, mh + 4);
     for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) { const t = AR.m[y][x].t; bx.fillStyle = t === 'agua' ? '#2f6aa8' : t === 'arvore' ? '#245a30' : t === 'pedra' ? '#7a7a84' : t === 'fogo' ? '#ff8a40' : AR.m[y][x].h ? '#5a8a4a' : '#3e6a36'; bx.fillRect(X + x * s, Y + y * s, s, s); }
     for (const u of AR.u) if (u.hp > 0) { bx.fillStyle = u.lado === 'p' ? (u.invocada ? '#ffd890' : '#8fe3d8') : '#ff5a5a'; bx.fillRect(X + u.x * s, Y + u.y * s, s, s); }
     const V3 = VIEW3(); bx.strokeStyle = 'rgba(255,255,255,0.7)'; bx.strokeRect(X + Math.round((V3.x0 - GX) / CEL * s) + 0.5, Y + Math.round((V3.y0 + 10 - GY) / CEL * s) + 0.5, Math.round(V3.w / CEL * s), Math.round(V3.h / CEL * s)); }

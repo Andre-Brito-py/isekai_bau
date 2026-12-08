@@ -500,6 +500,32 @@
      . PRÓXIMO (Cap. 6, parte 2): FUNDO-DE-FORJA (o Martelo cobra em ANOS DE VIDA; forjas esfriando, anões de cabelo branco:
        ECO do segredo, nunca explicar), a CONFISSÃO DA MOÇA ("eu escolhi o seu corpo"; ela ficou mexida com a Santa ter visto
        ela), depois a FLORESTA DE VIDRO (Sentinela) e, longe de casa, o CERCO (Cap. 7).
+   - REPAGINADA DA LUTA (t3_hud6.js; pedido do usuário jogando no celular: "hud confusa; todos começam sem mana; trava o
+     fps ao andar; melhore o menu de batalha; mensagens em cima da caixa de diálogo; deixe bonito e funcional").
+     . FPS: o chão da arena virou CACHE POR LINHA (linhaChao6: topo, paredão, sombras e capim numa imagem por linha, refeita
+       só quando o terreno muda; com água/fogo, a cada quadro da animação); vinheta em cache; morros do fundo em polígono.
+       drawArena3 caiu de ~3,3 ms para ~1,1 ms por quadro (3x).
+     . HUD: faixa do topo com RODADA e LINHA DO TEMPO (rostos; quem age maior; "!" e "Q"); TENSÃO em 4 gomos + ÂMBAR;
+       CARTÕES do grupo à esquerda (rosto, nome, PV, barra de PM, pontos de ação, estados; quem age brilha); REGISTRO DE
+       AÇÕES em pílulas no alto, no centro (nunca mais na caixa de diálogo); DICA DO CURSOR em cima da casa; mini-mapa no
+       alto à direita (longe do botão B). A câmera deixa a coluna dos cartões livre (VIEW3 x0 82).
+     . MENU DE BATALHA novo (list com batalha6): cabeçalho com rosto, PV/PM, losangos de ação; ÍCONE por ação; custos em
+       FICHAS coloridas (amarelo ação, azul PM, verde passos, laranja Tensão); descrição no RODAPÉ do próprio menu (vira
+       páginas sozinha). O menu nunca cobre os cartões (mx3).
+     . PM: toda luta começa com a mana CHEIA (garantia; não reproduzi o zero, mas agora é impossível).
+     . BUG DE SAVE corrigido: o equipamento (G.eq3) NÃO era salvo (o que se ganhava sumia ao recarregar e o desconto do
+       equipamento herdado se repetia); agora salva, e o desconto acontece uma vez só (flag eqDesc3).
+     . DADO DE AÇÃO (pedido: "um dado rodando rapidinho em cima da cabeça do personagem, com resultado que afeta
+       habilidades, magias, golpes"): toda ação do grupo (golpe, técnica, página) rola um d20 que gira em cima da cabeça.
+       Vale para ACERTAR (contra a CA; vantagem/desvantagem = +-3) e para a FORÇA: 1 FALHA (x0,6, sem estado), 2-6 FRACO
+       (x0,85, estados -20), 7-14 normal, 15-19 FORTE (x1,2, estados +15), 20 CRÍTICO (golpe x2, magia x1,25, estado
+       garantido, +10 Tensão). O modo "eu rolo" (opções) continua com o dado manual.
+     . TESOURO DO BAÚ (pedido: "ainda está como Cuspir Tralha... melhore, na T2 ficou fraquinha"): substitui o Cuspe de
+       Tralha. Abre a tampa e tira uma ARMA dos tesouros guardados; o DADO decide a raridade: COMUM Faca de Cozinha
+       Encantada (x1,3) / INCOMUM Lança do Farol Velho (atravessa 3) / RARA Machado de Pedra-Luz (varre 3, revela) / ÉPICA
+       A Espada-Ponte (varre 3, alcance 2, queima) / LENDÁRIA O Cetro do Primeiro Tributo (atravessa 4, mágico, sorte no
+       dado). Vira a arma do baú por 2 rodadas (ícone flutuando em cima dele) e já ataca na hora o inimigo mais perto. Na
+       Arca do Dragão, +3 na raridade. 25 de Tensão, recarga 2.
    - O ATAQUE AO VALE (pedido do usuário: "um ataque à vila/cidade/país, como aconteceu em Tempest"). PLANO, NÃO FEITO AINDA:
      é o "FALMUTH" do baú já previsto na curva de poder (T3 = de potência regional a PILAR) e o FEITO que falta para a oitava
      cadeira. Por isso os moradores ganharam nome e rosto AGORA: para o jogador conhecê-los antes.

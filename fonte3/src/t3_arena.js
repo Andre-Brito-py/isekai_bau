@@ -479,11 +479,32 @@ function updateArena3() {
 function fundoArena3(t) {
   // céu de manhã e morros atrás da arena (dá profundidade); mato denso na borda
   const g = bx.createLinearGradient(0, 0, 0, GY + 20); g.addColorStop(0, '#6a8ac8'); g.addColorStop(1, '#c8d0b0'); bx.fillStyle = g; bx.fillRect(0, 0, W, GY + 20);
-  bx.fillStyle = '#7a8ab0'; for (let x = 0; x < W; x++) { const h = 14 + Math.sin(x / 31) * 6; bx.fillRect(x, GY + 4 - h, 1, h); }
-  bx.fillStyle = '#4a7a48'; for (let x = 0; x < W; x++) { const h = 8 + Math.sin(x / 13 + 2) * 3; bx.fillRect(x, GY + 8 - h, 1, h + 4); }
+  bx.fillStyle = '#7a8ab0'; bx.beginPath(); bx.moveTo(0, GY + 4); for (let x = 0; x <= W; x += 4) bx.lineTo(x, GY + 4 - (14 + Math.sin(x / 31) * 6)); bx.lineTo(W, GY + 4); bx.fill();
+  bx.fillStyle = '#4a7a48'; bx.beginPath(); bx.moveTo(0, GY + 12); for (let x = 0; x <= W; x += 4) bx.lineTo(x, GY + 8 - (8 + Math.sin(x / 13 + 2) * 3)); bx.lineTo(W, GY + 12); bx.fill();
   bx.fillStyle = '#3a6a3a'; bx.fillRect(0, GY + 8, W, H);
   for (let i = 0; i < 30; i++) { const lado = i % 2, x = lado ? GX + COLS * CEL + 6 + (hash(i, 2, 5) % Math.max(1, GX - 10)) : 4 + (hash(i, 2, 5) % Math.max(1, GX - 10)), y = GY + 24 + (hash(i, 3, 5) % (ROWS * CEL)); if (GX > 20) arvoreArena3(x, y, t, i * 7, false); }
   for (let i = 0; i < W / 9; i++) { const x = i * 9 + (hash(i, 1, 3) % 6), sw = Math.sin(t / 40 + i) * 0.8; bx.fillStyle = i % 2 ? '#2f5a34' : '#245a30'; bx.beginPath(); bx.ellipse(x + sw, GY + 4, 7, 6, 0, 0, 7); bx.fill(); }
+}
+// CACHE DO CHÃO por linha (pedido do usuário: o fps travava ao andar): cada linha do mapa (topo, paredão, sombras e capim)
+// vira uma imagem só, refeita apenas quando o terreno daquela linha muda (fogo, maré, gelo) ou, se tem água/fogo, a cada quadro
+function linhaChao6(y, f) {
+  const C = AR._linhas6 || (AR._linhas6 = []); let sig = '', anim = false;
+  for (let x = 0; x < COLS; x++) { const c = AR.m[y][x], hb = y + 1 < ROWS ? AR.m[y + 1][x].h : -1, hu = y > 0 ? AR.m[y - 1][x].h : 0, hl = x > 0 ? AR.m[y][x - 1].h : 0; sig += c.t + c.h + c.v + (c.fogoArv ? 'F' : '') + (c.flor ? 'f' : '') + hb + hu + hl + '|'; if (c.t === 'agua' || c.t === 'fogo') anim = true; }
+  if (anim) sig += '#' + f;
+  const k = C[y]; if (k && k.sig === sig) return k;
+  let topo = 1e9, fundo = -1e9;
+  for (let x = 0; x < COLS; x++) { const c = AR.m[y][x], hb = y + 1 < ROWS ? AR.m[y + 1][x].h : -1, Y = y * CEL - c.h * HZ; topo = Math.min(topo, Y - 4); const ph = c.h > hb ? (c.h - Math.max(0, hb)) * HZ + (hb < 0 ? 4 : 0) : 0; fundo = Math.max(fundo, Y + CEL + ph); }
+  const cv = (k && k.c.width === COLS * CEL && k.c.height === fundo - topo) ? k.c : mk(COLS * CEL, fundo - topo), g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height); g.imageSmoothingEnabled = false;
+  for (let x = 0; x < COLS; x++) {
+    const c = AR.m[y][x], X = x * CEL, h = c.h, Y = y * CEL - h * HZ - topo;
+    const hb = y + 1 < ROWS ? AR.m[y + 1][x].h : -1, top = c.t === 'arvore' ? (c.fogoArv ? 'queimada' : 'grama') : c.t;
+    g.drawImage(tileTopo(top, c.v, f), X, Y);
+    if (h > hb) { const ph = (h - Math.max(0, hb)) * HZ + (hb < 0 ? 4 : 0); g.drawImage(tileParede(Math.ceil(ph / HZ), top), 0, 0, CEL, Math.min(ph, Math.ceil(ph / HZ) * HZ), X, Y + CEL, CEL, ph); }
+    if (x > 0 && AR.m[y][x - 1].h > h) { g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(X, Y, 3, CEL); }
+    if (y > 0 && AR.m[y - 1][x].h > h) { g.fillStyle = 'rgba(0,0,0,0.16)'; g.fillRect(X, Y, CEL, 3); }
+    if (top === 'grama' && !AR.neve && !AR.ninho && !AR.relogio && !AR.costa) { g.fillStyle = '#8ac068'; for (let i = 0; i < 2; i++) { const gx = X + 3 + (hash(x, y, i) % 10), gy = Y + 5 + (hash(y, x, i) % 9); g.fillRect(gx, gy - 2, 1, 2); g.fillRect(gx + (i ? 1 : 0), gy - 3, 1, 1); } if (c.flor) { g.fillStyle = ['#ffe066', '#ff9ab0', '#ffffff', '#c8a0ff'][c.v]; g.fillRect(X + 4 + c.v * 2, Y + 9, 1, 1); } }
+  }
+  return C[y] = { sig, c: cv, oy: topo };
 }
 function drawArena3() {
   if (!AR) return;
@@ -495,17 +516,11 @@ function drawArena3() {
   const raj = (t * 1.4) % (W + 200) - 100;
   const porLinha = {}; for (const u of AR.u) if (u.hp > 0 || (u.anim.hit > 0 && !u.capturado) || u.anim.esc > 0.05 || (u.lado === 'p' && !u.invocada && !u.capturado)) (porLinha[u.y] = porLinha[u.y] || []).push(u);
   for (let y = 0; y < ROWS; y++) {
+    { const R = linhaChao6(y, f); bx.drawImage(R.c, GX, GY + R.oy); }
     for (let x = 0; x < COLS; x++) {
       const c = AR.m[y][x], X = GX + x * CEL, h = c.h, Y = GY + y * CEL - h * HZ;
       const hb = y + 1 < ROWS ? AR.m[y + 1][x].h : -1, top = c.t === 'arvore' ? (c.fogoArv ? 'queimada' : 'grama') : c.t;
-      bx.drawImage(tileTopo(top, c.v, f), X, Y);
-      // paredão (frente) quando a casa de baixo é mais baixa
-      if (h > hb) { const ph = (h - Math.max(0, hb)) * HZ + (hb < 0 ? 4 : 0); bx.drawImage(tileParede(Math.ceil(ph / HZ), top), 0, 0, CEL, Math.min(ph, Math.ceil(ph / HZ) * HZ), X, Y + CEL, CEL, ph); }
-      // sombra nas bordas onde o vizinho é mais alto (oclusão leve)
-      if (x > 0 && AR.m[y][x - 1].h > h) { bx.fillStyle = 'rgba(0,0,0,0.18)'; bx.fillRect(X, Y, 3, CEL); }
-      if (y > 0 && AR.m[y - 1][x].h > h) { bx.fillStyle = 'rgba(0,0,0,0.16)'; bx.fillRect(X, Y, CEL, 3); }
-      // capim balançando (rajada atravessa a arena) e flores
-      if (top === 'grama' && !AR.neve && !AR.ninho && !AR.relogio) { const ger = Math.sin(t / 26 + x * 0.7 + y) * 0.7 + (Math.abs(X - raj) < 30 ? 1.6 * (1 - Math.abs(X - raj) / 30) : 0); bx.fillStyle = '#8ac068'; for (let i = 0; i < 2; i++) { const gx = X + 3 + (hash(x, y, i) % 10), gy = Y + 5 + (hash(y, x, i) % 9); bx.fillRect(gx, gy - 2, 1, 2); bx.fillRect(Math.round(gx + ger), gy - 3, 1, 1); } if (c.flor) { bx.fillStyle = ['#ffe066', '#ff9ab0', '#ffffff', '#c8a0ff'][c.v]; bx.fillRect(X + 4 + c.v * 2, Y + 9, 1, 1); } }
+      // (chão, paredões, sombras e capim agora vêm do cache da linha: linhaChao6)
       if (top === 'queimada' && (t + x * 7 + y * 3) % 50 === 0) poeira3(X + 8, Y + 6, 1, 'rgba(120,110,120,0.6)', { g: -0.02, v: 0.2, life: 60, s: 2 });
       if (top === 'fogo' || c.fogoArv) { luz3(X + 8, Y + 6, 22, '#ff8a40', 0.3); if ((t + x) % 8 === 0) poeira3(X + rand(3, 13), Y + 4, 1, '#ffb040', { g: -0.04, v: 0.3, life: 26 }); }
       if (top === 'agua' && (t + x * 31 + y * 17) % 140 === 0) AR.fx.push({ k: 'onda', x, y, t: 0 });
@@ -546,14 +561,7 @@ function drawArena3() {
   vinheta3(0.4);
   // cursor
   if (AR.marca) { const X = GX + AR.cur.x * CEL, Y = GY + AR.cur.y * CEL - alt3(AR.cur.x, AR.cur.y) * HZ, o = Math.floor(t / 8) % 2; bx.fillStyle = '#ffffff'; for (const [a, b] of [[0, 0], [CEL - 3, 0], [0, CEL - 3], [CEL - 3, CEL - 3]]) { const px = X + a + (a ? o : -o), py = Y + b + (b ? o : -o); bx.fillRect(px, py, 3, 1); bx.fillRect(px + (a ? 2 : 0), py, 1, 3); bx.fillRect(px, py + (b ? 2 : 0), 3, 1); }
-    const o2 = unidadeEm(AR.cur.x, AR.cur.y), c = AR.m[AR.cur.y][AR.cur.x]; const nomeT = { grama: 'capim', terra: 'terra', agua: 'água', gelo: 'gelo', fogo: 'fogo', queimada: 'queimado', pedra: 'pedra', arvore: 'árvore' }[c.t] + (c.h ? ' · altura ' + c.h : '');
-    txt(o2 ? o2.nome + '  ' + o2.hp + '/' + o2.mhp : nomeT, W / 2, 28, { align: 'center', col: o2 ? (o2.lado === 'p' ? '#8fe3d8' : '#ff9a9a') : '#e8e0c8', shadow: true }); }
-  // LINHA DO TEMPO
-  const nT = Math.min(Math.floor((W - 60) / 18), 16), prox = AR.u.filter(u => u.hp > 0).sort((a, b) => b.vel - a.vel), fila = [AR.vez, ...AR.fila, ...prox, ...prox].filter(u => u && u.hp > 0).slice(0, nT);
-  fila.forEach((u, i) => { const X = 4 + i * 18, Y = 3; box(X, Y, 16, 18, { fill: i === 0 ? 'rgba(60,40,90,0.92)' : 'rgba(9,12,22,0.86)', edge: u.lado === 'p' ? (u.invocada ? '#ffd890' : '#8fe3d8') : '#ff7a7a', bw: 1 }); const c = meia(u.spr(0, '')); const s = Math.min(1, 14 / c.width, 15 / c.height); bx.drawImage(c, Math.round(X + 8 - c.width * s / 2), Math.round(Y + 17 - c.height * s), Math.round(c.width * s), Math.round(c.height * s)); });
-  txt('Rodada ' + AR.rodada, W - 4, 8, { align: 'right', col: '#e8e0f0', shadow: true });
-  AR.msg.forEach((m, i) => txt(m.s, W / 2, 210 + i * 10 - (AR.msg.length - 1) * 10, { align: 'center', col: '#fff4e0', shadow: true, alpha: Math.min(1, m.t / 30) }));
-  if (AR.vez && AR.vez.lado === 'p' && !UI.stack.length) { const u = AR.vez; txt(u.nome + '  PV ' + u.hp + '/' + u.mhp + '  PM ' + Math.floor(u.mp) + '  AÇ ' + u.ap + '  passos ' + u.ps, W / 2, 228, { align: 'center', col: '#ffe8b0', shadow: true }); }
+    }
 }
 function desenhaUnidade3(u, t) {
   const a = u.anim, est = u.st.atk ? 'atk' : a.hit ? 'hit' : '', c0 = u.spr(t + u.id.length * 13 + u.x * 7, est, u), c = meia(c0); if (!c) return; if (c0 && c0._esq !== undefined) c._esq = c0._esq;
