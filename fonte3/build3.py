@@ -3,7 +3,7 @@ src='/home/claude/rpg3/src/'
 head=open(src+'head3.html').read()
 font=open('/home/claude/rpg/build/font.json').read()
 harte=open('/home/claude/rpg3/build/heranca_arte.json').read()
-files=['core.js','audio.js','tracks2.js','art2.js','t3_base.js','t3_arte.js','t3_cenas.js','t3_arte_moca.js','t3_arte_rosto.js','t3_fala_bau.js','t3_formas.js','t3_arte_ia.js','t3_ia.js','t3_arena.js','t3_combate.js','t3_batalha2.js','t3_vao.js','t3_equip.js','t3_hora.js','t3_dados.js','t3_lume_evo.js','t3_cap1.js','t3_cap2.js','t3_ovo.js','t3_cap3.js','t3_filhote.js','t3_cap4.js','t3_cap5.js','t3_domador.js','t3_vilamapa.js','t3_moradores.js','t3_onibus.js','t3_casas.js','t3_vida.js','t3_detalhes6.js','t3_casabau6.js','t3_arte_formas6.js','t3_formas6.js']
+files=['core.js','audio.js','tracks2.js','art2.js','t3_base.js','t3_arte.js','t3_cenas.js','t3_arte_moca.js','t3_arte_rosto.js','t3_fala_bau.js','t3_formas.js','t3_arte_ia.js','t3_ia.js','t3_arena.js','t3_combate.js','t3_batalha2.js','t3_vao.js','t3_equip.js','t3_hora.js','t3_dados.js','t3_lume_evo.js','t3_cap1.js','t3_cap2.js','t3_ovo.js','t3_cap3.js','t3_filhote.js','t3_cap4.js','t3_cap5.js','t3_domador.js','t3_vilamapa.js','t3_moradores.js','t3_onibus.js','t3_casas.js','t3_vida.js','t3_detalhes6.js','t3_casabau6.js','t3_arte_formas6.js','t3_formas6.js','t3_oficina6.js']
 js=''.join(open(src+f).read()+'\n' for f in files)
 dups=[k for k,v in collections.Counter(re.findall(r'(?m)^(?:async )?function (\w+)', js)).items() if v>1]
 if dups: raise SystemExit('ERRO: funções duplicadas: '+', '.join(dups))
