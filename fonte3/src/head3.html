@@ -768,6 +768,27 @@
      sentinela/âncora, 0.85 Kaarvo) e ficam só um pouco maiores que os heróis; monstros grandes ficam em tamanho real.
      A SABRE TEM NOME: depois do Cap. 3, conversando com ela no vale: TEREZA ("Sabre era o nome do cartaz. Quem paga caçador não
      paga Tereza. Paga a lâmina."). G.flags.nomeSabre10; o nome aparece como "Tereza (Sabre)".
+   - GUARDADOS COM A ARTE DO USUÁRIO (v11; ele gerou as folhas a partir do doc "Os Guardados: descrições para gerar os sprites"):
+     . A AMPULHETA SELADA (t3_arte_amp11.js): o mordomo dentro do vidro. Frente/costas/lado/andar(inclinada)/parado/ataque (anéis de
+       areia)/dano/derrota e 6 retratos. A IA de imagens não acertava o BIGODE: ele é pintado por código nos retratos (bigode.py,
+       guidão encerado entre nariz e boca). Retrato grande (bigP) com expressão escolhida pelo texto (expAmp11). Luta: reduz10 0.6
+       (~48 px); cenas 0.85; vila meia; o Guardado invocado ("Chamar Horácio") usa o tamanho de luta. A FORMA DESPERTA (o mordomo
+       fora do vidro) ainda espera a folha original: o usuário mandou só um print de celular cortado.
+     . O SINO (t3_sino11.js) = o SEGUNDO GUARDADO DA T3, OPCIONAL (super-chefe). Arte: forma SELADA (sino-golem de bronze, olhos de
+       brasa, correntes) e DESPERTA (o guerreiro de dentro: armadura de bronze e brasa, crista vermelha, o BADALO virou mangual).
+       ACESSO: depois do Cap. 5, Auren pelo Vão → "O campanário". A torre já não tem o sino pendurado (bgSino11): ele está DE PÉ.
+       Horácio e o Sino se detestam (vidro x bronze; "você tocava para que ninguém pensasse"). "Eu sigo quem me DERRUBA. No braço."
+       LUTA EM DUAS FASES: Sino Selado (9400, defF 92, rende 0.5) → o bronze racha, o homem sai (Sino Desperto 8000/180, 4 passos,
+       rende 0.3); entre as fases todos recuperam 1/3 da vida. ONDA DE SOM (tiraBuff): arranca Vela, Tampa Refletora, Passo
+       Ligeiro, Contragolpe, Seiva e Grito de quem estiver a 2 casas do golpe. Golpes: Badalada, Punho de Bronze, Corrente do
+       Badalo (agarrão, puxa, quer o baú), O Chamado (preparado) / Mangual do Badalo (derruba), Rodar a Corrente, Marcha Forçada,
+       Toque de Recolher (preparado). Fraco a RAIO. A torre brilha cor de brasa: a arena fica clara (hora 12).
+       Robô nv 52 (antes do ajuste): Selado vence em 8-15 rodadas com 0-3 frascos; Desperto vence com o baú quase caído.
+       VENCEU: pergunta opcional (intuição 15) — o orgulho era "ninguém marchava sozinho"; "desta vez eu pergunto antes de tocar"
+       (F.pistaChamado11). Batizar (padrão BADARÓ): G.flags.nomeSino11, sinoFim11. Técnica "Chamar Badaró" (60 Tensão + 25 PM,
+       1x por luta): 3 rodadas; O CHAMADO: ESCUDO de todos os inimigos cai pela metade + TONTO (70); aliados com GRITO 2 rodadas.
+       Mora no vale (NPC 'sino', conversa própria: treina a Rita, briga com o mordomo, toca devagar para as crianças).
+       Perder: ele ri, cura todo mundo e espera ("Eu não vou a lugar nenhum. Literalmente. Eu sou um sino.").
 -->
 <style>
 :root{
