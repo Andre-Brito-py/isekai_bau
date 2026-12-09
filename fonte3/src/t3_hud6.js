@@ -69,8 +69,9 @@ function desenhaHud6() {
     });
   }
   // ---- registro de ações: pílulas no alto, no centro ----
-  const cx = cartoes6() ? (88 + topoW) / 2 : W / 2, L = AR.msg.slice(-2);
-  L.forEach((m, i) => { const s = m.s, w = Math.min(topoW - 92, lineW(rich(s)) + 12), y = 26 + i * 13, al = Math.min(1, m.t / 30);
+  const _tp9 = UI.stack[UI.stack.length - 1], _mx9 = _tp9 && _tp9.o && _tp9.o.batalha6 ? _tp9.o.x + OXW() - 4 : 1e9, _L9 = cartoes6() ? 88 : 0, _R9 = Math.min(topoW, _mx9 > _L9 + 80 ? _mx9 : 1e9);
+  const cx = (_L9 + _R9) / 2, L = _mx9 < 1e9 && _mx9 <= _L9 + 80 ? [] : AR.msg.slice(-2);   /* tela estreita: o menu cobre tudo, o registro espera */   /* o registro não passa por baixo do menu da luta */
+  L.forEach((m, i) => { const s = m.s, w = Math.min(_R9 - _L9 - 8, lineW(rich(s)) + 12), y = 26 + i * 13, al = Math.min(1, m.t / 30);
     bx.globalAlpha = al * 0.9; box(cx - w / 2, y, w, 12, { fill: 'rgba(12,10,24,0.9)', edge: '#c8b8ff', bw: 1 }); bx.globalAlpha = 1;
     txt(s.length > Math.floor((w - 10) / 6) ? s.slice(0, Math.floor((w - 10) / 6) - 1) + '…' : s, cx, y + 1, { align: 'center', col: '#fff4e0', alpha: al }); });
   // ---- dica do cursor ----
@@ -222,17 +223,18 @@ function iconeArma6(x, y, A) {
   else { R(0, -5, 1, 10, '#e8b030'); R(-2, -8, 5, 3, '#ffd860'); R(-1, -9, 1, 1, '#ff4a4a'); R(1, -9, 1, 1, '#4a8aff'); }
   bx.fillStyle = c; bx.fillRect(x - 3, y + 7, 7, 1);
 }
-TEC3.tesouro6 = { quem: 'bau', lv: 9, nm: 'Tesouro do Baú', ac: 4, pm: 0, t: 25, rec: 2, alvo: 'si', d: 'Abre a tampa e tira uma ARMA dos tesouros guardados. O DADO decide a raridade (comum, incomum, rara, épica, LENDÁRIA). Ela vira a arma do baú por 2 rodadas e já ataca na hora o inimigo mais perto.',
+TEC3.tesouro6 = { quem: 'bau', lv: 9, nm: 'Tesouro do Baú', ac: 4, pm: 0, t: 25, rec: 2, alvo: 'si', d: 'Abre a tampa e tira uma ARMA dos tesouros guardados. O DADO decide a raridade (comum, incomum, rara, épica, LENDÁRIA). Ela vira a arma do baú por 2 rodadas e já ataca na hora o inimigo mais perto. Na FORMA HUMANA, empunhada com as mãos: +35% de dano e 3 rodadas.', humanoTb: true,
   run: async (u) => {
     const d = (AR.acao6 && AR.acao6.d) || (1 + Math.floor(Math.random() * 20)), dd = Math.min(20, d + (typeof forma6 === 'function' && forma6() === 'dragao' ? 3 : 0));
     const i = dd >= 20 ? 4 : dd >= 18 ? 3 : dd >= 14 ? 2 : dd >= 8 ? 1 : 0, A = Object.assign({}, TESOUROS6[i]);
     sfx('rune'); for (let j = 0; j < 14; j++) poeira3(cxu(u), cyu(u) - 12, 1, j % 2 ? A.cor : '#ffe8a0', { v: 1.4, g: -0.02 }); AR.fx.push({ k: 'sigilo', x: cxu(u), y: cyu(u) - 14, c: A.cor, t: 0 });
     num(u, A.r + '!', A.cor, A.nm); await wait(18);
-    A.ate = AR.rodada + 2; u.armaT6 = A; if (i >= 3) shake(6);
-    falaArena(G.name + ' tira do fundo: ' + A.nm + ' (' + A.r + '). ' + A.d);
+    A.base9 = A.pow; if (u.humano) { A.pow = +(A.pow * 1.35).toFixed(2); A.nm9 = true; }
+    A.ate = AR.rodada + (u.humano ? 3 : 2); u.armaT6 = A; if (i >= 3) shake(6);
+    falaArena(G.name + (u.humano ? ' enfia a mão no Vão e puxa: ' : ' tira do fundo: ') + A.nm + ' (' + A.r + '). ' + A.d + (u.humano ? ' Nas mãos: +35% e 1 rodada a mais.' : ''));
     const alvos = AR.u.filter(o => o.lado !== u.lado && o.hp > 0 && podeAtingir3(u, o.x, o.y, A)).sort((a, b) => ad(a, u) - ad(b, u));
     if (alvos.length) await ataque3(u, alvos[0].x, alvos[0].y, 1);
   } };
-{ const _ad6 = armaDe; armaDe = function (u) { if (u && u.armaT6 && AR && AR.rodada <= u.armaT6.ate && !u.humano) return u.armaT6; if (u && u.armaT6 && AR && AR.rodada > u.armaT6.ate) { falaArena('O tesouro volta para o fundo do baú.'); u.armaT6 = null; } return _ad6.apply(this, arguments); }; }
+{ const _ad6 = armaDe; armaDe = function (u) { if (u && u.armaT6 && AR && AR.rodada <= u.armaT6.ate) return u.armaT6; if (u && u.armaT6 && AR && AR.rodada > u.armaT6.ate) { falaArena('O tesouro volta para o fundo do baú.'); u.armaT6 = null; } return _ad6.apply(this, arguments); }; }
 { const _g6t = golpe; golpe = async function (a, d, pow, mag, longe) { const r = await _g6t.apply(this, arguments); const A = a && a.armaT6; if (A && armaDe(a) === A && d && d.hp > 0) { if (A.luz) d.st.revelado = 99; if (A.queima) aplicarEst3(d, 'queimando', 2, 70); } return r; }; }
 { const _tq6 = tecsDe3; tecsDe3 = function (u) { const L = _tq6.apply(this, arguments).filter(k => k !== 'cuspeTralha'); const i = L.indexOf('tesouro6'); if (i > 1) { L.splice(i, 1); L.splice(1, 0, 'tesouro6'); } return L; }; }

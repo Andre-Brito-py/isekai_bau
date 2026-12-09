@@ -35,9 +35,9 @@ function falaMoca6(s, chave, cd = 600) {
 }
 { const _dh = desenhaHud6; desenhaHud6 = function () {
   _dh.apply(this, arguments);
-  const F = AR.falaMoca, topo = UI.stack[UI.stack.length - 1], livre = !topo || (topo.o && topo.o.batalha6); if (F && !livre) F.t = Math.min(F.t, 20); if (F && livre) { F.t++; const fimF = 190 + Math.max(0, (F.pags || 1) - 1) * 110, al = F.t < 8 ? F.t / 8 : F.t > fimF - 20 ? Math.max(0, (fimF - F.t) / 20) : 1; if (F.t > fimF) AR.falaMoca = null; else {
+  const F = AR.falaMoca, topo = UI.stack[UI.stack.length - 1], livre = !topo || (topo.o && topo.o.batalha6 && topo.o.x + OXW() > (cartoes6() ? 88 : 4) + 80); if (F && !livre) F.t = Math.min(F.t, 20); if (F && livre) { F.t++; const fimF = 190 + Math.max(0, (F.pags || 1) - 1) * 110, al = F.t < 8 ? F.t / 8 : F.t > fimF - 20 ? Math.max(0, (fimF - F.t) / 20) : 1; if (F.t > fimF) AR.falaMoca = null; else {
     // faixa BAIXA e fixa (2 linhas, 24 px), na largura toda que sobra; frase longa vira páginas que trocam sozinhas
-    const livre = cartoes6() ? (W - 76) - 88 - 8 : W - 8, cx = cartoes6() ? (88 + W - 76) / 2 : W / 2, SZ = S >= 3 ? 0.8 : 1, txw = Math.min(livre - 26, lineW(rich(F.s), SZ) + 8), cols = Math.max(8, Math.floor((txw - 4) / (6 * SZ)));
+    const L0 = cartoes6() ? 88 : 4, R0 = Math.min(cartoes6() ? W - 76 : W - 4, topo && topo.o && topo.o.batalha6 && topo.o.x + OXW() > L0 + 80 ? topo.o.x + OXW() - 4 : 1e9), livre = R0 - L0 - 8, cx = (L0 + R0) / 2,   /* não passa por baixo do menu da luta (texto vazado) */ SZ = S >= 3 ? 0.8 : 1, txw = Math.min(livre - 26, lineW(rich(F.s), SZ) + 8), cols = Math.max(8, Math.floor((txw - 4) / (6 * SZ)));
     const Lt = wrapRich(rich(F.s, '#ffe8b0'), cols), pags = Math.ceil(Lt.length / 2), pg = Math.min(pags - 1, Math.floor(F.t / 110)), L = Lt.slice(pg * 2, pg * 2 + 2);
     F.pags = pags;
     const h = 22, w = txw + 26, x = Math.round(cx - w / 2), y = 54;

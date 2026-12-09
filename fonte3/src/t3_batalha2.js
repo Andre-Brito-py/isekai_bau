@@ -291,13 +291,12 @@ async function menuVez3b(u) {
   if (!u.invocada && (DUPLA3 && Object.values(DUPLA3).some(D => D.quem.includes(u.id)) || SUPER3[u.id])) itens.push({ k: 'esp', label: 'Dupla / Super', right: T >= 100 ? 'SUPER!' : T >= 50 ? 'dupla' : '', d: 'DUPLAS (50 de Tensão, com o par a até 3 casas) e o SUPER (100). Cena de corte.' });
   if (!u.invocada && u.id === 'bau') itens.push({ k: 'grim', label: 'Grimório', right: grim3().paginas.length + ' pág', disabled: !!u.st.selado, d: u.st.selado ? 'SELADO pela rede de dobra: sem círculos nesta vez.' : 'Os CÍRCULOS da T2: sigilo, sinais, marca e tamanho. Custam ação + PM. Tiram escudo de quem for fraco ao elemento. Escritas FORA da luta (menu do vale > Grimório).' });
   if (u.id === 'bau') {
-    if (!u.humano) {
-      itens.push({ k: 'engolir', label: 'Engolir', right: '4 AÇ', disabled: u.ap < 4, d: 'Engole inimigo vizinho FRACO (40% ou menos, capturável).' });
-      itens.push({ k: 'soltar', label: 'Soltar', right: '3 AÇ', disabled: u.ap < 3 || !podeSoltar3(), d: 'Solta uma criatura a até 2 casas (em campo ' + emCampo3().length + '/' + controle3(u) + '; prontas ' + criaturasLivres3().length + '). Ela age logo depois do baú e tem golpes próprios.' });
-      itens.push({ k: 'guardar', label: 'Guardar', right: '2 AÇ', disabled: u.ap < 2, d: 'Aliado vizinho leva metade do dano até a próxima vez do baú.' });
-    }
+    if (!u.humano) itens.push({ k: 'engolir', label: 'Engolir', right: '4 AÇ', disabled: u.ap < 4, d: 'Engole inimigo vizinho FRACO (40% ou menos, capturável).' });
+    else itens.push({ k: 'selar9', label: 'Selar no Vão', right: '5 AÇ', disabled: u.ap < 5, d: 'Com a mão, abre um Vão no inimigo vizinho FRACO (40% ou menos, capturável) e o guarda. Uma ação a mais que a mordida.' });
+    itens.push({ k: 'soltar', label: 'Soltar', right: '3 AÇ', disabled: u.ap < 3 || !podeSoltar3(), d: 'Solta uma criatura a até 2 casas (em campo ' + emCampo3().length + '/' + controle3(u) + '; prontas ' + criaturasLivres3().length + '). Ela age logo depois do baú e tem golpes próprios.' });
+    itens.push({ k: 'guardar', label: 'Guardar', right: '2 AÇ', disabled: u.ap < 2, d: 'Aliado vizinho leva metade do dano até a próxima vez do baú.' });
     itens.push({ k: 'dobra', label: 'Dobra do Vão', right: '4 AÇ 8 PM', disabled: u.ap < 4 || u.mp < 8 || !!u.st.selado, d: u.st.selado ? 'SELADO: a rede de dobra não deixa dobrar.' : 'Reaparece numa casa livre a até 5, sem travar e ignorando degraus.' });
-    itens.push({ k: 'forma', label: u.humano ? 'Virar baú' : 'Virar gente', right: '2 AÇ', disabled: u.ap < 2, d: u.humano ? 'Volta a ser baú: Engolir, Soltar, Guardar e as mordidas.' : 'Forma humana: Aro de Dentes (varre 3, CORTE), +1 passo, +ATQ, -DEF; Passo Ligeiro, Mão Firme, Golpe a Dois e o SUPER Vão de Dentes.' });
+    itens.push({ k: 'forma', label: u.humano ? 'Virar baú' : 'Virar gente', right: '2 AÇ', disabled: u.ap < 2, d: u.humano ? 'Volta a ser baú: a Mordida, as técnicas de mordida/tampa e as formas Dragão/Pandora.' : 'Forma humana: Aro de Dentes (varre 3, CORTE), +1 passo, +ATQ, -DEF; Passo Ligeiro, Mão Firme, Golpe a Dois e o SUPER Vão de Dentes.' });
     if (mocaT3()) itens.push({ k: 'ambar', label: 'Âmbar', right: Math.floor(AR.ambar || 0) + '/100', disabled: (AR.ambar || 0) < 100, d: 'A Voz de Âmbar (' + G.nomeMoca + '), sem gastar a vez: Eco de Página, Leitura Total ou Ajuste Fino.' });
     itens.push({ k: 'ler', label: 'Avaliar', d: 'O Catálogo (a voz de âmbar) lê qualquer um: vida, escudo, FRAQUEZAS já descobertas, resistências, estados. Não gasta a vez.' });
   }
@@ -331,6 +330,7 @@ async function _menuV4Exec(u, k) {
   if (k === 'item') { await menuItens3(u); return depoisAcao(u); }
   if (k === 'forma') { u.ap -= 2; await virarForma3(u); u.psMax = u.humano ? 4 : 3; u.ps = Math.min(u.ps + (u.humano ? 1 : 0), u.psMax); return depoisAcao(u); }
   if (k === 'ambar') { await menuAmbar3(u); return depoisAcao(u); }
+  if (k === 'selar9') { const a = await escolherCasa(u, (x, y) => { const o = unidadeEm(x, y); return o && o.lado === 'e' && corpo3(o, u); }, '#ffd890'); if (a) { u.ap -= 5; await engolir(u, unidadeEm(a.x, a.y)); ambar3(12); } return depoisAcao(u); }
   if (k === 'engolir') { const a = await escolherCasa(u, (x, y) => { const o = unidadeEm(x, y); return o && o.lado === 'e' && corpo3(o, u); }, '#ffd890'); if (a) { u.ap -= 4; await engolir(u, unidadeEm(a.x, a.y)); ambar3(12); } return depoisAcao(u); }
   if (k === 'soltar') { const a = await escolherCasa(u, (x, y) => ad({ x, y }, u) >= 1 && ad({ x, y }, u) <= 2 && andavel(x, y) && !unidadeEm(x, y), '#ffd890'); if (a) { u.ap -= 3; await soltar(u, a.x, a.y); } return depoisAcao(u); }
   if (k === 'guardar') { const a = await escolherCasa(u, (x, y) => { const o = unidadeEm(x, y); return o && o.lado === 'p' && o !== u && ad(o, u) === 1; }, '#8fe3d8'); if (a) { u.ap -= 2; const o = unidadeEm(a.x, a.y); o.st.coberto = u; u.st.guarda = 1; falaArena(u.nome + ' cobre ' + o.nome + '.'); sfx('item'); } return depoisAcao(u); }

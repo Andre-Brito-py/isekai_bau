@@ -395,7 +395,7 @@ function tecsDe3(u) {
   const lv = u.lv || 30, H = G.her2 || {}, evo = H.evo3 || 'escriba', evo7 = H.evo7 || 'palimpsesto', L = [];
   for (const [k, T] of Object.entries(TEC3)) {
     if (T.quem === 'humano') { if (u.humano) L.push(k); continue; }
-    if (u.humano && T.quem === 'bau') continue;
+    if (u.humano && T.quem === 'bau' && !T.sinc && !T.humanoTb) continue;   /* domador (sinc) e Tesouro valem nas duas formas */
     if (T.quem !== u.id) continue;
     if (T.lv && lv < T.lv) continue; if (T.evo && evo !== T.evo) continue; if (T.evo7 && evo7 !== T.evo7) continue;
     L.push(k);
@@ -485,9 +485,10 @@ async function virarForma3(u) {
   AR.fx.push({ k: 'solta', x: u.x, y: u.y, t: 0 }); sfx('rune'); poeira3(cxu(u), cyu(u) - 12, 14, '#ffd870', { g: -0.04 });
   if (u.humano) { u.atkF += 6; u.defF -= 6; u.vel += 2; u.spr = sprHumano3; falaArena(G.name + ' acende a Runa do Rosto: forma humana.'); }
   else { u.atkF -= 6; u.defF += 6; u.vel -= 2; u.spr = sprBau3; falaArena(G.name + ' volta a ser baú.'); }
+  if (u.armaT6 && u.armaT6.base9) u.armaT6.pow = +(u.armaT6.base9 * (u.humano ? 1.35 : 1)).toFixed(2);
   await wait(16);
 }
-ARMA3.bauH = { nm: 'Aro de Dentes', min: 1, max: 1, forma: 'largo', pow: 1.05 };
+ARMA3.bauH = { nm: 'Aro de Dentes', min: 1, max: 1, forma: 'largo', pow: 1.15 };
 { const _ad = armaDe; armaDe = u => u.humano ? ARMA3.bauH : _ad(u); }
 
 // ---------- a ANÁLISE (Leitura): ficha de qualquer unidade ----------
@@ -594,7 +595,7 @@ function olhaEsq3(c, u) { if (c && c._esq !== undefined) return c._esq; return u
 const ITEM3 = {
   frasco: { nm: 'Frasco de Âmbar', d: 'Cura 45% da vida e apaga o fogo de você ou de um aliado colado.', alvo: 'vivo' },
   tinta: { nm: 'Tinta Azul', d: 'Devolve 30 PM a você ou a um aliado colado.', alvo: 'vivo' },
-  pluma: { nm: 'Pena de Fênix?', d: 'Levanta um aliado caído colado em você, com 30% da vida. É uma pena de galinha dourada.', alvo: 'caido' }
+  pluma: { nm: 'Pena de Fênix?', d: 'Levanta um aliado caído a até 2 casas (o corpo fica marcado com uma pena dourada), com 30% da vida. É uma pena de galinha dourada.', alvo: 'caido' }
 };
 function itens3() {
   if (G.itens3) return G.itens3;
@@ -609,11 +610,13 @@ async function menuItens3(u) {
   const i = await list({ x: mx3(u), y: 46, w: 136, title: 'Itens', items: L, desc: n => L[n].d, descY: 196 });
   if (i < 0 || L[i].disabled) return;
   const k = L[i].k, T = ITEM3[k];
-  const ok = (x, y) => ad(u, { x, y }) <= 1 && (T.alvo === 'caido' ? !!caidoEm3(x, y) : (() => { const o = unidadeEm(x, y); return o && o.lado === 'p'; })());
-  AR.alcVis = (x, y) => ad(u, { x, y }) <= 1;
+  const rr = T.alvo === 'caido' ? 2 : 1;
+  if (T.alvo === 'caido' && !AR.u.some(o => o.hp <= 0 && !o.capturado && o.lado === 'p' && !o.invocada && ad(u, o) <= 2)) { falaArena('Ninguém caído a até 2 casas. O corpo fica marcado com uma pena dourada: chegue mais perto.'); sfx('cancel'); return; }
+  const ok = (x, y) => ad(u, { x, y }) <= rr && (T.alvo === 'caido' ? !!caidoEm3(x, y) : (() => { const o = unidadeEm(x, y); return o && o.lado === 'p'; })());
+  AR.alcVis = (x, y) => ad(u, { x, y }) <= rr;
   const c = await escolherCasa(u, ok, '#8aff9a'); AR.alcVis = null; if (!c) return;
   u.ap -= 2; I[k]--; sfx('heal');
-  if (k === 'pluma') { const o = caidoEm3(c.x, c.y); o.hp = Math.round(o.mhp * 0.3); o.st = {}; num(o, 'DE PÉ!', '#ffd890'); falaArena(o.nome + ' levanta.'); if (!AR.fila.includes(o)) AR.fila.push(o); }
+  if (k === 'pluma') { const o = caidoEm3(c.x, c.y); if (unidadeEm(o.x, o.y)) { const L = []; for (let yy = 0; yy < ROWS; yy++) for (let xx = 0; xx < COLS; xx++) if (andavel(xx, yy) && !unidadeEm(xx, yy)) L.push([xx, yy]); L.sort((p, q) => ad({ x: p[0], y: p[1] }, o) - ad({ x: q[0], y: q[1] }, o)); if (L[0]) { o.x = L[0][0]; o.y = L[0][1]; } } o.hp = Math.round(o.mhp * 0.3); o.st = {}; num(o, 'DE PÉ!', '#ffd890'); falaArena(o.nome + ' levanta.'); if (!AR.fila.includes(o)) AR.fila.push(o); }
   else { const o = unidadeEm(c.x, c.y); if (k === 'frasco') { const h = Math.round(o.mhp * 0.45); o.hp = Math.min(o.mhp, o.hp + h); o.st.queimando = 0; num(o, '+' + h, '#8aff9a'); } else { o.mp = Math.min(o.mmp || o.mp + 30, o.mp + 30); num(o, '+30 PM', '#8fd0ff'); } }
   poeira3(cx3(c.x), pyc(c.x, c.y) - 10, 8, '#ffe8a0', { g: -0.04 }); await wait(16);
 }
