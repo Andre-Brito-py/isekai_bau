@@ -497,7 +497,7 @@
        ele diz obrigado. A Santa: "Deus continua ocupado, por isso manda um baú"; ela VÊ A MOÇA ("você carrega mais do que
        diz"); VOTO DA SANTA (votos5 += 'santa', 3 de 8) + SAL DA SANTA; aviso: "os anões estão com frio no fundo da
        montanha" -> FUNDO-DE-FORJA. Salgema no mapa do Vão (bênção do sal, mercado do porto, ouvir o mar).
-     . PRÓXIMO (Cap. 6, parte 2): FUNDO-DE-FORJA (o Martelo cobra em ANOS DE VIDA; forjas esfriando, anões de cabelo branco:
+     . (FEITO na parte 2, ver abaixo) FUNDO-DE-FORJA (o Martelo cobra em ANOS DE VIDA; forjas esfriando, anões de cabelo branco:
        ECO do segredo, nunca explicar), a CONFISSÃO DA MOÇA ("eu escolhi o seu corpo"; ela ficou mexida com a Santa ter visto
        ela), depois a FLORESTA DE VIDRO (Sentinela) e, longe de casa, o CERCO (Cap. 7).
    - REPAGINADA DA LUTA (t3_hud6.js; pedido do usuário jogando no celular: "hud confusa; todos começam sem mana; trava o
@@ -717,6 +717,39 @@
      40/45/50/55: LUME Vela Andarilha, Refrão, Luz que Desmente, Última Cantiga (PM; entram nos grupos do menu dela); RITA Muralha
      do Farol, Arremesso da Lança, Ciranda de Aço, Juramento do Farol (PM); TIAGO Escolta, Grilhão Partido, Número Nenhum, Carga
      do Trinta (Tensão). A vitória avisa "chegou ao nível N e aprendeu: ...". XP: xpProx3 = 60 + 12*nv (já existia).
+   - CAPÍTULO 6, PARTE 2 — FUNDO-DE-FORJA, AS FORJAS FRIAS (t3_cap6b.js). Pedido do usuário: mostrar o ACENDEDOR-MOR e o destino
+     dele ("um personagem bom usado de forma trágica").
+     . ABERTURA (HIST_EXTRA3 depois de c6Santa): o 31 sobe a montanha; portão "AQUI SE PAGA EM ANO"; anões de cabelo BRANCO (eco
+       do segredo, nunca explicado); a recepção muda com rel6.forja. HILDA (aprendiz, 19 anos com mãos de velha).
+     . MECÂNICA NOVA: O FRIO DO FUNDO (cfg.forja): BRASEIROS (c.bras6 'aceso'/'apagado', 5 no mapa, metade acesos); começo de
+       rodada: quem do grupo está a mais de 2 casas de um braseiro aceso perde 4% e pode ficar LENTO; BRASA/PÓLVORA acende
+       braseiro na área. Chão de basalto com brasa nas frestas; bichos do frio (frio6).
+     . ROTA "AS GALERIAS FRIAS" (FORJA6, padrão da Costa + TRECHO7.forja: escória e desabe): galeria (brasas+golem) / a Hilda
+       (d20: "um ano por noite" ou o fio de âmbar na mão) / foles / BIGORNA ESQUECIDA (Luvas da Forja, presente de 20 anos da
+       Hilda) / braseiro da Hilda (descanso) / ELITE salão das bigornas (+6 ferro) / OS CANOS DE ÂMBAR (sobem a montanha
+       até AUREN; c6Canos) / MINI O FUNDIDOR CINZA (capa cinza, martelo de âmbar; recolhido pela capa) / último braseiro /
+       CHEFE A FORJA-MÃE.
+     . INIMIGOS: Brasa Fria 640, Golem de Escória 1250, Fole Frio 560, Fundidor Cinza 6000, O ACENDEDOR-MOR 10500 (rende 35%)
+       + A LANTERNA ACESA 1900 (presa; apaga 1 braseiro/rodada e cura ele 4%; fraca a GEADA/MORDIDA, brasa e luz curam/
+       resistem; quebrada = ele -30% e fraco). Robô nv 50: Vesper vence com 1 caído e 3 frascos (13-15 rodadas).
+     . O DESTINO DO VESPER: uma NOVA carta embaixo da porta, mesma letra, a lanterna de um olho: "acenda a montanha para mim e a
+       cadeira é sua". Ele virou o PAVIO da lanterna (chama em forma de olho; fios de âmbar). Quebrar de fora mandaria os anos
+       para cima; só quem carrega abre. Ele abre e SOPRA: os anos descem para a Forja-Mãe, as forjas acendem, os cabelos dos
+       anões escurecem. A lanterna era o que segurava ele. Pede um lugar onde o nome não seja riscado: G.flags.c6Vesper =
+       'nome' (a moça registra: "Ninguém risca o que eu guardo. Nem ela.") / 'cadeira' (o nome dele ao lado do baú na oitava
+       cadeira) / 'cantiga' (a Lume canta a canção da Dona Badalada; ele sabia a letra). Fim: "Tá escuro. Mas não dá medo. Tem
+       gente." (a fala da filha) -> "...Tem gente." Morre no escuro, sem medo. Enterrado na pedra dos mestres anões (VESPER,
+       ninguém risca; uma vela que não apaga). Item A LANTERNA VAZIA. Cartão: em Auren, nenhum risco novo na oitava cadeira;
+       no alto do palácio a luz pisca uma vez "como quem perde uma conta" (SEGREDO: nada além disso).
+     . O MARTELO (Mestre Durgo): cobra UM ANO pelo voto. c6Ano = 'pago' (Tampa do Martelo) / 'feito' (Persuasão 15: de graça)
+       / 'recusou' (ele respeita e vota igual). VOTO 4 de 8. Aviso: a Sentinela errou outra flecha -> FLORESTA DE VIDRO.
+       Fundo-de-Forja no mapa do Vão (esquentar = cura, ferro, a pedra do Vesper).
+     . A CONFISSÃO DA MOÇA (c6Confissao), de noite na Forja-Mãe acesa: ela estava presa no âmbar do teto, viu o 31 cair e
+       EMPURROU o renascimento para um RECIPIENTE ("fui eu que escolhi o seu corpo"; "eu faria de novo"); escolha (obrigado /
+       por que eu / bravo); mostra as LEMBRANÇAS GUARDADAS (pela evo3/evo7: a letra / o rosto da mãe / o caminho de casa; o nome
+       da Terra) sem devolver ("devolver tem um preço: parar de subir a escada"). A Lume acorda: "fofoca de ALMA, nível
+       LENDÁRIO".
+     . PRÓXIMO: a FLORESTA DE VIDRO (a Sentinela Ithrien), depois o CERCO (Cap. 7).
 -->
 <style>
 :root{
