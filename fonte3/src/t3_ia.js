@@ -10,7 +10,7 @@ const IA3 = {}; let IA3ok = false;
 function carregarIA3() {
   const jobs = [];
   for (const [k, L] of Object.entries(ARTE_IA3)) { IA3[k] = []; L.forEach((u, i) => jobs.push(new Promise(r => { const im = new Image(); im.onload = () => { const c = mk(im.width, im.height); c.getContext('2d').drawImage(im, 0, 0); IA3[k][i] = c; r(); }; im.onerror = () => r(); im.src = u; }))); }
-  return Promise.all(jobs).then(() => { for (const k in IA3) for (const c of IA3[k]) if (c) c._esq = /^[bdp]_lado/.test(k); IA3ok = true; });
+  return Promise.all(jobs).then(() => { for (const k in IA3) for (const c of IA3[k]) if (c) c._esq = false;   /* as artes de lado (baú, Dragão, Pandora) olham para a DIREITA (a tampa abre para a direita): antes marcadas como esquerda, o baú andava de costas */ IA3ok = true; });
 }
 const iaq = (k, i = 0) => { const L = IA3[k]; return L && L.length ? L[((i % L.length) + L.length) % L.length] : null; };
 const bauIA3 = () => IA3ok && (!!(G.flags && G.flags.forma6) || ((G.her2 && G.her2.evo7) || 'palimpsesto') === 'palimpsesto');

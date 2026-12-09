@@ -96,7 +96,7 @@
  - ANALISAR: ficha de qualquer unidade (inimigo só mostra resistências depois de LIDO). SÓ O BAÚ tem Analisar/Avaliar
    (é o Catálogo/moça) e o GRIMÓRIO (como na T2; correção pedida pelo usuário: Lume e Rita não usam círculos nem avaliam).
  - ANIMAÇÃO DE ANDAR: arte nova usa os quadros de andar por direção (baú pula; gente e Lume andam); arte antiga dá
-   pulinho de passo. Espelhamento pela direção nativa do desenho (o baú de lado olha para a esquerda).
+   pulinho de passo. Espelhamento pela direção nativa do desenho (CORRIGIDO: as artes de lado do baú, Dragão e Pandora olham para a DIREITA, _esq=false; marcadas errado, o baú andava de costas na exploração, na vila e na arena).
  - Teste (robô usando técnicas e páginas ao acaso, 7 inimigos): vitória em 7-10 rodadas, Rita termina 12-61%.
  v0.5 REVISÃO PESADA DA BATALHA (pedido: "elementos da T2 neste novo estilo, de ponta a ponta") — t3_batalha2.js:
  - ACERTO NO TEMPO no golpe do jogador (anel amarelo, CERTEIRO x1.5). DEFESAS VARIADAS pelo golpe inimigo: ANEL
@@ -683,6 +683,9 @@
  - TRALHA VIRA LOOT: o lado "baú de masmorra que guarda tesouro" é o ARSENAL (feito na T2, v132): conjura armas
    TEMPORÁRIAS dos tesouros guardados, sem gastar; raros batem mais; cada tesouro tem tipo de dano. Na T3 o Arsenal
    continua e cresce (alcance/área na grade por tipo de arma; tesouros novos da T3).
+   - CORREÇÕES DE ARTE (dez/2026): (1) sentido do baú de lado (ver acima): tudo usa _esq=false agora, igual à Lume e ao humano.
+     (2) Dragão (forma Tesouro) estava "apagado": o recorte da folha usava limiar 26 e comia o contorno e as escamas escuras.
+     extrai_formas.py agora usa limiar 9 + fecha buracos e dá +25% saturação / gama 0.8 no Dragão; t3_arte_formas6.js regerado.
 -->
 <style>
 :root{

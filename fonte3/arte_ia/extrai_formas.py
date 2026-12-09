@@ -22,7 +22,12 @@ def contorno_p(img):
     o=np.array(img); m=o[...,3]>0; borda=m&~ndimage.binary_erosion(m)
     o[borda,:3]=np.array([58,36,82],np.uint8); return Image.fromarray(o,'RGBA')
 def roda(nome, pref):
-    im=Image.open(nome).convert('RGB'); a=np.array(im); M=mascara(a, 9 if pref=='p_' else 26)
+    im=Image.open(nome).convert('RGB'); a=np.array(im); M=mascara(a, 9)
+    if pref=='d_':
+        # dragão: fundo preto puro (lim 9), sem comer o contorno e as escamas escuras; mais brilho e saturação
+        M=ndimage.binary_fill_holes(ndimage.binary_closing(M,iterations=2))
+        f=a.astype(np.float32)/255; L=f.mean(-1,keepdims=True); f=np.clip(L+(f-L)*1.25,0,1); f=np.clip(f**0.8*1.12+0.02,0,1)
+        a=(f*255).astype(np.uint8)
     if pref=='p_':
         a=np.stack([ndimage.median_filter(a[...,i],size=5) for i in range(3)],-1)
         a=np.clip((a.astype(np.float32)/255)**0.8*255*1.3+8,0,255).astype(np.uint8)
