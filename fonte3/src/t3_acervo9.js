@@ -48,9 +48,9 @@ TEC3.portais9 = { quem: 'bau', humanoTb: true, nm: 'Portais do Acervo', ac: 5, p
       if (typeof sfx7 === 'function') sfx7('disparo');
       await new Promise(res => { fx7({ max: dur, d: f => { const k = f.t / dur, x = p.x + (tx - p.x) * k, y = p.y + (ty - p.y) * k;
         for (let q = 1; q < 4; q++) P7({ x: x - Math.cos(ang) * q * 3, y: y - Math.sin(ang) * q * 3, life: 6, s: 1, c: J.cor, glow: true });
-        if (moeda) moeda9(Math.round(x), Math.round(y), f.t); else { bx.save(); bx.translate(Math.round(x), Math.round(y)); bx.rotate(ang + Math.PI / 2); iconeArma6(0, 0, Object.assign({ cor: J.cor }, J)); bx.restore(); }
+        luz3(x, y, 9, J.cor, 0.35); if (moeda) arma9('moeda', null, x, y, 0, Math.max(0.2, Math.abs(Math.cos(f.t / 2))) ); else arma9(J.ic, J.cor, x, y, J.ic === 'faca' || J.ic === 'machado' ? f.t * 0.9 : ang + Math.PI / 4, 1);
         if (f.t >= dur - 1) res(); } }); });
-      p.off = true; for (let q = 0; q < 8; q++) P7({ x: tx, y: ty, vx: Math.cos(q) * 1.2, vy: Math.sin(q) * 1.2 - 0.5, life: 14, s: 2, c: q % 2 ? J.cor : '#ffffff', glow: true });
+      p.off = true; if (typeof impactoArma9 === 'function') impactoArma9(moeda ? 'moeda' : J.ic, J.cor, tx, ty, ang);
       await golpe(u, o, (moeda ? 0.22 : J.pow) * (1 + 0.06 * n) * (forma6() === 'dragao' ? 1.1 : 1), false, true); bateu++;
       if (r >= 3) shake(3);
       await wait(4);

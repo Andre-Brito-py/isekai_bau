@@ -92,7 +92,7 @@ function desenhaHud6() {
   }
   if (AR.fx6) AR.fx6 = AR.fx6.filter(f => f.t < 56);
   // ---- arma do Tesouro em cima do baú ----
-  for (const u of AR.u) if (u.armaT6 && u.hp > 0 && AR.rodada <= u.armaT6.ate) { const x = cxu(u) + 9, y = cyu(u) - 20 + Math.sin(t / 10) * 1.5; iconeArma6(x, y, u.armaT6); }
+  for (const u of AR.u) if (u.armaT6 && u.hp > 0 && AR.rodada <= u.armaT6.ate) { const x = cxu(u) + 10, y = cyu(u) - 22 + Math.sin(t / 10) * 2; if (typeof arma9 === 'function') { luz3(x, y, 12, u.armaT6.cor, 0.3 + 0.1 * Math.sin(t / 6)); arma9(u.armaT6.ic, u.armaT6.cor, x, y, -0.6 + Math.sin(t / 14) * 0.15, 1); } else iconeArma6(x, y, u.armaT6); }
 }
 { const _dh6 = drawArena3; drawArena3 = function () { _dh6.apply(this, arguments); if (AR) desenhaHud6(); }; }
 
@@ -228,6 +228,7 @@ TEC3.tesouro6 = { quem: 'bau', lv: 9, nm: 'Tesouro do Baú', ac: 4, pm: 0, t: 25
     const d = (AR.acao6 && AR.acao6.d) || (1 + Math.floor(Math.random() * 20)), dd = Math.min(20, d + (typeof forma6 === 'function' && forma6() === 'dragao' ? 3 : 0) + (typeof acervoDado9 === 'function' ? acervoDado9() : 0));
     const i = dd >= 20 ? 4 : dd >= 18 ? 3 : dd >= 14 ? 2 : dd >= 8 ? 1 : 0, A = Object.assign({}, TESOUROS6[i]);
     sfx('rune'); for (let j = 0; j < 14; j++) poeira3(cxu(u), cyu(u) - 12, 1, j % 2 ? A.cor : '#ffe8a0', { v: 1.4, g: -0.02 }); AR.fx.push({ k: 'sigilo', x: cxu(u), y: cyu(u) - 14, c: A.cor, t: 0 });
+    if (typeof fxTesouro9 === 'function') await fxTesouro9(u, A, i);
     num(u, A.r + '!', A.cor, A.nm); await wait(18);
     if (typeof acervoArma9 === 'function') acervoArma9(u, A);
     A.base9 = A.pow; if (u.humano) { A.pow = +(A.pow * 1.35).toFixed(2); A.nm9 = true; }
