@@ -686,6 +686,16 @@
    - CORREÇÕES DE ARTE (dez/2026): (1) sentido do baú de lado (ver acima): tudo usa _esq=false agora, igual à Lume e ao humano.
      (2) Dragão (forma Tesouro) estava "apagado": o recorte da folha usava limiar 26 e comia o contorno e as escamas escuras.
      extrai_formas.py agora usa limiar 9 + fecha buracos e dá +25% saturação / gama 0.8 no Dragão; t3_arte_formas6.js regerado.
+   - GRIMÓRIO FORA DA LUTA (t3_grimorio8.js; pedido: "não gosto de criar as magias durante as lutas... igual à T2, vendo os círculos
+     sendo criados e com nomes das combinações nos Sigilos"): menu do vale > GRIMÓRIO (depois de Mapa e Missões). Páginas (até 6) com o
+     círculo no papel; MESA DE ESCREVER da T2 (Sigilo, 2º sigilo, Sinais, Marca, Tamanho; círculo ao vivo) e TRAÇAR O ANEL girando o
+     direcional (A = devagar, sem bônus; traço firme = p.q, +8% no lancarPagina3). Tinta: 1 +1 fusão/dobro +1 marca +1 grande; usa a
+     tinta do Grimório e depois os frascos de Tinta de Superfície. Reescrever igual não gasta; Apagar não devolve.
+     FUSÕES COM NOME (FUS8): as da T2 (Vapor, Orvalho, Brasa Viva, Tempestade, Vidro, Granizo, Estrela Negra, Bolso do Tempo...) e novas
+     da T3: Relâmpago Rubro (brasa+faísca), Pulso Verde (faísca+seiva), Sol Engolido (brasa+vão), Inverno Oco (geada+vão), Raiz do Fundo
+     (seiva+vão), Relâmpago Mudo (faísca+vão). Sem nome = "não fecha"; com nome e sem SELO = "???". Selos: herança da T2 + 4 de saída
+     (Vapor, Orvalho, Brasa Viva, Tempestade) + a Ofélia ensina 1 por dia junto com as tintas. Na LUTA o Grimório só lança (sem
+     "+ Escrever"), e o círculo da página aparece sendo traçado sobre o baú antes do efeito.
 -->
 <style>
 :root{

@@ -238,7 +238,7 @@ async function lancarPagina3(u, p, x, y, fator = 1, gratis = false) {
   const casas = areaPagina3(u, p, x, y);
   AR.fx.push({ k: 'sigilo', x: cxu(u), y: cyu(u) - 14, c: E1.c, c2: E2 ? E2.c : null, t: 0 }); await wait(16);
   if (F.mina) { for (const [a, b] of casas) { AR.minas = AR.minas || []; AR.minas.push({ x: a, y: b, p, u, ate: AR.rodada + 3, fator }); } falaArena(nm + ': o glifo fica no chão.'); await wait(10); return; }
-  let pow = F.pow * TAMG[p.t].pow * (M && M.pow ? M.pow : 1) * (p.e2 ? (p.e2 === p.e1 ? 1.35 : 1.15) : 1) * fator;
+  let pow = F.pow * TAMG[p.t].pow * (M && M.pow ? M.pow : 1) * (p.e2 ? (p.e2 === p.e1 ? 1.35 : 1.15) : 1) * fator * (p.q ? 1.08 : 1);
   if (F.aliado) {
     for (const [a, b] of casas) { const o = unidadeEm(a, b); if (!o || o.lado !== u.lado) continue; o.st.vela = 1; o.st.veu = { el: E1.tipo }; num(o, 'VÉU', E1.c);
       if (p.e1 === 'seiva' || p.e2 === 'seiva') { aplicarEst3(o, 'regen', 3); const h = Math.round(o.mhp * 0.12); o.hp = Math.min(o.mhp, o.hp + h); }
@@ -510,7 +510,7 @@ async function menuVez3(u) {
   itens.push({ k: 'andar', label: 'Andar', right: u.ps + '/' + (u.psMax || u.ps) + ' passos', disabled: u.ps <= 0, d: 'Limite por vez: ' + (u.psMax || u.ps) + ' passos. Subir degrau custa +1. Sair do lado de inimigo custa +1 por inimigo (TRAVAR), mas escapar pelas COSTAS dele é de graça.' });
   itens.push({ k: 'golpe', label: A.nm, right: '3 AÇ', disabled: u.ap < 3, d: A.nm + ': alcance ' + (A.min === A.max ? A.max : A.min + '-' + A.max) + (A.reta ? ' (reto)' : '') + ', ' + { unico: 'um alvo', perfura: 'atravessa', largo: 'varre 3 casas' }[A.forma] + '. Costas +30%, lado +12%, de cima +15%.' });
   if (tecs.length) itens.push({ k: 'tec', label: 'Técnicas', right: tecs.length + '', d: 'As técnicas de ' + u.nome + ' (as da T2, agora na grade). Algumas têm RECARGA.' });
-  if (!u.invocada && u.id === 'bau') itens.push({ k: 'grim', label: 'Grimório', right: grim3().paginas.length + ' pág', disabled: !!u.st.selado, d: 'Os CÍRCULOS da T2: páginas montadas com sigilo, sinais, marca e tamanho. Escreva páginas novas com tinta.' });
+  if (!u.invocada && u.id === 'bau') itens.push({ k: 'grim', label: 'Grimório', right: grim3().paginas.length + ' pág', disabled: !!u.st.selado, d: 'Os CÍRCULOS da T2: páginas montadas com sigilo, sinais, marca e tamanho. As páginas se escrevem FORA da luta (menu do vale > Grimório).' });
   if (u.id === 'bau') {
     if (!u.humano) {
       itens.push({ k: 'engolir', label: 'Engolir', right: '4 AÇ', disabled: u.ap < 4, d: 'Engole inimigo vizinho FRACO (40% ou menos, capturável).' });
