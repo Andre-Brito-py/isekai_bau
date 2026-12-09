@@ -314,6 +314,21 @@ function lanterna10(f) {
   });
 }
 
+// na LUTA, os de tamanho de gente ficam só um pouco maiores que os heróis (pedido: "cuidado para não ficarem grandes demais"):
+// redução por maioria de cor (como o meia, mas para qualquer escala)
+const RED10 = new WeakMap();
+function reduz10(c, k) {
+  if (!c || k >= 1) return c; let M = RED10.get(c); if (!M) RED10.set(c, M = {}); if (M[k]) return M[k];
+  const w = Math.max(1, Math.round(c.width * k)), h = Math.max(1, Math.round(c.height * k)), src = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, m = mk(w, h), x = m.getContext('2d'), id = x.createImageData(w, h), d = id.data;
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const x0 = Math.floor(i / k), x1 = Math.max(x0 + 1, Math.floor((i + 1) / k)), y0 = Math.floor(j / k), y1 = Math.max(y0 + 1, Math.floor((j + 1) / k)), cs = []; let tot = 0;
+    for (let Y = y0; Y < Math.min(y1, c.height); Y++) for (let X = x0; X < Math.min(x1, c.width); X++) { tot++; const o = (Y * c.width + X) * 4; if (src[o + 3] > 100) cs.push([src[o], src[o + 1], src[o + 2]]); }
+    if (cs.length * 2 < tot) continue;
+    let best = cs[0], bn = -1; for (const a of cs) { const n = cs.filter(b => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) < 40).length - (a[0] + a[1] + a[2]) / 2000; if (n > bn) { bn = n; best = a; } }
+    const o = (j * w + i) * 4; d[o] = best[0]; d[o + 1] = best[1]; d[o + 2] = best[2]; d[o + 3] = 255; }
+  x.putImageData(id, 0, 0); m._nativo = true; return M[k] = m;
+}
+const ESC10 = { sabre: 0.62, leiloeiro: 0.62, bauPedagio: 0.66, cinza: 0.62, faroleiro: 0.62, fundidor: 0.62, vesper6: 0.62, lanterna6: 0.75, ampulheta: 0.72, sentinela: 0.8, kaarvo: 0.85, ancora: 0.8 };
 // ---------- ligar a arte nova (luta e cenas) ----------
 { const L = (k, fn) => { if (INIM3[k]) INIM3[k].spr = fn; };
   L('sabre', (t, s) => sabre10(Math.floor(t / 20), s)); L('bauPedagio', (t, s) => bauPedagio10(Math.floor(t / 18), s)); L('leiloeiro', (t, s) => leiloeiro10(Math.floor(t / 20), s));
@@ -321,6 +336,7 @@ function lanterna10(f) {
   L('cinza', (t, s) => capaCinza10(Math.floor(t / 24), s, 'selo')); L('faroleiro', (t, s) => capaCinza10(Math.floor(t / 22), s, 'farol')); L('fundidor', (t, s) => capaCinza10(Math.floor(t / 22), s, 'martelo'));
   L('sentinela', (t, s) => sentinela10(Math.floor(t / 24), s)); L('kaarvo', (t, s) => kaarvo10(Math.floor(t / 14), s)); L('ampulheta', (t, s) => ampulheta10(Math.floor(t / 16), s));
   L('leviata', (t, s) => leviata10(Math.floor(t / 24), s)); L('ancora', t => ancora10(Math.floor(t / 20))); L('vesper6', (t, s) => vesper10(Math.floor(t / 24), s)); L('lanterna6', t => lanterna10(Math.floor(t / 8)));
+  for (const [k, e] of Object.entries(ESC10)) if (INIM3[k]) { const f0 = INIM3[k].spr; INIM3[k].spr = function () { return reduz10(f0.apply(this, arguments), e); }; }
 }
 // nas CENAS: as funções antigas desenham a arte nova (a vila continua usando a versão reduzida, por causa do meia)
 sabreArt = (f, e) => sabre10(f, e || ''); bauPedagioArt = (f, e) => bauPedagio10(f, e || ''); leiloeiroArt = (f, e) => leiloeiro10(f, e || '');
