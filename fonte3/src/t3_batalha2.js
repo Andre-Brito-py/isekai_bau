@@ -360,7 +360,8 @@ EST3.quebrado.nm = 'Rachado';
   // casas do golpe preparado (vermelho pulsando) e "!" em quem prepara
   for (const a of AR.avisos || []) { for (const [x, y] of a.casas) { bx.globalAlpha = 0.28 + Math.sin(t / 5) * 0.12; bx.fillStyle = '#ff3a3a'; bx.fillRect(GX + x * CEL + 1, GY + y * CEL - alt3(x, y) * HZ + 1, CEL - 2, CEL - 2); bx.globalAlpha = 1; } if (a.e.hp > 0) txt('!', cxu(a.e), cyu(a.e) - 36 - (t % 20 < 10 ? 1 : 0), { align: 'center', col: '#ff4a4a', shadow: true }); }
   // escudo (pontos brancos) em cima da vida dos inimigos
-  for (const u of AR.u) if (u.lado === 'e' && u.hp > 0 && u.escMax) { const px = Math.round(cxu(u) - u.escMax * 1.5), py = Math.round(cyu(u) - 1); for (let i = 0; i < u.escMax; i++) { bx.fillStyle = '#120c1c'; bx.fillRect(px + i * 3 - 1, py - 1, 3, 3); bx.fillStyle = u.st.quebra ? '#ff6a6a' : i < u.esc ? '#ffffff' : '#4a4a5a'; bx.fillRect(px + i * 3, py, 2, 2); } }
+  for (const u of AR.u) if (u.lado === 'e' && u.hp > 0 && u.escMax > 12) { const X = Math.round(cxu(u)), Y = Math.round(cyu(u) - 1); bx.fillStyle = '#120c1c'; bx.fillRect(X - 4, Y - 1, 9, 6); bx.fillStyle = u.st.quebra ? '#ff6a6a' : '#e8e8f0'; bx.fillRect(X - 3, Y, 7, 3); bx.fillRect(X - 2, Y + 3, 5, 1); bx.fillRect(X - 1, Y + 4, 3, 1); }   /* escudo que não quebra: um ícone, não 99 pontinhos */
+  for (const u of AR.u) if (u.lado === 'e' && u.hp > 0 && u.escMax && u.escMax <= 12) { const px = Math.round(cxu(u) - u.escMax * 1.5), py = Math.round(cyu(u) - 1); for (let i = 0; i < u.escMax; i++) { bx.fillStyle = '#120c1c'; bx.fillRect(px + i * 3 - 1, py - 1, 3, 3); bx.fillStyle = u.st.quebra ? '#ff6a6a' : i < u.esc ? '#ffffff' : '#4a4a5a'; bx.fillRect(px + i * 3, py, 2, 2); } }
 }; }
 
 // ---------- FIM DA LUTA: vitória com XP, nível, cobres e o que caiu ----------
