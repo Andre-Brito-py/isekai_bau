@@ -1,0 +1,4 @@
+window.SETUP_V17 = (tampa) => { if (!G.flags.c6Martelo) { nasceFilhote3('Gaia'); entraTiago3(); Object.assign(G.flags, { c5Fim3: 1, c5Amp3: 1, c6Santa: 1, c6Martelo: 1, olhado14: 1, tutVidro17: 1, tutMago17: 1, tutCantora17: 1, tutRacha17: 1 });
+  for (const m of G.grupo3) while ((m.lv || 1) < 54) { m.lv = (m.lv || 1) + 1; m.mhp = Math.round(m.mhp * 1.04 + 4); m.mmp = Math.round((m.mmp || 0) * 1.03 + 2); m.atkF += 2; m.atkM += 2; m.defF += 1; m.defM += 1; } }
+  if (!temTiago3()) entraTiago3(); if (!G.grupo3.find(m => m.id === 'filhote')) nasceFilhote3('Gaia'); G.flags.lumeTampa17 = !!tampa; return G.grupo3.map(m => m.id + ' ' + m.lv + ' ' + m.mhp).join(', '); };
+{ const _rl = rodaLuta; rodaLuta = function (cfg) { if (cfg.duo17) cfg = Object.assign({}, cfg, { party: duoParty17() }); return _rl.call(this, cfg); }; }

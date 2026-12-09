@@ -899,6 +899,47 @@
   v16 — Formação das criaturas: 'Criaturas: baú e viveiro' no menu (fora da luta) abre abas Baú/Viveiro (< >), com Guardar/Levar.
   Animações das técnicas do dragão (Gaia): soproBrasa/soproGeada (jato em cone da boca + estouro + flash; geada deixa espinhos de gelo),
   clarão (anel+flash), faíscaSalta (raio em cadeia), âmbarMorno (anel âmbar + corações), rugidinho (arcos de som). Sistema FX16.
+
+   - CAPÍTULO 6, PARTE 3 — A FLORESTA DE VIDRO (t3_cap6c.js, v17; "com tudo que temos conversado, continue para o próximo capítulo").
+     Feito já com as 3 DIRETRIZES (magos inimigos, casal, capítulo longo).
+     . ABERTURA (HIST_EXTRA3 depois de c6Martelo): o 31 até a ORLA. "Nenhuma chama entra" (pomar derretido há 300 anos). BRIGA DE CASAL
+       de verdade (escolha: "a gente precisa do voto" / virar as costas / silêncio) -> reconciliação no degrau do ônibus: a LUME
+       MORA NA TAMPA (G.flags.lumeTampa17; fala pela fechadura; a moça: "a minha prateleira é a da esquerda"). G.humano3=false.
+       Enquanto ela está na tampa, partyPadrao3 tira a Lume (lutam baú + Rita + Tiago; nas cidades também).
+     . A COPA DE VIDRO = CIDADE ANDÁVEL (mapa 'copa' em cidades/mapas12.py; tema 'vidro'; prédios casaVidro/salaoVidro/torreVidro;
+       deco arvoreVidro/fonteVidro/musgoLuz; elfos HUM13 com orelhas): Conselho (ORIEL, a Tecelã), SAEL (o vigia que foi ao vale, o
+       "Vigia da Floresta" dos forasteiros), Mercado de Orvalho, fonte (cura), torre vazia da Sentinela, saída norte = rota, leste = clareira.
+     . MISSÃO 1, O SAEL (Conselho): defender (Persuasão 13: 1 ano de Orla, 'livre') / convidar para o vale ('vale', rel -1) / respeitar a
+       lei ('ficou', rel +1; no fim a Sentinela o liberta). G.flags.c6Sael17.
+     . MECÂNICA NOVA, O VIDRO (cfg.vidro): árvores de cristal FOSCAS/LIMPAS; capas cinzas e o Olho são OCULTOS (metade do dano) salvo
+       quem bate ou eles estejam a até 2 de árvore LIMPA; luz/canto/âmbar/céu limpam; a LUZ DA LUME limpa as de perto toda rodada;
+       BRASA RACHA a árvore (cacos 8% em volta; G.flags.vidroRachado17 conta).
+     . MAGOS INIMIGOS (diretriz 1): ESCRIBA DA COROA (Fuligem+Sal, Quebranto de Tinta preparado = SELADO), CANTORA DE LANTERNA
+       (Canto+Céu; cura 14% e GRITO nos dela a cada 3 vezes; Hino preparado = FRACO), MESTRA-ESCRIBA CÂNDIDA VAZ (mini-chefe; Quebranto
+       Salgado, Chuva de Vírgulas, Selo da Coroa). Anel rúnico girando no pé + página flutuando enquanto preparam; nome da página no
+       registro; dica da moça na 1ª vez. Um mago raro nas expedições (estrada: escriba; bosque: cantora).
+     . BICHOS NOVOS CAPTURÁVEIS: CERVO FOSCO (Galope, Galhada Clara limpa o vidro, batizado cura) e VESPA-PRISMA (ferrão duplo, Refração,
+       batizada Enxame de Arco-Íris). Total 21.
+     . ROTA "O BOSQUE FOSCO" (VIDRO17, 13 lugares): trilha fosca / LENHADORES DE VIDRO (MISSÃO 2: entregar, soltar por 80c, ou replantar
+       com Persuasão 13 -> Semente de Vidro; pista: quem paga é uma capa cinza; as lanternas novas do Palácio são de vidro élfico) /
+       batedores cinza (1º escriba) / fonte calada (+2 frascos, a chave sem porta) / ACAMPAMENTO (Tiago entalha um chaveiro de ônibus
+       para o 31; a Lume sai escondida, senta na tampa, as árvores limpam; "uma casa com janela para o vale e você de mesa de cabeceira";
+       "promete que não é o último?"; ronco pela fechadura) / O LABIRINTO DE REFLEXOS (MINI-CHEFE EM DUPLA: o Vigia Sem Reflexo diz
+       "o baú, SOZINHO" e a Lume sai da tampa; a patrulha élfica vê que ela LIMPOU o vidro; "ninguém te deixa sozinho nele") / A CLAREIRA
+       QUE NÃO APARECE (SEGREDO, MISSÃO 3: a MOLDURA VAZIA do Guardado do ESPELHO, "aqui dormiu o rosto de três reis"; mostra o rosto
+       do baú DE ANTES; Caco da Moldura; o Horácio derruba a xícara) / coro das lanternas / CLAREIRA DAS FLECHAS (elite; sete flechas,
+       sete retalhos de capa cinza: ela não errou) / os presos no vidro / ACAMPAMENTO DA ESCRIBA (inventário: "ITEM 1: O BAÚ DO VÃO.
+       STATUS: LONGE DE CASA"; "a luz que nunca apaga no alto do Palácio"; escolha c6Candida17) / pé da Árvore-Mãe / A SENTINELA.
+     . CHEFE: ITHRIEN (14500) + O OLHO DE ÂMBAR (3200, oculto, preso): toda rodada olha um (MARCADO+AZAR, apaga 1 árvore limpa) e a Flecha
+       Que Não Erra vai nesse; olho quebrado = ela -30% e fraca; rende 35%. FIM: o baú BENZE (copo d'água, três carvões acesos pela
+       Lume: "Com dois te botaram, com três eu te tiro"), ou morde o olho se não aprendeu o Olhado. LANTERNA gravada atrás (3ª vez).
+       "Uma chama que não queima o que ama." A floresta inteira canta.
+     . A REVIRAVOLTA: ela nunca errou; as capas cinzas ESPERAVAM o baú. Os cinco pedidos no mesmo dia = espalhar o baú pelo mapa.
+       Da Árvore-Mãe ela vê QUINHENTAS LANTERNAS BRANCAS na estrada do vale, capas cinzas na frente: TRÊS NOITES. VOTO DA SENTINELA (5 de 8)
+       + A Flecha Que Errou. BEIJO PÚBLICO na frente do Conselho ("Na frente de um PILAR, Lume"). G.flags.c6Vidro, c7Aviso17.
+       Cartão: "Capítulo 7 — O Cerco do Vale — em produção. Três noites." Diário: Cap. 6 completo; Cap. 7 aparece.
+     . PRÓXIMO (CAP. 7, O CERCO): começa com a corrida para casa pelo Vão (três noites). Usar: o que o baú escolheu com a Cândida
+       (recado ao Chanceler?), o Sael no vale (se 'vale'), quantas árvores rachou, os votos 5/8. Lembrar as diretrizes.
 -->
 <style>
 :root{

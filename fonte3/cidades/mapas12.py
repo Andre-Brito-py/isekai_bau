@@ -137,6 +137,49 @@ spots=[dict(x=18,y=8,w=2,ks=['calor'],nome='A pedra quente'),dict(x=16,y=4,w=6,k
 saidas=[dict(x=2,y=20,w=2,h=2,ks=['volta'],nome='Voltar pelo Vão')]
 npcs=[dict(id='sarca',x=28,y=13,p='sarca',falas='sarca'),dict(id='drag1',x=9,y=13,p='dragaoP',falas='dragao'),dict(id='drag2',x=14,y=19,p='dragaoP2',falas='dragao')]
 fim('ninho',g,dict(nm='O Ninho do Norte',tema='ninho',pr=prE,deco=deco,spots=spots,saidas=saidas,npcs=npcs,chega=[4,20]))
+# ======================= A COPA DE VIDRO (40x26) — a cidade dos elfos, nas árvores de cristal (T3 v17) =======================
+g=grid(40,26,';')
+deco=[]
+def arv(x,y,v=0):
+    if 0<=y<26 and 0<=x<40 and g[y][x] in ';t': g[y][x]='W'; deco.append(dict(k='arvoreVidro',x=x,y=y,v=v))
+# trilhas de areia de cristal
+for x in range(2,38): g[12][x]='t'
+for y in range(2,24): g[y][19]='t'; g[y][20]='t'
+for x in range(2,9): g[22][x]='t'
+for y in range(12,23): g[y][3]='t'
+for x in range(20,36): g[7][x]='t'
+# o riacho (água de vidro) cortando de cima para baixo, com uma ponte na trilha
+for y in range(0,26):
+    x=29+int(round(math.sin(y/3)*1.2))
+    if y not in (12,7): g[y][x]='~'
+# bordas: árvores de vidro (saídas: Orla no canto de baixo à esquerda, Bosque Fosco em cima no meio, a leste a clareira)
+for x in range(0,40,2):
+    if x not in (18,20): arv(x,0,x%3)
+    if x>8: arv(x,25,(x+1)%3)
+for y in range(1,25,2):
+    arv(0,y,y%3)
+    if y not in (11,13): arv(39,y,(y+2)%3)
+prF=[]
+predio(g,prF,13,2,11,5,'salaoVidro','O Conselho da Copa',19,'conselho','')
+predio(g,prF,33,1,4,6,'torreVidro','A torre da Sentinela',34,'torre','')
+predio(g,prF,4,3,6,4,'casaVidro','Casa',None)
+predio(g,prF,4,15,6,4,'casaVidro','Casa',None)
+predio(g,prF,31,15,6,4,'casaVidro','Casa',33,'casaElfo','')
+predio(g,prF,23,17,5,4,'casaVidro','Casa',None)
+for p in [[10,9],[27,10],[15,19],[33,22],[8,7],[24,4]]: arv(p[0],p[1],(p[0]+p[1])%3)
+g[14][20]='W'; deco.append(dict(k='fonteVidro',x=19,y=14,w=2)); g[14][19]='W'
+deco.append(dict(k='barraca',x=10,y=13,w=3,v=6)); deco.append(dict(k='barraca',x=14,y=13,w=3,v=3))
+for (x,y) in [(9,11),(16,11),(24,11),(11,21),(35,11)]: deco.append(dict(k='musgoLuz',x=x,y=y))
+spots=[dict(x=10,y=13,w=3,ks=['mercado'],nome='Mercado de Orvalho'),dict(x=14,y=13,w=3,ks=['mercado'],nome='Mercado de Orvalho'),
+  dict(x=19,y=14,w=2,ks=['fonte'],nome='A fonte de vidro'),dict(x=34,y=6,w=1,fn='torreVidro',nome='A torre da Sentinela')]
+saidas=[dict(x=19,y=0,w=2,h=1,ks=['rota'],nome='O Bosque Fosco'),dict(x=0,y=21,w=1,h=3,ks=['volta'],nome='A Orla (voltar)'),dict(x=39,y=11,w=1,h=3,ks=['clareira'],nome='A clareira do leste')]
+npcs=[dict(id='oriel',x=21,y=8,rot=[[21,8,'olhar',500,'down'],[17,8,'ler',400,'down']],p='oriel',falas='oriel',ks=['conselho']),
+  dict(id='sael',x=4,y=21,rot=[[4,21,'vigiar',600,'left'],[6,22,'olhar',300,'down']],p='sael',falas='sael',ks=['sael']),
+  dict(id='elfo1',x=12,y=14,rot=[[12,14,'vender',600,'up']],p='elfo1',falas='elfo'),
+  dict(id='elfo2',x=25,y=12,rot=[[25,12,'olhar',300,'up'],[34,12,'varrer',400,'left'],[22,9,'ler',300,'up']],p='elfo2',falas='elfo'),
+  dict(id='elfo3',x=8,y=19,rot=[[8,19,'olhar',400,'right'],[14,22,'rezar',500,'up']],p='elfo3',falas='elfo',casa=True),
+  dict(id='elfoC',x=22,y=15,rot=[[22,15,'brincar',300,'down'],[17,16,'brincar',300,'left']],p='elfoC',falas='elfoC')]
+fim('copa',g,dict(nm='A Copa de Vidro',tema='vidro',pr=prF,deco=deco,spots=spots,saidas=saidas,npcs=npcs,chega=[2,22]))
 # ======================= validação =======================
 def andavel(c): return c not in SOLID and c!='X' and c!='n'
 for nome,d in MAPAS.items():
