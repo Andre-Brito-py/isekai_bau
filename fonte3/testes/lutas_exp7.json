@@ -1,0 +1,3 @@
+[["mini_nv5", {"inimigos": ["sentinela", "cacador", "besteiro", "ponteiro"], "seed": 23, "bioma": "pedreira", "hora": 600, "forca7": 4, "mini7": {"id": "sentinela", "nome": "Sentinela Rachada", "hp": 1.0}}, ""],
+ ["mini_bosque_nv5", {"inimigos": ["loboGeada", "javali", "cao", "loboGeada"], "seed": 25, "bioma": "bosque", "hora": 600, "forca7": 4, "mini7": {"id": "loboGeada", "nome": "Lobo Velho do Bosque", "hp": 4.2}}, ""],
+ ["mini_estrada_nv5", {"inimigos": ["capanga", "cacador", "cao", "cuco"], "seed": 26, "bioma": "clareira", "hora": 600, "forca7": 4, "mini7": {"id": "capanga", "nome": "Barão da Estrada", "hp": 3.8}}, ""]]
