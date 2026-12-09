@@ -797,6 +797,20 @@
      defesa (soma com o Batizar). Coroa dourada desenhada em cima do mini-chefe inimigo e do rei solto.
    - CONSTRUIR mostra o MOTIVO quando um prédio está trancado pela história (PRED_TRAVA3): o Ninho exige o filhote nascido; o
      Relógio exige o mordomo no vale. Antes aparecia apagado sem explicação e, ao tentar, dizia "Falta material" (errado).
+   - CIDADES EXPLORÁVEIS (t3_cidades12.js + t3_cidades12_mapas.js, gerados/validados por cidades/mapas12.py; pedido do usuário:
+     "Auren não tem mapa explorável... faça o mesmo pelos outros reinos"). Os menus das cidades continuam por baixo (mesmas travas
+     da história), mas a lista vira MAPA ANDÁVEL: list() com título "Auren·", "Salgema", "Fundo-de-Forja" ou "O Ninho do Norte" e
+     itens com k abre cidade12(grupo, ops). Cada opção mora num lugar (porta, barraca, pessoa); o que não tem lugar (o ovo,
+     formação, equipamento, salvar) fica no menu do bolso (X). Saídas da borda = "Voltar" (ou aviso, se ainda não dá).
+     . AUREN = Bairro Baixo (planta da T2: sobrados, feira na pracinha, canal com mureta, bueiro, Marco) + Avenida do Festival
+       (planta da T2; o PALCO virou o PALÁCIO DA LANTERNA: a porta é a Audiência/Salão). Mudanças da T3: cartaz PROCURA-SE do
+       baú, a TORRE do campanário no Bairro Baixo (porta = campanário; o sino some da torre depois que ele desce), estalagem =
+       esperar/dormir, pregoeiro e quadro de avisos = Rua das Lanternas/Ouvir, Largo do Hospital fechado "para obra", pastel de
+       "saudade" (10c, +10% de vida), Iolanda (Papelaria Pena & Fuligem; a Coroa proibiu a Tinta de Superfície), o Tico crescido.
+     . SALGEMA (santuário = bênção; a Irmã na porta; mercado do porto; ponta do cais = ouvir o mar; farol do Mestre Bento).
+     . FUNDO-DE-FORJA (Forja-Mãe = esquentar; oficina de ferro; pedra do Vesper; Salão dos Mestres; Durgo, Hilda, anões).
+     . O NINHO DO NORTE (pedra quente = descansar; o Juiz = montanha com um olho que pisca; a Sarça; dragõezinhos; ninhos).
+     A Lume segue o baú (trilha); de noite escurece com furos de luz (postes, janelas, lava, a chama dela).
 -->
 <style>
 :root{

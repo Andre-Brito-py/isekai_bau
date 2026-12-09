@@ -1,0 +1,163 @@
+# Mapas das CIDADES exploráveis (T3 v13). Auren (Bairro Baixo + Avenida do Festival) vem dos mapas da T2 (fonte2/maps/cap3maps.py),
+# com mudanças da T3; Salgema, Fundo-de-Forja e o Ninho do Norte são novos. Validados aqui (larguras, alcance) e exportados para
+# src/t3_cidades12_mapas.js.
+import json, math, collections
+def grid(w,h,ch): return [[ch]*w for _ in range(h)]
+def R(g,x,y,w,h,ch):
+    for j in range(h):
+        for i in range(w):
+            if 0<=y+j<len(g) and 0<=x+i<len(g[0]): g[y+j][x+i]=ch
+SOLID=set('X#~TLrW')
+MAPAS={}
+def fim(nome, g, d):
+    d['rows']=[''.join(r) for r in g]; d['w']=len(g[0]); d['h']=len(g); MAPAS[nome]=d
+# ======================= AUREN: BAIRRO BAIXO (44x30) =======================
+g=grid(44,30,',')
+prA=[]
+def predio(g,L,x,y,w,h,estilo,nome='',porta=None,k=None,placa=''):
+    R(g,x,y,w,h,'X'); L.append(dict(x=x,y=y,w=w,h=h,e=estilo,nome=nome,porta=porta,k=k,placa=placa))
+predio(g,prA,0,0,5,10,'casaA','Casa',None)
+predio(g,prA,6,0,6,9,'papelaria','Papelaria Pena & Fuligem',8,'papelaria','PAPELARIA')
+predio(g,prA,13,0,7,8,'casaB','Sobrado',None)
+predio(g,prA,21,0,8,11,'estalagem','Estalagem do Pavio Torto',25,'estalagem','ESTALAGEM')
+predio(g,prA,31,0,4,9,'torre','O campanário',32,'sino','')
+predio(g,prA,37,0,7,10,'casaA','Casa',None)
+for x,h in [(5,9),(12,8),(20,8),(29,8),(30,8),(35,8),(36,8)]: R(g,x,0,1,h,'X')
+predio(g,prA,24,15,10,4,'quarteirao','Casas de costas',None)
+def topo_au(x): return 25+int(round(math.sin(x/6+2)*1.1))
+for x in range(44):
+    t=topo_au(x); g[t-1][x]='#'
+    for y in range(t,30): g[y][x]='~'
+R(g,8,13,9,7,';'); R(g,0,17,2,3,'t')
+deco=[]
+for p in [[5,12],[19,11],[36,12],[11,22],[31,21],[40,20]]: g[p[1]][p[0]]='W'; deco.append(dict(k='poste',x=p[0],y=p[1]))
+for p in [[12,13],[22,22],[38,17],[3,21]]: g[p[1]][p[0]]='W'; deco.append(dict(k='arvore',x=p[0],y=p[1]))
+for i,(fx,fy) in enumerate([[9,16],[14,16],[17,12]]):
+    R(g,fx,fy,3,1,'W'); deco.append(dict(k='barraca',x=fx,y=fy,w=3,v=i))
+deco.append(dict(k='bueiro',x=6,y=22)); deco.append(dict(k='marco',x=3,y=13)); g[13][3]='W'
+deco.append(dict(k='cartaz',x=14,y=7))
+spots=[dict(x=9,y=16,w=3,ks=['loja','mercado'],nome='Feira do Bairro Baixo'),dict(x=14,y=16,w=3,ks=['loja','mercado'],nome='Feira do Bairro Baixo'),
+  dict(x=17,y=12,w=3,ks=['loja','mercado'],nome='Barraca de frascos'),
+  dict(x=3,y=13,w=1,fn='marco',nome='O Marco (salvar)'),dict(x=6,y=22,w=1,fn='bueiro',nome='A grade do bueiro'),dict(x=14,y=7,w=1,fn='cartaz',nome='Cartaz na parede')]
+saidas=[dict(x=0,y=17,w=1,h=3,ks=['volta'],nome='Estrada de Auren (sair)'),dict(x=43,y=13,w=1,h=4,para='avenida',chega=[1,15],nome='Avenida do Festival')]
+for (x,y) in [(43,13),(43,14),(43,15),(43,16)]: g[y][x]=','
+npcs=[dict(id='tico',x=32,y=12,p='tico',falas='tico'),dict(id='feir1',x=10,y=17,p='feira',falas='feira',ks=['loja','mercado']),dict(id='feir2',x=15,y=17,p='feira2',falas='feira',ks=['loja','mercado']),
+  dict(id='velha',x=3,y=15,p='velha',falas='baixo'),dict(id='crianca',x=13,y=15,p='crianca',falas='crianca',anda=[11,15,16,15]),
+  dict(id='lavadeira',x=34,y=22,p='lavadeira',falas='baixo'),dict(id='guarda',x=41,y=13,p='guarda',falas='guarda'),
+  dict(id='poeta',x=14,y=20,p='poeta',falas='poeta'),dict(id='passante',x=20,y=13,p='passante',falas='baixo',anda=[19,13,27,13])]
+fim('baixo',g,dict(nm='Auren · Bairro Baixo',tema='auren',pr=prA,deco=deco,spots=spots,saidas=saidas,npcs=npcs,chega=[1,18]))
+# ======================= AUREN: AVENIDA DO FESTIVAL (52x28) =======================
+g=grid(52,28,',')
+prB=[]
+for x,w in [(1,7),(9,7),(35,7),(43,7)]: predio(g,prB,x,0,w,7,'palacete','Palacete',None)
+for x,w in [(0,1),(8,1),(16,4),(32,3),(42,1),(50,2)]: R(g,x,0,w,6,'X')
+predio(g,prB,16,0,4,6,'casaB','Casa da Guarda',None); predio(g,prB,32,0,3,6,'casaB','Casa',None)
+predio(g,prB,20,0,12,6,'palacio','O Palácio da Lanterna',26,'palacio','')
+R(g,20,6,12,2,'.')
+R(g,0,22,52,4,';'); R(g,0,26,52,2,'#')
+deco=[]
+for x in (2,10,41,49): g[10][x]='W'; deco.append(dict(k='arvore',x=x,y=10))
+for x in (2,10,18,34,42,50): g[20][x]='W'; deco.append(dict(k='arvore',x=x,y=20))
+for x in (6,14,37,45): g[10][x]='W'; deco.append(dict(k='poste',x=x,y=10))
+for x in (6,14,22,30,38,46): g[20][x]='W'; deco.append(dict(k='poste',x=x,y=20))
+for i,(bx_,by) in enumerate([[3,13],[40,13],[45,13],[12,17],[36,17],[44,17]]): R(g,bx_,by,3,1,'W'); deco.append(dict(k='barraca',x=bx_,y=by,w=3,v=i+3))
+for x in (6,14,22,30,38,46): g[23][x]='W'; deco.append(dict(k='canteiro',x=x,y=23))
+deco.append(dict(k='quadro',x=24,y=12)); g[12][24]='W'
+deco.append(dict(k='lanternaGrande',x=26,y=9)); g[9][26]='W'
+spots=[dict(x=26,y=5,w=1,ks=['aud','salao'],nome='O Palácio da Lanterna'),dict(x=25,y=5,w=1,ks=['aud','salao'],nome='O Palácio da Lanterna'),dict(x=27,y=5,w=1,ks=['aud','salao'],nome='O Palácio da Lanterna'),
+  dict(x=24,y=12,w=1,ks=['rua','ouvir'],nome='Quadro de avisos da Coroa'),dict(x=26,y=9,w=1,fn='lanterna',nome='A Lanterna da praça'),
+  dict(x=3,y=13,w=3,fn='pastel',nome='Pastel de festa'),dict(x=40,y=13,w=3,ks=['loja','mercado'],nome='Mercado da Avenida'),dict(x=45,y=13,w=3,ks=['loja','mercado'],nome='Mercado da Avenida')]
+saidas=[dict(x=0,y=14,w=1,h=2,para='baixo',chega=[42,14],nome='Bairro Baixo'),dict(x=51,y=13,w=1,h=4,fn='largo',nome='Largo do Hospital')]
+npcs=[dict(id='pregoeiro',x=23,y=13,p='pregoeiro',falas='pregoeiro',ks=['rua','ouvir']),dict(id='g1',x=24,y=7,p='guarda',falas='guardaPal'),dict(id='g2',x=28,y=7,p='guarda',falas='guardaPal'),
+  dict(id='pasteleira',x=4,y=14,p='feira2',falas='pastel'),dict(id='dama',x=31,y=15,p='dama',falas='avenida',anda=[29,15,36,15]),
+  dict(id='rapaz',x=18,y=18,p='passante',falas='avenida',anda=[16,18,30,18]),dict(id='iolanda',x=40,y=15,p='iolanda',falas='iolanda'),
+  dict(id='velho2',x=10,y=24,p='velha',falas='avenida'),dict(id='vendedor',x=41,y=14,p='feira',falas='feira',ks=['loja','mercado'])]
+fim('avenida',g,dict(nm='Auren · Avenida do Festival',tema='auren',pr=prB,deco=deco,spots=spots,saidas=saidas,npcs=npcs,chega=[1,15]))
+# ======================= SALGEMA (42x26) — a costa do sal =======================
+g=grid(42,26,'s')
+for y in range(26):
+    praia=30+int(round(math.sin(y/3)*1.5))
+    for x in range(praia,42): g[y][x]='~'
+R(g,0,0,42,3,'r'); R(g,0,23,42,3,'~')
+R(g,0,8,30,3,','); R(g,12,3,3,20,',')
+prC=[]
+predio(g,prC,2,3,7,5,'santuario','O Santuário do Sal',5,'santuario','SANTUÁRIO')
+predio(g,prC,16,3,6,5,'casaSal','Casa de pescador',None); predio(g,prC,23,3,5,5,'casaSal','Casa de pescador',None)
+predio(g,prC,2,13,6,5,'casaSal','Casa de pescador',None); predio(g,prC,16,13,6,4,'armazem','Armazém de sal',None)
+R(g,28,11,12,2,'.'); R(g,38,9,2,6,'.')
+predio(g,prC,33,2,4,6,'farol','O Farol',34,'farol','')
+R(g,31,2,8,7,'r'); R(g,33,2,4,6,'X'); R(g,34,8,1,1,'.'); R(g,29,9,9,1,'.')
+deco=[]
+for p in [[10,7],[22,11],[13,18],[27,8]]: g[p[1]][p[0]]='W'; deco.append(dict(k='poste',x=p[0],y=p[1]))
+for i,(bx_,by) in enumerate([[18,9],[23,9]]): R(g,bx_,by,3,1,'W'); deco.append(dict(k='barraca',x=bx_,y=by,w=3,v=6+i))
+for p in [[4,20],[9,21],[24,19]]: g[p[1]][p[0]]='W'; deco.append(dict(k='barco',x=p[0],y=p[1]))
+deco.append(dict(k='redes',x=6,y=11)); g[11][6]='W'
+spots=[dict(x=5,y=7,w=1,ks=['bencao'],nome='O Santuário do Sal'),dict(x=18,y=9,w=3,ks=['porto'],nome='Mercado do porto'),dict(x=23,y=9,w=3,ks=['porto'],nome='Mercado do porto'),
+  dict(x=39,y=12,w=1,ks=['mar'],nome='A ponta do cais'),dict(x=34,y=7,w=1,fn='farol',nome='O Farol')]
+saidas=[dict(x=0,y=8,w=1,h=3,ks=['volta'],nome='Voltar pelo Vão')]
+npcs=[dict(id='santa',x=5,y=9,p='santa',falas='santa',ks=['bencao']),dict(id='bento',x=35,y=9,p='bento',falas='bento'),dict(id='pesc1',x=28,y=12,p='pescador',falas='salgema'),
+  dict(id='crianca2',x=14,y=15,p='crianca',falas='salgemaC',anda=[13,12,13,20]),dict(id='peixeira',x=19,y=10,p='feira2',falas='salgema',ks=['porto']),dict(id='velhoSal',x=8,y=12,p='velha',falas='salgema')]
+fim('salgema',g,dict(nm='Salgema',tema='salgema',pr=prC,deco=deco,spots=spots,saidas=saidas,npcs=npcs,chega=[1,9]))
+# ======================= FUNDO-DE-FORJA (40x24) — o salão debaixo da montanha =======================
+g=grid(40,24,'B')
+R(g,0,0,40,4,'r'); R(g,0,0,2,24,'r'); R(g,38,0,2,24,'r'); R(g,0,22,40,2,'r')
+for x in range(2,38):
+    y=13+int(round(math.sin(x/4)*1.0))
+    if x not in (11,12,27,28): g[y][x]='L'
+prD=[]
+predio(g,prD,15,3,10,5,'forjaMae','A Forja-Mãe',20,'forjaMae','')
+predio(g,prD,4,4,7,4,'oficinaAnao','Oficina de ferro',7,'ferro','FERRO')
+predio(g,prD,29,4,7,4,'casaAnao','Salão dos Mestres',32,'mestres','MESTRES')
+predio(g,prD,5,16,6,4,'casaAnao','Casa de anão',None); predio(g,prD,29,16,6,4,'casaAnao','Casa de anão',None)
+deco=[]
+for p in [[13,9],[26,9],[13,18],[26,18]]: g[p[1]][p[0]]='W'; deco.append(dict(k='braseiro',x=p[0],y=p[1]))
+deco.append(dict(k='pedraVesper',x=33,y=10)); g[10][33]='W'; g[10][34]='W'
+deco.append(dict(k='bigorna',x=20,y=10)); g[10][20]='W'
+spots=[dict(x=20,y=7,w=1,ks=['forja'],nome='A Forja-Mãe'),dict(x=19,y=7,w=1,ks=['forja'],nome='A Forja-Mãe'),dict(x=21,y=7,w=1,ks=['forja'],nome='A Forja-Mãe'),
+  dict(x=7,y=7,w=1,ks=['ferro'],nome='Oficina de ferro'),dict(x=33,y=10,w=2,ks=['tumulo'],nome='A pedra do Vesper'),dict(x=20,y=10,w=1,fn='bigorna',nome='A bigorna velha'),
+  dict(x=32,y=7,w=1,fn='mestres',nome='Salão dos Mestres')]
+saidas=[dict(x=2,y=19,w=2,h=3,ks=['volta'],nome='Voltar pelo Vão')]
+npcs=[dict(id='durgo',x=22,y=9,p='durgo',falas='durgo',ks=['forja']),dict(id='hilda',x=8,y=9,p='hilda',falas='hilda'),dict(id='anao1',x=17,y=17,p='anao',falas='anao',anda=[14,17,25,17]),
+  dict(id='anao2',x=30,y=11,p='anao2',falas='anao'),dict(id='anao3',x=24,y=20,p='anao3',falas='anao')]
+fim('forja',g,dict(nm='Fundo-de-Forja',tema='forja',pr=prD,deco=deco,spots=spots,saidas=saidas,npcs=npcs,chega=[4,20]))
+# ======================= O NINHO DO NORTE (38x24) — a montanha dos dragões =======================
+g=grid(38,24,'B')
+R(g,0,0,38,5,'r'); R(g,0,0,2,24,'r'); R(g,36,0,2,24,'r'); R(g,0,22,38,2,'r')
+for (cx,cy,r) in [(9,10,2),(28,10,2),(18,18,2)]:
+    for y in range(cy-r,cy+r+1):
+        for x in range(cx-r-1,cx+r+2): g[y][x]='n'
+for x in range(3,35):
+    y=15+int(round(math.sin(x/3)*0.8))
+    if x not in (17,18,19): g[y][x]='L'
+prE=[]
+deco=[dict(k='juiz',x=13,y=0,w=12,h=5)]
+deco.append(dict(k='pedraQuente',x=18,y=8)); g[8][18]='W'; g[8][19]='W'
+for p in [[5,7],[32,7],[5,19],[32,19]]: g[p[1]][p[0]]='W'; deco.append(dict(k='cristal',x=p[0],y=p[1]))
+spots=[dict(x=18,y=8,w=2,ks=['calor'],nome='A pedra quente'),dict(x=16,y=4,w=6,ks=['juiz'],nome='O Juiz (ouvir)')]
+saidas=[dict(x=2,y=20,w=2,h=2,ks=['volta'],nome='Voltar pelo Vão')]
+npcs=[dict(id='sarca',x=28,y=13,p='sarca',falas='sarca'),dict(id='drag1',x=9,y=13,p='dragaoP',falas='dragao'),dict(id='drag2',x=14,y=19,p='dragaoP2',falas='dragao')]
+fim('ninho',g,dict(nm='O Ninho do Norte',tema='ninho',pr=prE,deco=deco,spots=spots,saidas=saidas,npcs=npcs,chega=[4,20]))
+# ======================= validação =======================
+def andavel(c): return c not in SOLID and c!='X' and c!='n'
+for nome,d in MAPAS.items():
+    rows=d['rows']; W=d['w']; H=d['h']
+    assert all(len(r)==W for r in rows), nome
+    sx,sy=d['chega']; assert andavel(rows[sy][sx]), (nome,'chegada',rows[sy][sx])
+    vis={(sx,sy)}; q=collections.deque([(sx,sy)])
+    while q:
+        x,y=q.popleft()
+        for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):
+            a,b=x+dx,y+dy
+            if 0<=a<W and 0<=b<H and (a,b) not in vis and andavel(rows[b][a]): vis.add((a,b)); q.append((a,b))
+    def perto(x,y,w=1):   # alguma casa vizinha alcançável (para usar)
+        for i in range(w):
+            for dx,dy in ((0,1),(0,-1),(1,0),(-1,0),(0,0)):
+                if (x+i+dx,y+dy) in vis: return True
+        return False
+    for s in d['spots']: assert perto(s['x'],s['y'],s.get('w',1)), (nome,'spot',s['nome'])
+    for s in d['saidas']: assert any((s['x']+i,s['y']+j) in vis for i in range(s['w']) for j in range(s['h'])), (nome,'saida',s['nome'])
+    for n in d['npcs']: assert andavel(rows[n['y']][n['x']]) and perto(n['x'],n['y']), (nome,'npc',n['id'],rows[n['y']][n['x']])
+    for p in d['pr']:
+        if p['porta'] is not None: assert (p['porta'],p['y']+p['h']) in vis, (nome,'porta',p['nome'])
+    print(nome, W,'x',H, 'alcançáveis', len(vis))
+open('/home/claude/rpg3/src/t3_cidades12_mapas.js','w').write('// gerado por arte_ia/../cidades/mapas12.py — NÃO editar à mão\nconst CIDADES12 = '+json.dumps(MAPAS,ensure_ascii=False,separators=(',',':'))+';\n')
