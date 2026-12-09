@@ -1,0 +1,31 @@
+import asyncio
+from playwright.async_api import async_playwright
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1280,'height':580}); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)+(e.stack or '')[:300]))
+    await pg.goto('file:///home/claude/rpg3/out/index.html'); await pg.wait_for_timeout(3000)
+    await pg.evaluate("()=>{capitulo1_3=()=>new Promise(()=>{});resumoHeranca3=async()=>{};}")
+    await pg.keyboard.press("KeyZ"); await pg.wait_for_timeout(400); await pg.keyboard.press("KeyZ"); await pg.wait_for_timeout(600)
+    await pg.evaluate("()=>{aplicarHer2(HER2_PADRAO);G.her2.evoLume='alvorada';G.flags={t3:1,tutTensao3:1,tutNoite3:1,tutQuebra3:1,tutPrep3:1,d20Primeiro3:1,tutTiago3:1,tutArena3:1};UI.stack.length=0; arena3({inimigos:['cacador','cao'],seed:3,bioma:'clareira'});}")
+    await pg.wait_for_timeout(1200)
+    await pg.evaluate("()=>{UI.stack.length=0; const u=AR.u.find(q=>q.id==='bau'); AR.vez=u; u.ap=6; window._m=menuVez3b(u);}")
+    await pg.wait_for_timeout(500)
+    print('itens', await pg.evaluate("()=>UI.stack[UI.stack.length-1].o.items.map(i=>i.k+':'+i.label+(i.disabled?'(x)':''))"))
+    idx = await pg.evaluate("()=>UI.stack[UI.stack.length-1].o.items.findIndex(i=>i.k==='ambar')")
+    for i in range(idx): await pg.keyboard.press('ArrowDown'); await pg.wait_for_timeout(60)
+    await pg.wait_for_timeout(300); await pg.locator('#screen').screenshot(path='m8_menu.png')
+    await pg.keyboard.press('KeyZ'); await pg.wait_for_timeout(500); await pg.locator('#screen').screenshot(path='m8_sub.png')
+    print('sub', await pg.evaluate("()=>{const w=UI.stack[UI.stack.length-1]; return [w.o.title, w.o.items.map(i=>i.label+(i.disabled?'(x)':''))]}"))
+    await pg.keyboard.press('KeyZ'); await pg.wait_for_timeout(500)
+    await pg.evaluate("()=>{const e=AR.u.find(q=>q.lado==='e'); AR.cur={x:e.x,y:e.y};}")
+    await pg.keyboard.press('KeyZ'); await pg.wait_for_timeout(700); await pg.keyboard.press('KeyZ'); await pg.wait_for_timeout(700)
+    # voltou ao menu do baú; abrir o dela de novo
+    idx = await pg.evaluate("()=>{const w=UI.stack[UI.stack.length-1]; return w&&w.o&&w.o.items? w.o.items.findIndex(i=>i.k==='ambar'):-1}")
+    print('voltou idx', idx)
+    for i in range(idx): await pg.keyboard.press('ArrowDown'); await pg.wait_for_timeout(60)
+    await pg.keyboard.press('KeyZ'); await pg.wait_for_timeout(500)
+    print('sub2', await pg.evaluate("()=>{const w=UI.stack[UI.stack.length-1]; return [w.o.title, w.o.items.map(i=>i.label+(i.disabled?'(x)':''))]}"))
+    await pg.locator('#screen').screenshot(path='m8_sub2.png')
+    print('avaliou', await pg.evaluate("()=>AR.u.find(q=>q.id==='bau').avaliou7"))
+    print(errs[:3]); await b.close()
+asyncio.run(main())

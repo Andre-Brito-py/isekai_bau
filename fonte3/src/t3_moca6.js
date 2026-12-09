@@ -85,25 +85,32 @@ function miraDe6(e) { const alvos = AR.u.filter(o => o.lado === 'p' && o.hp > 0)
   if (u && u.id === 'bau' && u.lado === 'p' && u.hp > 0 && u.hp < u.mhp * 0.3) falaMoca6('Você está quebrando. Recua, guarda, bebe alguma coisa. Por mim.', 'baixo', 900);
   return r; }; }
 
-// ---------- ÂMBAR e AVALIAR: só no menu do baú (é com ele que ela fala) ----------
+// ---------- UMA opção COM O NOME DELA no menu do baú (pedido: "não vi o menu com as habilidades da moça; crie uma opção com
+// o nome dela no menu para escolher as habilidades dela; e o avaliar só pode ser usado uma vez por vez do baú") ----------
+// O menu do baú tem agora "<nome dela>" (com a barra de Âmbar ao lado). Dentro: AVALIAR (1 vez por vez do baú) e as 5
+// habilidades de ÂMBAR (precisam da barra cheia, 100). Nada disso gasta a vez. As passivas dela aparecem na descrição.
 { const _ow6m = openWin; openWin = function (w) {
-  if (w && w.type === 'list' && w.o && w.o.batalha6) { const a = w.o.items.find(q => q.k === 'ambar'); if (a) a.d = 'A Voz de Âmbar (' + G.nomeMoca + ') age por você, sem gastar a vez: Eco de Página, Leitura Total, Ajuste Fino, Rota Calculada, Dado Corrigido. PASSIVAS: páginas -20% PM; 1 vez por luta quem cairia fica com 1; avisa golpe preparado; inimigo LIDO mostra a MIRA.'; const l = w.o.items.find(q => q.k === 'ler'); if (l) { l.label = 'Avaliar (' + G.nomeMoca + ')'; l.d = G.nomeMoca + ' lê alguém: vida, escudo, fraquezas, resistências, estados, a MIRA e os golpes (com o tipo de defesa). Inimigo lido fica LIDO de vez; a primeira leitura de cada inimigo custa 1 de ação.'; } }
+  if (w && w.type === 'list' && w.o && w.o.batalha6 && mocaT3()) { const it = w.o.items, u = w.o.batalha6, a = it.find(q => q.k === 'ambar');
+    if (a) { const n = Math.floor(AR.ambar || 0), li = it.findIndex(q => q.k === 'ler'); if (li >= 0) it.splice(li, 1);
+      Object.assign(a, { label: G.nomeMoca, right: (n >= 100 ? 'ÂMBAR!' : 'Âmbar ' + n), disabled: false, d: 'As habilidades de ' + G.nomeMoca + ' (não gastam a vez): Avaliar' + (u.avaliou7 ? ' (já usado nesta vez)' : '') + ' e, com o Âmbar cheio, Eco de Página, Leitura Total, Ajuste Fino, Rota Calculada e Dado Corrigido. PASSIVAS: páginas -20% PM; 1 vez por luta quem cairia fica com 1; avisa golpe preparado; inimigo LIDO mostra a MIRA.' }); } }
   return _ow6m.apply(this, arguments);
 }; }
 menuAmbar3 = async function (u) {
-  const pg = AR.ultPagina;
+  const pg = AR.ultPagina, cheio = (AR.ambar || 0) >= 100, n = Math.floor(AR.ambar || 0), req = cheio ? '' : '100';
   const ops = [
-    { k: 'eco', label: 'Eco de Página', d: '[Eu relanço a última página. De graça. Com gosto.] Repete o último círculo do grupo, inteiro, sem gastar ação nem PM.', disabled: !pg },
-    { k: 'leitura', label: 'Leitura Total', d: '[Eu leio todo mundo.] Todos os inimigos ficam LIDOS (mira à mostra) e QUEBRADOS (-30 em tudo) por 2.' },
-    { k: 'ajuste', label: 'Ajuste Fino', d: '[Eu corrijo vocês.] O grupo perde os estados ruins e cura 15%. E o próximo círculo ignora visão e alcança +1.' },
-    { k: 'rota', label: 'Rota Calculada', d: '[Eu faço a conta do caminho.] ' + u.nome + ' ganha +3 passos agora e anda sem TRAVAR nesta vez.' },
-    { k: 'dado', label: 'Dado Corrigido', d: '[Deixa que eu jogo.] O próximo dado de ' + u.nome + ' nesta vez rola duas vezes, fica o maior, e não sai abaixo de 15.' }];
-  const i = await list({ x: mx3(u), y: 46, w: 150, title: 'Âmbar · ' + G.nomeMoca + ' (não gasta a vez)', items: ops, desc: n => ops[n].d, descY: 196 });
-  if (i < 0 || ops[i].disabled) return;
+    { k: 'ler', label: 'Avaliar', right: u.avaliou7 ? 'usado' : '', disabled: !!u.avaliou7, d: u.avaliou7 ? 'Já avaliou nesta vez. Na próxima vez do baú, de novo.' : '[Deixa eu ler.] Escolha alguém: vida, escudo, fraquezas, resistências, estados, a MIRA e os golpes. Inimigo lido fica LIDO de vez (a 1ª leitura de cada inimigo custa 1 de ação). 1 vez por vez do baú.' },
+    { k: 'eco', label: 'Eco de Página', right: req, disabled: !cheio || !pg, d: '[Eu relanço a última página. De graça. Com gosto.] Repete o último círculo do grupo, inteiro, sem gastar ação nem PM.' + (pg ? '' : ' (Ninguém lançou página ainda.)') },
+    { k: 'leitura', label: 'Leitura Total', right: req, disabled: !cheio, d: '[Eu leio todo mundo.] Todos os inimigos ficam LIDOS (mira à mostra) e QUEBRADOS (-30 em tudo) por 2.' },
+    { k: 'ajuste', label: 'Ajuste Fino', right: req, disabled: !cheio, d: '[Eu corrijo vocês.] O grupo perde os estados ruins e cura 15%. E o próximo círculo ignora visão e alcança +1.' },
+    { k: 'rota', label: 'Rota Calculada', right: req, disabled: !cheio, d: '[Eu faço a conta do caminho.] ' + u.nome + ' ganha +3 passos agora e anda sem TRAVAR nesta vez.' },
+    { k: 'dado', label: 'Dado Corrigido', right: req, disabled: !cheio, d: '[Deixa que eu jogo.] O próximo dado de ' + u.nome + ' nesta vez rola duas vezes, fica o maior, e não sai abaixo de 15.' }];
+  const i = await list({ x: mx3(u), y: 46, w: 160, title: G.nomeMoca + ' · Âmbar ' + n + '/100', items: ops, desc: j => ops[j] && ops[j].d, descY: 196, allowDisabled: true });
+  if (i < 0) return;
+  if (ops[i].disabled) { sfx('cancel'); if (ops[i].k !== 'ler' && !cheio) falaMoca6('Ainda não. O âmbar está em ' + n + '. Me dá mais um pouco.', 'naocheio', 120); return menuAmbar3(u); }
   const k = ops[i].k;
+  if (k === 'ler') { u.avaliou7 = true; await analisar3(u); return; }
   if (k === 'rota') { AR.ambar = 0; sfx('rune'); u.ps += 3; u.semTravar6 = true; num(u, '+3 PASSOS', '#ffd890'); falaMoca6('Por aqui. Depois por ali. Não, por ali não. Por aqui.', 'rota', 0); return; }
   if (k === 'dado') { AR.ambar = 0; sfx('rune'); AR.dadoFix6 = u; num(u, 'DADO CORRIGIDO', '#ffd890'); falaMoca6('O próximo é meu.', 'dado', 0); return; }
-  // os três da T2: usa a versão de antes (ela zera a barra)
   AR._ambarK6 = k; return ambarT2_6(u, k);
 };
 async function ambarT2_6(u, k) {
@@ -114,7 +121,7 @@ async function ambarT2_6(u, k) {
 }
 // sem travar (Rota Calculada): sair de perto de inimigo não custa nada nesta vez
 { const _tv6 = travados; travados = function (u, x, y) { return u && u.semTravar6 ? 0 : _tv6.apply(this, arguments); }; }
-{ const _pv6 = proximaVez; proximaVez = async function () { if (AR && AR.vez) AR.vez.semTravar6 = false; if (AR) AR.dadoFix6 = null; return _pv6.apply(this, arguments); }; }
+{ const _pv6 = proximaVez; proximaVez = async function () { if (AR && AR.vez) { AR.vez.semTravar6 = false; AR.vez.avaliou7 = false; } if (AR) AR.dadoFix6 = null; return _pv6.apply(this, arguments); }; }
 
 // ---------- AVALIAR = a leitura dela ----------
 const DEF_NM6 = { anel: 'anel', desvio: 'desvio', seq: 'sequência', agarrao: 'agarrão' };
