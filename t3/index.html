@@ -799,6 +799,8 @@
      acampamento da expedição pode ser ENGOLIDO se a espécie é de bicho (Javali-Rei, Lobo Velho do Bosque); gente e máquina não.
      Só com 20% da vida ou menos. Vira criatura REI (c.rei12): entra no nível 4, solta com +50% de vida, +25% de ataque e +6 de
      defesa (soma com o Batizar). Coroa dourada desenhada em cima do mini-chefe inimigo e do rei solto.
+   - CONSTRUIR mostra o MOTIVO quando um prédio está trancado pela história (PRED_TRAVA3): o Ninho exige o filhote nascido; o
+     Relógio exige o mordomo no vale. Antes aparecia apagado sem explicação e, ao tentar, dizia "Falta material" (errado).
 -->
 <style>
 :root{
@@ -5534,12 +5536,13 @@ async function eventoExp3(k, ganho) {
 async function construir3() {
   for (;;) {
     const ks = Object.keys(PRED3), V3 = vila3();
-    const ops = ks.map(k => ({ label: PRED3[k].nm, right: V3.pred[k] ? 'feito' : '', d: V3.pred[k] ? 'Já construído. ' + PRED3[k].d : 'Custa: ' + custoTxt3(PRED3[k].custo) + '. ' + PRED3[k].d, disabled: !!V3.pred[k] || !podeConstruir3(k) }));
+    const trava = k => (typeof PRED_TRAVA3 !== 'undefined' && PRED_TRAVA3[k]) ? PRED_TRAVA3[k]() : '';   // motivo de história (não é material)
+    const ops = ks.map(k => { const tv = V3.pred[k] ? '' : trava(k); return { label: PRED3[k].nm, right: V3.pred[k] ? 'feito' : tv ? 'trancado' : '', d: V3.pred[k] ? 'Já construído. ' + PRED3[k].d : (tv ? 'AINDA NÃO: ' + tv + ' ' : '') + 'Custa: ' + custoTxt3(PRED3[k].custo) + '. ' + PRED3[k].d, disabled: !!V3.pred[k] || !podeConstruir3(k) }; });
     const i = await list({ x: -OXW() + Math.max(6, (W - 210) / 2), y: 60, w: 210, title: 'Construir', items: ops, desc: n => ops[n] && ops[n].d, descY: 196, allowDisabled: true });
     if (i < 0) return;
     const k = ks[i];
     if (V3.pred[k]) continue;
-    if (!podeConstruir3(k)) { sfx('cancel'); await say('[Falta material: ' + custoTxt3(PRED3[k].custo) + '.]', 'sis'); continue; }
+    if (!podeConstruir3(k)) { sfx('cancel'); const tv = trava(k); await say(tv ? '[Ainda não: ' + tv + ']' : '[Falta material: ' + custoTxt3(PRED3[k].custo) + '.]', 'sis'); continue; }
     for (const [m, n] of Object.entries(PRED3[k].custo)) V3.mat[m] -= n;
     V3.pred[k] = true; sfx('item'); shake(3);
     for (let j = 0; j < 4; j++) poeira3(W / 2 + rand(-60, 60), 180, 6, '#c8a878');
@@ -7373,6 +7376,8 @@ Object.assign(PRED3, {
   ninho: { nm: 'Ninho do filhote', custo: { pedra: 10, madeira: 6, couro: 4 }, d: 'Pedra quente e palha. O filhote dorme lá e acorda maior: +50% de XP para ele em toda luta.' },
   relogio: { nm: 'Relógio da praça', custo: { madeira: 10, ferro: 8, pedra: 6 }, d: 'Uma torre com o relógio que a Ampulheta acerta todo dia. Expedições andam 2 h em vez de 3, e Descansar dá +1 Inspiração extra.' }
 });
+// por que um prédio está trancado mesmo com o material (aparece na descrição e ao tentar construir)
+var PRED_TRAVA3 = { ninho: () => filhote3() ? '' : 'o ninho é para o filhote, e o ovo ainda não chocou.', relogio: () => G.flags.c5Amp3 ? '' : 'falta alguém no vale que saiba acertar um relógio de verdade.' };
 { const _pc5 = podeConstruir3; podeConstruir3 = function (k) { if (k === 'ninho' && !filhote3()) return false; if (k === 'relogio' && !G.flags.c5Amp3) return false; return _pc5.apply(this, arguments); }; }
 { const _fp5 = typeof falaPredio3 === 'function' ? falaPredio3 : null; if (_fp5) falaPredio3 = async function (k) {
   if (k === 'ninho') { await say('* Uma roda de pedra chata, palha seca, e as pedras de fogueira que o ' + ((filhote3() || {}).nome || 'filhote') + ' mais gosta. Ele deita na hora. Ronca fumacinha.'); return; }

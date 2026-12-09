@@ -293,6 +293,8 @@ Object.assign(PRED3, {
   ninho: { nm: 'Ninho do filhote', custo: { pedra: 10, madeira: 6, couro: 4 }, d: 'Pedra quente e palha. O filhote dorme lá e acorda maior: +50% de XP para ele em toda luta.' },
   relogio: { nm: 'Relógio da praça', custo: { madeira: 10, ferro: 8, pedra: 6 }, d: 'Uma torre com o relógio que a Ampulheta acerta todo dia. Expedições andam 2 h em vez de 3, e Descansar dá +1 Inspiração extra.' }
 });
+// por que um prédio está trancado mesmo com o material (aparece na descrição e ao tentar construir)
+var PRED_TRAVA3 = { ninho: () => filhote3() ? '' : 'o ninho é para o filhote, e o ovo ainda não chocou.', relogio: () => G.flags.c5Amp3 ? '' : 'falta alguém no vale que saiba acertar um relógio de verdade.' };
 { const _pc5 = podeConstruir3; podeConstruir3 = function (k) { if (k === 'ninho' && !filhote3()) return false; if (k === 'relogio' && !G.flags.c5Amp3) return false; return _pc5.apply(this, arguments); }; }
 { const _fp5 = typeof falaPredio3 === 'function' ? falaPredio3 : null; if (_fp5) falaPredio3 = async function (k) {
   if (k === 'ninho') { await say('* Uma roda de pedra chata, palha seca, e as pedras de fogueira que o ' + ((filhote3() || {}).nome || 'filhote') + ' mais gosta. Ele deita na hora. Ronca fumacinha.'); return; }

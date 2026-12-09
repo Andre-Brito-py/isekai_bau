@@ -344,12 +344,13 @@ async function eventoExp3(k, ganho) {
 async function construir3() {
   for (;;) {
     const ks = Object.keys(PRED3), V3 = vila3();
-    const ops = ks.map(k => ({ label: PRED3[k].nm, right: V3.pred[k] ? 'feito' : '', d: V3.pred[k] ? 'Já construído. ' + PRED3[k].d : 'Custa: ' + custoTxt3(PRED3[k].custo) + '. ' + PRED3[k].d, disabled: !!V3.pred[k] || !podeConstruir3(k) }));
+    const trava = k => (typeof PRED_TRAVA3 !== 'undefined' && PRED_TRAVA3[k]) ? PRED_TRAVA3[k]() : '';   // motivo de história (não é material)
+    const ops = ks.map(k => { const tv = V3.pred[k] ? '' : trava(k); return { label: PRED3[k].nm, right: V3.pred[k] ? 'feito' : tv ? 'trancado' : '', d: V3.pred[k] ? 'Já construído. ' + PRED3[k].d : (tv ? 'AINDA NÃO: ' + tv + ' ' : '') + 'Custa: ' + custoTxt3(PRED3[k].custo) + '. ' + PRED3[k].d, disabled: !!V3.pred[k] || !podeConstruir3(k) }; });
     const i = await list({ x: -OXW() + Math.max(6, (W - 210) / 2), y: 60, w: 210, title: 'Construir', items: ops, desc: n => ops[n] && ops[n].d, descY: 196, allowDisabled: true });
     if (i < 0) return;
     const k = ks[i];
     if (V3.pred[k]) continue;
-    if (!podeConstruir3(k)) { sfx('cancel'); await say('[Falta material: ' + custoTxt3(PRED3[k].custo) + '.]', 'sis'); continue; }
+    if (!podeConstruir3(k)) { sfx('cancel'); const tv = trava(k); await say(tv ? '[Ainda não: ' + tv + ']' : '[Falta material: ' + custoTxt3(PRED3[k].custo) + '.]', 'sis'); continue; }
     for (const [m, n] of Object.entries(PRED3[k].custo)) V3.mat[m] -= n;
     V3.pred[k] = true; sfx('item'); shake(3);
     for (let j = 0; j < 4; j++) poeira3(W / 2 + rand(-60, 60), 180, 6, '#c8a878');
