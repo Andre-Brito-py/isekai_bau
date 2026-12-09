@@ -1,0 +1,27 @@
+import asyncio
+from playwright.async_api import async_playwright
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1280,'height':580}); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)+(e.stack or '')[:300]))
+    await pg.goto('file:///home/claude/rpg3/out/index.html'); await pg.wait_for_timeout(3000)
+    await pg.evaluate("()=>{capitulo1_3=()=>new Promise(()=>{});resumoHeranca3=async()=>{};}")
+    await pg.keyboard.press("KeyZ"); await pg.wait_for_timeout(400); await pg.keyboard.press("KeyZ"); await pg.wait_for_timeout(600)
+    await pg.evaluate("()=>{aplicarHer2(HER2_PADRAO);G.her2.evoLume='lareira';G.flags={t3:1,tutTensao3:1,tutNoite3:1,tutQuebra3:1,tutPrep3:1,d20Primeiro3:1,tutTiago3:1,tutArena3:1,mpPrimeira6:0};UI.stack.length=0; arena3({inimigos:['cacador','cao'],seed:3,bioma:'clareira'});}")
+    await pg.wait_for_timeout(1200)
+    print('tecs', await pg.evaluate("()=>tecsDe3(AR.u.find(q=>q.id==='lume'))"))
+    await pg.evaluate("()=>{UI.stack.length=0; const l=AR.u.find(q=>q.id==='lume'); const b=AR.u.find(q=>q.id==='bau'); b.hp=Math.round(b.mhp*0.4); b.x=l.x+1; b.y=l.y; AR.vez=l; l.ap=6; l.mp=l.mmp; window._m=menuVez3b(l);}")
+    await pg.wait_for_timeout(500)
+    idx = await pg.evaluate("()=>UI.stack[UI.stack.length-1].o.items.findIndex(i=>i.k==='tec')")
+    for i in range(idx): await pg.keyboard.press('ArrowDown'); await pg.wait_for_timeout(60)
+    await pg.keyboard.press('KeyZ'); await pg.wait_for_timeout(500); await pg.locator('#screen').screenshot(path='l8_grupos.png')
+    print('grupos', await pg.evaluate("()=>{const w=UI.stack[UI.stack.length-1]; return [w.o.title, w.o.items.map(i=>i.label+' '+i.right)]}"))
+    await pg.keyboard.press('KeyZ'); await pg.wait_for_timeout(500); await pg.locator('#screen').screenshot(path='l8_cura.png')
+    print('cura', await pg.evaluate("()=>{const w=UI.stack[UI.stack.length-1]; return [w.o.title, w.o.items.map(i=>i.label+(i.disabled?'(x)':''))]}"))
+    hp0 = await pg.evaluate("()=>AR.u.find(q=>q.id==='bau').hp")
+    await pg.keyboard.press('KeyZ'); await pg.wait_for_timeout(500)
+    await pg.evaluate("()=>{const b=AR.u.find(q=>q.id==='bau'); AR.cur={x:b.x,y:b.y};}")
+    await pg.keyboard.press('KeyZ'); await pg.wait_for_timeout(2500)
+    print('hp', hp0, await pg.evaluate("()=>AR.u.find(q=>q.id==='bau').hp"))
+    await pg.locator('#screen').screenshot(path='l8_cura2.png')
+    print(errs[:3]); await b.close()
+asyncio.run(main())
