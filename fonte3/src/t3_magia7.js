@@ -119,8 +119,10 @@ async function fxImpacto7(u, p, x, y, casas, el, forca) {
         for (let i = 0; i < 26 + big * 10; i++) { const a = Math.random() * 6.28, v = rr7(1, 3.5); P7({ x: X, y: Y, vx: Math.cos(a) * v, vy: Math.sin(a) * v * 0.7 - 1, ay: 0.08, drag: 0.94, life: rr7(18, 34), s: rr7(1, 3), c: [C(0), C(1), C(2), C(3)], glow: true }); }
         for (let i = 0; i < 8 + big * 3; i++) P7({ tipo: 'fumaca', x: X + rr7(-6, 6), y: Y + rr7(-3, 3), vx: rr7(-0.3, 0.3), vy: rr7(-0.7, -0.3), drag: 0.98, life: rr7(40, 70), s: rr7(3, 5), cresce: 1.6, c: ['rgba(80,70,70,0.5)', 'rgba(60,55,60,0.35)', 'rgba(40,40,45,0.2)'] });
         MG7.decal.push({ x: X, y: Y + 4, r: R, c: '#1a1210', a: 0.45, t: 0, max: 360 }); shake(el === 'polvora' ? 7 : 4); sfx('brasa');
-        if (el === 'polvora') { const c0 = cel3(a, b); if (c0.t === 'pedra') { c0.t = 'grama'; const P = pedraArt(c0.v); for (let i = 0; i < 4; i++) P7({ img: P, x: X, y: Y - 4, vx: rr7(-2.5, 2.5), vy: rr7(-3.5, -1.5), ay: 0.18, life: 34, vr: rr7(-0.3, 0.3), sc: 0.5 }); } }
+        if (el === 'polvora' || big >= 2) explodeTerreno7(a, b, el === 'polvora' ? 1 : 0);
+        else { const c0 = cel3(a, b); if (c0.t === 'grama' || c0.t === 'terra') c0.t = 'queimada'; }
         await esperaFx7(el === 'polvora' ? 7 : 4); }
+      if (el === 'polvora') for (const [a, b] of casas) { const c0 = cel3(a, b); if (c0.t === 'pedra') estilhacaPedra7(a, b); else if (c0.t === 'grama' && Math.random() < 0.6) c0.t = 'queimada'; }
       await esperaFx7(14); break; }
     case 'geada': {
       porCasa((X, Y, a, b, i) => { const d0 = i * 2, h = 10 + big * 5 + Math.random() * 6, w = 3 + Math.random() * 2;
@@ -202,6 +204,37 @@ async function fxImpacto7(u, p, x, y, casas, el, forca) {
       sfx('rumble'); shake(5); await esperaFx7(38); break; }
   }
 }
+// ---------- a EXPLOSÃO muda o cenário (pedido: "a explosão, como a pólvora, também deveria mudar o cenário, queimando,
+// explodindo e abrindo buracos") ----------
+// CRATERA: chão novo ('cratera'): buraco escuro com borda chamuscada e entulho; anda-se por ela, e onde o chão era alto
+// ela afunda um degrau (muda altura e visão). PÓLVORA: cada explosão abre cratera; árvore no ponto EXPLODE em pedaços em
+// chamas; pedras da área ESTILHAÇAM; árvores em volta PEGAM FOGO; capim em volta vira queimado. BRASA: o centro queima;
+// a brasa GRANDE também abre cratera.
+function estilhacaPedra7(a, b) { const c0 = cel3(a, b), X = cxC7(a), Y = cyC7(a, b), P = pedraArt(c0.v); c0.t = 'cratera';
+  for (let i = 0; i < 4; i++) P7({ img: P, x: X, y: Y - 4, vx: rr7(-2.5, 2.5), vy: rr7(-3.5, -1.5), ay: 0.18, life: 34, vr: rr7(-0.3, 0.3), sc: 0.45 });
+  for (let i = 0; i < 8; i++) P7({ tipo: 'caco', x: X, y: Y - 2, vx: rr7(-2, 2), vy: rr7(-2.5, -0.5), ay: 0.14, life: 26, s: rr7(1.5, 3), vr: rr7(-0.3, 0.3), c: ['#c8c0c8', '#8a8490', '#5a5460'] }); }
+function explodeTerreno7(a, b, forte) {
+  const c0 = cel3(a, b), X = cxC7(a), Y = cyC7(a, b);
+  if (c0.t === 'agua') { for (let i = 0; i < 14; i++) P7({ x: X, y: Y, vx: rr7(-1.5, 1.5), vy: rr7(-3.5, -1.5), ay: 0.18, life: 30, s: 2, c: ['#ffffff', '#8fd0ff', '#4a8ad8'] }); return; }
+  if (c0.t === 'arvore') { const img = fotoArvore7(a * 13 + b); for (let i = 0; i < 3; i++) P7({ img, x: X + rr7(-3, 3), y: Y - 10, vx: rr7(-2.2, 2.2), vy: rr7(-3.5, -2), ay: 0.16, vr: rr7(-0.3, 0.3), life: 40, sc: 0.45 });
+    for (let i = 0; i < 12; i++) P7({ x: X, y: Y - 8, vx: rr7(-2, 2), vy: rr7(-3, -1), ay: 0.1, life: 40, s: 2, c: ['#ffe080', '#ff8a30', '#6a3a20'], glow: true }); }
+  if (c0.t === 'pedra') { estilhacaPedra7(a, b); }
+  c0.t = 'cratera'; c0.fogoArv = false; delete AR.fogo[a + ',' + b]; if (forte && c0.h > 0 && !unidadeEm(a, b)) c0.h -= 1;
+  MG7.decal.push({ x: X, y: Y + 4, r: 12, c: '#140c08', a: 0.5, t: 0, max: 900 });
+  // em volta: árvores pegam fogo, capim queima
+  for (const [p, q] of vizinhos(a, b)) { if (!dentro(p, q)) continue; const v = cel3(p, q); if (v.t === 'arvore' && Math.random() < 0.7) acender3(p, q); else if (v.t === 'grama' && Math.random() < 0.5) v.t = 'queimada'; }
+}
+// o chão de cratera
+{ const _tt7 = tileTopo; tileTopo = function (t, v, f) {
+  if (t !== 'cratera') return _tt7.apply(this, arguments);
+  const k = 'cratera' + v; if (T3C[k]) return T3C[k];
+  const c = mk(CEL, CEL), g = c.getContext('2d'); g.drawImage(_tt7('queimada', v, f), 0, 0);
+  g.fillStyle = '#2a1e18'; g.beginPath(); g.ellipse(8, 8.5, 7, 5.5, 0, 0, 7); g.fill(); g.fillStyle = '#140c0a'; g.beginPath(); g.ellipse(8, 9, 5, 3.6, 0, 0, 7); g.fill();
+  g.fillStyle = '#0a0606'; g.beginPath(); g.ellipse(8, 9.5, 3, 2, 0, 0, 7); g.fill(); g.fillStyle = '#6a5040'; for (const [x, y] of [[2, 4], [13, 6], [4, 13], [12, 12], [8, 3]]) g.fillRect(x, y, 2, 1);
+  g.fillStyle = '#8a6a50'; g.fillRect(3, 6, 1, 1); g.fillRect(12, 10, 1, 1); g.fillStyle = 'rgba(255,120,40,0.35)'; g.fillRect(6, 9, 1, 1); g.fillRect(9, 10, 1, 1);
+  return T3C[k] = c;
+}; }
+
 // ---------- tudo junto, antes da página fazer o que faz ----------
 { const _lp7 = lancarPagina3; lancarPagina3 = async function (u, p, x, y, fator = 1, gratis = false) {
   try {
