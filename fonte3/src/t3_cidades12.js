@@ -239,7 +239,7 @@ async function cidade12(grupo, ops) {
     // movimento
     if (!ocupado && !acao && !UI.top() && V.fade < 0.3) {
       const dx = (KEYS.right ? 1 : 0) - (KEYS.left ? 1 : 0), dy = (KEYS.down ? 1 : 0) - (KEYS.up ? 1 : 0); P.anda = !!(dx || dy);
-      if (P.anda) { P.dir = dx ? [dx, 0] : [0, dy]; P.passo++; const v = G.humano3 ? 1.3 : 1.1; const ox = P.x, oy = P.y; if (livre(P.x + dx * v, P.y)) P.x += dx * v; if (livre(P.x, P.y + dy * v)) P.y += dy * v; if (P.x !== ox || P.y !== oy) { trilha.push([P.x, P.y, P.dir.slice()]); if (trilha.length > 60) trilha.shift(); } }
+      if (P.anda) { P.dir = dx ? [dx, 0] : [0, dy]; P.passo++; const v = G.humano3 ? 1.3 : 1.1; const ox = P.x, oy = P.y; if (livre(P.x + dx * v, P.y)) P.x += dx * v; if (livre(P.x, P.y + dy * v)) P.y += dy * v; if (P.x !== ox || P.y !== oy) { trilha.push([P.x, P.y, P.dir.slice()]); if (trilha.length > 80) trilha.shift(); } }
       const tx = Math.floor(P.x / 16), ty = Math.floor((P.y - 2) / 16);
       for (const s of d.saidas) if (tx >= s.x && tx < s.x + s.w && ty >= s.y && ty < s.y + s.h) { acao = { saida: s }; break; }
       if (!acao && btnp('a')) { const a = alvo(); if (a) acao = { a }; }
@@ -265,8 +265,11 @@ async function cidade12(grupo, ops) {
       L.push({ y: (o.y + 1) * 16 - 2, d: () => { bx.drawImage(c, ox, oy); if (o.k === 'braseiro') { const f = Math.floor(t / 6) % 3; bx.fillStyle = '#ffb040'; bx.fillRect(o.x * 16 - cx + 6 + f, oy + 2, 4, 5); } } }); }
     for (const n of npcs) { const c = sprGente12(n, t + n.id.length * 11); if (!c) continue; const sx = Math.round(n.px - cx), sy = Math.round(n.py - cy); if (sx < -40 || sx > W + 40) continue;
       L.push({ y: n.py, d: () => { bx.fillStyle = 'rgba(0,0,0,0.25)'; bx.beginPath(); bx.ellipse(sx, sy, c.width / 3, 2, 0, 0, 7); bx.fill(); const flip = n.dir[0] < 0; bx.save(); bx.translate(sx, sy - c.height); if (flip) { bx.scale(-1, 1); bx.drawImage(c, -Math.round(c.width / 2), 0); } else bx.drawImage(c, -Math.round(c.width / 2), 0); bx.restore(); } }); }
-    // a Lume vem atrás
-    if (G.grupo3.some(m => m.id === 'lume') && trilha.length > 16) { const [lx, ly, ldir] = trilha[trilha.length - 16], movL = P.anda; L.push({ y: ly - 1, d: () => { const c = vmSprNPC({ k: 'lume', dir: ldir, anda: movL, x: lx, y: ly }, t); if (!c) return; const sx = Math.round(lx - cx), sy = Math.round(ly - cy); bx.save(); bx.translate(sx, sy - c.height); if (ldir[0] < 0 && c._esq !== true) { bx.scale(-1, 1); bx.drawImage(c, -Math.round(c.width / 2), 0); } else bx.drawImage(c, -Math.round(c.width / 2), 0); bx.restore(); } }); }
+    // o grupo vem atrás (Lume, Rita ou Tiago, o filhote), cada um alguns passos depois do outro
+    const seg = partyPadrao3().filter(m => m.id !== 'bau');
+    seg.forEach((m, i) => { const atras = 16 * (i + 1); if (trilha.length <= atras) return; const [lx, ly, ldir] = trilha[trilha.length - atras], movL = P.anda;
+      L.push({ y: ly - 1 - i * 0.01, d: () => { let c = null; try { c = vmSprNPC({ k: m.id, dir: ldir, anda: movL, x: lx, y: ly }, t + i * 7); } catch (e) { c = null; } if (!c) return; const sx = Math.round(lx - cx), sy = Math.round(ly - cy);
+        bx.fillStyle = 'rgba(0,0,0,0.25)'; bx.beginPath(); bx.ellipse(sx, sy, c.width / 3, 2, 0, 0, 7); bx.fill(); bx.save(); bx.translate(sx, sy - c.height); if (ldir[0] < 0 && c._esq !== true) { bx.scale(-1, 1); bx.drawImage(c, -Math.round(c.width / 2), 0); } else bx.drawImage(c, -Math.round(c.width / 2), 0); bx.restore(); } }); });
     L.push({ y: P.y, d: () => { const pu = { dir: P.dir, andando: P.anda, st: {}, lado: 'p', humano: G.humano3 }, c0 = G.humano3 ? sprHumano3(P.passo, '', pu) : sprBau3(P.passo, '', pu), c = meia(c0); if (!c) return; const esq = c0 && c0._esq === true, flip = P.dir[0] && (esq ? P.dir[0] > 0 : P.dir[0] < 0), sx = Math.round(P.x - cx), sy = Math.round(P.y - cy);
       bx.fillStyle = 'rgba(0,0,0,0.3)'; bx.beginPath(); bx.ellipse(sx, sy, c.width / 3, 2, 0, 0, 7); bx.fill(); bx.save(); bx.translate(sx, sy - c.height + (P.anda && P.passo % 16 < 8 ? -1 : 0)); if (flip) { bx.scale(-1, 1); bx.drawImage(c, -Math.round(c.width / 2), 0); } else bx.drawImage(c, -Math.round(c.width / 2), 0); bx.restore(); } });
     L.sort((a, b) => a.y - b.y); for (const q of L) q.d();
@@ -280,12 +283,12 @@ async function cidade12(grupo, ops) {
       for (const p of d.pr) { furo((p.x + p.w / 2) * 16, (p.y + p.h) * 16 - 10, p.e === 'forjaMae' ? 90 : p.e === 'palacio' ? 80 : 30, p.e === 'forjaMae' ? 1 : 0.7); if (p.e === 'farol') furo((p.x + p.w / 2) * 16, p.y * 16 - 8, 80 + Math.sin(t / 20) * 10, 0.9); }
       if (subterr) for (let ty = Math.floor(cy / 16); ty <= Math.floor((cy + H) / 16); ty += 1) for (let tx = Math.floor(cx / 16); tx <= Math.floor((cx + W) / 16); tx += 2) if (tile12(d, tx, ty) === 'L') furo(tx * 16 + 8, ty * 16 + 8, 34, 0.7);
       if (d.tema === 'ninho') furo(19 * 16, 3 * 16, 90, 0.6);
-      furo(P.x, P.y - 8, 34, 0.6); if (trilha.length > 16) { const [lx, ly] = trilha[trilha.length - 16]; furo(lx, ly - 12, 56, 0.95); }
+      furo(P.x, P.y - 8, 34, 0.6); partyPadrao3().filter(m => m.id !== 'bau').forEach((m, i) => { const at = 16 * (i + 1); if (trilha.length > at) { const [lx, ly] = trilha[trilha.length - at]; furo(lx, ly - 12, m.id === 'lume' ? 56 : 26, m.id === 'lume' ? 0.95 : 0.5); } });
       x.globalCompositeOperation = 'source-over'; bx.drawImage(E, 0, 0);
     }
     // HUD
     if (!UI.top()) {
-      const nome = cabe7(d.nm + ' · ' + horaFmt3(), W - 12), hw = lineW(rich(nome)) + 10; bx.fillStyle = 'rgba(10,8,20,0.72)'; bx.fillRect(W - hw - 4, 4, hw, 13); txt(nome, W - hw + 1, 5, { col: '#f0e8d0' });
+      const nome = cabe7(d.nm + ' · ' + horaFmt3(), W - 12), hw = lineW(rich(nome)) + 10; bx.fillStyle = 'rgba(10,8,20,0.72)'; bx.fillRect(4, 4, hw, 13); txt(nome, 9, 5, { col: '#f0e8d0' });
       const a = ocupado ? null : alvo(), dica = a ? 'Z: ' + a.nome + '   X: menu' : 'Setas: andar   X: menu', d7 = cabe7(dica, W - 20), dw = lineW(rich(d7)) + 10;
       bx.fillStyle = 'rgba(10,8,20,0.75)'; bx.fillRect(Math.round(W / 2 - dw / 2), H - 16, dw, 13); txt(d7, Math.round(W / 2 - dw / 2) + 5, H - 15, { col: a ? '#ffe8a0' : '#c8c0d8' });
     }
