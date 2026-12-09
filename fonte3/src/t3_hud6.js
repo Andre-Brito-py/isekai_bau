@@ -225,10 +225,11 @@ function iconeArma6(x, y, A) {
 }
 TEC3.tesouro6 = { quem: 'bau', lv: 9, nm: 'Tesouro do Baú', ac: 4, pm: 0, t: 25, rec: 2, alvo: 'si', d: 'Abre a tampa e tira uma ARMA dos tesouros guardados. O DADO decide a raridade (comum, incomum, rara, épica, LENDÁRIA). Ela vira a arma do baú por 2 rodadas e já ataca na hora o inimigo mais perto. Na FORMA HUMANA, empunhada com as mãos: +35% de dano e 3 rodadas.', humanoTb: true,
   run: async (u) => {
-    const d = (AR.acao6 && AR.acao6.d) || (1 + Math.floor(Math.random() * 20)), dd = Math.min(20, d + (typeof forma6 === 'function' && forma6() === 'dragao' ? 3 : 0));
+    const d = (AR.acao6 && AR.acao6.d) || (1 + Math.floor(Math.random() * 20)), dd = Math.min(20, d + (typeof forma6 === 'function' && forma6() === 'dragao' ? 3 : 0) + (typeof acervoDado9 === 'function' ? acervoDado9() : 0));
     const i = dd >= 20 ? 4 : dd >= 18 ? 3 : dd >= 14 ? 2 : dd >= 8 ? 1 : 0, A = Object.assign({}, TESOUROS6[i]);
     sfx('rune'); for (let j = 0; j < 14; j++) poeira3(cxu(u), cyu(u) - 12, 1, j % 2 ? A.cor : '#ffe8a0', { v: 1.4, g: -0.02 }); AR.fx.push({ k: 'sigilo', x: cxu(u), y: cyu(u) - 14, c: A.cor, t: 0 });
     num(u, A.r + '!', A.cor, A.nm); await wait(18);
+    if (typeof acervoArma9 === 'function') acervoArma9(u, A);
     A.base9 = A.pow; if (u.humano) { A.pow = +(A.pow * 1.35).toFixed(2); A.nm9 = true; }
     A.ate = AR.rodada + (u.humano ? 3 : 2); u.armaT6 = A; if (i >= 3) shake(6);
     falaArena(G.name + (u.humano ? ' enfia a mão no Vão e puxa: ' : ' tira do fundo: ') + A.nm + ' (' + A.r + '). ' + A.d + (u.humano ? ' Nas mãos: +35% e 1 rodada a mais.' : ''));
