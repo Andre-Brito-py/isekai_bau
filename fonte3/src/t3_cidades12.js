@@ -308,6 +308,7 @@ async function cidade12(grupo, ops) {
     }
     else if (A.a && A.a.n && A.a.n.ks && opDe(A.a.n.ks) >= 0) { const n = A.a.n; n.pausa = 120; const r = await usarSpot({ ks: n.ks, nome: n.nome || '' }, opDe(n.ks)); if (r != null) { ret = r; break; } }
     else if (A.a && A.a.n) { const n = A.a.n; n.dir = [Math.sign(P.x - n.px), 0]; if (!n.dir[0]) n.dir = [0, Math.sign(P.y - n.py) || 1]; n.pausa = 120;
+      if (typeof FALA_ESP12 !== 'undefined' && FALA_ESP12[n.id] && await FALA_ESP12[n.id]()) { cena3(draw, []); acao = null; ocupado = false; continue; }
       const F = FALA12[n.falas], L = F ? F() : ['...'], c = (G.flags.f12 = G.flags.f12 || {}), i = c[n.id] = ((c[n.id] || 0) + 1);
       const s = L[(i - 1) % L.length]; await say(s, n.p === 'santa' && WHO.santa ? 'santa' : 'n'); }
     else if (A.a && A.a.s) { const r = await usarSpot(A.a.s, A.a.i); if (r != null) { ret = r; break; } }
