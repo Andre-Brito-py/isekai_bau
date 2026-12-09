@@ -210,15 +210,15 @@ const FN12 = {
 async function cidade12(grupo, ops) {
   const lista = GRUPO12[grupo]; let mk_ = CID12.ult[grupo] || lista[0];
   let d = mapa12(mk_), npcs = npcs12(d), ret = null, ocupado = false, trilha = [];
-  const P = { x: 0, y: 0, dir: [1, 0], anda: false, passo: 0 };
+  const P = { x: 0, y: 0, dir: [1, 0], anda: false, passo: 0 }; CID12.P = P; CID12.d = d;
   const posiciona = (tx, ty) => { P.x = tx * 16 + 8; P.y = ty * 16 + 14; trilha = []; };
   const pos0 = CID12.pos[mk_]; if (pos0) { P.x = pos0[0]; P.y = pos0[1]; } else posiciona(d.chega[0], d.chega[1]);
-  const solido = (tx, ty) => { const ch = tile12(d, tx, ty); if (tx < 0 || ty < 0 || tx >= d.w || ty >= d.h) return true; if (SOLIDO12.has(ch)) return true; for (const n of npcs) if (Math.floor(n.px / 16) === tx && Math.floor((n.py - 4) / 16) === ty) return true; return false; };
+  const solido = (tx, ty) => { const ch = tile12(d, tx, ty); if (tx < 0 || ty < 0 || tx >= d.w || ty >= d.h) return true; if (SOLIDO12.has(ch)) return true; for (const n of npcs) if (!n.some && Math.floor(n.px / 16) === tx && Math.floor((n.py - 4) / 16) === ty) return true; return false; };
   const livre = (px, py) => { for (const [ax, ay] of [[-5, -4], [5, -4], [-5, 0], [5, 0]]) if (solido(Math.floor((px + ax) / 16), Math.floor((py + ay) / 16))) return false; return true; };
   const opDe = ks => { for (const k of ks || []) { const i = ops.findIndex(o => o.k === k); if (i >= 0) return i; } return -1; };
   const alvo = () => {
     const fx = P.x + P.dir[0] * 13, fy = P.y - 6 + P.dir[1] * 13, tx = Math.floor(fx / 16), ty = Math.floor(fy / 16);
-    for (const n of npcs) if (Math.abs(n.px - fx) < 13 && Math.abs(n.py - 6 - fy) < 14) { const i = n.ks ? opDe(n.ks) : -1; return { n, nome: i >= 0 ? ops[i].label.replace(/^> /, '') : (NOME12[n.p] || 'Conversar') }; }
+    for (const n of npcs) if (!n.some && Math.abs(n.px - fx) < 13 && Math.abs(n.py - 6 - fy) < 14) { const i = n.ks ? opDe(n.ks) : -1; return { n, nome: i >= 0 ? ops[i].label.replace(/^> /, '') : (NOME12[n.p] || 'Conversar') }; }
     for (const s of d.spots) if (tx >= s.x && tx < s.x + (s.w || 1) && ty === s.y) { const i = s.ks ? opDe(s.ks) : -1; return { s, i, nome: s.ks ? (i >= 0 ? ops[i].label.replace(/^> /, '') : s.nome) : s.nome }; }
     return null; };
   const ligadas = () => new Set(lista.flatMap(k => [...mapa12(k).spots, ...mapa12(k).saidas]).flatMap(s => s.ks || []));
@@ -228,7 +228,7 @@ async function cidade12(grupo, ops) {
     const o = ops[i]; if (o.disabled) { sfx('cancel'); await say('* ' + (o.d || 'Agora não.')); return null; }
     return i; };
   const saida = async s => {
-    if (s.para) { await fadeOut(8); CID12.pos[mk_] = null; mk_ = s.para; d = mapa12(mk_); npcs = npcs12(d); posiciona(s.chega[0], s.chega[1]); CID12.ult[grupo] = mk_; cena3(draw, []); await fadeIn(8); return null; }
+    if (s.para) { await fadeOut(8); CID12.pos[mk_] = null; mk_ = s.para; d = mapa12(mk_); CID12.d = d; npcs = npcs12(d); posiciona(s.chega[0], s.chega[1]); CID12.ult[grupo] = mk_; cena3(draw, []); await fadeIn(8); return null; }
     const volta = () => { P.x -= P.dir[0] * 10; P.y -= P.dir[1] * 10; };
     if (s.fn) { await FN12[s.fn](); volta(); return null; }
     const i = opDe(s.ks); if (i < 0 || ops[i].disabled) { await say(i < 0 ? '* Ainda há o que fazer na cidade antes de ir embora.' : '* ' + (ops[i].d || 'Agora não.')); volta(); return null; }
@@ -245,7 +245,7 @@ async function cidade12(grupo, ops) {
       if (!acao && btnp('a')) { const a = alvo(); if (a) acao = { a }; }
       if (!acao && btnp('b')) acao = { bolso: true };
     } else P.anda = false;
-    for (const n of npcs) npcAnda12(n);
+    for (const n of npcs) npcAnda12(n, npcs);
     // câmera
     const cx = Math.round(Math.max(0, Math.min(d.w * 16 - W, P.x - W / 2))), cy = Math.round(Math.max(0, Math.min(d.h * 16 - H, P.y - H / 2 - 8)));
     bx.fillStyle = '#0a0810'; bx.fillRect(0, 0, W, H);
@@ -263,8 +263,8 @@ async function cidade12(grupo, ops) {
       if (o.k === 'bueiro') { bx.fillStyle = '#2a2430'; bx.fillRect(o.x * 16 - cx + 2, o.y * 16 - cy + 4, 12, 9); bx.fillStyle = '#5a5464'; for (let i = 0; i < 4; i++) bx.fillRect(o.x * 16 - cx + 3 + i * 3, o.y * 16 - cy + 5, 1, 7); continue; }
       if (o.k === 'cartaz') { bx.fillStyle = '#e8dcc0'; bx.fillRect(o.x * 16 - cx + 3, (o.y + 1) * 16 - cy - 20, 11, 13); bx.fillStyle = '#6a2a1a'; bx.fillRect(o.x * 16 - cx + 5, (o.y + 1) * 16 - cy - 17, 7, 5); bx.fillStyle = '#3a3440'; bx.fillRect(o.x * 16 - cx + 4, (o.y + 1) * 16 - cy - 10, 9, 1); continue; }
       L.push({ y: (o.y + 1) * 16 - 2, d: () => { bx.drawImage(c, ox, oy); if (o.k === 'braseiro') { const f = Math.floor(t / 6) % 3; bx.fillStyle = '#ffb040'; bx.fillRect(o.x * 16 - cx + 6 + f, oy + 2, 4, 5); } } }); }
-    for (const n of npcs) { const c = sprGente12(n, t + n.id.length * 11); if (!c) continue; const sx = Math.round(n.px - cx), sy = Math.round(n.py - cy); if (sx < -40 || sx > W + 40) continue;
-      L.push({ y: n.py, d: () => { bx.fillStyle = 'rgba(0,0,0,0.25)'; bx.beginPath(); bx.ellipse(sx, sy, c.width / 3, 2, 0, 0, 7); bx.fill(); const flip = n.dir[0] < 0; bx.save(); bx.translate(sx, sy - c.height); if (flip) { bx.scale(-1, 1); bx.drawImage(c, -Math.round(c.width / 2), 0); } else bx.drawImage(c, -Math.round(c.width / 2), 0); bx.restore(); } }); }
+    for (const n of npcs) { if (n.some) continue; const c = sprGente12(n, t + n.id.length * 11); if (!c) continue; const sx = Math.round(n.px - cx), sy = Math.round(n.py - cy); if (sx < -40 || sx > W + 40) continue;
+      L.push({ y: n.py, d: () => { const by = Math.round(n.bob || 0); bx.fillStyle = 'rgba(0,0,0,0.25)'; bx.beginPath(); bx.ellipse(sx, sy, c.width / 3, 2, 0, 0, 7); bx.fill(); const esq = c._esq === true, flip = n.dir[0] && (esq ? n.dir[0] > 0 : n.dir[0] < 0); bx.save(); bx.translate(sx, sy - c.height + by); if (flip) { bx.scale(-1, 1); bx.drawImage(c, -Math.round(c.width / 2), 0); } else bx.drawImage(c, -Math.round(c.width / 2), 0); bx.restore(); if (typeof npcDraw12 === 'function') npcDraw12(n, c, sx, sy + by, t); } }); }
     // o grupo vem atrás (Lume, Rita ou Tiago, o filhote), cada um alguns passos depois do outro
     const seg = partyPadrao3().filter(m => m.id !== 'bau');
     seg.forEach((m, i) => { const atras = 16 * (i + 1); if (trilha.length <= atras) return; const [lx, ly, ldir] = trilha[trilha.length - atras], movL = P.anda;
@@ -286,6 +286,7 @@ async function cidade12(grupo, ops) {
       furo(P.x, P.y - 8, 34, 0.6); partyPadrao3().filter(m => m.id !== 'bau').forEach((m, i) => { const at = 16 * (i + 1); if (trilha.length > at) { const [lx, ly] = trilha[trilha.length - at]; furo(lx, ly - 12, m.id === 'lume' ? 56 : 26, m.id === 'lume' ? 0.95 : 0.5); } });
       x.globalCompositeOperation = 'source-over'; bx.drawImage(E, 0, 0);
     }
+    if (typeof depois12 === 'function') depois12(cx, cy, t, npcs);
     // HUD
     if (!UI.top()) {
       const nome = cabe7(d.nm + ' · ' + horaFmt3(), W - 12), hw = lineW(rich(nome)) + 10; bx.fillStyle = 'rgba(10,8,20,0.72)'; bx.fillRect(4, 4, hw, 13); txt(nome, 9, 5, { col: '#f0e8d0' });

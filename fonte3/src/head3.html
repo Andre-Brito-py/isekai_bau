@@ -819,6 +819,13 @@
      TAMANHO (pedido: "Tiago ficou baixinho demais andando"): a arte da T2 deles (48 px) saía pela metade (24 px); agora sai já no
      tamanho final por reduz10 (_nativo): Tiago 0.62 e Rita 0.57 = ~30 px, a altura da Lume. Telas grandes (formação/equipamento)
      e os rostinhos do HUD continuam com a arte inteira de frente.
+   - GENTE DAS CIDADES COM ROTINA (t3_gente13.js; "os moradores andam se arrastando, alguns de costas; na T2 tinham rotinas"):
+     volta o gerador de moradores da T2 (humanoFrame: frente/costas/lado, cabelo, chapéu, avental, casaco, barba) com as mesmas
+     pessoas da T2 em Auren; reduzidos para a altura dos heróis; lado espelhado para olhar à direita (antes andavam de costas).
+     ROTINAS como na T2: [x, y, ação, quadros, direção]; caminho BFS; passo de 4 quadros; ações com objeto (varrer, vender,
+     martelar, pescar, ler, varal, rezar, vigiar com lança, sentar no banquinho, brincar, pregar, carregar caixa); esperam "..."
+     se o baú está no caminho; quem tem casa some das 21h às 6h; viram para o baú quando ele chega perto; balões curtos.
+     PARADOS RESPIRAM: Lume, a forma humana e Rita/Tiago de lado (ombros sobem 1 px de tempos em tempos).
 -->
 <style>
 :root{

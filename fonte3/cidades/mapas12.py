@@ -41,10 +41,10 @@ spots=[dict(x=9,y=16,w=3,ks=['loja','mercado'],nome='Feira do Bairro Baixo'),dic
   dict(x=3,y=13,w=1,fn='marco',nome='O Marco (salvar)'),dict(x=6,y=22,w=1,fn='bueiro',nome='A grade do bueiro'),dict(x=14,y=7,w=1,fn='cartaz',nome='Cartaz na parede')]
 saidas=[dict(x=0,y=17,w=1,h=3,ks=['volta'],nome='Estrada de Auren (sair)'),dict(x=43,y=13,w=1,h=4,para='avenida',chega=[1,15],nome='Avenida do Festival')]
 for (x,y) in [(43,13),(43,14),(43,15),(43,16)]: g[y][x]=','
-npcs=[dict(id='tico',x=32,y=12,p='tico',falas='tico'),dict(id='feir1',x=10,y=17,p='feira',falas='feira',ks=['loja','mercado']),dict(id='feir2',x=15,y=17,p='feira2',falas='feira',ks=['loja','mercado']),
-  dict(id='velha',x=3,y=15,p='velha',falas='baixo'),dict(id='crianca',x=13,y=15,p='crianca',falas='crianca',anda=[11,15,16,15]),
-  dict(id='lavadeira',x=34,y=22,p='lavadeira',falas='baixo'),dict(id='guarda',x=41,y=13,p='guarda',falas='guarda'),
-  dict(id='poeta',x=14,y=20,p='poeta',falas='poeta'),dict(id='passante',x=20,y=13,p='passante',falas='baixo',anda=[19,13,27,13])]
+npcs=[dict(id='tico',x=32,y=12,rot=[[32,9,'limpar',500,'up'],[34,10,'olhar',300,'down'],[38,12,'contar',400,'right']],p='tico',falas='tico'),dict(id='feir1',x=10,y=17,rot=[[10,17,'vender',900,'down'],[9,17,'arrumar',300,'up']],casa=1,p='feira',falas='feira',ks=['loja','mercado']),dict(id='feir2',x=15,y=17,rot=[[15,17,'vender',800,'down'],[16,17,'arrumar',300,'up']],casa=1,p='feira2',falas='feira',ks=['loja','mercado']),
+  dict(id='velha',x=3,y=15,rot=[[3,15,'olhar',400,'right'],[7,20,'varrer',600,'left'],[4,19,'sentar',500,'down']],casa=1,p='velha',falas='baixo'),dict(id='crianca',x=13,y=15,p='crianca',falas='crianca',rot=[[11,15,'brincar',300,'down'],[16,19,'brincar',300,'down'],[20,14,'olhar',200,'left']],casa=1),
+  dict(id='lavadeira',x=34,y=22,rot=[[34,22,'varal',500,'up'],[30,22,'olhar',300,'down'],[27,22,'varal',400,'up']],casa=1,p='lavadeira',falas='baixo'),dict(id='guarda',x=41,y=13,rot=[[41,13,'vigiar',900,'left'],[41,17,'vigiar',400,'left']],p='guarda',falas='guarda'),
+  dict(id='poeta',x=14,y=20,rot=[[14,20,'ler',600,'down'],[19,21,'olhar',400,'right']],casa=1,p='poeta',falas='poeta'),dict(id='passante',x=20,y=13,p='passante',falas='baixo',rot=[[19,13,'olhar',200,'left'],[27,13,'olhar',200,'right'],[36,19,'conversar',300,'up'],[22,20,'olhar',200,'down']],casa=1)]
 fim('baixo',g,dict(nm='Auren · Bairro Baixo',tema='auren',pr=prA,deco=deco,spots=spots,saidas=saidas,npcs=npcs,chega=[1,18]))
 # ======================= AUREN: AVENIDA DO FESTIVAL (52x28) =======================
 g=grid(52,28,',')
@@ -68,10 +68,10 @@ spots=[dict(x=26,y=5,w=1,ks=['aud','salao'],nome='O Palácio da Lanterna'),dict(
   dict(x=24,y=12,w=1,ks=['rua','ouvir'],nome='Quadro de avisos da Coroa'),dict(x=26,y=9,w=1,fn='lanterna',nome='A Lanterna da praça'),
   dict(x=3,y=13,w=3,fn='pastel',nome='Pastel de festa'),dict(x=40,y=13,w=3,ks=['loja','mercado'],nome='Mercado da Avenida'),dict(x=45,y=13,w=3,ks=['loja','mercado'],nome='Mercado da Avenida')]
 saidas=[dict(x=0,y=14,w=1,h=2,para='baixo',chega=[42,14],nome='Bairro Baixo'),dict(x=51,y=13,w=1,h=4,fn='largo',nome='Largo do Hospital')]
-npcs=[dict(id='pregoeiro',x=23,y=13,p='pregoeiro',falas='pregoeiro',ks=['rua','ouvir']),dict(id='g1',x=24,y=7,p='guarda',falas='guardaPal'),dict(id='g2',x=28,y=7,p='guarda',falas='guardaPal'),
-  dict(id='pasteleira',x=4,y=14,p='feira2',falas='pastel'),dict(id='dama',x=31,y=15,p='dama',falas='avenida',anda=[29,15,36,15]),
-  dict(id='rapaz',x=18,y=18,p='passante',falas='avenida',anda=[16,18,30,18]),dict(id='iolanda',x=40,y=15,p='iolanda',falas='iolanda'),
-  dict(id='velho2',x=10,y=24,p='velha',falas='avenida'),dict(id='vendedor',x=41,y=14,p='feira',falas='feira',ks=['loja','mercado'])]
+npcs=[dict(id='pregoeiro',x=23,y=13,rot=[[23,13,'pregar',600,'down'],[23,13,'olhar',200,'up']],casa=1,p='pregoeiro',falas='pregoeiro',ks=['rua','ouvir']),dict(id='g1',x=24,y=7,rot=[[24,7,'vigiar',900,'down']],p='guarda',falas='guardaPal'),dict(id='g2',x=28,y=7,rot=[[28,7,'vigiar',900,'down']],p='guarda',falas='guardaPal'),
+  dict(id='pasteleira',x=4,y=14,rot=[[4,14,'vender',900,'down'],[6,14,'arrumar',300,'up']],casa=1,p='feira2',falas='pastel'),dict(id='dama',x=31,y=15,p='dama',falas='avenida',rot=[[29,15,'olhar',300,'left'],[36,15,'olhar',300,'right'],[33,22,'sentar',500,'down']],casa=1),
+  dict(id='rapaz',x=18,y=18,p='passante',falas='avenida',rot=[[16,18,'olhar',200,'left'],[30,18,'olhar',200,'right'],[26,11,'olhar',400,'up']],casa=1),dict(id='iolanda',x=40,y=15,rot=[[40,15,'olhar',400,'up'],[44,15,'ler',400,'down']],casa=1,p='iolanda',falas='iolanda'),
+  dict(id='velho2',x=10,y=24,rot=[[10,24,'sentar',800,'down'],[18,24,'olhar',300,'up']],casa=1,p='velha',falas='avenida'),dict(id='vendedor',x=41,y=14,rot=[[41,14,'vender',900,'down'],[42,14,'arrumar',300,'up']],casa=1,p='feira',falas='feira',ks=['loja','mercado'])]
 fim('avenida',g,dict(nm='Auren · Avenida do Festival',tema='auren',pr=prB,deco=deco,spots=spots,saidas=saidas,npcs=npcs,chega=[1,15]))
 # ======================= SALGEMA (42x26) — a costa do sal =======================
 g=grid(42,26,'s')
@@ -95,8 +95,8 @@ deco.append(dict(k='redes',x=6,y=11)); g[11][6]='W'
 spots=[dict(x=5,y=7,w=1,ks=['bencao'],nome='O Santuário do Sal'),dict(x=18,y=9,w=3,ks=['porto'],nome='Mercado do porto'),dict(x=23,y=9,w=3,ks=['porto'],nome='Mercado do porto'),
   dict(x=39,y=12,w=1,ks=['mar'],nome='A ponta do cais'),dict(x=34,y=7,w=1,fn='farol',nome='O Farol')]
 saidas=[dict(x=0,y=8,w=1,h=3,ks=['volta'],nome='Voltar pelo Vão')]
-npcs=[dict(id='santa',x=5,y=9,p='santa',falas='santa',ks=['bencao']),dict(id='bento',x=35,y=9,p='bento',falas='bento'),dict(id='pesc1',x=28,y=12,p='pescador',falas='salgema'),
-  dict(id='crianca2',x=14,y=15,p='crianca',falas='salgemaC',anda=[13,12,13,20]),dict(id='peixeira',x=19,y=10,p='feira2',falas='salgema',ks=['porto']),dict(id='velhoSal',x=8,y=12,p='velha',falas='salgema')]
+npcs=[dict(id='santa',x=5,y=9,rot=[[5,9,'rezar',900,'down'],[8,9,'olhar',300,'right']],p='santa',falas='santa',ks=['bencao']),dict(id='bento',x=35,y=9,rot=[[35,9,'olhar',500,'right'],[38,10,'pescar',600,'right']],p='bento',falas='bento'),dict(id='pesc1',x=30,y=12,rot=[[30,12,'pescar',800,'down'],[36,11,'olhar',300,'right']],casa=1,p='pescador',falas='salgema'),
+  dict(id='crianca2',x=14,y=15,p='crianca',falas='salgemaC',rot=[[13,12,'brincar',300,'down'],[13,20,'brincar',300,'down'],[9,20,'olhar',200,'down']],casa=1),dict(id='peixeira',x=19,y=10,rot=[[19,10,'vender',900,'down'],[24,10,'arrumar',300,'up']],casa=1,p='feira2',falas='salgema',ks=['porto']),dict(id='velhoSal',x=8,y=12,rot=[[8,12,'remendar',900,'down'],[10,12,'olhar',200,'right']],casa=1,p='velha',falas='salgema')]
 fim('salgema',g,dict(nm='Salgema',tema='salgema',pr=prC,deco=deco,spots=spots,saidas=saidas,npcs=npcs,chega=[1,9]))
 # ======================= FUNDO-DE-FORJA (40x24) — o salão debaixo da montanha =======================
 g=grid(40,24,'B')
@@ -117,8 +117,8 @@ spots=[dict(x=20,y=7,w=1,ks=['forja'],nome='A Forja-Mãe'),dict(x=19,y=7,w=1,ks=
   dict(x=7,y=7,w=1,ks=['ferro'],nome='Oficina de ferro'),dict(x=33,y=10,w=2,ks=['tumulo'],nome='A pedra do Vesper'),dict(x=20,y=10,w=1,fn='bigorna',nome='A bigorna velha'),
   dict(x=32,y=7,w=1,fn='mestres',nome='Salão dos Mestres')]
 saidas=[dict(x=2,y=19,w=2,h=3,ks=['volta'],nome='Voltar pelo Vão')]
-npcs=[dict(id='durgo',x=22,y=9,p='durgo',falas='durgo',ks=['forja']),dict(id='hilda',x=8,y=9,p='hilda',falas='hilda'),dict(id='anao1',x=17,y=17,p='anao',falas='anao',anda=[14,17,25,17]),
-  dict(id='anao2',x=30,y=11,p='anao2',falas='anao'),dict(id='anao3',x=24,y=20,p='anao3',falas='anao')]
+npcs=[dict(id='durgo',x=21,y=10,rot=[[21,10,'martelar',600,'left'],[22,8,'olhar',300,'up']],p='durgo',falas='durgo',ks=['forja']),dict(id='hilda',x=8,y=9,rot=[[8,9,'martelar',500,'up'],[11,9,'olhar',300,'right']],p='hilda',falas='hilda'),dict(id='anao1',x=17,y=17,p='anao',falas='anao',rot=[[14,17,'carregar',200,'left'],[25,17,'carregar',200,'right'],[19,20,'olhar',200,'down']]),
+  dict(id='anao2',x=30,y=11,rot=[[30,11,'olhar',300,'up'],[33,11,'rezar',500,'up']],p='anao2',falas='anao'),dict(id='anao3',x=24,y=20,rot=[[24,20,'varrer',500,'left'],[18,20,'varrer',400,'right']],p='anao3',falas='anao')]
 fim('forja',g,dict(nm='Fundo-de-Forja',tema='forja',pr=prD,deco=deco,spots=spots,saidas=saidas,npcs=npcs,chega=[4,20]))
 # ======================= O NINHO DO NORTE (38x24) — a montanha dos dragões =======================
 g=grid(38,24,'B')
@@ -157,6 +157,8 @@ for nome,d in MAPAS.items():
     for s in d['spots']: assert perto(s['x'],s['y'],s.get('w',1)), (nome,'spot',s['nome'])
     for s in d['saidas']: assert any((s['x']+i,s['y']+j) in vis for i in range(s['w']) for j in range(s['h'])), (nome,'saida',s['nome'])
     for n in d['npcs']: assert andavel(rows[n['y']][n['x']]) and perto(n['x'],n['y']), (nome,'npc',n['id'],rows[n['y']][n['x']])
+    for n in d['npcs']:
+        for r in n.get('rot',[]): assert (r[0],r[1]) in vis, (nome,'rotina',n['id'],r)
     for p in d['pr']:
         if p['porta'] is not None: assert (p['porta'],p['y']+p['h']) in vis, (nome,'porta',p['nome'])
     print(nome, W,'x',H, 'alcançáveis', len(vis))
