@@ -53,7 +53,7 @@ function desenhaHud6() {
   if (mocaT3()) { const a = AR.ambar || 0; barra6(tx + 2, ty + 18, 74, 2, a / 100, a >= 100 ? (t % 12 < 6 ? '#fff0c0' : '#ffd890') : '#d8a850'); }
   // ---- cartões do grupo ----
   if (cartoes6()) {
-    const P = AR.u.filter(u => u.lado === 'p' && !u.invocada && !u.capturado);
+    const P = AR.u.filter(u => u.lado === 'p' && !u.invocada && !u.capturado && !u.morador7).slice(0, Math.max(3, Math.floor((H - (mocaT3() ? 52 : 48) - 2) / 29)));
     const y0 = mocaT3() ? 52 : 48, cobre = janelaPorCima6(0, y0, 86, y0 + P.length * 29);
     P.forEach((u, i) => {
       const y = y0 + i * 29, cur = AR.vez === u, ko = u.hp <= 0, cor = ko ? '#5a5060' : cur ? '#ffe8b0' : HUDC6.bord;
@@ -64,7 +64,7 @@ function desenhaHud6() {
       barra6(27, y + 20, 54, 2, (u.mmp || 0) ? u.mp / u.mmp : 0, HUDC6.pm);
       // pontos de ação (losangos) e passos
       const apM = u.apMax || 6; if (cur) for (let j = 0; j < apM; j++) { const px = 27 + j * 5, py = y + 23; bx.fillStyle = j < u.ap ? HUDC6.ac : '#3a3040'; bx.fillRect(px + 1, py, 2, 1); bx.fillRect(px, py + 1, 4, 1); bx.fillRect(px + 1, py + 2, 2, 1); }
-      if (!cobre) { txt(u.nome.length > 6 ? u.nome.slice(0, 6) : u.nome, 27, y + 2, { col: ko ? '#7a6a80' : '#f0ecf8' }); txt(ko ? 'KO' : String(u.hp), 81, y + 2, { align: 'right', col: ko ? '#ff6a6a' : '#c8f0d0' }); }
+      if (!cobre) { const hs = ko ? 'KO' : String(u.hp), cab = 54 - lineW(rich(hs)) - 3; let nm = u.nome.length > 6 ? u.nome.slice(0, 6) : u.nome; while (nm.length > 2 && lineW(rich(nm)) > cab) nm = nm.slice(0, -1); txt(nm, 27, y + 2, { col: ko ? '#7a6a80' : '#f0ecf8' }); txt(hs, 81, y + 2, { align: 'right', col: ko ? '#ff6a6a' : '#c8f0d0' }); }
       const est = Object.keys(EST3).filter(k => u.st[k] && k !== 'revelado' && k !== 'veu').slice(0, 5); est.forEach((k, j) => { bx.fillStyle = '#05040a'; bx.fillRect(58 + j * 5, y + 23, 4, 3); bx.fillStyle = EST3[k].c; bx.fillRect(59 + j * 5, y + 24, 2, 2); });
     });
   }

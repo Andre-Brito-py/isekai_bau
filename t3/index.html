@@ -993,6 +993,67 @@
        (vmConstruir) e o 1º quadro depois precisava montar o chão inteiro + gerar desenhos novos de uma vez. Chão por azulejos
        prontos (8 variações por tipo; o pico caiu de ~1,1 s para ~0,06 s com CPU 4x mais lenta) e PRÉ-AQUECIMENTO (t3_fluido19.js:
        um desenho caro por vez em segundo plano: dragão nas 4 direções e na escala da luta, coreto, o casal).
+
+   - CAPÍTULO 7 — O CERCO DO VALE (t3_cap7.js motor + t3_cap7b.js história, v20; "crie o próximo capítulo"). O "Falmuth" do baú.
+     . PARTE A, A CORRIDA (rota ATALHO7 "O Atalho pelo Vão", 13 lugares): MECÂNICA NOVA, AS HORAS: 72 h até a 3ª noite; cada lugar
+       custa horas (4-8), dormir 12 h (40%) ou cochilar 4 h (15%), d20 falho 2-3 h, cair numa luta 6 h. O que sobra = G.flags.c7Folga
+       ('cedo' >= 16, 'justo' >= 8, 'tarde'): muda quantas rodadas o vale aguenta sozinho e quantas ondas a praça tem. O baú abre uma
+       Dobra do tamanho do 31 (voz de sistema: Aviso/Proposta/Pergunta "Deseja executar?"). O GAIA voa na frente com o HORÁCIO nas
+       costas (G.flags.c7Sep: sem filhote e sem "Chamar" na corrida). ARENA DO VÃO (cfg.vao7): chão violeta, PORTAS soltas (o baú que
+       pisa do lado de uma porta sai em outra, perto dos inimigos, 1x por rodada), pilhas do que foi guardado. Bichos novos
+       capturáveis: MASTIM DE DOBRA (pula por portas, marca; batizado Matilha de Portas) e TRAÇA DO VÃO (come página = selado, pó de
+       índice; batizada Nuvem de Traças COME golpes preparados). Total 23. MINI-CHEFE BRÁS GARROTE (mestre-caçador, Rede Grande;
+       "quem paga com âmbar cheiroso, só tem num lugar"; contrato acaba na 3ª noite) -> Rede de Dobra. SEGREDO (precisa da chave sem
+       porta da fonte da Floresta): o quarto do ALMIRANTE no Vão, onde nenhum relógio anda: a página arrancada ("não abra a gaveta
+       até os SETE relógios estarem parados ao mesmo tempo. Antes disso, ela vê. — A."; a gaveta fica trancada) + Luneta do
+       Almirante (G.flags.c7Pagina). Se o baú mandou RECADO pela Cândida: o Recruta Elias (da cozinha) traz o recado de volta "em uma
+       via só" + atalho do moinho (+3 h, c7Candida). Senão, as ordens: "Trazer o Guardado e o dragão. O resto, inventariar."
+       CASAL 1 (1ª noite, teto do ônibus no Vão): "promete que não vai fazer nada que te faça deixar de ser VOCÊ" (c7Promessa).
+       CASAL 2 (2ª noite): a VALSA no escuro (a do coreto, se coreto19); o baú dança mal; "no coreto, na frente de todo mundo".
+       ENQUANTO ISSO NO VALE (cartões + cenas): o Gaia pousa na praça; o Zacarias faz o portão de três camadas; a Neide faz a chamada;
+       o Quirino "já viu um cerco aos seis anos"; o Osvaldo acende os lampiões mesmo assim ("lampião é pra dizer: tem gente aqui");
+       o Juvenal pinta "ESTE VALE TEM DONO" no portão; a Lurdinha ganha um escudo de tampa de barril ("você é de proteger").
+     . PARTE B, O CERCO (cfg.c7 + cfg.cerco7; arena do vale de noite: casas acesas, algumas queimando, barricadas de carroça,
+       lampiões do Osvaldo, brancos se a Oficina fez a pedra-luz): o ARAUTO lê o decreto ("Guardado proibido pelo Juramento" +
+       "dragão roubado do Ninho"); o Horácio: "o dono da casa não está, deixe recado"; o CINZA volta ("vim buscar o lote. De novo");
+       alarme = Trompa do Vale (ou a panela do Quirino). MECÂNICAS: ONDAS (quando a linha cai, entra outra); MORADORES na grade que
+       agem sozinhos e é preciso proteger (Zacarias segura o portão, Lurdinha bate, Fia cura 9%, Josué joga rede = lento, Osvaldo
+       ilumina = inimigos LIDOS; caídos ficam feridos); HORÁCIO luta como gente da casa (kit dos Guardados); o SAEL com arco se
+       c6Sael17 = 'vale'; O 31: faróis cegam (azar + lido) no começo e a técnica "O 31 Avança" (1x: atravessa 3 linhas, 14% e cai).
+       B1 o vale segura sozinho (sobreviver 4-6 rodadas) -> o 31 sai de uma Dobra no meio da estrada, buzinando -> B2 a praça em ondas
+       -> B3 O CINZA: "eu não perco, eu ADIO": o dano vira DÍVIDA (contador ADIADO); o RELÓGIO DA PRAÇA bate a cada 3 rodadas e a
+       conta chega; o Horácio COBRA A HORA (+25% de juros; A Hora Certa também cobra). Ele perde pela 1ª vez: "Isso é... perder?" /
+       a Rita: "dói um pouco no começo"; a máscara racha, atrás só cinza que o vento leva; "a luz vai acender outro" -> Máscara Rachada.
+     . O CUSTO: a última Lanterna Branca cai na casa cinco. O JUVENAL tira o Tonico e a Lurdinha do fogo (a mão direita não volta:
+       ele passa a pintar com a esquerda, "o sete vai ficar mais torto"). O VÔ QUIRINO segurou a porta do quarto das crianças, sentou
+       no banco da praça e deitou; a Dona Fia cobre os pés dele com o xale. O HORÁCIO (mãos de areia, sem luvas pela 1ª vez) pode voltar
+       uns minutos: PREÇO escolhido (G.flags.c7Preco): 'areia' (o Horácio fica mais fraco para sempre: -15% de vida no Chamar e na
+       luta) ou 'lembranca' (a moça paga com uma lembrança DESTA vida: a primeira noite no vale; as da Terra ela continua guardando;
+       a Lume conta a noite de volta: "eu lembro por você, eu enfeitei um pouco"). Quirino: "Que cara é essa? — A história acabou bem.
+       Por enquanto." Pausa no vale depois do cerco (o quadro leva até as lanternas).
+     . PARTE C, A RESPOSTA (rota ACAMP7, 7 lugares; arena cfg.acamp7: tendas, postes de lanterna branca): tenda dos feridos (dar 2
+       frascos: c7Feridos, rel Auren +1), o recruta Elias e o ESTANDARTE ("o medo não chega até a mão"), a última fogueira (a Rita
+       encosta no ombro do Tiago; chaveirinho dos dois), ELITE os Acendedores. CHEFE: MARECHAL AURÉLIO BRASÃO (31 anos de farda,
+       "eu não gostei, eu assinei embaixo"; espada larga + mago Sal/Luz, Decreto de Sal) + O ESTANDARTE DA LANTERNA (enquanto brilha:
+       GRITO nos soldados e o Marechal cura 3%; apagado = Marechal fraco). Rende a 30%.
+     . O FEITO: "Engolir em massa" (Avaliar: 487 pessoas, 212 cavalos, 41 carroças, 603 lanternas; Aviso: nenhum recipiente guardou
+       tanta gente viva, "exceto, talvez, os de antes, os que fecharam os Sete"). A tampa maior que o céu. De manhã, na escadaria do
+       Palácio de Auren: 487 soldados de MEIA, sem arma e sem lanterna (as armas ficam no Vão). O Marechal dobra a capa branca e põe em
+       cima do baú: "Ninguém morreu. É a primeira vez que eu escrevo isso num relatório." Recado do baú (c7Recado). A janela onde a luz
+       nunca apaga TREMULA pela 1ª vez ("quarta vez que eu vejo a assinatura; a primeira que ela tem medo"). O mundo ouve: o Brann ri
+       e o lustre cai; o Kaarvo "eu mordi bem"; a Santa reza; o Martelo bate uma vez; a Sentinela sorri; o DOBRADOR fecha um livro: "Até
+       que enfim." Carta do Brann: "O CONSELHO SE REÚNE. A CADEIRA ESTÁ ESPERANDO. TRAGA O ÔNIBUS." votos5 + 'feito'.
+       CASAL 3/4: depois do custo (a lembrança contada ou "eu achei que ia perder tudo"); "volta sendo você"; o BAILE no coreto na frente
+       do vale inteiro, o beijo, "você voltou sendo você". Cartão: "Capítulo 8 — A Oitava Cadeira — em produção."
+     . VALE DEPOIS: fala nova (uma vez) do Zacarias, Fia, Quirino (o exército cresce a cada vez que ele conta), Juvenal, Osvaldo,
+       Lurdinha, Josué, Neide. Diário: Cap. 7 com 5 passos; Cap. 8 aparece. REACAO19: Brás, Cinza (cinza7), Marechal.
+     . HUD: os cartões do grupo na luta não mostram os moradores e cortam o nome para caber a vida (o "Horácio" encostava no número).
+     . BALANÇO (robô nv 54, só ataque básico): corrida 30-100% por luta; Brás vence com 1 frasco; o vale + praça com ondas: ~15 rodadas
+       e 1 frasco; Cinza 9-12 rodadas; o Marechal: o robô (que não mira o Estandarte) perde 2; o jogador avisado pela moça e pelo Elias
+       apaga a lanterna primeiro.
+     . PRÓXIMO (CAP. 8, A OITAVA CADEIRA): o Conselho no Salão dos Pilares; o Chanceler e a "luz" contra; o título (O Que Guarda / O Baú
+       Sem Fundo / A Tampa do Mundo); a forma de PILAR; a vila vira CIDADE na reconstrução (a casa cinco com janela para o coreto). Usar:
+       c7Preco, c7Recado, c7Pagina (a gaveta dos sete relógios), o Marechal (capa branca no baú: aliado futuro?), o Elias, o Brás.
 -->
 <style>
 :root{
@@ -11342,7 +11403,7 @@ function desenhaHud6() {
   if (mocaT3()) { const a = AR.ambar || 0; barra6(tx + 2, ty + 18, 74, 2, a / 100, a >= 100 ? (t % 12 < 6 ? '#fff0c0' : '#ffd890') : '#d8a850'); }
   // ---- cartões do grupo ----
   if (cartoes6()) {
-    const P = AR.u.filter(u => u.lado === 'p' && !u.invocada && !u.capturado);
+    const P = AR.u.filter(u => u.lado === 'p' && !u.invocada && !u.capturado && !u.morador7).slice(0, Math.max(3, Math.floor((H - (mocaT3() ? 52 : 48) - 2) / 29)));
     const y0 = mocaT3() ? 52 : 48, cobre = janelaPorCima6(0, y0, 86, y0 + P.length * 29);
     P.forEach((u, i) => {
       const y = y0 + i * 29, cur = AR.vez === u, ko = u.hp <= 0, cor = ko ? '#5a5060' : cur ? '#ffe8b0' : HUDC6.bord;
@@ -11353,7 +11414,7 @@ function desenhaHud6() {
       barra6(27, y + 20, 54, 2, (u.mmp || 0) ? u.mp / u.mmp : 0, HUDC6.pm);
       // pontos de ação (losangos) e passos
       const apM = u.apMax || 6; if (cur) for (let j = 0; j < apM; j++) { const px = 27 + j * 5, py = y + 23; bx.fillStyle = j < u.ap ? HUDC6.ac : '#3a3040'; bx.fillRect(px + 1, py, 2, 1); bx.fillRect(px, py + 1, 4, 1); bx.fillRect(px + 1, py + 2, 2, 1); }
-      if (!cobre) { txt(u.nome.length > 6 ? u.nome.slice(0, 6) : u.nome, 27, y + 2, { col: ko ? '#7a6a80' : '#f0ecf8' }); txt(ko ? 'KO' : String(u.hp), 81, y + 2, { align: 'right', col: ko ? '#ff6a6a' : '#c8f0d0' }); }
+      if (!cobre) { const hs = ko ? 'KO' : String(u.hp), cab = 54 - lineW(rich(hs)) - 3; let nm = u.nome.length > 6 ? u.nome.slice(0, 6) : u.nome; while (nm.length > 2 && lineW(rich(nm)) > cab) nm = nm.slice(0, -1); txt(nm, 27, y + 2, { col: ko ? '#7a6a80' : '#f0ecf8' }); txt(hs, 81, y + 2, { align: 'right', col: ko ? '#ff6a6a' : '#c8f0d0' }); }
       const est = Object.keys(EST3).filter(k => u.st[k] && k !== 'revelado' && k !== 'veu').slice(0, 5); est.forEach((k, j) => { bx.fillStyle = '#05040a'; bx.fillRect(58 + j * 5, y + 23, 4, 3); bx.fillStyle = EST3[k].c; bx.fillRect(59 + j * 5, y + 24, 2, 2); });
     });
   }
@@ -18533,6 +18594,1088 @@ function enfileira19() {
 { const _tk19 = tick; let n19 = 0; tick = function () { _tk19.apply(this, arguments);
   try { if (++n19 % ((typeof TKC3 !== 'undefined' && TKC3 > 9) ? 12 : 4) === 0 && G && G.flags && !(AR && AR.u && V.scene === 'arena' && AR.anima)) { if (n19 % 120 === 0) enfileira19(); const f = FILA19.shift(); if (f) f(); } } catch (e) { FILA19.length = 0; }
 }; }
+
+// ================= CAPÍTULO 7 — O CERCO DO VALE (T3 v20) — MOTOR =================
+// Pedido do usuário: "crie o próximo capítulo". Segue a bíblia (O ATAQUE AO VALE, "o Falmuth do baú") e as diretrizes
+// (magos inimigos, 3+ momentos do casal, capítulo de 2h a 2h30, voz de sistema da moça nos momentos de sistema).
+// Este arquivo tem a arte, os inimigos e as MECÂNICAS NOVAS; as cenas ficam em t3_cap7b.js.
+// - AS HORAS (rota "O Atalho pelo Vão"): 72 horas até a terceira noite. Cada lugar custa horas; cair custa 6. O que sobrar
+//   (G.flags.c7Folga) muda o tamanho do ataque que o vale aguenta sozinho.
+// - TRÊS PELES DE ARENA: o VÃO por dentro (portas soltas no escuro, pilhas do que foi guardado), o VALE CERCADO (casas
+//   acesas, lampiões do Osvaldo, barricadas de carroça) e o ACAMPAMENTO DAS LANTERNAS (tendas, postes de lanterna branca).
+// - O CERCO (cfg.c7): ONDAS de inimigos; MORADORES na grade que agem sozinhos (o Zacarias segura, a Fia cura, a Lurdinha
+//   bate, o Josué joga rede, o Osvaldo ilumina) e que é preciso proteger; o HORÁCIO luta como gente da casa; o SAEL (se
+//   foi para o vale); e O 31: os faróis cegam no começo da luta e o baú pode mandar o ônibus AVANÇAR (1x por luta).
+// - O CINZA: "eu não perco, eu ADIO". O dano nele vira DÍVIDA (ADIADO). A cada 3 rodadas o RELÓGIO DA PRAÇA bate e a conta
+//   chega; o Horácio pode COBRAR A HORA quando quiser (com juros). Pela primeira vez, o Cinza perde.
+
+// ---------- arte: os soldados da Coroa ----------
+function lanceiroArt7(f, est) {   // LANCEIRO DA LANTERNA: elmo com uma lanterninha branca na crista, tabardo azul, escudo redondo, lança (olha para a esquerda)
+  const k = 'lan7' + (f % 2) + est; if (A3[k]) return A3[k];
+  const P = new Pix(30, 46), b = f % 2, C = ramp('#34508a'), M = ramp('#a8b0bc'), a = est === 'atk' ? -6 : 0;
+  P.rect(11, 37, 3, 9, '#2a2a34'); P.rect(17, 37, 3, 9, '#2a2a34'); P.rect(10, 44, 5, 2, '#1a1a20'); P.rect(16, 44, 5, 2, '#1a1a20');
+  P.poly([[8, 38], [10, 16 + b], [22, 16 + b], [24, 38]], C[2]); P.rect(15, 17 + b, 2, 20, '#e8e4d8'); P.rect(12, 22 + b, 8, 2, '#e8e4d8');   // tabardo com a lanterna branca
+  P.rect(13, 24 + b, 6, 5, '#f8f4e8'); P.rect(14, 25 + b, 4, 3, '#fffef4');
+  P.ball(16, 10 + b, 5, 5, ramp('#d8a880'), { amb: 0.3 }); P.p(14, 10 + b, '#1a1a20');
+  P.poly([[10, 9 + b], [16, 2 + b], [22, 9 + b], [22, 11 + b], [10, 11 + b]], M[2]); P.rect(10, 10 + b, 12, 1, M[1]); P.rect(10, 11 + b, 2, 4, M[1]);   // elmo
+  P.rect(15, -1 + b + 2, 3, 3, '#fffcf0'); P.p(16, 1 + b, '#ffffff');   // a lanterninha da crista
+  P.line(27, 25 + b, 4 + a, 25 + b, '#8a6a3a'); P.line(27, 26 + b, 4 + a, 26 + b, '#6a4a2a'); P.poly([[4 + a, 23 + b], [-1 + a, 25 + b], [4 + a, 28 + b]], '#e8ecf4');   // a lança, na altura do peito
+  P.ball(9, 31 + b, 6, 7, ramp('#34508a'), { amb: 0.2 }); P.ball(9, 31 + b, 4, 5, M, { amb: 0.2 }); P.rect(8, 29 + b, 3, 4, '#fffcf0');   // o escudo: borda azul, lanterna branca
+  return A3[k] = P.outline().canvas();
+}
+function acendedorArt7(f, est) {   // ACENDEDOR DA COROA (mago): manto cinza-claro com barra laranja, capuz, cajado com gaiola de LANTERNA BRANCA
+  const k = 'acd7' + (f % 2) + est; if (A3[k]) return A3[k];
+  const P = new Pix(26, 46), b = f % 2, C = ramp('#c8c4cc'), a = est === 'atk' ? -3 : 0;
+  P.poly([[6, 45], [9, 15 + b], [18, 15 + b], [21, 45]], C[2]); P.rect(6, 43, 16, 2, '#e07a30'); P.line(13, 16, 13, 43, '#e07a30');
+  P.poly([[7, 14 + b], [13, 3 + b], [19, 14 + b], [18, 8 + b], [8, 8 + b]], C[3]); P.ball(13, 11 + b, 4, 4, ramp('#d0a080'), { amb: 0.4 });
+  P.p(11, 11 + b, '#2a2a3a'); P.p(15, 11 + b, '#2a2a3a'); P.rect(9, 13 + b, 8, 1, C[1]);
+  P.line(3, 4 + a, 3, 45, '#5a4a3a'); P.rect(0, a, 7, 8, '#3a3a44'); P.rect(1, 1 + a, 5, 6, '#fffcf0'); P.rect(2, 2 + a, 3, 4, '#ffffff');   // a gaiola: luz que não tremula
+  if (est === 'atk') { P.p(0, -2 + a + 2, '#fff4c0'); P.p(6, -1 + a + 2, '#ffd890'); }
+  return A3[k] = P.outline().canvas();
+}
+function brasArt7(f, est) {   // MESTRE-CAÇADOR BRÁS GARROTE: grandalhão, gola de pele, rede de dobra no ombro, gancho de ferro
+  const k = 'bra7' + (f % 2) + est; if (A3[k]) return A3[k];
+  const P = new Pix(36, 52), b = f % 2, C = ramp('#6a4a2a'), Pe = ramp('#8a7a6a'), a = est === 'atk' ? -7 : 0;
+  P.rect(12, 42, 5, 10, '#3a2a1a'); P.rect(20, 42, 5, 10, '#3a2a1a'); P.rect(11, 50, 7, 2, '#1a1410'); P.rect(19, 50, 7, 2, '#1a1410');
+  P.poly([[7, 44], [9, 18 + b], [28, 18 + b], [30, 44]], C[2]); P.rect(9, 32, 20, 3, '#3a2a1a'); P.rect(17, 32, 3, 3, '#c8a040');
+  P.ball(18, 18 + b, 11, 4, Pe, { amb: 0.3 });   // gola de pele
+  P.ball(18, 11 + b, 6, 6, ramp('#c89070'), { amb: 0.3 }); P.rect(12, 14 + b, 12, 4, '#5a3a22'); P.p(16, 10 + b, '#1a1410'); P.p(21, 10 + b, '#1a1410'); P.rect(15, 8 + b, 8, 1, '#3a2a1a');
+  P.poly([[12, 7 + b], [18, 3 + b], [24, 7 + b], [24, 9 + b], [12, 9 + b]], '#4a3a2a');
+  P.ball(30, 26 + b, 5, 9, ramp('#4a3a6a'), { amb: 0.3 });   // a rede de dobra enrolada no ombro (fios violeta que brilham)
+  for (let i = 0; i < 4; i++) { P.line(26, 19 + i * 4 + b, 34, 21 + i * 4 + b, '#b890ff'); } for (let i = 0; i < 3; i++) P.line(27 + i * 3, 18 + b, 28 + i * 3, 34 + b, '#8a6aca'); P.p(31, 24 + b, '#f4ecff');
+  P.line(8 + a, 28, 1 + a, 22, '#6a6a74'); P.line(1 + a, 22, 0 + a, 18, '#a8a8b4'); P.p(2 + a, 17, '#c8c8d4');   // o gancho
+  return A3[k] = P.outline().canvas();
+}
+function marechalArt7(f, est) {   // MARECHAL AURÉLIO BRASÃO: armadura polida, capa branca, penacho, montante, lanterna branca no cinto
+  const k = 'mar7' + (f % 2) + est; if (A3[k]) return A3[k];
+  const P = new Pix(34, 56), b = f % 2, M = ramp('#b8c0cc'), Ca = ramp('#ecebe4'), a = est === 'atk' ? -8 : 0;
+  P.poly([[6, 54], [9, 16 + b], [27, 16 + b], [30, 54]], Ca[2]); P.poly([[6, 54], [9, 16 + b], [12, 54]], Ca[1]);   // a capa branca
+  P.rect(12, 44, 4, 10, M[1]); P.rect(19, 44, 4, 10, M[1]); P.rect(11, 52, 6, 2, '#2a2a34'); P.rect(18, 52, 6, 2, '#2a2a34');
+  P.ball(17, 30 + b, 8, 13, M, { amb: 0.3 }); P.rect(10, 38 + b, 15, 2, '#c8a040'); P.rect(15, 22 + b, 5, 5, '#fffcf0'); P.rect(16, 23 + b, 3, 3, '#ffffff');   // peitoral com a lanterna
+  P.ball(9, 21 + b, 4, 3, M); P.ball(25, 21 + b, 4, 3, M);
+  P.ball(17, 11 + b, 6, 7, M, { amb: 0.25 }); P.rect(12, 10 + b, 10, 2, '#1a1a24'); P.p(14, 10 + b, '#ffd890'); P.p(19, 10 + b, '#ffd890');   // elmo fechado
+  P.poly([[17, 4 + b], [24, -1 + b + 2], [30, 4 + b], [24, 3 + b]], '#e8e8f0'); P.poly([[17, 4 + b], [27, 0 + b + 3], [24, 6 + b]], '#c8c8d4');   // penacho
+  P.rect(22, 40 + b, 3, 5, '#3a3a44'); P.rect(22, 41 + b, 3, 3, '#fff8e0');   // lanterna do cinto
+  P.line(10 + a, 30, 0 + a, 6, '#d8dce8'); P.line(11 + a, 30, 1 + a, 6, '#a8b0c0'); P.rect(8 + a, 29, 6, 2, '#c8a040'); P.p(0 + a, 5, '#ffffff');   // o montante
+  return A3[k] = P.outline().canvas();
+}
+const marechalBoss7 = (f, est) => esc6m(marechalArt7(f, est), 2);
+function estandarteArt7(f) {   // O ESTANDARTE DA LANTERNA: mastro com a bandeira da Coroa e uma lanterna branca que NÃO tremula
+  const k = 'est7' + (f % 4); if (A3[k]) return A3[k];
+  const P = new Pix(30, 60), b = f % 4;
+  P.rect(14, 8, 3, 52, '#6a5a3a'); P.rect(13, 56, 5, 4, '#3a2a1a');
+  const ond = [0, 1, 2, 1][b]; P.poly([[17, 12], [29, 14 + ond], [29, 34 + ond], [17, 32]], '#2a3a7a'); P.rect(21, 19 + ond, 5, 8, '#e8e4d8'); P.rect(22, 20 + ond, 3, 5, '#fffef4');
+  P.rect(10, 0, 11, 10, '#3a3a44'); P.rect(11, 1, 9, 8, '#fffcf0'); P.rect(13, 3, 5, 4, '#ffffff');
+  for (let i = 0; i < 6; i++) { const an = i / 6 * 6.283 + b * 0.3; P.p(Math.round(15 + Math.cos(an) * 9), Math.round(5 + Math.sin(an) * 7), '#fff4c0'); }
+  return A3[k] = P.outline().canvas();
+}
+// ---------- arte: os bichos do Vão (olham para a DIREITA: dá para engolir) ----------
+function mastimArt7(f, est) {   // MASTIM DE DOBRA: cão comprido cor de noite, olhos brancos, uma PORTA desenhada no flanco que brilha
+  const k = 'mst7' + (f % 2) + est; if (A3[k]) return A3[k];
+  const P = new Pix(40, 30), b = f % 2, C = ramp('#3a2a5a'), a = est === 'atk' ? 3 : 0;
+  for (const [x, d] of [[9, b], [13, -b], [25, -b], [29, b]]) P.rect(x, 20, 3, 9 + d, C[1]);
+  P.ball(20, 17, 12, 6, C, { amb: 0.35 }); P.poly([[29, 14], [35 + a, 9], [38 + a, 13], [34 + a, 19]], C[2]);
+  P.ball(35 + a, 12, 4, 3, C); P.rect(37 + a, 13, 3, 2, C[1]); P.p(36 + a, 11, '#ffffff'); P.p(37 + a, 11, '#e8e0ff');
+  P.poly([[31 + a, 8], [32 + a, 4], [34 + a, 8]], C[1]);
+  P.rect(16, 13, 6, 8, '#1a1028'); P.rect(17, 14, 4, 7, est === 'hit' ? '#ffffff' : '#c890ff'); P.p(20, 17, '#ffe890');   // a porta no flanco
+  for (let i = 0; i < 4; i++) P.p(4 - i + b, 13 + i, i % 2 ? '#6a5a9a' : '#9a8aca');   // rabo de fumaça
+  const c = P.outline().canvas(); c._esq = false; return A3[k] = c;
+}
+function tracaArt7(f, est) {   // TRAÇA DO VÃO: mariposa de asas de PÁGINA (com letras), antenas de pena
+  const k = 'trc7' + (f % 3) + est; if (A3[k]) return A3[k];
+  const P = new Pix(28, 24), b = f % 3, ab = [0, 3, 1][b];
+  P.poly([[13, 12], [3, 3 + ab], [1, 13], [11, 16]], '#ece4cc'); P.poly([[13, 12], [6, 21 - ab], [14, 19]], '#d8cfb4');
+  for (let i = 0; i < 3; i++) P.line(4 + i * 2, 7 + i * 2 + ab, 9 + i, 8 + i * 2 + ab, '#5a5070');   // as letras
+  P.ball(16, 13, 5, 3, ramp('#8a7a9a')); P.ball(21, 11, 3, 3, ramp('#9a8aaa')); P.p(23, 10, est === 'atk' ? '#ffffff' : '#ffd890');
+  P.line(22, 8, 25, 2, '#c8b890'); P.line(23, 8, 27, 4, '#c8b890');
+  const c = P.outline().canvas(); c._esq = false; return A3[k] = c;
+}
+WHO.bras7 = { name: () => 'Brás Garrote', portrait: () => retratoDe3('bra7', () => brasArt7(0, ''), 6, 2), voice: () => sfx('blipLow', 120), col: '#f0d8b8', edge: '#6a4a2a' };
+WHO.marechal7 = { name: () => 'Marechal Brasão', portrait: () => retratoDe3('mar7', () => marechalArt7(0, ''), 1, 1), voice: () => sfx('blipLow', 160), col: '#e8ecf4', edge: '#4a5a7a' };
+WHO.acendedor7 = { name: () => 'Acendedor da Coroa', portrait: () => retratoDe3('acd7', () => acendedorArt7(0, ''), 0, 2), voice: () => sfx('blip', 300), col: '#f4f0e8' };
+WHO.horacio7 = { name: () => (G.flags.nomeAmp3 || 'Horácio'), portrait: () => (WHO.amp && WHO.amp.portrait ? WHO.amp.portrait() : retratoDe3('amp7', () => ampulhetaArt(0, ''), 0, 0)), voice: () => sfx('blipTri', 520), col: '#f8e8c8', edge: '#8a6a2a' };
+// gente nova das cenas (pessoa5)
+const ARAUTO7 = { k: 'arauto7', pele: '#e0b890', cab: '#3a2a1a', corte: 'curto', roupa: '#2a3a7a', roupa2: '#e8e4d8', colete: true, chapeu: 'boina', voz: 260 };
+const RECRUTA7 = { k: 'recruta7', pele: '#c89070', cab: '#6a4a2a', corte: 'curto', roupa: '#34508a', roupa2: '#e8e4d8', voz: 560 };
+WHO.arauto7 = { name: () => 'Arauto da Coroa', portrait: () => retrato5(ARAUTO7), voice: () => sfx('blip', 260), col: '#e8ecf4' };
+WHO.recruta7 = { name: () => 'Recruta Elias', portrait: () => retrato5(RECRUTA7), voice: () => sfx('blip', 560), col: '#e8ecf4' };
+
+// ---------- inimigos ----------
+Object.assign(INIM3, {
+  lanceiro7: { nome: 'Lanceiro da Lanterna', mhp: 1300, atkF: 180, atkM: 30, defF: 62, defM: 36, vel: 12, ten: 22, des: 10, ps: 3, ia: 'cao', spr: (t, s) => lanceiroArt7(Math.floor(t / 22), s), xp: 150 },
+  besteiro7: { nome: 'Besteiro da Coroa', mhp: 840, atkF: 172, atkM: 20, defF: 34, defM: 30, vel: 13, ten: 10, des: 16, ps: 4, ia: 'longe', alcance: 6, spr: (t, s) => besteiroArt(Math.floor(t / 20), s), xp: 130 },
+  acendedor7: { nome: 'Acendedor da Coroa', mhp: 920, atkF: 30, atkM: 200, defF: 28, defM: 64, vel: 12, ten: 10, des: 10, ps: 3, ia: 'longe', alcance: 5, mago: { cor: '#fff0c8', sig: 'Brasa', sin: 'Luz' }, spr: (t, s) => acendedorArt7(Math.floor(t / 20), s), xp: 150 },
+  cacador7: { nome: 'Caçador Veterano', mhp: 1060, atkF: 166, atkM: 30, defF: 46, defM: 34, vel: 13, ten: 16, des: 14, ps: 4, ia: 'cacador', alcance: 4, efeito: ['quebrado', 2, 40], spr: (t, s) => cacadorArt(Math.floor(t / 20), s), xp: 140 },
+  vigia7: { nome: 'Vigia de Capa Cinza', mhp: 1220, atkF: 176, atkM: 60, defF: 52, defM: 52, vel: 13, ten: 22, des: 14, ps: 4, ia: 'cacador', alcance: 3, efeito: ['selado', 1, 45], spr: (t, s) => vigiaArt(Math.floor(t / 24), s), xp: 150 },
+  mastim7: { nome: 'Mastim de Dobra', mhp: 1000, atkF: 158, atkM: 40, defF: 44, defM: 40, vel: 17, ten: 14, des: 16, ps: 5, ia: 'cao', cap: true, spr: (t, s) => mastimArt7(Math.floor(t / 12), s), manso: f => mastimArt7(f, ''), xp: 120 },
+  traca7: { nome: 'Traça do Vão', mhp: 580, atkF: 60, atkM: 150, defF: 26, defM: 44, vel: 20, ten: 8, des: 20, ps: 5, ia: 'cao', cap: true, spr: (t, s) => tracaArt7(Math.floor(t / 6), s), manso: f => tracaArt7(f, ''), xp: 80 },
+  bras7: { nome: 'Brás Garrote', chefe: true, mhp: 13500, atkF: 205, atkM: 60, defF: 62, defM: 46, vel: 14, ten: 40, des: 14, ps: 4, ia: 'cacador', alcance: 4, spr: (t, s) => brasArt7(Math.floor(t / 22), s), xp: 700 },
+  cinza7: { nome: 'O Cinza', chefe: true, mhp: 10400, atkF: 205, atkM: 205, defF: 70, defM: 70, vel: 14, ten: 99, des: 20, ps: 4, ia: 'cacador', alcance: 2, spr: (t, s) => cinzaArt(0, s), xp: 900 },
+  marechal7: { nome: 'Marechal Brasão', chefe: true, mhp: 19500, atkF: 220, atkM: 150, defF: 70, defM: 58, vel: 14, ten: 45, des: 12, ps: 3, ia: 'cao', mago: { cor: '#f4f0e0', sig: 'Sal', sin: 'Luz' }, spr: (t, s) => marechalBoss7(Math.floor(t / 26), s), xp: 1400 },
+  estandarte7: { nome: 'O Estandarte da Lanterna', chefe: true, mhp: 3800, atkF: 10, atkM: 140, defF: 80, defM: 30, vel: 9, ten: 99, des: 4, ps: 0, ia: 'longe', alcance: 9, spr: (t) => estandarteArt7(Math.floor(t / 10)), xp: 300 }
+});
+Object.assign(RES3, { lanceiro7: { fisico: 20, faisca: -30 }, besteiro7: { brasa: -20 }, acendedor7: { brasa: 40, luz: 30, geada: -30, sombra: -20 }, cacador7: { vao: 30, luz: -20 }, vigia7: { fisico: 20, vao: 50, luz: -20 },
+  mastim7: { vao: 60, luz: -40 }, traca7: { vao: 40, brasa: -40, luz: -20 }, bras7: { vao: 40, fisico: 10, brasa: -20 }, cinza7: { vao: 50 }, marechal7: { fisico: 20, luz: 30, sombra: -20, vao: -20 }, estandarte7: { luz: 80, sombra: -50, vao: -40, mordida: -30 } });
+Object.assign(ESC3, { lanceiro7: 5, besteiro7: 2, acendedor7: 2, cacador7: 3, vigia7: 4, mastim7: 3, traca7: 1, bras7: 8, cinza7: 10, marechal7: 11, estandarte7: 6 });
+Object.assign(FRAQ_FIS3, { lanceiro7: ['perfura'], besteiro7: ['corte'], acendedor7: ['perfura', 'corte'], cacador7: ['corte'], vigia7: ['mordida'], mastim7: ['corte'], traca7: ['corte'], bras7: ['perfura'], cinza7: ['mordida'], marechal7: ['perfura'], estandarte7: ['mordida'] });
+Object.assign(XP3, { lanceiro7: 150, besteiro7: 130, acendedor7: 150, cacador7: 140, vigia7: 150, mastim7: 120, traca7: 80, bras7: 700, cinza7: 900, marechal7: 1400, estandarte7: 300 });
+Object.assign(COBRE3, { lanceiro7: 18, besteiro7: 14, acendedor7: 16, cacador7: 20, vigia7: 0, mastim7: 4, traca7: 3, bras7: 240, cinza7: 0, marechal7: 400, estandarte7: 0 });
+Object.assign(DROP3, { lanceiro7: [['frasco', 0.12]], acendedor7: [['tinta', 0.3]], cacador7: [['frasco', 0.15]], bras7: [['frasco', 2], ['pluma', 1]], marechal7: [['frasco', 2], ['tinta', 2]] });
+Object.assign(ARMA3, { mastim7: { nm: 'Mordida de Dobra', min: 1, max: 1, forma: 'unico', pow: 1.0 }, traca7: { nm: 'Asa de Página', min: 1, max: 2, forma: 'unico', pow: 0.8, mag: true } });
+Object.assign(MOVES3, {
+  lanceiro7: [
+    { nm: 'Estocada', alc: [1, 2], reta: true, pow: 1.0, def: { k: 'anel' }, p: 3 },
+    { nm: 'Avanço de Lança', alc: [2, 3], reta: true, pow: 0.9, def: { k: 'desvio' }, salta: true, st: ['caido', 1, 45], p: 2, rec: 2 },
+    { nm: 'Parede de Escudos', alc: [1, 1], pow: 0.6, largo: true, def: { k: 'anel' }, st: ['fraco', 1, 40], p: 1, rec: 3 }],
+  besteiro7: [
+    { nm: 'Virote', alc: [2, 6], visao: true, pow: 0.95, def: { k: 'desvio' }, p: 3 },
+    { nm: 'Virote Incendiário', alc: [2, 6], visao: true, pow: 0.75, def: { k: 'desvio' }, st: ['queimando', 2, 55], acende: true, p: 2, rec: 2 },
+    { nm: 'Saraivada', alc: [2, 6], pow: 1.1, largo: true, def: { k: 'desvio' }, prep: true, p: 1, rec: 3 }],
+  acendedor7: [
+    { nm: 'Fagulha Branca', alc: [1, 5], pow: 0.65, tipo: 'luz', def: { k: 'desvio' }, st: ['azar', 1, 40], p: 3 },
+    { nm: 'Lanterna Branca', pag: 'Brasa + Luz', alc: [2, 5], pow: 1.05, largo: true, tipo: 'brasa', def: { k: 'anel' }, prep: true, stPrep: ['queimando', 2], fogo7: true, p: 2, rec: 3 }],
+  cacador7: [
+    { nm: 'Facão', alc: [1, 1], pow: 1.0, def: { k: 'anel' }, largo: true, p: 3 },
+    { nm: 'Gancho de Corrente', alc: [2, 4], reta: true, pow: 0.75, def: { k: 'desvio' }, puxa: true, st: ['caido', 1, 50], p: 2, rec: 2 },
+    { nm: 'Rede de Dobra', alc: [2, 3], pow: 0.35, def: { k: 'agarrao' }, st: ['selado', 1, 100], prende: true, p: 1, rec: 3, quer: 'bau' }],
+  vigia7: [
+    { nm: 'Toque Cinza', alc: [1, 2], pow: 0.95, def: { k: 'anel' }, p: 3 },
+    { nm: 'Silêncio', alc: [1, 3], pow: 0.45, def: { k: 'desvio' }, st: ['selado', 1, 60], p: 2, rec: 2 }],
+  mastim7: [
+    { nm: 'Mordida de Dobra', alc: [1, 1], pow: 1.0, def: { k: 'anel' }, p: 3 },
+    { nm: 'Salto Pela Porta', alc: [2, 4], pow: 0.85, def: { k: 'desvio' }, salta: true, st: ['marcado', 2, 50], p: 2, rec: 2 }],
+  traca7: [
+    { nm: 'Comer Página', alc: [1, 2], pow: 0.7, tipo: 'vao', def: { k: 'desvio' }, st: ['selado', 1, 35], p: 3 },
+    { nm: 'Pó de Índice', alc: [1, 2], pow: 0.5, largo: true, tipo: 'vao', def: { k: 'desvio' }, st: ['tonto', 1, 35], p: 2, rec: 2 }],
+  bras7: [
+    { nm: 'Gancho de Mestre', alc: [2, 4], reta: true, pow: 0.9, def: { k: 'desvio' }, puxa: true, st: ['caido', 1, 60], p: 3 },
+    { nm: 'Arpão Duplo', alc: [1, 2], pow: 0.55, hits: 2, def: { k: 'seq', n: 4 }, st: ['quebrado', 2, 50], p: 2, rec: 1 },
+    { nm: 'A Rede Grande', alc: [1, 4], pow: 0.9, largo: true, tipo: 'vao', def: { k: 'anel' }, prep: true, stPrep: ['enraizado', 1], p: 2, rec: 3 },
+    { nm: 'Cartaz de Recompensa', alc: [1, 1], pow: 1.7, def: { k: 'anel' }, prep: true, p: 1, rec: 4 }],
+  cinza7: [
+    { nm: 'Toque Cinza', alc: [1, 2], pow: 1.0, def: { k: 'anel' }, p: 3 },
+    { nm: 'Silêncio', alc: [1, 3], pow: 0.5, def: { k: 'agarrao' }, st: ['selado', 1, 100], prende: true, p: 2, rec: 2, quer: 'bau' },
+    { nm: 'O Que Não Perde', alc: [1, 3], pow: 1.6, largo: true, def: { k: 'anel' }, prep: true, p: 2, rec: 3 }],
+  marechal7: [
+    { nm: 'Corte de Comando', alc: [1, 1], pow: 1.05, largo: true, def: { k: 'anel' }, p: 3 },
+    { nm: 'Avanço da Lanterna', alc: [2, 3], reta: true, pow: 1.0, salta: true, def: { k: 'desvio' }, st: ['caido', 1, 55], p: 2, rec: 2 },
+    { nm: 'Decreto de Sal', pag: 'Sal + Luz', alc: [1, 5], pow: 1.2, largo: true, tipo: 'luz', def: { k: 'anel' }, prep: true, stPrep: ['fraco', 2], p: 2, rec: 3 },
+    { nm: 'Pela Lanterna!', alc: [1, 2], pow: 1.9, def: { k: 'anel' }, prep: true, p: 1, rec: 4 }],
+  estandarte7: [
+    { nm: 'Clarão Que Não Tremula', alc: [1, 9], pow: 0.35, largo: true, tipo: 'luz', def: { k: 'desvio' }, st: ['azar', 1, 60], p: 3, rec: 1 }]
+});
+// os dois bichos novos que cabem no baú (total 23)
+Object.assign(PAPEL_CRIA3, { mastim7: 'Pula por portas; marca e persegue', traca7: 'Rápida; come páginas (sela) e tonteia' });
+Object.assign(TEC3, {
+  c_salto7: { quem: 'mastim7', cria: true, nm: 'Salto Pela Porta', ac: 3, pm: 0, rec: 1, alc: [1, 4], alvo: 'ini', d: 'Some numa porta e sai do lado do alvo: x0,95 e MARCADO (60%).', run: async (u, o) => { const viz = vizinhos(o.x, o.y).find(([a, b]) => andavel(a, b) && !unidadeEm(a, b)); if (viz) { if (typeof vaoFx3 === 'function') vaoFx3(u.x, u.y); u.x = viz[0]; u.y = viz[1]; if (typeof vaoFx3 === 'function') vaoFx3(u.x, u.y); } await golpe(u, o, 0.95); if (o.hp > 0) aplicarEst3(o, 'marcado', 2, 60); } },
+  c_farejar7: { quem: 'mastim7', cria: true, nm: 'Farejar o Vão', ac: 2, pm: 0, rec: 3, alvo: 'si', d: 'Fareja todo mundo: inimigos a até 4 ficam LIDOS e os aliados do lado ganham GRITO.', run: async (u) => { for (const q of AR.u) if (q.hp > 0 && ad(q, u) <= 4) { if (q.lado !== u.lado) aplicarEst3(q, 'revelado', 9, 100, true); else if (ad(q, u) <= 1) aplicarEst3(q, 'grito', 1, 100, true); } falaArena('O mastim fareja: inimigos LIDOS.'); sfx('rune'); } },
+  c_matilha7: { quem: 'mastim7', cria: true, batiz: true, nm: 'Matilha de Portas', ac: 4, pm: 0, rec: 3, alvo: 'si', d: 'BATIZADO: abre três portas; cada inimigo a até 3 leva x0,6 e fica LENTO (50%).', run: async (u) => { for (const q of AR.u.slice()) if (q.lado !== u.lado && q.hp > 0 && ad(q, u) <= 3) { if (typeof vaoFx3 === 'function') vaoFx3(q.x, q.y); await golpe(u, q, 0.6, false, true); if (q.hp > 0) aplicarEst3(q, 'lento', 1, 50); } } },
+  c_comePag7: { quem: 'traca7', cria: true, nm: 'Comer Página', ac: 2, pm: 0, rec: 0, alc: [1, 2], alvo: 'ini', d: 'Come um pedaço do feitiço: x0,7 (mágico) e SELADO (40%).', run: async (u, o) => { const t0 = TIPO3; TIPO3 = 'vao'; try { await golpe(u, o, 0.7, true); } finally { TIPO3 = t0; } if (o.hp > 0) aplicarEst3(o, 'selado', 1, 40); } },
+  c_po7: { quem: 'traca7', cria: true, nm: 'Pó de Índice', ac: 3, pm: 0, rec: 2, alc: [1, 2], alvo: 'ini', d: 'Sacode as asas: x0,5 no alvo e em quem está do lado, TONTO (40%).', run: async (u, o) => { for (const q of AR.u.slice()) if (q.lado !== u.lado && q.hp > 0 && ad(q, o) <= 1) { await golpe(u, q, 0.5, true, true); if (q.hp > 0) aplicarEst3(q, 'tonto', 1, 40); } } },
+  c_nuvem7: { quem: 'traca7', cria: true, batiz: true, nm: 'Nuvem de Traças', ac: 4, pm: 0, rec: 3, alvo: 'si', d: 'BATIZADA: o golpe preparado de cada inimigo a até 3 é COMIDO (cancela) e eles ficam com AZAR.', run: async (u) => { let n = 0; for (const q of AR.u) if (q.lado !== u.lado && q.hp > 0 && ad(q, u) <= 3) { if (q.prep) { q.prep = null; AR.avisos = (AR.avisos || []).filter(a => a.e !== q); n++; num(q, 'COMIDO', '#ece4cc'); } aplicarEst3(q, 'azar', 1, 70); } falaArena(n ? 'As traças comeram ' + n + ' golpe(s) preparado(s)!' : 'Uma nuvem de páginas.'); } }
+});
+// a "Lanterna Branca" do Acendedor deixa a área pegando fogo; o Avanço da Lanterna do Marechal também incendeia
+{ const _iaF7 = iaTurno; iaTurno = async function (e) {
+  const P = e && e.prep, fogo = P && P.M && P.M.fogo7 ? P.casas.slice() : null;
+  const r = await _iaF7.apply(this, arguments);
+  if (fogo && AR) for (const [a, b] of fogo) { const t = terreno(a, b); if (t === 'grama' || t === 'arvore' || t === 'terra') acender3(a, b); }
+  return r;
+}; }
+// os novos bichos também aparecem nas expedições depois do capítulo
+if (typeof POOL_EXP7 !== 'undefined') { if (POOL_EXP7.estrada) POOL_EXP7.estrada.push([1, 'mastim7']); if (POOL_EXP7.pedreira) POOL_EXP7.pedreira.push([1, 'traca7']); }
+EQ3.redeDobra7 = { nm: 'Rede de Dobra', slot: 'amuleto', who: ['bau', 'lume', 'rita', 'tiago'], mod: { spd: 1, def: 8, mdef: 8 }, fx: [], d: 'A rede do Brás Garrote, dobrada até caber num bolso. Prende o que tenta fugir pelo Vão. +1 VEL, +8 DEF, +8 RESIST.' };
+EQ3.mascaraCinza7 = { nm: 'Máscara Rachada', slot: 'amuleto', who: ['bau', 'lume', 'rita', 'tiago'], mod: { mhp: 90, def: 6, mdef: 12 }, fx: [], d: 'A máscara do Cinza, partida ao meio. Por dentro não tem nada escrito. +90 PV, +6 DEF, +12 RESIST.' };
+EQ3.lanternaApagada7 = { nm: 'A Lanterna do Estandarte', slot: 'amuleto', who: ['bau', 'lume', 'rita', 'tiago'], mod: { atk: 12, mag: 12, spd: 1 }, fx: [], d: 'A lanterna que "nunca apaga". O baú engoliu e ela apagou. Por dentro, gravada, uma lanterna menor. +12 ATQ, +12 MAG, +1 VEL.' };
+
+// ---------- AS HORAS (o atalho pelo Vão) ----------
+const horas7 = () => Math.max(0, G.flags.c7Horas != null ? G.flags.c7Horas : 72);
+function gastaHoras7(h) { G.flags.c7Horas = Math.max(0, horas7() - h); }
+{ const _tr7 = trecho7; trecho7 = async function (rota, id) {
+  if (rota === 'atalho7') { const n = ATALHO7.nos[id]; if (n && n.h) { const S = rota6(ATALHO7); S.horas7 = S.horas7 || {}; if (!S.horas7[id]) { S.horas7[id] = true; gastaHoras7(n.h); } } }
+  return _tr7.apply(this, arguments);
+}; }
+{ const _lr7 = lutaRota6; lutaRota6 = async function (R, cfg) {
+  if (R && R.key === 'atalho7' && cfg && cfg.vao7 && !G.flags.tutVao7) { G.flags.tutVao7 = true; (async () => { for (let i = 0; i < 200 && !AR; i++) await wait(2); await wait(40); if (AR) falaMoca6('DENTRO DO VÃO: as PORTAS soltas no escuro dão passagem. Quem pisa numa porta pode sair por outra (como a Dobra, de graça, 1x por vez).', 'vao7', 9999); })(); }
+  const ok = await _lr7.apply(this, arguments);
+  if (R && R.key === 'atalho7' && !ok) { gastaHoras7(6); }
+  return ok;
+}; }
+{ const _dr7 = desenhaRota6; desenhaRota6 = function (R, t, sel) { _dr7.apply(this, arguments); if (!R || R.key !== 'atalho7') return;
+  const h = horas7(), noites = Math.ceil(h / 24), x = W - 74, y = 18;
+  box(x, y, 68, 26, { fill: 'rgba(20,12,36,0.85)', edge: h <= 12 ? '#ff6a5a' : '#c890ff' });
+  txt(h + ' horas', x + 34, y + 3, { align: 'center', col: h <= 12 ? '#ffb0a0' : '#f4ecff' });
+  for (let i = 0; i < 3; i++) { const cx = x + 18 + i * 16, cy = y + 19, on = i < noites; bx.fillStyle = on ? '#f4ecd0' : '#3a2a4a'; bx.beginPath(); bx.arc(cx, cy, 3, 0, 7); bx.fill(); if (on) { bx.fillStyle = 'rgba(20,12,36,0.85)'; bx.beginPath(); bx.arc(cx + 1.5, cy - 1, 2.6, 0, 7); bx.fill(); } }
+  const n = sel && R.nos[sel]; if (n && n.h) txt('-' + n.h + 'h', W / 2, 18, { align: 'center', col: '#c890ff' });
+}; }
+
+// ---------- AS PELES DE ARENA ----------
+const pele7 = () => AR && AR.pele7;
+{ const _a3P7 = arena3; arena3 = function (cfg) { PEND7 = cfg && cfg.c7 ? cfg : null; const p = _a3P7.apply(this, arguments);
+  if (AR) { AR.pele7 = cfg.vao7 ? 'vao' : cfg.cerco7 ? 'cerco' : cfg.acamp7 ? 'acamp' : null; if (AR.c7) posExtras7(); if (AR.pele7 === 'vao') for (const L of AR.m) for (const c of L) if (c.t === 'grama' || c.t === 'agua') { c.t = 'terra'; c.flor = false; } }
+  return p; }; }
+// os extras do cerco entram DEPOIS que a largada foi arrumada: perto do grupo (o portão na frente, a cura atrás)
+function posExtras7() { const ps = AR.u.filter(u => u.lado === 'p' && !u.morador7 && !u.extra7 && u.x >= 0), ax = ps.length ? Math.round(ps.reduce((s, u) => s + u.x, 0) / ps.length) : 3, ay = ps.length ? Math.round(ps.reduce((s, u) => s + u.y, 0) / ps.length) : Math.floor(ROWS / 2);
+  let i = 0; for (const u of AR.u) { if (!(u.morador7 || u.extra7)) continue; const dx = u.papel7 === 'portao' ? 3 : u.papel7 === 'cura' ? -2 : u.papel7 === 'luz' ? -1 : u.horacio7 ? 1 : u.id === 'sael7' ? -2 : 1, dy = u.papel7 === 'portao' ? 0 : [-2, 2, -3, 3, 1][i++ % 5];
+    const [a, b] = livrePerto3(clamp(ax + dx, 0, COLS - 1), clamp(ay + dy, 0, ROWS - 1)); u.x = a; u.y = b; } }
+var PEND7 = null;
+{ const _tt7 = tileTopo; tileTopo = function (t, v, f) {
+  const P7 = pele7(); if (!P7 || !['grama', 'terra', 'pedra', 'arvore'].includes(t)) return _tt7.apply(this, arguments);
+  const k = 'tt7' + P7 + t + v; if (T3C[k]) return T3C[k];
+  const P = new Pix(CEL, CEL);
+  if (P7 === 'vao') { const R = ramp(t === 'terra' ? '#3a2a52' : '#2a2040'); for (let y = 0; y < CEL; y++) for (let x = 0; x < CEL; x++) { const linha = (x + y * 3 + v * 5) % 11 === 0; P.p(x, y, linha ? R[3] : P.tone(R, 0.42 + ((hash(x, y, v + 70) % 5) - 2) * 0.03, x, y)); } if (v % 2) { P.p(4 + v, 5, '#c890ff'); P.p(10, 11 - v, '#f4ecff'); } }
+  else if (P7 === 'cerco') { if (t === 'terra') { const R = ramp('#6a5a4a'); for (let y = 0; y < CEL; y++) for (let x = 0; x < CEL; x++) P.p(x, y, P.tone(R, 0.45 + ((hash(x, y, v + 71) % 7) - 3) * 0.03, x, y)); } else return _tt7.apply(this, arguments); }
+  else { const R = ramp(t === 'terra' ? '#7a6a52' : '#5a6a3a'); for (let y = 0; y < CEL; y++) for (let x = 0; x < CEL; x++) { const sulco = t === 'terra' && (y + (hash(Math.floor(x / 5), 0, v) % 3)) % 6 === 0; P.p(x, y, sulco ? R[1] : P.tone(R, 0.45 + ((hash(x, y, v + 72) % 7) - 3) * 0.035, x, y)); } }
+  return T3C[k] = P.canvas();
+}; }
+{ const _tp7 = tileParede; tileParede = function (h, t) { if (pele7() !== 'vao') return _tp7.apply(this, arguments); const k = 'tp7v' + h; if (T3C[k]) return T3C[k];
+  const P = new Pix(CEL, h * HZ), R = ramp('#2a1e3e'); for (let y = 0; y < h * HZ; y++) for (let x = 0; x < CEL; x++) P.p(x, y, P.tone(R, 0.38 - y * 0.012 + ((x * 7 + y * 3) % 13 === 0 ? 0.25 : 0), x, y)); return T3C[k] = P.canvas(); }; }
+{ const _pa7 = pedraArt; pedraArt = function (v) { const P7 = pele7(); if (!P7) return _pa7.apply(this, arguments);
+  return memo3('pd7' + P7 + v, () => {
+    if (P7 === 'vao') { const P = new Pix(16, 18), C = ['#8a6a3a', '#5a5a7a', '#7a3a3a', '#3a6a5a'];   // o que foi guardado: uma pilha de coisas
+      P.rect(1, 10, 14, 7, C[v % 4]); P.rect(1, 10, 14, 2, shadeHex(C[v % 4], 0.25)); P.rect(3, 4, 10, 6, C[(v + 1) % 4]); P.rect(5, 0, 6, 4, '#e8e0c8'); P.line(6, 1, 10, 1, '#5a5070'); P.p(7, 13, '#c8a040'); return P.outline().canvas(); }
+    if (P7 === 'cerco') { const P = new Pix(18, 16);   // barricada: carroça virada e sacos
+      P.rect(1, 6, 16, 7, '#7a5230'); for (let i = 0; i < 4; i++) P.rect(2 + i * 4, 6, 1, 7, '#5a3a20'); P.ball(4, 13, 3, 3, ramp('#4a3a2a')); P.ball(14, 13, 3, 3, ramp('#4a3a2a')); P.ball(9, 4, 4, 3, ramp('#c8b890')); return P.outline().canvas(); }
+    const P = new Pix(16, 14); P.rect(1, 3, 14, 10, '#7a6a52'); P.rect(1, 3, 14, 2, '#9a8a6a'); P.line(1, 3, 14, 12, '#5a4a3a'); P.rect(6, 6, 4, 3, '#34508a'); P.rect(7, 7, 2, 1, '#e8e4d8'); return P.outline().canvas();   // caixote da Coroa
+  }); }; }
+{ const _aa7 = arvoreArena3; arvoreArena3 = function (x, y, t, i, q) { const P7 = pele7(); if (!P7) return _aa7.apply(this, arguments);
+  const X = Math.round(x), Y = Math.round(y);
+  if (P7 === 'vao') {   // uma PORTA solta no escuro, de pé, entreaberta (dá passagem)
+    const fl = (Math.sin(t / 12 + i) + 1) / 2; bx.fillStyle = '#4a3a2a'; bx.fillRect(X - 7, Y - 30, 14, 30); bx.fillStyle = '#1a1028'; bx.fillRect(X - 5, Y - 28, 10, 28);
+    bx.fillStyle = `rgba(200,144,255,${0.45 + fl * 0.35})`; bx.fillRect(X - 5 + 6, Y - 28, 4, 28); bx.fillStyle = '#c8a040'; bx.fillRect(X + 3, Y - 15, 2, 2); luz3(X + 2, Y - 14, 18, '#c890ff', 0.18 + fl * 0.08); return; }
+  // lampião: na vila são os do Osvaldo (pedra-luz se a Oficina fez); no acampamento, postes de lanterna BRANCA
+  const branco = P7 === 'acamp' || (typeof temInv6 === 'function' && temInv6('lente')), fl = branco ? 0.5 : (Math.sin(t / 9 + i) + 1) / 2;
+  bx.fillStyle = '#2a2a34'; bx.fillRect(X - 1, Y - 26, 3, 26); bx.fillRect(X - 3, Y - 2, 7, 2); bx.fillStyle = '#3a3a44'; bx.fillRect(X - 3, Y - 31, 7, 6);
+  bx.fillStyle = branco ? '#fffcf0' : `rgb(255,${200 + Math.round(fl * 40)},120)`; bx.fillRect(X - 2, Y - 30, 5, 4); luz3(x, y - 28, 26, branco ? '#f4f0ff' : '#ffc060', 0.22 + fl * 0.06); }; }
+{ const _fa7 = fundoArena3; fundoArena3 = function (t) { const P7 = pele7(); if (!P7) return _fa7.apply(this, arguments);
+  if (P7 === 'vao') { bx.fillStyle = '#0c0818'; bx.fillRect(0, 0, W, GY + 20);
+    for (let i = 0; i < 40; i++) { const x = (hash(i, 1, 77) % W), y = (hash(i, 2, 77) % (GY + 10)); bx.fillStyle = i % 3 ? 'rgba(200,144,255,0.5)' : 'rgba(244,236,255,0.7)'; bx.fillRect(x, y, 1, 1); }
+    for (let i = 0; i < 7; i++) { const x = ((i * 67 + t * 0.15 * (i % 2 ? 1 : -1)) % (W + 40)) - 20, y = 10 + (i * 23) % Math.max(20, GY - 20), s = 0.6 + (i % 3) * 0.2; bx.fillStyle = 'rgba(74,58,42,0.55)'; bx.fillRect(x, y, 10 * s, 18 * s); bx.fillStyle = 'rgba(200,144,255,0.25)'; bx.fillRect(x + 6 * s, y + 1, 3 * s, 16 * s); }
+    bx.fillStyle = '#1a1028'; bx.fillRect(0, GY + 8, W, H); return; }
+  if (P7 === 'cerco') { const g = bx.createLinearGradient(0, 0, 0, GY + 20); g.addColorStop(0, '#0e0a1e'); g.addColorStop(1, '#4a2a2a'); bx.fillStyle = g; bx.fillRect(0, 0, W, GY + 20);
+    for (let i = 0; i < 36; i++) { const x = (i * 37 + 11) % W, y = 14 + (hash(i, 3, 78) % 22); bx.fillStyle = 'rgba(255,252,240,0.85)'; bx.fillRect(x, y, 1, 1); }   // as lanternas brancas no morro
+    for (let i = 0; i < W / 28 + 1; i++) { const x = i * 28 - 8, h = 18 + hash(i, 4, 79) % 14, queima = hash(i, 5, 79) % 4 === 0; bx.fillStyle = i % 2 ? '#2a2234' : '#30283a'; bx.fillRect(x, GY + 8 - h, 24, h);
+      bx.fillStyle = '#3a1a1a'; bx.beginPath(); bx.moveTo(x - 2, GY + 8 - h); bx.lineTo(x + 12, GY - 4 - h); bx.lineTo(x + 26, GY + 8 - h); bx.fill();
+      bx.fillStyle = '#ffd070'; bx.fillRect(x + 9, GY + 13 - h, 5, 5);
+      if (queima) { const fl = (Math.sin(t / 5 + i) + 1) / 2; luz3(x + 12, GY - 4 - h, 30, '#ff7030', 0.3 + fl * 0.15); if (t % 6 === i % 6) poeira3(x + 6 + (t % 13), GY - 6 - h, 1, '#ffb040', { g: -0.04, v: 0.6, life: 30 }); if (t % 14 === 0) poeira3(x + 12, GY - 10 - h, 1, 'rgba(90,80,90,0.6)', { g: -0.015, v: 0.3, life: 120, s: 2 }); } }
+    bx.fillStyle = '#2a2a22'; bx.fillRect(0, GY + 8, W, H); return; }
+  // acampamento: tendas da Coroa, mastros, postes de lanterna branca, de madrugada
+  const g = bx.createLinearGradient(0, 0, 0, GY + 20); g.addColorStop(0, '#0e1022'); g.addColorStop(1, '#3a3a52'); bx.fillStyle = g; bx.fillRect(0, 0, W, GY + 20);
+  for (let i = 0; i < W / 34 + 1; i++) { const x = i * 34 - 6, h = 16 + hash(i, 6, 80) % 8; bx.fillStyle = i % 2 ? '#c8c4b8' : '#b0ac9e'; bx.beginPath(); bx.moveTo(x, GY + 8); bx.lineTo(x + 15, GY + 8 - h); bx.lineTo(x + 30, GY + 8); bx.fill(); bx.fillStyle = '#5a5a6a'; bx.fillRect(x + 13, GY + 8 - h - 6, 2, 6); bx.fillStyle = '#2a3a7a'; bx.fillRect(x + 15, GY + 2 - h - 6, 6, 4); bx.fillStyle = '#ffd070'; bx.fillRect(x + 13, GY + 2, 4, 6); }
+  for (let i = 0; i < 26; i++) { const x = (i * 41 + 5) % W, y = 18 + (hash(i, 7, 80) % 26); bx.fillStyle = 'rgba(255,252,240,0.85)'; bx.fillRect(x, y, 1, 1); }
+  bx.fillStyle = '#3a3a34'; bx.fillRect(0, GY + 8, W, H);
+}; }
+// dentro do Vão, pisar numa PORTA (casa ao lado de uma árvore-porta) leva até outra porta: 1x por vez, de graça
+{ const _aa7m = typeof andarAte === 'function' ? andarAte : null; if (_aa7m) andarAte = async function (u, cam, c) {
+  const r = await _aa7m.apply(this, arguments);
+  if (pele7() === 'vao' && u && u.hp > 0 && u.lado === 'p' && !u._porta7 && AR.portaRod7 !== AR.rodada + ':' + u.id) {
+    const junto = vizinhos(u.x, u.y).some(([a, b]) => { const q = cel3(a, b); return q && q.t === 'arvore'; });
+    if (junto) { const portas = []; for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (AR.m[y][x].t === 'arvore' && ad({ x, y }, u) >= 5) portas.push([x, y]);
+      if (portas.length && u.id === 'bau') { AR.portaRod7 = AR.rodada + ':' + u.id; const ini = AR.u.filter(o => o.lado === 'e' && o.hp > 0); portas.sort((p, q) => Math.min(...ini.map(o => ad({ x: p[0], y: p[1] }, o))) - Math.min(...ini.map(o => ad({ x: q[0], y: q[1] }, o))));
+        const [px, py] = portas[0], dest = vizinhos(px, py).find(([a, b]) => andavel(a, b) && !unidadeEm(a, b));
+        if (dest) { if (typeof vaoFx3 === 'function') vaoFx3(u.x, u.y); u.x = dest[0]; u.y = dest[1]; if (typeof vaoFx3 === 'function') vaoFx3(u.x, u.y); falaArena('A porta leva o baú para perto dos inimigos.'); sfx('door'); } } }
+  }
+  return r;
+}; }
+
+// ---------- O CERCO: extras, moradores, ondas, o 31 ----------
+const MOR7 = {
+  zacarias: { papel: 'portao', mhp: 1500, atkF: 110, defF: 60, defM: 30, nm: 'Mestre Zacarias', d: 'segura o portão' },
+  lurdinha: { papel: 'espada', mhp: 700, atkF: 70, defF: 24, defM: 24, nm: 'Lurdinha', d: 'espada de pau' },
+  fia: { papel: 'cura', mhp: 900, atkF: 40, defF: 30, defM: 50, nm: 'Dona Fia', d: 'cura quem estiver perto' },
+  josue: { papel: 'rede', mhp: 1000, atkF: 80, defF: 34, defM: 30, nm: 'Josué', d: 'joga a rede de pesca' },
+  osvaldo: { papel: 'luz', mhp: 850, atkF: 50, defF: 28, defM: 40, nm: 'Seu Osvaldo', d: 'ilumina (inimigos LIDOS)' }
+};
+function moradorUnid7(k) { const D = M3[k], B = MOR7[k];
+  return novaUnidade({ id: 'm7_' + k, nome: B.nm, lv: 30, mhp: B.mhp, mmp: 0, atkF: B.atkF, atkM: 20, defF: B.defF, defM: B.defM, vel: 10, ten: 12, des: 8, dom: 0, ps: 2, morador7: k, papel7: B.papel,
+    spr: (t) => pessoa5(D || { k: 'm7' + k, pele: '#c89070', cab: '#3a2a1a', corte: 'curto', roupa: '#6a5a4a' }, Math.floor(t / 30), 'f', '') }, 'p', 0, 0); }
+function horacioUnid7() { const bau = (G.grupo3 || []).find(m => m.id === 'bau'), lv = (bau && bau.lv) || 50, fr = G.flags.c7Preco === 'areia' ? 0.85 : 1;
+  return novaUnidade({ id: 'ampulhetaG', nome: (G.flags.nomeAmp3 || 'Horácio'), lv, mhp: Math.round((2600 + lv * 24) * fr), mmp: 0, atkF: 90, atkM: 140 + lv, defF: 62, defM: 84, vel: 16, ten: 30, des: 14, dom: 0, ps: 3, horacio7: true, spr: (t, s) => ampulhetaArt(Math.floor(t / 16), s) }, 'p', 0, 0); }
+function saelUnid7() { return novaUnidade({ id: 'sael7', nome: 'Sael', lv: 48, mhp: 2400, mmp: 0, atkF: 175, atkM: 60, defF: 44, defM: 52, vel: 17, ten: 18, des: 18, dom: 0, ps: 4,
+  spr: (t) => { const H = humano13('sael'); return H.f[Math.floor(t / 34) % 3 === 1 ? 1 : 0]; } }, 'p', 0, 0); }
+ARMA3.sael7 = { nm: 'Arco de Vidro', min: 2, max: 6, forma: 'unico', pow: 1.0, visao: true }; PASSOS3.sael7 = 4;
+ARMA3.m7_zacarias = { nm: 'Martelo', min: 1, max: 1, forma: 'unico', pow: 0.8 };
+// a montagem: antes da primeira rodada, entram os extras do cerco
+{ const _nr7 = novaRodada; novaRodada = function () {
+  if (PEND7 && AR && AR.rodada === 0) { const cfg = PEND7; PEND7 = null; const C = cfg.c7;
+    if (C) { AR.c7 = { ondas: (C.ondas || []).map(o => o.slice()), onda: 0, reforco: C.reforco ? C.reforco.slice() : null, bus: !!C.bus, cinza: !!C.cinza, adiado: 0, caidos: [], relogio: C.relogio !== false };
+      const add = u => { u.x = -9; u.y = -9; u.extra7 = true; AR.u.push(u); return u; };
+      if (C.horacio) add(horacioUnid7());
+      if (C.sael && G.flags.c6Sael17 === 'vale') add(saelUnid7());
+      (C.moradores || []).forEach(k => { if (!M3[k] || !MOR7[k]) return; add(moradorUnid7(k)); });
+      posExtras7();
+      if (AR.c7.bus) { for (const o of AR.u) if (o.lado === 'e') { aplicarEst3(o, 'azar', 1, 100, true); aplicarEst3(o, 'revelado', 9, 100, true); } AR.farois7 = 40; }
+    }
+  }
+  if (AR && AR.c7 && AR.rodada >= 1 && !AR.fimFeito) {
+    // o relógio da praça bate a cada 3 rodadas: a conta do Cinza chega
+    if (AR.c7.cinza && AR.c7.relogio && (AR.rodada + 1) % 3 === 0) cobraAdiado7(1, 'O RELÓGIO DA PRAÇA BATE.');
+    // reforços: no "segurar sozinho", mais lanternas descem o morro a cada 2 rodadas
+    if (AR.c7.reforco && (AR.rodada + 1) % 2 === 0) { const mid = Math.floor(ROWS / 2); AR.c7.reforco.forEach((id, i) => { const b = INIM3[id]; if (!b) return; const [x, y] = livrePerto3(Math.min(COLS - 2, Math.floor(COLS / 2) + 7) - (i % 2), clamp(mid - 2 + i * 3, 0, ROWS - 1)); const e = novaUnidade(Object.assign({ id }, b), 'e', x, y); AR.u.push(e); poeira3(cxu(e), cyu(e) - 10, 8, '#fffcf0', { v: 1 }); }); falaArena('MAIS LANTERNAS DESCEM O MORRO!'); sfx('cancel'); }
+  }
+  return _nr7.apply(this, arguments);
+}; }
+// a vez dos moradores: agem sozinhos (não precisam de menu)
+async function acaoMorador7(u) {
+  AR.cur = { x: u.x, y: u.y }; await wait(10);
+  const ini = AR.u.filter(o => o.lado === 'e' && o.hp > 0), viz = ini.filter(o => ad(o, u) === 1);
+  if (u.papel7 === 'portao') { u.st.guarda = 1; aplicarEst3(u, 'vela', 1, 100, true); if (viz.length) await golpe(u, viz[0], 0.5); else falaArena(u.nome + ' segura o portão.'); }
+  else if (u.papel7 === 'espada') { if (viz.length) { await golpe(u, viz[0], 0.35); if (Math.random() < 0.3) falaArena('Lurdinha: "TOMA! Isso é pela Rita!"'); } else falaArena('Lurdinha aperta a espada de pau.'); }
+  else if (u.papel7 === 'cura') { const ali = AR.u.filter(o => o.lado === 'p' && o.hp > 0 && ad(o, u) <= 2 && o.hp < o.mhp).sort((a, b) => a.hp / a.mhp - b.hp / b.mhp)[0];
+    if (ali) { const h = Math.round(ali.mhp * 0.09); ali.hp = Math.min(ali.mhp, ali.hp + h); num(ali, '+' + h, '#8aff9a'); sfx('heal'); falaArena('Dona Fia: "Fica quieto que eu já cuido."'); } else falaArena('Dona Fia mói erva no pilão.'); }
+  else if (u.papel7 === 'rede') { const alvo = ini.filter(o => ad(o, u) <= 2)[0]; if (alvo) { aplicarEst3(alvo, 'lento', 1, 70); falaArena('Josué joga a rede de pesca.'); } else falaArena('Josué remenda a rede, com pressa.'); }
+  else if (u.papel7 === 'luz') { let n = 0; for (const o of ini) if (ad(o, u) <= 4 && !o.st.revelado) { aplicarEst3(o, 'revelado', 9, 100, true); n++; } falaArena(n ? 'Seu Osvaldo acende o lampião: ' + n + ' inimigo(s) LIDO(S).' : 'Seu Osvaldo segura o lampião bem alto.'); }
+  await wait(16);
+}
+{ const _pv7 = proximaVez; proximaVez = async function () {
+  if (AR && AR.c7 && !AR.fimFeito) { while (AR.fila.length && AR.fila[0].hp <= 0) AR.fila.shift(); const u = AR.fila[0];
+    if (u && u.morador7) { AR.fila.shift(); AR.vez = u; await acaoMorador7(u); if (checarFim()) return; return proximaVez(); } }
+  return _pv7.apply(this, arguments);
+}; }
+// moradores não contam como "grupo de pé"; quando os inimigos acabam e ainda tem onda, a próxima entra
+function entraOnda7() { const C = AR.c7, L = C.ondas[C.onda]; C.onda++; const mid = Math.floor(ROWS / 2);
+  L.forEach((id, i) => { const b = INIM3[id]; if (!b) return; const col = Math.min(COLS - 2, Math.floor(COLS / 2) + 7) - (i % 3), row = clamp(mid + Math.round((i - (L.length - 1) / 2) * 1.6), 0, ROWS - 1); const [x, y] = livrePerto3(col, row); const e = novaUnidade(Object.assign({ id }, b), 'e', x, y); AR.u.push(e); poeira3(cxu(e), cyu(e) - 10, 8, '#fffcf0', { v: 1 }); });
+  shake(6); sfx('cancel'); falaArena('MAIS LANTERNAS NA ESTRADA! (onda ' + (C.onda + 1) + ' de ' + (C.ondas.length + 1) + ')');
+  if (C.onda === 1) falaMoca6('ONDAS: quando a linha cai, vem outra. Não gaste tudo na primeira.', 'onda7', 9999); }
+{ const _cf7 = checarFim; checarFim = function () {
+  if (AR && AR.c7 && !AR.fimFeito) {
+    const ini = AR.u.filter(u => u.lado === 'e' && u.hp > 0).length, ali = AR.u.filter(u => u.lado === 'p' && !u.invocada && !u.morador7 && u.hp > 0).length;
+    for (const m of AR.u) if (m.morador7 && m.hp <= 0 && !AR.c7.caidos.includes(m.morador7)) { AR.c7.caidos.push(m.morador7); falaArena(m.nome + ' caiu! (ferido, fora da luta)'); }
+    if (!ini && ali && AR.c7.onda < AR.c7.ondas.length) { entraOnda7(); return false; }
+    if (!ini || !ali) { AR.fimFeito = true; const r = AR.res; setTimeout(() => r(ini ? 'lose' : 'win'), 900); falaArena(ini ? 'O grupo caiu.' : 'Vitória!'); return true; }
+    return false;
+  }
+  return _cf7.apply(this, arguments);
+}; }
+// O 31: o baú manda o ônibus AVANÇAR pela linha dele (1x por luta)
+TEC3.onibus7 = { quem: 'bau', lv: 1, nm: 'O 31 Avança', ac: 2, pm: 0, rec: 99, alvo: 'si', humanoTb: true,
+  d: 'O Tiago pisa fundo: o ônibus atravessa a LINHA do baú (e as duas do lado), buzina e faróis. Cada inimigo no caminho leva 14% da vida (chefes 5%) e CAI (60%). 1 vez por luta.',
+  run: async (u) => { const ys = [u.y - 1, u.y, u.y + 1]; AR.bus7 = { y: u.y, t: 0 }; sfx('crit'); shake(10); falaArena('BUZINA! O 31 AVANÇA!');
+    for (let i = 0; i < 26; i++) { AR.bus7.t = i; await wait(1); }
+    for (const o of AR.u.slice()) if (o.lado === 'e' && o.hp > 0 && ys.includes(o.y)) { const d = Math.round(o.mhp * (o.chefe ? 0.05 : 0.14)); dano(o, d, '#ffd070', { tag: 'ÔNIBUS' }); if (o.hp > 0) aplicarEst3(o, 'caido', 1, 60); }
+    await wait(16); AR.bus7 = null; } };
+{ const _td7 = tecsDe3; tecsDe3 = function (u) { const L = _td7.apply(this, arguments); let R = L.filter(k => k !== 'onibus7');
+  if (u && u.id === 'bau' && AR && AR.c7 && AR.c7.bus) R = R.concat(['onibus7']);
+  if (u && u.id === 'ampulhetaG' && AR && AR.c7 && AR.c7.cinza) R = R.concat(['cobrar7']);
+  if (G.flags.c7Sep || (AR && AR.u && AR.u.some(o => o.horacio7 && o.hp > 0))) R = R.filter(k => k !== 'chamarAmp');
+  return R; }; }
+{ const _dr7a = drawArena3; drawArena3 = function () { const r = _dr7a.apply(this, arguments); if (!AR) return r;
+  if (AR.bus7) { const c = onibusArt5(true, 0), y = GY + AR.bus7.y * CEL - c.height + 16 - (typeof CAM3 !== 'undefined' ? 0 : 0), x = -c.width + (W + c.width) * (AR.bus7.t / 25); bx.drawImage(c, Math.round(x), Math.round(y)); luz3(x + c.width, y + c.height - 14, 60, '#fff8d0', 0.45); }
+  if (AR.farois7 > 0) { AR.farois7--; bx.fillStyle = `rgba(255,250,220,${AR.farois7 / 60})`; bx.fillRect(0, 0, W, H); }
+  if (AR.c7 && AR.c7.cinza && AR.c7.adiado > 0) { const s = 'ADIADO: ' + AR.c7.adiado; box(W / 2 - 54, 20, 108, 14, { fill: 'rgba(30,30,36,0.85)', edge: '#a8a8b8' }); txt(s, W / 2, 22, { align: 'center', col: '#e8e8f0' }); }
+  return r; }; }
+
+// ---------- O CINZA: o que é adiado, chega ----------
+{ const _dn7 = dano; dano = function (u, v, cor, o = {}) {
+  if (u && u.id === 'cinza7' && AR && AR.c7 && !AR.c7.pagando && v > 0) { AR.c7.adiado += Math.round(v); num(u, 'ADIADO', '#c8c8d0'); sfx('guard'); if (!G.flags.tutAdiado7) { G.flags.tutAdiado7 = true; falaMoca6('ADIADO: o dano no Cinza não some, vira DÍVIDA. O relógio da praça bate a cada 3 rodadas e a conta chega. O Horácio pode COBRAR antes, com juros.', 'adi7', 9999); } return; }
+  return _dn7.apply(this, arguments);
+}; }
+function cobraAdiado7(mult, msg) { const C = AR && AR.c7; if (!C) return; const c = AR.u.find(o => o.id === 'cinza7' && o.hp > 0); if (!c || C.adiado <= 0) return;
+  const v = Math.round(C.adiado * mult); C.adiado = 0; C.pagando = true; try { dano(c, v, '#ffffff', { tag: mult > 1 ? 'COM JUROS' : 'A CONTA CHEGOU' }); } finally { C.pagando = false; }
+  falaArena(msg + ' (' + v + ')'); shake(8); sfx('crit'); poeira3(cxu(c), cyu(c) - 20, 20, '#e8c070', { v: 1.6 }); }
+TEC3.cobrar7 = { quem: 'ampulhetaG', cria: true, nm: 'Cobrar a Hora', ac: 3, pm: 0, rec: 2, alvo: 'si', d: 'O mordomo tira o relógio do bolso: TODO o dano ADIADO do Cinza chega AGORA, com 25% de juros.',
+  run: async (u) => { if (!AR.c7 || !AR.c7.adiado) { falaArena('Nada a cobrar ainda.'); return; } falaArena((G.flags.nomeAmp3 || 'Horácio') + ': "Com licença. A hora do senhor chegou."'); await wait(10); cobraAdiado7(1.25, 'A HORA FOI COBRADA'); } };
+// a Hora Certa (golpe-lenda do Guardado) também cobra
+{ const T = TEC3.g_hora19; if (T) { const _r = T.run; T.run = async function (u) { const r = await _r.apply(this, arguments); if (AR && AR.c7 && AR.c7.cinza) cobraAdiado7(1.25, 'A HORA CERTA'); return r; }; } }
+// o Estandarte: enquanto ele está de pé, toda rodada os soldados ganham GRITO e o Marechal cura 4%
+{ const _nr7e = novaRodada; novaRodada = function () {
+  if (AR && AR.rodada >= 1 && !AR.fimFeito) { const est = AR.u.find(u => u.id === 'estandarte7' && u.hp > 0);
+    if (est) { for (const o of AR.u) if (o.lado === 'e' && o.hp > 0 && o !== est) { aplicarEst3(o, 'grito', 1, 100, true); if (o.id === 'marechal7') { const c = Math.round(o.mhp * 0.03); o.hp = Math.min(o.mhp, o.hp + c); num(o, '+' + c, '#fffcf0'); } } if (AR.rodada === 1) falaMoca6('O ESTANDARTE: enquanto a lanterna dele brilha, os soldados ganham GRITO e o Marechal se cura. Ele é fraco a mordida e a Vão.', 'est7', 9999); }
+    else if (AR.u.some(u => u.id === 'estandarte7') && !AR.estCaiu7) { AR.estCaiu7 = true; const m = AR.u.find(u => u.id === 'marechal7' && u.hp > 0); if (m) { aplicarEst3(m, 'fraco', 2, 100, true); falaArena('A LANTERNA DO ESTANDARTE APAGOU. Os soldados olham uns para os outros.'); } } }
+  return _nr7e.apply(this, arguments);
+}; }
+// sem o filhote e sem o Horácio na corrida (eles foram na frente para o vale)
+{ const _pp7 = partyPadrao3; partyPadrao3 = function () { const L = _pp7.apply(this, arguments); return G.flags.c7Sep ? L.filter(m => m.id !== 'filhote') : L; }; }
+// as reações dos que conhecem os Guardados (diretriz da v19)
+Object.assign(REACAO19, {
+  bras7: { amp: ['Brás Garrote', 'Duzentos anos de cartaz na parede da guilda. "A AMPULHETA. VIVA." — E está do SEU lado?'], sino: ['Brás Garrote', 'O Sino do Chamado. Meu avô dizia que se um dia tocasse de novo, era para largar tudo e correr. — Eu não vou correr. Eu vou... pensar.'] },
+  cinza7: { amp: ['O Cinza', 'O relógio. — Claro. A única coisa que eu nunca consegui adiar.'], sino: ['O Cinza', 'O sino que faz marchar. A luz queria esse aí. A luz vai ficar zangada.'] },
+  marechal7: { amp: ['Marechal Brasão', 'Então é verdade. Um Guardado num vale sem lei. — O decreto dizia isso. Eu achei que era exagero de escriba.'], sino: ['Marechal Brasão', 'O SINO? Isso está nos livros que a Chancelaria queimou. — Soldados, FIRMES! É só barulho! ...É só barulho.'] }
+});
+
+// ================= CAPÍTULO 7 — O CERCO DO VALE (T3 v20) — HISTÓRIA =================
+// PARTE A, A CORRIDA: 72 horas. O baú abre uma Dobra do tamanho do 31 e corta caminho POR DENTRO do Vão. O Gaia voa na
+//   frente com o Horácio nas costas. Duas noites no escuro (o casal), "enquanto isso, no vale" (o vale se prepara), os
+//   caçadores de dobras (MINI-CHEFE Brás Garrote), a porta que pede a chave sem porta (SEGREDO: a página do Almirante), o
+//   cavaleiro sozinho (a Cândida manda recado, se o baú mandou recado), a retaguarda das lanternas.
+// PARTE B, O CERCO: a terceira noite. O Arauto lê o decreto. O vale segura sozinho (o Gaia, o Horácio, o Zacarias, a
+//   Lurdinha, o Sael). O 31 sai de uma Dobra no meio da estrada, buzinando, de faróis acesos. A praça em ondas. O CINZA
+//   (o que é adiado chega). O CUSTO: o Vô Quirino. O Horácio volta uns minutos, a um preço que o jogador escolhe.
+// PARTE C, A RESPOSTA: o baú vai até o acampamento das lanternas. CHEFE: o Marechal Brasão e o Estandarte. O FEITO: o baú
+//   ENGOLE O EXÉRCITO INTEIRO, vivo, e devolve todos de meia, sem arma e sem lanterna, na escadaria do Palácio de Auren.
+//   A janela onde a luz nunca apaga TREMULA pela primeira vez. O mundo inteiro ouve. -> Cap. 8, A Oitava Cadeira.
+
+// ---------- atores ----------
+const atHor7 = (x, y) => ({ x, y, img: t => (typeof ampDesp11 === 'function' && ampDesp11() && typeof iaq === 'function' ? iaq('ad_frente', Math.floor(t / 30) % 3) : null) || ampulhetaArt(Math.floor(t / 16), '', true) });
+const atGaia7 = (x, y) => (typeof filhote3 === 'function' && filhote3()) ? { x, y, img: t => filhoteArt3(Math.floor(t / 14), elF3(), '', 1) } : null;
+const atM7 = (k, x, y, ativ = '') => (M3[k] && M3[k].pele) ? { x, y, img: t => pessoa5(M3[k], Math.floor(t / 30), 'f', ativ) } : null;
+const atP7 = (D, x, y, ativ = '') => ({ x, y, img: t => pessoa5(D, Math.floor(t / 30), 'f', ativ) });
+const atCinza7 = (x, y, rach) => ({ x, y, img: () => rach ? mascaraRach7() : cinzaArt(0, '') });
+const atMar7 = (x, y, est = '') => ({ x, y, img: t => marechalArt7(Math.floor(t / 26), est) });
+const grupo7 = (x0 = 96) => [atorEu(x0, 184), atorLume3(x0 + 32, 180), atorSp('rita', x0 - 34, 182), atorSp('tiago', x0 - 60, 182)];
+const so7 = L => L.filter(Boolean);
+const nomeGaia7 = () => (filhote3() && filhote3().nome) || 'o filhote';
+const nomeHor7 = () => G.flags.nomeAmp3 || 'Horácio';
+function mascaraRach7() { return memo3('mrc7', () => { const P = new Pix(20, 14); P.ball(6, 7, 5, 6, ramp('#d8d8dc')); P.ball(14, 7, 5, 6, ramp('#c8c8cc')); P.line(10, 0, 9, 13, '#2a2a30'); return P.outline().canvas(); }); }
+
+// ---------- cenários ----------
+function bgAtalhoRota7(t) {   // o mapa do atalho: pergaminho violeta, portas desenhadas, três luas
+  bx.fillStyle = '#d8d0e4'; bx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 26; i++) { const x = hash(i, 1, 81) % W, y = 24 + hash(i, 2, 81) % (H - 40); bx.strokeStyle = 'rgba(90,60,130,0.3)'; bx.strokeRect(x + 0.5, y + 0.5, 6, 10); bx.fillStyle = 'rgba(200,144,255,0.3)'; bx.fillRect(x + 4, y + 1, 2, 9); }
+  bx.strokeStyle = 'rgba(70,50,110,0.35)'; bx.lineWidth = 2; bx.beginPath(); bx.moveTo(0, H * 0.5); for (let i = 0; i <= 16; i++) bx.lineTo(i * W / 16, H * (0.5 + Math.sin(i * 0.9) * 0.06)); bx.stroke(); bx.lineWidth = 1;
+  txt('Floresta', 22, H - 16, { col: '#5a4a7a' }); txt('o vale', W - 52, H - 16, { col: '#5a4a7a' });
+  bx.strokeStyle = '#5a4a6a'; bx.strokeRect(2.5, 2.5, W - 5, H - 5);
+}
+function bgVao7(t, onibus) {   // DENTRO DO VÃO: escuro violeta, portas soltas boiando, pilhas do que foi guardado; o 31 de faróis acesos
+  bx.fillStyle = '#0c0818'; bx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 70; i++) { const x = (hash(i, 1, 82) + t * 0.05 * (1 + i % 3)) % W, y = hash(i, 2, 82) % H; bx.fillStyle = i % 4 ? 'rgba(200,144,255,0.45)' : 'rgba(244,236,255,0.8)'; bx.fillRect(Math.round(x), y, 1, 1); }
+  for (let i = 0; i < 9; i++) { const x = ((i * 61 + t * 0.2 * (i % 2 ? 1 : -1)) % (W + 60)) - 30, y = 20 + (i * 37) % 120, s = 0.6 + (i % 3) * 0.3; bx.fillStyle = 'rgba(74,58,42,0.8)'; bx.fillRect(x, y, 12 * s, 22 * s); bx.fillStyle = '#1a1028'; bx.fillRect(x + 2 * s, y + 2 * s, 8 * s, 20 * s); bx.fillStyle = `rgba(200,144,255,${0.3 + 0.2 * Math.sin(t / 15 + i)})`; bx.fillRect(x + 7 * s, y + 2 * s, 3 * s, 20 * s); }
+  bx.fillStyle = '#1a1028'; bx.fillRect(0, 196, W, H); for (let x = 0; x < W; x += 9) { bx.fillStyle = '#2a2040'; bx.fillRect(x, 196 + (x % 3), 7, 2); }
+  for (let i = 0; i < 6; i++) { const x = (hash(i, 3, 83) % W), c = ['#8a6a3a', '#5a5a7a', '#7a3a3a', '#3a6a5a'][i % 4]; bx.fillStyle = c; bx.fillRect(x, 188, 16, 9); bx.fillStyle = '#e8e0c8'; bx.fillRect(x + 4, 182, 8, 6); }
+  if (onibus) { const c = onibusArt5(true, 0), bxp = Math.round(W / 2 - 72 + Math.sin(t / 40) * 4); bx.drawImage(c, bxp, 196 - c.height + (Math.floor(t / 6) % 2)); bx.fillStyle = 'rgba(255,250,220,0.12)'; bx.beginPath(); bx.moveTo(bxp + 140, 180); bx.lineTo(W, 140); bx.lineTo(W, 214); bx.fill(); }
+}
+function bgCerco7(t, modo = 'antes') {   // o vale na terceira noite: lanternas brancas no morro; depois, fogo; depois, a alvorada
+  bgVale3(t, modo === 'alvorada' ? 'manha' : 'noite');
+  if (modo === 'calmo') return;
+  if (modo === 'alvorada') { bx.fillStyle = 'rgba(120,80,60,0.25)'; bx.fillRect(0, 0, W, H); for (let i = 0; i < 6; i++) if (t % 20 === i) poeira3(hash(i, 9, 84) % W, 140 + (i * 13) % 40, 1, 'rgba(90,80,90,0.5)', { g: -0.012, v: 0.25, life: 140, s: 2 }); return; }
+  for (let i = 0; i < 60; i++) { const x = (i * 29 + 7) % W, y = 92 + (hash(i, 3, 85) % 26) + Math.sin(t / 30 + i) * 0.5; bx.fillStyle = 'rgba(255,252,240,0.9)'; bx.fillRect(Math.round(x), Math.round(y), 1, 2); if (i % 6 === 0) luz3(x, y, 6, '#f4f0ff', 0.15); }
+  if (modo === 'fogo') { for (let i = 0; i < 4; i++) { const x = 30 + i * (W / 4), fl = (Math.sin(t / 5 + i * 2) + 1) / 2; luz3(x, 150, 60, '#ff6020', 0.25 + fl * 0.12); if (t % 4 === i) poeira3(x + rand(-10, 10), 150, 1, '#ffb040', { g: -0.05, v: 0.7, life: 30 }); if (t % 10 === i) poeira3(x, 140, 1, 'rgba(80,70,80,0.6)', { g: -0.02, v: 0.3, life: 140, s: 2 }); } bx.fillStyle = 'rgba(80,20,10,0.18)'; bx.fillRect(0, 0, W, H); }
+}
+function bgAcamp7(t) {   // o acampamento das lanternas, de madrugada: fileiras de tendas, cavalos, quinhentas lanternas brancas
+  ceu3(t, 'noite'); morros3(t, 'noite');
+  bx.fillStyle = '#23262a'; bx.fillRect(0, 118, W, H);
+  for (let r = 0; r < 3; r++) for (let i = 0; i < W / 46 + 2; i++) { const x = i * 46 - 20 + r * 23 + (hash(i, r, 87) % 9), y = 128 + r * 14, h = 9 + r * 4, c = ['#5a5a62', '#6a6a70', '#7e7c78'][r];
+    bx.fillStyle = c; bx.beginPath(); bx.moveTo(x, y); bx.lineTo(x + 10 + r * 2, y - h); bx.lineTo(x + 20 + r * 4, y); bx.fill(); bx.fillStyle = '#1a1a20'; bx.fillRect(x + 9 + r * 2, y - 4 - r, 3, 4 + r);
+    if ((i + r) % 2) { bx.fillStyle = '#ffd070'; bx.fillRect(x + 10 + r * 2, y - 3 - r, 1, 2 + r); }
+    bx.fillStyle = '#4a4a52'; bx.fillRect(x + 24 + r * 3, y - h - 6, 1, h + 6); bx.fillStyle = '#fffcf0'; bx.fillRect(x + 23 + r * 3, y - h - 9, 3, 3); luz3(x + 24 + r * 3, y - h - 8, 7 + r * 2, '#f4f0ff', 0.25); }
+  bx.fillStyle = '#2e322e'; bx.fillRect(0, 170, W, H); bx.fillStyle = '#3a3a34'; bx.fillRect(0, 186, W, 4);
+}
+function bgPalacio7(t, gente) {   // a escadaria do Palácio de Auren, de manhã; a janela lá no alto
+  ceu3(t, 'manha'); const cx = W / 2;
+  telhados3(t, 150, false);
+  bx.fillStyle = '#a8a094'; bx.fillRect(0, 170, W, H); for (let y = 172; y < H; y += 6) for (let x = (y / 6 % 2) * 8; x < W; x += 16) { bx.fillStyle = '#9a9286'; bx.fillRect(x, y, 15, 1); bx.fillRect(x, y, 1, 6); }
+  bx.fillStyle = '#d8d0c0'; bx.fillRect(cx - 90, 30, 180, 150); bx.fillStyle = '#c8c0b0'; for (let i = 0; i < 6; i++) bx.fillRect(cx - 80 + i * 32, 40, 10, 140);
+  bx.fillStyle = '#b8b0a0'; bx.beginPath(); bx.moveTo(cx - 100, 32); bx.lineTo(cx, 6); bx.lineTo(cx + 100, 32); bx.fill();
+  const fl = t % 90 < 6 ? 0.3 : 1; bx.fillStyle = `rgba(255,250,230,${fl})`; bx.fillRect(cx - 4, 12, 8, 12); luz3(cx, 18, 22, '#fff8e0', 0.4 * fl);   // a janela onde a luz nunca apaga
+  bx.fillStyle = '#5a3a2a'; bx.fillRect(cx - 16, 140, 32, 40);
+  for (let i = 0; i < 6; i++) { bx.fillStyle = i % 2 ? '#c8c0b0' : '#b8b0a0'; bx.fillRect(cx - 110 - i * 8, 180 + i * 6, 220 + i * 16, 6); }
+  if (gente) for (let i = 0; i < 90; i++) { const x = (hash(i, 1, 86) % (W - 20)) + 10, y = 186 + (hash(i, 2, 86) % 34); bx.fillStyle = ['#e8e4d8', '#d8d0c0', '#c8c4b8'][i % 3]; bx.fillRect(x, y - 6, 4, 6); bx.fillStyle = ['#e0b890', '#c89070', '#8a5a3a'][i % 3]; bx.fillRect(x, y - 9, 4, 3); }
+}
+
+// ---------- a ROTA "O ATALHO PELO VÃO" ----------
+const ATALHO7 = { key: 'atalho7', titulo: 'O ATALHO PELO VÃO', bg: bgAtalhoRota7, inicio: 'S', fim: 'F', arena: { bioma: 'estrada', hora: 22 * 60 },
+  recuo: '[O Vão cuspiu vocês de volta no último lugar onde pararam. Seis horas perdidas. Vida pela metade.]',
+  nos: {
+    S: { tipo: 'inicio', x: 0.05, y: 0.52, liga: ['a1', 'a2'] },
+    a1: { tipo: 'luta', nm: 'A estrada do sul', h: 8, x: 0.15, y: 0.30, liga: ['b1'], d: '8 horas. Alguém deixou soldados na estrada para atrasar o ônibus.', antes: () => antesEstrada7(), luta: { inimigos: ['lanceiro7', 'besteiro7', 'batedor17'], tensao: 10 } },
+    a2: { tipo: 'evento', nm: 'A primeira porta grande', h: 6, x: 0.15, y: 0.76, liga: ['b1', 'b2'], d: '6 horas. Abrir uma Dobra do tamanho do 31. Ninguém nunca tentou.', run: () => eventoPorta7() },
+    b1: { tipo: 'luta', nm: 'O corredor das coisas guardadas', h: 4, x: 0.27, y: 0.40, liga: ['c1'], d: '4 horas. Dentro do Vão, as coisas que caíram nele ao longo dos séculos. Algumas comem papel.', luta: { inimigos: ['traca7', 'traca7', 'mastim7', 'mastim7'], vao7: true, bioma: 'pedreira', tensao: 10 } },
+    b2: { tipo: 'tesouro', nm: 'A carroça esquecida', h: 5, x: 0.27, y: 0.84, liga: ['c1'], d: '5 horas. Uma carroça inteira boiando no escuro, com a carga amarrada.', run: () => tesouroCarroca7() },
+    c1: { tipo: 'descanso', nm: 'A primeira noite', x: 0.38, y: 0.60, liga: ['d1', 'd2'], d: 'O 31 parado no escuro. Dormir custa 12 horas; cochilar, 4.', run: () => noite1_7() },
+    d1: { tipo: 'luta', nm: 'Faro no escuro', h: 5, x: 0.49, y: 0.32, liga: ['e1'], d: '5 horas. Cães que farejam portas. E quem segura a coleira.', antes: () => antesFaro7(), luta: { inimigos: ['cacador7', 'mastim7', 'mastim7', 'traca7'], vao7: true, bioma: 'pedreira', tensao: 12 } },
+    d2: { tipo: 'evento', nm: 'A porta que pede chave', h: 5, x: 0.49, y: 0.84, liga: ['e1'], d: '5 horas. Uma porta de pé no escuro, trancada. A única trancada.', run: () => portaChave7() },
+    e1: { tipo: 'mini', nm: 'A rede grande', h: 6, x: 0.60, y: 0.56, liga: ['f1'], d: '6 horas. MINI-CHEFE: alguém esticou uma rede de dobra no meio do caminho.', antes: () => antesBras7(), luta: { inimigos: ['bras7', 'cacador7', 'mastim7', 'mastim7'], vao7: true, bioma: 'pedreira', tensao: 20, rende: { bras7: 0.3 } }, depois: () => depoisBras7() },
+    f1: { tipo: 'descanso', nm: 'A segunda noite', x: 0.70, y: 0.28, liga: ['g1', 'g2'], d: 'Perto da saída. Dormir custa 12 horas; cochilar, 4.', run: () => noite2_7() },
+    g1: { tipo: 'luta', nm: 'A saída: a ponte de pedra', h: 6, x: 0.80, y: 0.46, liga: ['h1'], d: '6 horas. O Vão abre numa ponte de pedra. Do outro lado, soldados de lanterna branca.', antes: () => antesPonte7(), luta: { inimigos: ['lanceiro7', 'lanceiro7', 'acendedor7', 'besteiro7'], tensao: 12 } },
+    g2: { tipo: 'evento', nm: 'Um cavaleiro sozinho', h: 5, x: 0.80, y: 0.82, liga: ['h1'], d: '5 horas. Um cavalo na estrada, de noite, vindo de Auren a galope.', run: () => cavaleiro7() },
+    h1: { tipo: 'elite', nm: 'A retaguarda das lanternas', h: 5, x: 0.91, y: 0.60, liga: ['F'], d: '5 horas. ELITE: a última linha entre o 31 e o vale.', antes: () => antesRetaguarda7(), luta: { inimigos: ['lanceiro7', 'lanceiro7', 'acendedor7', 'escriba17', 'vigia7'], tensao: 15 } },
+    F: { tipo: 'fim', x: 0.97, y: 0.9, liga: [] }
+  } };
+Object.assign(HAZ7, {
+  vaoFundo7: { p: '* O chão do Vão some debaixo das rodas. Embaixo, o escuro desce até não ter mais fundo.', ops: [
+    { curto: 'Dobrar uma ponte', txt: 'Dobrar o espaço por baixo das rodas, uma casa de cada vez.', teste: { pericia: 'arcanismo', cd: 14, so: ['bau'] } },
+    { curto: 'Pisar fundo', txt: '"Tiago, PISA."', teste: { pericia: 'atletismo', cd: 14 } }], ok: '* O 31 passa por cima do nada com as quatro rodas no ar. O Tiago grita o tempo todo. De alegria, ele jura.', falha: '* Uma roda cai no escuro. Vocês empurram o ônibus de volta, uma hora inteira, no braço.', volta: 'Dar a volta pelas pilhas de coisas guardadas.' },
+  lanternas7: { p: '* Na beira da estrada, uma fileira de lanternas brancas de vigia. Se uma piscar, as outras sabem.', ops: [
+    { curto: 'Passar apagado', txt: 'Faróis apagados, motor baixinho, no escuro.', teste: { pericia: 'furtividade', cd: 14 } },
+    { curto: 'Ler a fileira', txt: 'Descobrir como elas conversam.', teste: { pericia: 'arcanismo', cd: 14 } }], ok: '* As lanternas não piscam. O 31 passa como um boi grande e educado.', falha: '* Uma lanterna pisca. Duas. Vocês correm, mas alguém lá na frente sabe que vocês vêm.', volta: 'Sair da estrada e cortar pelo mato.' }
+});
+TRECHO7.atalho7 = { st: () => rota6(ATALHO7), nos: { b1: 'vaoFundo7', e1: 'vaoFundo7', g1: 'lanternas7', h1: 'lanternas7' } };
+// falha no d20 do atalho também custa horas
+{ const _tr7b = trecho7; trecho7 = async function (rota, id) { const S = rota === 'atalho7' ? rota6(ATALHO7) : null, antes = S && S.d20 && S.d20[id]; const r = await _tr7b.apply(this, arguments);
+  if (S && !antes && S.d20 && S.d20[id] && S.d20[id] !== 'ok') { gastaHoras7(S.d20[id] === 'volta' ? 2 : 3); await say('[' + (S.d20[id] === 'volta' ? 'A volta custou 2 horas.' : 'Perdemos 3 horas.') + ' Faltam ' + horas7() + '.]', 'sis'); }
+  return r; }; }
+
+// ---------- PARTE A: a abertura ----------
+async function abertura7() {
+  G.humano3 = true;
+  cena3(t => bgVidro17(t, 'orla'), so7([...grupo7(96), atorHum17('sael', 200, 186)])); await fadeIn(16);
+  await say('* A Orla, de madrugada. Ninguém dormiu. O 31 está com o motor ligado desde que a Sentinela desceu da árvore. A Rita já arrumou as coisas de todo mundo duas vezes.');
+  await say('Pela estrada, são cinco dias. Eu fiz a conta com o mapa da Neide. Cinco dias, se não chover.', 'tiago');
+  await sis19('Resposta', 'Pela estrada: cento e dez horas. Eles chegam em setenta e duas.');
+  await say('* Ninguém fala nada. A Lume olha para o baú. O baú olha para a estrada. E aí o baú olha para BAIXO. Para a própria sombra. Para o escuro dentro da tampa.');
+  await say('Então a gente não vai pela estrada.', 'me');
+  await sis19('Aviso', 'A Dobra do Vão nunca foi aberta para um volume desse tamanho. Um ônibus inteiro, quatro pessoas, uma voz. Probabilidade de sucesso: não calculável.');
+  await sis19('Proposta', 'Abrir uma Dobra do tamanho do 31 e cortar caminho POR DENTRO do Vão. Cada porta que a gente atravessa economiza horas de estrada. Cada porta custa alguma coisa.');
+  await sis19('Pergunta', 'Deseja executar?');
+  await escolhaD20('* A Rita já está subindo no ônibus. O Tiago já está no banco do lado.', [{ curto: 'Executar.', txt: '"Executar."' }, { curto: '"Executar. Agora."', txt: '"Executar. Agora. Antes que eu pense."' }], 'n');
+  await sis19('Resposta', 'Entendido. — Eu sabia que você ia dizer isso. Eu já tinha começado a calcular.');
+  await fadeOut(10);
+  // o Gaia e o Horácio vão na frente
+  cena3(t => bgVidro17(t, 'orla'), so7([atorEu(96, 184), atorLume3(128, 180), atHor7(160, 182), atGaia7(206, 190)])); await fadeIn(12);
+  await say('* Antes do ônibus, a tampa abre. De dentro dela sai o mordomo, de luvas e colete, ajeitando a gravata como quem vai servir o chá.');
+  await say('Mestre. Com a sua licença. — Eu viajo de outro jeito. Eu pulo as horas que ninguém está usando. Eu chego antes.', 'amp');
+  await say('E o ' + nomeGaia7() + ' voa. — O vale é dele também. Ele nasceu de lá.', 'lume');
+  const fase = typeof fase18 === 'function' ? fase18() : 1;
+  await say(fase >= 4 ? '* O dragão abre as asas. Elas cobrem a lua inteira. As árvores de vidro da Orla cantam com o vento que ele faz.' : fase >= 3 ? '* O dragão abre as asas, largas, cheias de veias acesas. As árvores de vidro tilintam.' : '* O dragão abre as asas, ainda novas, ainda finas. Ele bate três vezes e o chão levanta poeira.');
+  await say('* O ' + nomeGaia7() + ' abaixa o pescoço. O mordomo sobe nas costas dele com toda a dignidade possível para um senhor de luvas brancas subindo num dragão.');
+  await say('Segure o relógio até eu chegar.', 'me');
+  await say('O relógio, a casa, o fogão e a Dona Fia, mestre. Nessa ordem. — A Dona Fia, talvez primeiro.', 'amp');
+  await say('* A Lume encosta a testa no focinho do dragão. "Cuida deles." O dragão faz um barulho baixo, de chaleira, que é o jeito dele de prometer. E sobe. Em três batidas, ele é um ponto no céu. Em cinco, nada.');
+  G.flags.c7Sep = true;
+  await sis19('Registro', 'O Horácio e o ' + nomeGaia7() + ' foram na frente. Até a gente chegar, você não pode chamar o Horácio nas lutas, e o dragão não luta com a gente.');
+  await fadeOut(10);
+  cena3(t => bgVao7(t, true), []); await fadeIn(20);
+  await say('* O baú abre a tampa. Não para engolir: para DOBRAR. O ar da Orla dobra como papel, e no meio da estrada aparece uma porta do tamanho de um ônibus, com o escuro do outro lado.');
+  await say('* O Tiago engata a primeira. O 31 entra no Vão de faróis acesos, buzinando, e a porta fecha atrás.');
+  await say('Eu vou contar isso para os meus netos. Eu não vou ter netos, mas eu vou contar.', 'tiago');
+  await say('[Setenta e duas horas. Cada lugar no mapa custa horas. Cair numa luta custa seis. — O que sobrar, o vale ganha.]', 'sis');
+  await fadeOut(12);
+}
+
+// ---------- PARTE A: os lugares ----------
+async function antesEstrada7() {
+  cena3(t => bgEstrada3(t, 'noite'), grupo7(96)); await fadeIn(10);
+  await say('* Antes da primeira porta, um trecho de estrada de verdade. E no meio dela, uma barreira de lanças, de lanternas brancas acesas.');
+  await say('Ordem do Chanceler! O ônibus do baú fica onde está até segunda ordem!', 'arauto7');
+  await say('A segunda ordem sou eu.', 'rita');
+  await say('[Lanceiros da Lanterna. Batem duro e caem devagar. — A Rita gosta deles. Eu não.]', 'sis');
+  await fadeOut(8);
+}
+async function eventoPorta7() {
+  cena3(t => bgVao7(t, true), []); await fadeIn(10);
+  await say('* A primeira porta grande de verdade. Não é a Dobra de uma casa: é a do ônibus inteiro, sustentada, enquanto ele passa. O baú sente o peso nas dobradiças.');
+  const r = await escolhaD20('* A porta range. Do outro lado, horas de estrada que ficam para trás.', [
+    { curto: 'Segurar a porta', txt: 'Segurar a Dobra aberta até a última roda passar.', teste: { pericia: 'arcanismo', cd: 14, so: ['bau'] } },
+    { curto: 'Empurrar o ônibus', txt: 'Todo mundo desce e empurra.', teste: { pericia: 'atletismo', cd: 13 } }], 'n');
+  if (r.r && r.r.ok) { await say('* A porta aguenta. O 31 passa inteiro, e do outro lado a estrada já é outra: vocês estão três vales mais perto de casa.'); if (r.r.crit) { gastaHoras7(-2); await say('[Crítico: a porta abriu num lugar melhor. Duas horas a mais.]', 'sis'); } }
+  else { gastaHoras7(4); await say('* A porta fecha cedo demais e morde o para-choque. Uma hora para desprender, três para achar outra porta.'); await say('[Quatro horas perdidas. Faltam ' + horas7() + '.]', 'sis'); }
+  await fadeOut(8);
+}
+async function tesouroCarroca7() {
+  cena3(t => bgVao7(t, false), grupo7(96)); await fadeIn(10);
+  await say('* Uma carroça inteira, boiando no escuro, com a carga amarrada com corda boa. Alguém perdeu isso numa Dobra há muito tempo. Na tábua, um nome riscado e uma data que ninguém sabe ler.');
+  await say('* Dentro: 2 frascos lacrados, uma tinta, uma pena de fênix meio careca e um saco de biscoito duro que a Rita come assim mesmo.');
+  itens3().frasco = (itens3().frasco || 0) + 2; itens3().tinta = (itens3().tinta || 0) + 1; itens3().pluma = (itens3().pluma || 0) + 1; sfx('item');
+  await say('[+2 frascos, +1 tinta, +1 pena. — E o biscoito tem duzentos anos. Rita.]', 'sis');
+  await say('Duzentos anos e ainda crocante. Isso é que é biscoito.', 'rita');
+  await fadeOut(8);
+}
+async function antesFaro7() {
+  cena3(t => bgVao7(t, false), so7([...grupo7(96), { x: 200, y: 190, img: t => mastimArt7(Math.floor(t / 12), '') }, { x: 226, y: 184, img: t => cacadorArt(Math.floor(t / 20), '') }])); await fadeIn(10);
+  await say('* Latidos no escuro. Cães compridos, cor de noite, saindo de portas que não estavam ali. Atrás deles, um homem de colete de couro, com uma coleira em cada mão.');
+  await say('Ninguém anda no Vão sem a guilda saber, dobrador. — Faz dois anos que a gente aprendeu a farejar porta.', 'cacador');
+  await say('[Mastins de Dobra. Eles PULAM por portas. — Se um deles estiver fraco, dá para engolir. Eu adoraria um cachorro.]', 'sis');
+  await fadeOut(8);
+}
+async function noite1_7() {
+  const S = rota6(ATALHO7);
+  cena3(t => bgVao7(t, true), []); await fadeIn(14);
+  const r = await escolhaD20('* O ' + '31' + ' para no escuro. Todo mundo está com sono. Faltam ' + horas7() + ' horas.', [
+    { curto: 'Dormir (12 h)', txt: 'Dormir de verdade. Recupera 40% da vida.' }, { curto: 'Cochilar (4 h)', txt: 'Só fechar os olhos. Recupera 15%.' }], 'n');
+  const curto = r.i === 1; gastaHoras7(curto ? 4 : 12);
+  if (!G.flags.noite1_7) { G.flags.noite1_7 = true;
+    cena3(t => bgVao7(t, true), [atorEu(118, 150), atorLume3(150, 146, 'frente')]);
+    await say('* O Tiago dorme no banco do lado, a Rita no corredor, de botas. O baú sobe no teto do ônibus. A Lume vem atrás, e senta do lado. No Vão não tem céu. A única luz é ela.');
+    await say('Eu nunca tive nada que fosse meu. — A lâmpada não era minha. Eu era da lâmpada.', 'lume');
+    await say('E aí veio o vale. Uma janela que eu escolhi a cortina. Um rio que eu sei onde tem pedra. Uma Dona Fia que briga comigo porque eu não como direito.', 'lume');
+    await say('* A chama dela fica pequena, azulada na ponta.');
+    await say('Se eles queimarem o vale... — Não. Eu não vou terminar essa frase.', 'lume');
+    await say('* O baú encosta a tampa no ombro dela. Ela não chora. Ela segura a alça com força, como quem segura um corrimão.');
+    await say('Me promete uma coisa. Não é sobre o vale. — Promete que, o que for preciso fazer, você não vai fazer nada que te faça deixar de ser VOCÊ.', 'lume');
+    const p = await escolhaD20('* No escuro, a chama dela espera.', [
+      { curto: '"Prometo."', txt: '"Prometo."' },
+      { curto: '"Eu sou o que guarda."', txt: '"Eu sou o que guarda. Isso não muda. — O resto pode mudar."' },
+      { curto: '"Você me lembra."', txt: '"Se eu esquecer quem eu sou, você me lembra."' }], 'n');
+    G.flags.c7Promessa = p.i;
+    if (p.i === 0) await say('...Tá. — Eu vou cobrar. Eu sou ótima de cobrar. Pergunta para a Rita.', 'lume');
+    else if (p.i === 1) await say('O resto pode mudar. — Tá bom. Mas a tampa fica. Eu gosto da tampa.', 'lume');
+    else await say('* Ela ri, um riso pequeno. "Isso é jogar a responsabilidade pra mim." Depois, mais baixo: "Lembro. Todo dia, se precisar."');
+    await say('[Registro: a primeira noite no Vão. Temperatura da tampa: morna. — Eu não vou comentar mais nada. Hoje não.]', 'sis');
+    await fadeOut(12);
+    await enquanto1_7();
+    cena3(t => bgVao7(t, true), []); await fadeIn(8);
+  }
+  for (const m of partyPadrao3()) S.pv[m.id] = Math.min(m.mhp, (S.pv[m.id] != null ? S.pv[m.id] : m.mhp) + Math.round(m.mhp * (curto ? 0.15 : 0.4)));
+  sfx('heal'); await say('[' + (curto ? 'Cochilo: 15% da vida.' : 'Descanso: 40% da vida.') + ' Faltam ' + horas7() + ' horas. Se cair mais à frente, a gente volta para cá.]', 'sis');
+  await fadeOut(10);
+}
+async function enquanto1_7() {
+  V.scene = 'card3'; await cartao3(['Enquanto isso, no vale.', '', 'Primeira noite.'], { n: 150 });
+  cena3(t => bgCerco7(t, 'calmo'), so7([atGaia7(190, 182), atHor7(150, 180), atM7('zacarias', 104, 178), atM7('quirino', 66, 178, 'sentado'), atM7('fia', 30, 178)])); await fadeIn(14);
+  await say('* O vale acorda com um dragão pousando na praça. As galinhas voam. O Quirino derruba o cachimbo. Das costas do dragão desce um mordomo, ajeitando as luvas.');
+  await say('Bom dia. Ou boa noite. Eu sempre confundo quando viajo pelas horas dos outros. — O senhor da casa manda dizer que está chegando, e que ninguém se assuste.', 'amp');
+  await say('E que vem um exército. Quinhentos. De lanterna branca. Em três noites. — Ele não mandou dizer essa parte, mas eu acho educado avisar.', 'amp');
+  await say('* Silêncio na praça inteira.');
+  await say('Portão de três camadas. Toras de pé, carroça deitada, saco de areia. Eu começo agora. — Severino, as cabras vão pro barracão. Josué, os barcos vão pro lado de lá do rio.', 'zacarias');
+  if (M3.neide) await say('Todo mundo que não segura arma vai pra dentro do ônibus quando ele chegar. Eu faço a chamada. — Ninguém fica de fora da chamada. NINGUÉM.', 'neide');
+  await say('Eu já vi um cerco. Eu tinha seis anos. — Na minha cidade, todo mundo correu pra um lado só. Aqui não. Aqui cada um vai saber o seu lugar.', 'quirino');
+  await say('E quem não sabe o lugar vem falar comigo, que eu arrumo um. — Inclusive o senhor, mordomo. O senhor é bom de quê?', 'fia');
+  await say('De horário, Dona Fia. Eu sou muito bom de horário.', 'amp');
+  if (G.flags.c6Sael17 === 'vale') await say('* Na torre, um elfo de arco no ombro conta as lanternas no horizonte. O Sael, que veio para o vale e nunca mais voltou para a Orla. "Quinhentas. Eu contei duas vezes. Prefiro errar."');
+  await fadeOut(12);
+}
+async function portaChave7() {
+  cena3(t => { bgVao7(t, false); const x = W / 2 + 40; bx.fillStyle = '#4a3a2a'; bx.fillRect(x - 10, 132, 20, 54); bx.fillStyle = '#2a1a10'; bx.fillRect(x - 8, 134, 16, 52); bx.fillStyle = '#c8a040'; bx.fillRect(x + 3, 160, 3, 4); }, grupo7(90)); await fadeIn(10);
+  await say('* No meio do escuro, uma porta. Todas as portas do Vão estão entreabertas. Esta está TRANCADA. Uma fechadura de latão, gasta, do tamanho de um dedo.');
+  const temChave = !!(G.flags.rota6_vidro && (G.flags.rota6_vidro.feitos || []).includes('b2'));
+  if (!temChave) { await say('[Falta a chave. — Eu tenho a impressão de que passei por uma chave sem porta em algum lugar. Na Floresta de Vidro, talvez.]', 'sis'); await say('* Vocês deixam a porta para trás. Ela fica lá, trancada, esperando alguém que tenha a chave certa.'); await fadeOut(8); return; }
+  G.flags.c7Pagina = true;
+  await say('[...A chave sem porta. A da fonte desafinada. — Eu disse que um dia alguém ia perguntar por ela.]', 'sis');
+  sfx('door'); await say('* A chave entra. Gira. Do outro lado, um quarto pequeno, de navio: uma rede de dormir, uma mesa pregada no chão, uma luneta, e um relógio de bolso PARADO. O único lugar do mundo sem relógio andando.');
+  await say('* Na mesa, presa debaixo da luneta, uma folha rasgada. A letra é a mesma da folha da Cisterna. É a página seguinte, a que tinha sido arrancada.');
+  await say('[Eu leio. — "Guardei a prova onde o relógio dela não chega: aqui, onde nenhum relógio anda. Se você é a coisa que anda com portas, não abra a gaveta ainda. Só quando os SETE relógios estiverem parados ao mesmo tempo. Antes disso, ela vê. — A."]', 'sis');
+  await say('Sete relógios parados. — Isso é uma charada ou uma lista de compras?', 'rita');
+  await say('[As duas coisas. — A gaveta está aqui. Trancada por dentro. Eu não vou forçar. Ele pediu.]', 'sis');
+  await say('* Na parede, pendurada, a luneta do Almirante. Leve, de latão, com uma âncora gravada. Vocês levam a luneta. A gaveta fica.');
+  darEquip3('lunetaAlm7'); sfx('item'); await say('[GANHOU: A LUNETA DO ALMIRANTE (+2 VEL, +10 MAG, +6 RESIST).]', 'sis');
+  await fadeOut(8);
+}
+EQ3.lunetaAlm7 = { nm: 'A Luneta do Almirante', slot: 'amuleto', who: ['bau', 'lume', 'rita', 'tiago'], mod: { spd: 2, mag: 10, mdef: 6 }, fx: [], d: 'Latão gasto, uma âncora gravada. Achada num quarto do Vão onde nenhum relógio anda. +2 VEL, +10 MAG, +6 RESIST.' };
+async function antesBras7() {
+  cena3(t => { bgVao7(t, false); for (let i = 0; i < 12; i++) { bx.strokeStyle = 'rgba(200,170,255,0.5)'; bx.beginPath(); bx.moveTo(i * W / 11, 40); bx.lineTo(W - i * W / 11, 196); bx.stroke(); } }, so7([...grupo7(90), { x: 206, y: 192, img: t => brasArt7(Math.floor(t / 22), '') }])); await fadeIn(10);
+  await say('* No caminho, uma REDE. Fios violeta esticados de porta em porta, de cima a baixo, como teia. O 31 freia. No meio da rede, sentado numa caixa, um homem enorme come uma maçã.');
+  await say('Brás Garrote. Mestre-caçador da guilda. Vinte e dois anos de cartaz. — Você é o maior cartaz que eu já vi, dobrador. Tem gente pagando o peso do ônibus em ouro.', 'bras7');
+  await say('Quem paga?', 'me');
+  await say('Quem paga, paga. A guilda não pergunta. — Mas paga com âmbar de verdade, cheiroso, e isso só tem num lugar.', 'bras7');
+  await say('A gente não tem tempo pra isso.', 'lume');
+  await say('Ninguém tem, moça. Por isso eu cobro por hora. — Rede de dobra: aqui dentro, quem eu pego, não dobra.', 'bras7');
+  await sis19('Habilidade Avaliar', 'Brás Garrote. Puxa com o gancho, PRENDE com a Rede Grande (golpe preparado, área). Fraco a perfuração. Rende quando sangrar dois terços. — Proposta: não fiquem em fila.');
+  await fadeOut(8);
+}
+async function depoisBras7() {
+  G.flags.c7Bras = true;
+  cena3(t => bgVao7(t, false), so7([...grupo7(90), { x: 206, y: 196, img: () => brasArt7(0, 'hit') }])); await fadeIn(10);
+  await say('* O Brás cai sentado na caixa. A maçã rola. A rede afrouxa, fio por fio.');
+  await say('Hm. — Vinte e dois anos. Primeira vez que eu perco por falta de tempo.', 'bras7');
+  await say('Falta de tempo?', 'rita');
+  await say('O meu contrato acaba na terceira noite. Depois disso, o vale é problema do exército. — Eu só tinha que segurar vocês até lá.', 'bras7');
+  await say('* Ele tira a rede do ombro e joga no colo do baú.');
+  await say('Leva. Uma rede que não segurou não me serve. — E dobrador: se um dia a guilda tiver que escolher entre o cartaz e você, eu sei para que lado eu corro.', 'bras7');
+  darEquip3('redeDobra7'); sfx('item'); await say('[GANHOU: REDE DE DOBRA (+1 VEL, +8 DEF, +8 RESIST).]', 'sis');
+  await fadeOut(8);
+}
+async function noite2_7() {
+  const S = rota6(ATALHO7);
+  cena3(t => bgVao7(t, true), []); await fadeIn(14);
+  const r = await escolhaD20('* A segunda noite. A saída do Vão está perto: dá para sentir o vento de fora pelas frestas. Faltam ' + horas7() + ' horas.', [
+    { curto: 'Dormir (12 h)', txt: 'Dormir de verdade. Recupera 40% da vida.' }, { curto: 'Cochilar (4 h)', txt: 'Só fechar os olhos. Recupera 15%.' }], 'n');
+  const curto = r.i === 1; gastaHoras7(curto ? 4 : 12);
+  if (!G.flags.noite2_7) { G.flags.noite2_7 = true;
+    cena3(t => bgVao7(t, true), [atorEu(110, 150), atorLume3(146, 146, 'frente')]);
+    await say('* De novo o teto do ônibus. De novo o escuro. A Lume está de pé, e não para quieta. Anda de uma ponta à outra, e volta.');
+    await say('Eu não consigo ficar parada. Se eu ficar parada, eu penso.', 'lume');
+    if (G.flags.coreto19) { await say('* E aí ela começa a cantarolar. A valsa do coreto. A do Seu Valdir e da Dona Marlene. Baixinho, desafinando de propósito no mesmo lugar onde a Dona Marlene desafina.'); await say('A gente não dançou no baile. Toda tarde tem baile e a gente nunca dançou. — Levanta.', 'lume'); }
+    else { await say('* E aí ela começa a cantarolar uma música sem letra. Uma que ela inventou dentro da lâmpada, de tanto tempo sem ninguém.'); await say('Eu nunca dancei com ninguém. — Levanta.', 'lume'); }
+    await say('Eu sou um baú.', 'me');
+    await say('Você é um baú que dança. A partir de agora. — Levanta.', 'lume');
+    await say('* O baú dança mal. Muito mal. Ele pisa nos pés dela três vezes e uma vez quase cai do ônibus. Ela finge que não percebe. No escuro do Vão, as portas soltas viram para olhar, como gente na beira de um salão.');
+    await say('* Na terceira volta, ela para, com a testa encostada na tampa.');
+    await say('Quando acabar, a gente dança no coreto. Na frente de todo mundo. Com a Rita olhando feio.', 'lume');
+    await say('[Registro: dois pés pisados, um quase-acidente, nenhuma reclamação. — Eu marquei o compasso para vocês. Vocês não perceberam. Tudo bem.]', 'sis');
+    await fadeOut(12);
+    await enquanto2_7();
+    cena3(t => bgVao7(t, true), []); await fadeIn(8);
+  }
+  for (const m of partyPadrao3()) S.pv[m.id] = Math.min(m.mhp, (S.pv[m.id] != null ? S.pv[m.id] : m.mhp) + Math.round(m.mhp * (curto ? 0.15 : 0.4)));
+  sfx('heal'); await say('[' + (curto ? 'Cochilo: 15% da vida.' : 'Descanso: 40% da vida.') + ' Faltam ' + horas7() + ' horas.]', 'sis');
+  await fadeOut(10);
+}
+async function enquanto2_7() {
+  V.scene = 'card3'; await cartao3(['Enquanto isso, no vale.', '', 'Segunda noite.'], { n: 150 });
+  cena3(t => bgCerco7(t, 'antes'), so7([atM7('osvaldo', 60, 178), atM7('juvenal', 100, 178), atM7('lurdinha', 134, 180), atM7('zacarias', 168, 178), atHor7(206, 180)])); await fadeIn(14);
+  await say('* No morro do outro lado do rio, as lanternas brancas acendem. Uma. Dez. Cem. Uma fileira que vai até onde a vista não alcança, e nenhuma tremula.');
+  await say('* E às seis da tarde, como toda tarde, o Seu Osvaldo sai de casa com a vara de acender.');
+  await say('Seu Osvaldo! Apaga isso! Eles vão ver a gente!', 'juvenal');
+  await say('Eles já viram, Juvenal. Eles sabem onde a gente mora. — Lampião não se esconde. Lampião é pra dizer: tem gente aqui.', 'osvaldo');
+  await say('* Um por um, os lampiões do vale acendem. Do outro lado do rio, as lanternas brancas olham. Aqui, as amarelas olham de volta.');
+  await say('* O Juvenal fica parado um tempo. Depois pega a lata de tinta e vai até o portão novo do Zacarias. E escreve, em letra grande, torta, com o sete virado do avesso: "ESTE VALE TEM DONO".');
+  await say('Mestre Zacarias. Eu quero uma espada de verdade.', 'lurdinha');
+  await say('Não. — Toma. Um escudo. Escudo é pra quem protege. Espada é pra quem ataca. Você é de proteger.', 'zacarias');
+  await say('* A Lurdinha olha o escudo de tampa de barril, com uma alça de couro. Pinta um baú nele com o dedo, na tinta do Juvenal. E dorme abraçada com ele.');
+  await say('* Na praça, o mordomo dá corda no relógio. Devagar. Como se fosse a coisa mais importante do mundo. Talvez seja.');
+  await fadeOut(12);
+}
+async function antesPonte7() {
+  cena3(t => bgEstrada3(t, 'noite'), grupo7(96)); await fadeIn(10);
+  await say('* O Vão abre numa ponte de pedra. Do outro lado, a estrada do vale. Na ponte, soldados de lanterna branca, e um homem de manto cinza-claro, segurando uma gaiola de luz que não tremula.');
+  await say('[Um ACENDEDOR da Coroa. Mago. Brasa e Luz. A Lanterna Branca dele é um golpe preparado que deixa o chão PEGANDO FOGO. — Quebre o escudo dele antes que feche.]', 'sis');
+  await fadeOut(8);
+}
+async function cavaleiro7() {
+  cena3(t => bgEstrada3(t, 'noite'), so7([...grupo7(90), atP7(RECRUTA7, 200, 184)])); await fadeIn(10);
+  await say('* Um cavalo, vindo a galope, de lanterna apagada. Em cima, um rapaz de farda azul, novinho, que freia tão em cima do ônibus que quase cai.');
+  if (G.flags.c6Candida17 === 'recado') {
+    await say('Recruta Elias! Mensageiro da Chancelaria! — Eu não sou mensageiro. Eu sou da cozinha. Mas a Mestra-Escriba disse que era urgente e que ninguém ia desconfiar de um ajudante de cozinha.', 'recruta7');
+    await say('* Ele entrega uma folha dobrada em quatro, com um carimbo só.');
+    await say('[Eu leio. — "Item 1: a estrada da ponte tem só uma retaguarda. Item 2: o Marechal Brasão não gosta do que assinou. Item 3: eu também não. Recado recebido. Em uma via só. — C. V."]', 'sis');
+    await say('A Cândida. — Ela mandou um RECADO de volta.', 'lume');
+    await say('E um atalho. — A estrada de baixo, pela vereda do moinho velho. A retaguarda não vigia ela. Ela disse que vocês iam entender.', 'recruta7');
+    gastaHoras7(-3); G.flags.c7Candida = true; G.inspira3 = Math.min(4, (G.inspira3 || 0) + 1); sfx('item');
+    await say('[+3 horas pelo atalho do moinho e +1 Inspiração. — Faltam ' + horas7() + '.]', 'sis');
+    await say('Eu posso ir com vocês? Eu sei fazer sopa pra muita gente.', 'recruta7');
+    await say('Vai pra casa, Elias. — E se perguntarem, você nunca viu um ônibus.', 'rita');
+  } else {
+    await say('Ordens! Ordens do Chanceler para o Marechal! Saiam da frente!', 'recruta7');
+    const r = await escolhaD20('* O rapaz aperta uma bolsa de couro contra o peito. Ordens.', [
+      { curto: 'Ler as ordens', txt: '"Deixa eu ver isso. Só ver."', teste: { pericia: 'persuasao', cd: 13 } },
+      { curto: 'Deixar passar', txt: '(Sair da frente.)' }], 'n');
+    if (r.r && r.r.ok) {
+      await say('* Ele hesita, olha a tampa, olha os dentes, e entrega. A moça lê por cima do seu ombro.');
+      await say('[" Trazer o Guardado e o dragão. O resto, inventariar. Assinado: Ilídio Vaz, Chanceler, pela Lanterna." — O RESTO. Eles chamam o vale de resto.]', 'sis');
+      G.inspira3 = Math.min(4, (G.inspira3 || 0) + 1); await say('[+1 Inspiração. Eu fiquei com raiva. Raiva dá foco.]', 'sis');
+    } else await say('* O cavalo passa. A lanterna apagada do rapaz balança. Ninguém fala por um tempo.');
+  }
+  await fadeOut(8);
+}
+async function antesRetaguarda7() {
+  cena3(t => bgCerco7(t, 'antes'), grupo7(96)); await fadeIn(10);
+  await say('* Do alto da estrada, pela primeira vez, o vale. A bandeira de baú no portão. Os lampiões amarelos do Osvaldo acesos. E, no morro do outro lado do rio, quinhentas lanternas brancas.');
+  await say('* Entre o ônibus e o vale, a última linha: a retaguarda, de lanças viradas para o lado errado. Para vocês.');
+  await say('É a terceira noite. — Eu estou vendo o relógio da praça daqui. Ele está andando. O Horácio está dando corda nele.', 'lume');
+  await say('[Última luta antes de casa. — Depois desta, eu não vou mais contar horas. Vou contar gente.]', 'sis');
+  await fadeOut(8);
+}
+
+// ---------- PARTE B: O CERCO ----------
+const folga7 = () => { const h = G.flags.c7Folga != null ? G.flags.c7Folga : 12; return h >= 16 ? 'cedo' : h >= 8 ? 'justo' : 'tarde'; };
+async function cerco7() {
+  const F = G.flags; F.c7S = F.c7S || 0;
+  if (F.c7S < 1) { await noiteTres7(); F.c7S = 1; salvar3(); }
+  if (F.c7S < 2) { await lutaPortao7(); F.c7S = 2; salvar3(); }
+  if (F.c7S < 3) { await chegada31_7(); F.c7S = 3; salvar3(); }
+  if (F.c7S < 4) { await lutaPraca7(); F.c7S = 4; salvar3(); }
+  if (F.c7S < 5) { await lutaCinza7(); F.c7S = 5; salvar3(); }
+  if (F.c7S < 6) { await custo7(); F.c7S = 6; salvar3(); }
+  if (F.c7S < 7) { await alvorada7(); F.c7S = 7; salvar3(); }
+}
+async function noiteTres7() {
+  G.humano3 = false;
+  cena3(t => bgCerco7(t, 'antes'), so7([atHor7(70, 180), atGaia7(116, 186), atM7('zacarias', 30, 178), atP7(ARAUTO7, 196, 182), atCinza7(226, 182)])); await fadeIn(18);
+  await say('* A terceira noite. Às seis, o Seu Osvaldo acendeu os lampiões. Às nove, as lanternas brancas desceram o morro. À meia-noite, elas estão do outro lado do portão.');
+  await say('* Um homem de farda azul desenrola um papel comprido. A voz dele treme um pouco no começo e depois não treme mais, como quem decorou.');
+  await say('Por ordem do Excelentíssimo Chanceler Ilídio Vaz, pela Lanterna! — Este vale sem lei esconde um GUARDADO, proibido pelo Juramento antigo, e um DRAGÃO ROUBADO do Ninho do Norte!', 'arauto7');
+  await say('Os moradores que se entregarem serão realocados. Os bens serão inventariados. O dono do vale será... — será...', 'arauto7');
+  await say('* Ele procura a palavra no papel. Não acha.');
+  await say('O dono da casa não está. — Deixe recado. Eu anoto.', 'amp');
+  await say('* O dragão levanta a cabeça atrás do mordomo, devagar, até ficar mais alto que o portão. Ele não ruge. Ele só respira, e o ar em volta fica quente como forno.');
+  await say('* E ao lado do arauto, sem ter chegado, sem passo, sem pegada, tem alguém. Capa cinza que não reflete os lampiões. Máscara lisa.');
+  await say('Boa noite. — Eu vim buscar o lote. De novo.', 'cinza');
+  if (typeof temInv6 === 'function' && temInv6('buzina')) await say('* Na torre, o Osvaldo e a Rita tinham deixado a TROMPA DO VALE pronta. O Osvaldo sopra. O vale inteiro acorda de uma vez: galinhas, cabras, crianças, o rio. Todo mundo sabe o seu lugar.');
+  else await say('* Na torre, o Vô Quirino bate numa panela com uma colher de pau. É o alarme mais feio do mundo. Funciona: o vale inteiro acorda e cada um corre para o seu lugar.');
+  await say('* As capas cinzas jogam fogo na paliçada. As lanças avançam. O Zacarias encosta o ombro no portão de três camadas.');
+  await say('Ninguém passa do meu portão! Eu levei uma SEMANA pra fazer esse portão!', 'zacarias');
+  await say('[...Eu consigo sentir o vale daqui. Estamos chegando. — Aguentem. Só mais um pouco. Aguentem.]', 'sis');
+  await fadeOut(14);
+}
+async function lutaPortao7() {
+  const f = folga7(), fil = filhote3();
+  await say('[O VALE SEGURA SOZINHO: o ' + nomeGaia7() + ', o ' + nomeHor7() + (G.flags.c6Sael17 === 'vale' ? ', o Sael' : '') + ', o Zacarias e a Lurdinha. Aguentem ' + (f === 'cedo' ? 4 : f === 'tarde' ? 6 : 5) + ' rodadas. Os moradores agem sozinhos: protejam eles.]', 'sis');
+  await lutaVila3({ inimigos: ['lanceiro7', 'lanceiro7', 'batedor17', 'besteiro7', 'acendedor7'], seed: 7101, bioma: 'clareira', cerco7: true, hora: 0, obrigatoria: true, sobreviver: f === 'cedo' ? 4 : f === 'tarde' ? 6 : 5, tensao: 20,
+    party: fil ? [fil] : [], bgPerda: t => bgCerco7(t, 'fogo'), c7: { horacio: true, sael: true, moradores: ['zacarias', 'lurdinha'], ondas: [['lanceiro7', 'vigia7', 'acendedor7', 'batedor17']], reforco: ['lanceiro7', 'besteiro7'], relogio: false } });
+}
+async function chegada31_7() {
+  G.flags.c7Sep = false;
+  cena3(t => bgCerco7(t, 'fogo'), so7([atHor7(70, 180), atGaia7(116, 186), atM7('zacarias', 34, 178), atM7('lurdinha', 150, 182)])); await fadeIn(12);
+  await say('* O portão de três camadas está na última. O mordomo tem um rasgo no colete. O dragão sangra de um lado. O Zacarias não sente mais o ombro. A Lurdinha segura o escudo de tampa de barril com as duas mãos e chora sem parar de segurar.');
+  await say('* E no fim da estrada, atrás das lanternas brancas, o ar DOBRA.');
+  sfx('door'); shake(8);
+  cena3(t => { bgCerco7(t, 'fogo'); const c = onibusArt5(true, 0), x = Math.round(Math.min(W / 2 - 72, -150 + t * 3)); bx.drawImage(c, x, 200 - c.height); luz3(x + 140, 188, 90, '#fff8d0', 0.5); }, []);
+  await say('* Uma porta do tamanho de um ônibus se abre no meio da estrada. E de dentro dela, de faróis acesos, BUZINANDO, sai o 31.');
+  await say('* Os faróis batem nas máscaras das capas cinzas e elas viram o rosto. As lanternas brancas, pela primeira vez, parecem pequenas. O ônibus passa por cima de duas barricadas e de um carrinho de mão da Coroa e para atravessado na frente do portão.');
+  await say('CHEGOU! O BAÚ CHEGOU! — EU DISSE! EU DISSE QUE ELE VINHA!', 'lurdinha');
+  cena3(t => bgCerco7(t, 'fogo'), so7([...grupo7(110), atHor7(176, 180), atGaia7(214, 188)])); await fadeIn(6);
+  const f = folga7();
+  await say(f === 'cedo' ? '* Vocês chegaram com o portão ainda de pé. O vale aguentou, e ainda tem fôlego.' : f === 'tarde' ? '* Vocês chegaram tarde. Duas casas queimam. O portão é um monte de tábuas. Mas todo mundo, TODO MUNDO, ainda está vivo.' : '* Vocês chegaram no limite. A paliçada queima de um lado. Mas o portão aguentou até agora.');
+  await say('Mestre. — Bem na hora. Eu nunca duvidei. Eu verifiquei o relógio umas quarenta vezes, mas nunca duvidei.', 'amp');
+  await say('* A Lume desce do ônibus. A chama dela está BRANCA. Ela olha para as casas queimando, para a Lurdinha chorando, para o portão. E não diz nada. A Rita gira a lança. O Tiago fica no banco do lado, com a mão na buzina.');
+  if (M3.neide) await say('TODO MUNDO PRO ÔNIBUS! Em fila! — Cotinha, Dita, Marieta, as crianças na frente! Eu faço a chamada lá dentro!', 'neide');
+  await say('* Os moradores correm para dentro do 31. A Dona Fia não vai: senta no degrau da porta com o pilão. O Josué também não: está com a rede de pesca no ombro. O Seu Osvaldo segura o lampião bem alto.');
+  await say('Eu fico. Alguém tem que iluminar.', 'osvaldo');
+  await sis19('Aviso', 'Inimigos na praça: muitos. Em ONDAS. — O 31 pode avançar uma vez por luta: técnica "O 31 Avança". Os faróis já estão cegando a primeira linha.');
+  await fadeOut(10);
+}
+async function lutaPraca7() {
+  const f = folga7(), W1 = ['lanceiro7', 'lanceiro7', 'acendedor7', 'batedor17', 'besteiro7'], W2 = ['vigia7', 'besteiro7', 'acendedor7', 'cantora17', 'lanceiro7'], W3 = ['lanceiro7', 'lanceiro7', 'escriba17', 'vigia7', 'acendedor7'];
+  await lutaVila3({ inimigos: W1, seed: 7102, bioma: 'clareira', cerco7: true, hora: 1 * 60, obrigatoria: true, tensao: 25, bgPerda: t => bgCerco7(t, 'fogo'),
+    c7: { horacio: true, sael: true, bus: true, moradores: ['fia', 'josue', 'osvaldo'], ondas: f === 'tarde' ? [W2, W3, ['lanceiro7', 'acendedor7', 'vigia7']] : f === 'cedo' ? [W2] : [W2, W3] } });
+}
+async function lutaCinza7() {
+  cena3(t => bgCerco7(t, 'fogo'), so7([...grupo7(96), atHor7(150, 180), atCinza7(212, 182)])); await fadeIn(12);
+  await say('* A praça é de vocês. As lanternas brancas recuam até a ponte. Fica só UM. Andando pelo meio do fogo sem se queimar, sem pressa, sem pegada.');
+  await say('Eu não perco, dobrador. Você sabe. A gente já fez isso. — Pode bater. Eu adio.', 'cinza');
+  await say('* O mordomo dá um passo à frente. Tira o relógio do bolso do colete. Abre a tampinha.');
+  await say('O senhor adia há quanto tempo?', 'amp');
+  await say('...Desde sempre.', 'cinza');
+  await say('Então a conta está grande. — Eu trabalho com horas, meu senhor. Toda hora adiada chega. Toda. Eu nunca vi uma que não chegasse.', 'amp');
+  await say('* Pela primeira vez, o Cinza não responde.');
+  await sis19('Habilidade Avaliar', 'O Cinza. Não leva dano: ADIA. Cada golpe vira dívida. — Mas o relógio da praça bate a cada 3 rodadas, e o ' + nomeHor7() + ' pode COBRAR A HORA antes, com juros. Proposta: bater muito. Cobrar tudo de uma vez.');
+  await fadeOut(10);
+  await lutaVila3({ inimigos: ['cinza7', 'vigia7', 'vigia7', 'vigia7'], seed: 7103, bioma: 'clareira', cerco7: true, hora: 2 * 60, obrigatoria: true, tensao: 25, bgPerda: t => bgCerco7(t, 'fogo'), c7: { horacio: true, sael: true, cinza: true, bus: false } });
+  cena3(t => bgCerco7(t, 'fogo'), so7([...grupo7(96), atHor7(150, 180), atCinza7(212, 182)])); await fadeIn(10);
+  await say('* O Cinza fica de pé. A máscara lisa tem uma rachadura, do alto até embaixo. Ele leva a mão até ela, devagar, como quem não sabe o que é uma rachadura.');
+  await say('...Isso é... perder?', 'cinza');
+  await say('É. Dói um pouco no começo. Depois você acostuma. — Eu perdi a minha primeira luta com oito anos. Pra minha mãe.', 'rita');
+  await say('* A máscara cai em duas metades. Atrás dela não tem rosto. Tem cinza, só cinza, que o vento do incêndio começa a levar, fino, como quem sopra uma vela que já estava apagada há muito tempo.');
+  await say('A luz vai acender outro. — Ela sempre acende outro.', 'cinza');
+  await say('* E ele não está mais lá. Ficou a máscara partida no chão. O baú engole as duas metades. Elas não têm gosto de nada.');
+  darEquip3('mascaraCinza7'); sfx('item'); await say('[GANHOU: MÁSCARA RACHADA (+90 PV, +6 DEF, +12 RESIST). — Pela primeira vez, ele perdeu. Eu registrei a data. Eu registrei a HORA.]', 'sis');
+  G.flags.c7Cinza = true; await fadeOut(10);
+}
+async function custo7() {
+  cena3(t => bgCerco7(t, 'fogo'), so7([...grupo7(96), atM7('fia', 160, 178), atM7('juvenal', 190, 178), atM7('quirino', 222, 190, 'sentado')])); await fadeIn(14);
+  await say('* E aí, quando tudo parecia acabado, a última Lanterna Branca, de um Acendedor que fugia pela ponte, cai em cima da casa cinco. A casa do Zacarias. A casa do Vô Quirino.');
+  await say('* O Juvenal entra no fogo antes de qualquer um. Sai com o Tonico debaixo de um braço e a Lurdinha debaixo do outro. A mão direita dele está preta de queimadura. Ele não solta as crianças.');
+  await say('* O Vô Quirino sai por último. Andando. Devagar, de bengala, como sempre. Ele tinha ficado lá dentro segurando a porta do quarto das crianças com as costas. Ele senta no banco da praça. Sorri. E deita.');
+  await say('Quirino. — Quirino, olha pra mim.', 'fia');
+  await say('* A Dona Fia põe a mão no peito dele. Espera. Põe a orelha. Espera mais.');
+  await say('* Ela não diz nada. Ela tira o xale e cobre os pés dele, porque ele sempre reclamava de pé frio.');
+  await say('* A Lume cai de joelhos. A chama dela apaga até virar brasa. A Rita fica de costas para todo mundo, e os ombros dela tremem. O Tiago desliga o motor do 31. No silêncio, o único barulho é o relógio da praça.');
+  await fadeOut(16);
+  cena3(t => { bgCerco7(t, 'fogo'); bx.fillStyle = 'rgba(232,192,112,0.12)'; bx.fillRect(0, 0, W, H); }, so7([atorEu(96, 184), atorLume3(128, 182), atHor7(170, 180), atM7('quirino', 214, 190, 'sentado')])); await fadeIn(14);
+  await say('* O mordomo para na frente do baú. Ele não está de luvas. É a primeira vez que alguém vê as mãos dele: são de areia, escorrendo devagar entre os dedos.');
+  await say('Mestre. — Eu posso voltar uns minutos. Só os dele. Só o bastante para ele sair da casa um pouco antes.', 'amp');
+  await say('Mas o tempo cobra. Ele sempre cobra. Eu fui feito para lembrar disso.', 'amp');
+  await say('[...Ele tem razão. Voltar o tempo de alguém precisa de um pagamento que o tempo aceite. Areia de verdade. Ou uma coisa que nunca mais vai voltar.]', 'sis');
+  await say('[Eu posso dar uma das lembranças que eu guardo. Mas essa iria embora de verdade. Do tempo não se guarda nada.]', 'sis');
+  const r = await escolhaD20('* O relógio da praça faz tic. Tac.', [
+    { curto: 'A areia do Horácio', txt: '"Horácio. Use a sua areia." (Ele fica mais fraco para sempre.)' },
+    { curto: 'Uma lembrança minha', txt: '"Pague com uma lembrança minha." (Uma lembrança do baú vai embora para sempre.)' }], 'n');
+  if (r.i === 0) {
+    G.flags.c7Preco = 'areia';
+    await say('Com prazer, mestre. — É a coisa mais útil que eu fiz em trezentos anos.', 'amp');
+    sfx('rune'); await say('* O mordomo abre as mãos. A areia que escorria entre os dedos para de cair. Sobe. Sobe como fumaça dourada, e entra no relógio da praça, que anda para TRÁS. Um minuto. Dois. Cinco.');
+    await say('* No vidro de cima da ampulheta, dentro do peito dele, a areia baixa um dedo. E não volta mais.');
+    await sis19('Registro', nomeHor7() + ' pagou com areia. Ele vai ficar um pouco mais fraco para sempre. Ele disse que não se importa. Eu acredito nele.');
+  } else {
+    G.flags.c7Preco = 'lembranca';
+    await sis19('Procedimento', 'Selecionando lembrança. — A primeira noite no vale. O dia em que ele ainda não tinha nome, nem casa, nem fogueira. Só um baú, uma chama e um rio.');
+    await say('[...Eu escolhi essa porque ela é sua, desta vida. As da Terra eu ainda estou guardando para você. — Me desculpa. Executando.]', 'sis');
+    sfx('rune'); await say('* Uma luzinha âmbar sai da fechadura do baú, do tamanho de um vaga-lume. Ela sobe até o relógio da praça, entra no vidro, e o relógio anda para TRÁS. Um minuto. Dois. Cinco.');
+    await say('* E a primeira noite no vale vai junto. O baú procura por ela e não acha. Tem um buraco do tamanho de uma noite, morno, onde ela estava.');
+  }
+  G.flags.c7Quirino = 'vivo';
+  cena3(t => bgCerco7(t, 'fogo'), so7([...grupo7(96), atM7('fia', 160, 178), atM7('quirino', 196, 178), atM7('juvenal', 226, 178)])); await fadeIn(10);
+  await say('* E o Vô Quirino sai da casa cinco um pouco antes. De bengala, devagar, tossindo, com o chapéu de palha chamuscado. Ele olha para a Dona Fia. Para o xale dela no braço. Para a cara de todo mundo.');
+  await say('Que cara é essa, gente? Parece que alguém morreu.', 'quirino');
+  await say('* A Dona Fia dá um tapa no braço dele. Depois outro. Depois abraça.');
+  await say('A história acabou bem. — Por enquanto.', 'quirino');
+  await say('* A mão do Juvenal, essa não volta. Está enfaixada até o cotovelo. Ele olha para ela e dá de ombros. "Eu pinto com a esquerda. O sete vai ficar mais torto." Ninguém nunca vai saber se ficou pior. Todo mundo vai jurar que ficou melhor.');
+  await fadeOut(14);
+}
+async function alvorada7() {
+  cena3(t => bgCerco7(t, 'alvorada'), so7([...grupo7(96), atHor7(160, 180), atGaia7(206, 188)])); await fadeIn(16);
+  await say('* Amanhece. A fumaça sobe reta, que não tem vento. Ninguém dormiu. Do outro lado do rio, no morro, as lanternas brancas continuam acesas, mesmo de dia. Quatrocentas e tantas. Montando acampamento na ponte de pedra.');
+  await say('* Lá de cima vem um toque de corneta. E uma voz, amplificada por alguma página de escriba, grande, educada, cansada.');
+  await say('Ao vale. — Aqui fala o Marechal Aurélio Brasão, pela Lanterna. Recolham os seus feridos. Eu recolho os meus. — Ao pôr do sol, de novo.', 'marechal7');
+  await say('* O vale inteiro olha para o baú.');
+  await say('Eu vou até eles.', 'me');
+  await say('A gente vai.', 'lume');
+  await say('Eu vou. — Eu dirijo. — A gente VAI.', 'rita');
+  await say('Eu dirijo. Do banco do lado.', 'tiago');
+  if (G.flags.c7Preco === 'lembranca') {
+    await say('* Antes de sair, a Lume puxa o baú para o lado do coreto, longe de todo mundo. Ela segura a tampa com as duas mãos.');
+    await say('A primeira noite. A que foi embora. — Eu vou te contar. Eu lembro por você. Eu disse que lembrava.', 'lume');
+    await say('Era frio. Não tinha casa nenhuma. Você fez uma fogueira com a tampa, sei lá como. E eu disse "aqui tem um rio bonito". E você disse "então aqui é casa".', 'lume');
+    await say('* O baú ouve tudo. A lembrança não volta. Mas o buraco morno, onde ela estava, fica com a voz dela dentro.');
+    await say('...Agora você tem ela de novo. Do meu jeito. — O meu jeito é melhor. Eu enfeitei um pouco.', 'lume');
+  } else {
+    await say('* Antes de sair, a Lume puxa o baú para o lado do coreto, longe de todo mundo. Ela segura a tampa com as duas mãos e encosta a testa nela.');
+    await say('Eu achei que ia perder. Ontem. Eu achei que ia perder TUDO, de uma vez. — Eu não quero achar isso nunca mais.', 'lume');
+    await say('* Ela fica assim até a chama dela voltar a ser laranja.');
+  }
+  await say('Vai lá e faz o que tiver que fazer. — Mas volta sendo você. Você prometeu.', 'lume');
+  await sis19('Pergunta', 'Destino: o acampamento das lanternas, na ponte de pedra. Quatrocentas e oitenta e sete pessoas. — O que você pretende fazer com elas?');
+  await say('Guardar.', 'me');
+  await sis19('Resposta', '...Entendido. Eu vou começar a arrumar espaço.');
+  await fadeOut(16);
+}
+
+// ---------- PARTE C: A RESPOSTA ----------
+const ACAMP7 = { key: 'acamp7', titulo: 'O ACAMPAMENTO DAS LANTERNAS', bg: bgAtalhoRota7, inicio: 'S', fim: 'F', arena: { bioma: 'estrada', acamp7: true, hora: 4 * 60 },
+  recuo: '[Recuamos até a última fogueira. Eles não perseguem: eles esperam. Vida pela metade.]',
+  nos: {
+    S: { tipo: 'inicio', x: 0.06, y: 0.50, liga: ['a1', 'a2'] },
+    a1: { tipo: 'luta', nm: 'Os postos de vigia', x: 0.20, y: 0.30, liga: ['b1'], d: 'Besteiros nos postos de madeira. Eles veem o ônibus de longe.', luta: { inimigos: ['lanceiro7', 'lanceiro7', 'besteiro7', 'besteiro7', 'acendedor7'], tensao: 12 } },
+    a2: { tipo: 'evento', nm: 'As tendas dos feridos', x: 0.20, y: 0.74, liga: ['b1', 'b2'], d: 'Uma tenda grande com uma cruz pintada. Gemidos lá dentro.', run: () => tendaFeridos7() },
+    b1: { tipo: 'luta', nm: 'A linha de escudos', x: 0.38, y: 0.40, liga: ['c1'], d: 'Três lanceiros ombro a ombro e uma cantora atrás deles.', luta: { inimigos: ['lanceiro7', 'lanceiro7', 'lanceiro7', 'cantora17', 'besteiro7'], tensao: 12 } },
+    b2: { tipo: 'evento', nm: 'O recruta da cozinha', x: 0.38, y: 0.82, liga: ['c1'], d: 'Um rapaz de farda descasca batatas sozinho atrás de uma carroça.', run: () => recruta7() },
+    c1: { tipo: 'descanso', nm: 'A última fogueira', x: 0.54, y: 0.58, liga: ['d1'], d: 'Uma fogueira apagada às pressas. Dá para respirar aqui.', run: () => fogueira7() },
+    d1: { tipo: 'elite', nm: 'Os Acendedores', x: 0.70, y: 0.34, liga: ['G'], d: 'ELITE: a tenda dos magos. Gaiolas de luz que não tremulam.', luta: { inimigos: ['acendedor7', 'acendedor7', 'escriba17', 'cantora17', 'lanceiro7', 'vigia7'], tensao: 15 } },
+    G: { tipo: 'chefe', nm: 'A tenda do Marechal', x: 0.88, y: 0.56, liga: ['F'], d: 'CHEFE.', antes: () => antesMarechal7(), luta: { inimigos: ['marechal7', 'estandarte7', 'lanceiro7', 'lanceiro7', 'acendedor7'], tensao: 20, rende: { marechal7: 0.3 } }, depois: () => { G.flags.c7Marechal = true; } },
+    F: { tipo: 'fim', x: 0.97, y: 0.9, liga: [] }
+  } };
+TRECHO7.acamp7 = { st: () => rota6(ACAMP7), nos: { b1: 'lanternas7', d1: 'lanternas7' } };
+async function tendaFeridos7() {
+  cena3(t => bgAcamp7(t), grupo7(96)); await fadeIn(10);
+  await say('* Dentro da tenda, soldados de farda azul deitados em palha. Os que a Lurdinha acertou com a espada de pau. Os que o ônibus derrubou. Os que o dragão assustou tanto que caíram do barranco.');
+  await say('* Um deles abre o olho, vê o baú, e tenta se arrastar para trás. Não consegue. Ele tem a idade do Tiago.');
+  const r = await escolhaD20('* No canto, um curandeiro da Coroa, sozinho, sem frasco nenhum.', [
+    { curto: 'Dar 2 frascos', txt: 'Deixar dois frascos de âmbar com o curandeiro.' }, { curto: 'Seguir em frente', txt: '(Sair da tenda.)' }], 'n');
+  if (r.i === 0 && (itens3().frasco || 0) >= 2) { itens3().frasco -= 2; G.flags.c7Feridos = true; mudaRel6({ auren: 1 });
+    await say('* O curandeiro olha para os frascos como quem olha para uma armadilha. Depois para a Lume. Depois aceita.');
+    await say('A Dona Fia ia fazer a mesma coisa. Ela ia brigar comigo se eu não fizesse. — Ela briga até de longe.', 'lume');
+    await say('[Registro: dois frascos a menos. — Eu não vou dizer que foi um erro tático. Eu ia dizer. Desisti.]', 'sis'); }
+  else if (r.i === 0) await say('* Vocês não têm dois frascos sobrando. A Lume deixa o xale dela em cima do soldado mais novo, e saem.');
+  else await say('* Vocês saem. O soldado mais novo fica olhando a tampa até ela sumir.');
+  await fadeOut(8);
+}
+async function recruta7() {
+  cena3(t => bgAcamp7(t), so7([...grupo7(90), atP7(RECRUTA7, 200, 184, 'sentado')])); await fadeIn(10);
+  if (G.flags.c7Candida) await say('Vocês! — Eu falei que era da cozinha. Eu VOLTEI pra cozinha. Ninguém nem percebeu que eu saí.', 'recruta7');
+  else await say('* Um rapaz de farda azul descasca batatas atrás de uma carroça. Ele vê o baú e a faca cai da mão dele.');
+  await say('Eu comi pão de baú em Auren. Com dentinho. Toda semana. — Eu não quero brigar com o baú do pão.', 'recruta7');
+  await say('* Ele aponta com o queixo para o meio do acampamento, onde um mastro alto segura uma bandeira azul e uma lanterna branca.');
+  await say('O Estandarte. Enquanto a lanterna dele brilha, ninguém aqui consegue ter medo. É estranho. A gente FICA com medo, mas o medo não chega até a mão. — Se ela apagar...', 'recruta7');
+  await say('Se ela apagar, vocês viram gente de novo.', 'rita');
+  G.flags.c7Elias = true; G.inspira3 = Math.min(4, (G.inspira3 || 0) + 1); sfx('item');
+  await say('[+1 Inspiração. O ESTANDARTE: derrubar a lanterna primeiro. Ele é fraco a mordida e a Vão. — Obrigada, Elias.]', 'sis');
+  await fadeOut(8);
+}
+async function fogueira7() {
+  cena3(t => { bgAcamp7(t); luz3(W / 2, 186, 60, '#ff9040', 0.3); }, grupo7(110)); await fadeIn(12);
+  if (!G.flags.fogueira7) { G.flags.fogueira7 = true;
+    await say('* Uma fogueira que os soldados apagaram às pressas. A Lume acende de novo com um dedo. Ninguém comenta que é uma má ideia acender fogueira no meio do acampamento inimigo.');
+    await say('* A Rita senta do lado do Tiago. Fica um tempo quieta. Depois, sem olhar para ele, encosta a cabeça no ombro dele.');
+    await say('Se você contar isso pra alguém, eu te jogo do ônibus.', 'rita');
+    await say('Eu não vou contar. — Eu vou entalhar. Um chaveirinho. De nós dois.', 'tiago');
+    await say('...Faz a minha lança direito dessa vez.', 'rita');
+    await say('* A Lume olha para os dois, depois para o baú, e sorri pela primeira vez desde a casa cinco.');
+    await say('[Registro: ombro. — Eu sei que não é sobre vocês dois. Eu registrei mesmo assim. É o meu trabalho.]', 'sis'); }
+  else await say('* A fogueira ainda está morna. A Rita finge que não se lembra de nada.');
+  await descansoRota6(ACAMP7); await fadeOut(10);
+}
+async function antesMarechal7() {
+  cena3(t => bgAcamp7(t), so7([...grupo7(90), atMar7(196, 196), { x: 232, y: 196, img: t => estandarteArt7(Math.floor(t / 10)) }])); await fadeIn(12);
+  await say('* A tenda do Marechal não tem porta: tem dois guardas, que olham um para o outro e saem andando. Lá dentro, um homem grande, de armadura polida e capa branca, sentado numa mesa de mapas. O elmo está em cima do mapa do vale.');
+  await say('* Ele tem cabelo grisalho cortado curto e cara de quem não dorme desde que assinou alguma coisa.');
+  await say('O baú. — Você veio sozinho. Com a sua gente. Até a minha tenda. Isso é coragem, ou desprezo.', 'marechal7');
+  await say('É recado.', 'me');
+  await say('* O Marechal ri, sem alegria.');
+  await say('Eu tenho trinta e um anos de farda. Eu nunca perdi uma praça. Ontem eu perdi uma para um carpinteiro, uma menina com tampa de barril, um mordomo e um ÔNIBUS.', 'marechal7');
+  await say('Eu li a ordem dez vezes. "O resto, inventariar." — Eu não gostei. Eu assinei embaixo. Eu sou soldado.', 'marechal7');
+  await say('* Ele levanta. Põe o elmo. Atrás dele, o Estandarte da Lanterna brilha, branco, sem tremular nunca.');
+  await say('Então lute como soldado. Pela Lanterna.', 'marechal7');
+  await sis19('Habilidade Avaliar', 'Marechal Aurélio Brasão: espada larga, avanço que derruba, e um mago também: Decreto de Sal, preparado, área. O ESTANDARTE dá GRITO aos soldados e cura o Marechal toda rodada. — Proposta: apagar a lanterna PRIMEIRO. Ele rende com menos de um terço da vida.');
+  await fadeOut(10);
+}
+
+// ---------- O FEITO ----------
+async function feito7() {
+  G.humano3 = false;
+  cena3(t => bgAcamp7(t), so7([...grupo7(96), atMar7(196, 196, 'hit')])); await fadeIn(14);
+  await say('* O Marechal está de joelhos, com a espada fincada no chão para não cair. O Estandarte, caído, ainda brilha um pouco. Lá fora, o acampamento inteiro acordou. Quatrocentas e tantas lanças em volta da tenda.');
+  await say('Faz. Faz o que você veio fazer. Mas os meninos não. — Os meninos só assinaram a lista.', 'marechal7');
+  await say('* O baú sai da tenda. Do lado de fora, o acampamento inteiro: fileiras e fileiras de soldados, cavalos, carroças, quarenta e tantas tendas e uma lanterna branca em cada mastro.');
+  await sis19('Habilidade Avaliar', 'Alvo: o acampamento inteiro. Quatrocentas e oitenta e sete pessoas. Duzentos e doze cavalos. Quarenta e uma carroças. Seiscentas e três lanternas.');
+  await sis19('Aviso', 'O Vão nunca guardou tanta gente VIVA ao mesmo tempo. Nenhum recipiente guardou. — Exceto, talvez, os de antes. Os que fecharam os Sete.');
+  await sis19('Proposta', 'Engolir em massa. Ninguém digerido. Nada quebrado. Depois, devolver tudo onde você quiser.');
+  await sis19('Pergunta', 'Deseja executar?');
+  const r = await escolhaD20('* A Lume segura a alça. Não para impedir. Para ir junto.', [
+    { curto: 'Executar.', txt: '"Executar."' }, { curto: '"E ninguém se machuca."', txt: '"Executar. — E ninguém se machuca."' }], 'n');
+  if (r.i === 1) await sis19('Resposta', 'Ninguém se machuca. Condição registrada. — Eu ia fazer assim de qualquer jeito. Mas é bom ouvir.');
+  else await sis19('Resposta', 'Executando.');
+  // a tampa maior que o céu
+  sfx('door'); shake(14);
+  cena3(t => { bgAcamp7(t); const k = Math.min(1, t / 160), R = 30 + k * Math.max(W, H); bx.fillStyle = `rgba(12,8,24,${0.2 + k * 0.8})`; bx.beginPath(); bx.ellipse(W / 2, 120, R, R * 0.55, 0, 0, 7); bx.fill();
+    bx.strokeStyle = '#8a5a2a'; bx.lineWidth = 6; bx.beginPath(); bx.ellipse(W / 2, 120, R, R * 0.55, 0, 0, 7); bx.stroke(); bx.strokeStyle = '#e8b048'; bx.lineWidth = 2; bx.beginPath(); bx.ellipse(W / 2, 120, R - 3, R * 0.55 - 3, 0, 0, 7); bx.stroke(); bx.lineWidth = 1;
+    for (let i = 0; i < 14; i++) { const yy = 200 - ((t * 0.6 + i * 23) % 190), xx = W / 2 + Math.sin(i * 2.3) * Math.min(R * 0.7, W * 0.4); txt('abcdefghijklmn'[i], xx, yy, { col: 'rgba(255,216,144,0.55)' }); }
+    for (let i = 0; i < 40; i++) { const a = i / 40 * 6.283 + t * 0.01, rr = R * 0.9 * (1 - ((t * 0.01 + i * 0.05) % 1)); bx.fillStyle = i % 3 ? '#fffcf0' : '#c890ff'; bx.fillRect(Math.round(W / 2 + Math.cos(a) * rr), Math.round(120 + Math.sin(a) * rr * 0.55), 2, 2); } }, []);
+  await say('* A tampa abre. E abre. E não para de abrir. Ela fica maior que a tenda, maior que o acampamento, maior que o morro, até ser o céu inteiro, escuro, morno, com letras subindo devagar.');
+  await say('* As lanternas brancas sobem primeiro, as seiscentas, como vaga-lumes voltando para casa. Depois as tendas, dobrando sozinhas. Depois as carroças. Os cavalos, que nem relincham. E por último, as pessoas: quatrocentas e oitenta e sete, de pé, sem cair, subindo devagar como quem é carregado no colo.');
+  await say('* Ninguém grita. Lá dentro é quente e tem cheiro de madeira. Um soldado começa a rezar. Outro chama pela mãe. O Marechal não diz nada. Ele só tira o elmo.');
+  sfx('rune'); await wait(40);
+  cena3(t => { bgEstrada3(t, 'manha'); bx.fillStyle = 'rgba(40,30,20,0.2)'; bx.fillRect(0, 0, W, H); }, grupo7(110)); await fadeIn(20);
+  await say('* E a tampa fecha. Onde era o acampamento, só tem capim amassado, buraco de estaca e quatrocentos pares de pegadas que terminam todas no mesmo lugar.');
+  await sis19('Registro', 'Quatrocentas e oitenta e sete pessoas guardadas. Estado: vivas. Assustadas. Uma está rezando. Uma está chorando. Uma está pedindo sopa. — Duzentos e doze cavalos: calmos. Os cavalos entenderam antes.');
+  await say('...Você está bem?', 'lume');
+  await say('Estou pesado.', 'me');
+  await say('* A Lume ri. Um riso cansado, de alívio, que vira choro no meio, e depois volta a ser riso.');
+  await fadeOut(20);
+  // a escadaria do Palácio
+  cena3(t => bgPalacio7(t, false), grupo7(110)); await fadeIn(20);
+  await say('* De manhã cedo, em Auren, a cidade das lanternas acorda com um ônibus estacionado na frente do Palácio. Em cima do capô, um baú.');
+  await say('* O baú abre a tampa. E começa a devolver.');
+  cena3(t => bgPalacio7(t, true), grupo7(110)); await fadeIn(6);
+  await say('* Quatrocentos e oitenta e sete soldados da Coroa saem pela tampa, um atrás do outro, e sentam na escadaria do Palácio, piscando para o sol. Sem lança. Sem espada. Sem lanterna. Sem bota. Só de farda e de meia.');
+  await say('* As armas ficaram lá dentro. O que está guardado não é digerido. Mas também não é devolvido se o dono não quiser.');
+  await say('* Na sacada, um homem magro, de toga de Chanceler, com as duas mãos no parapeito. Ilídio Vaz. Lá embaixo, a cidade inteira juntando na praça. Os meninos do pão de baú, o bardo dos três metros, a padeira, as velhas da janela.');
+  await say('* O Marechal Brasão sai por último. Ele desce do ônibus, olha a escadaria, os seus soldados de meia, a cidade inteira olhando. E faz uma coisa que ninguém espera: ele tira a capa branca, dobra em quatro e põe em cima do baú.');
+  await say('Ninguém morreu. — Trinta e um anos. É a primeira vez que eu escrevo isso num relatório.', 'marechal7');
+  const ops = [{ curto: '"Este vale tem dono."', txt: '"Este vale tem dono. — Da próxima vez, mandem uma carta."' }, { curto: '"O resto não é resto."', txt: '"O que vocês chamaram de resto tem nome. Todos eles."' }, { curto: '(Fechar a tampa)', txt: '(Não dizer nada. Fechar a tampa. Ir embora.)' }];
+  const e = await escolhaD20('* O Chanceler espera, lá em cima. A cidade inteira espera.', ops, 'n'); G.flags.c7Recado = e.i;
+  if (e.i === 0) await say('Este vale tem dono. — Da próxima vez, mandem uma carta.', 'me');
+  else if (e.i === 1) await say('O que vocês chamaram de resto tem nome. — Osvaldo. Fia. Juvenal. Quirino. Lurdinha. Zacarias. Todos eles. Escrevam.', 'me');
+  else await say('* O baú não diz nada. Fecha a tampa, devagar, com um clique pequeno. E o clique é ouvido na cidade inteira.');
+  await say('* E lá no alto do Palácio, na janela onde a luz nunca apaga, onde ninguém que trabalha ali olha, a luz faz uma coisa que ninguém em Auren viu fazer, em duzentos anos.');
+  await say('* Ela TREMULA.');
+  await say('[...Eu vi. — Quarta vez que eu vejo a assinatura. E a primeira vez que ela tem medo.]', 'sis');
+  await fadeOut(20);
+  // o mundo ouve
+  V.scene = 'card3';
+  await cartao3(['No Salão dos Pilares, o Brann', 'ri tanto que o lustre cai.'], { n: 200 });
+  await cartao3(['No Norte, o Kaarvo diz:', '"Eu mordi bem."'], { n: 180 });
+  await cartao3(['Em Salgema, a Santa reza', 'pelos quatrocentos e oitenta e sete.', '', 'Em Fundo-de-Forja, o Martelo', 'bate uma vez na bigorna.'], { n: 240 });
+  await cartao3(['Na Árvore-Mãe, a Sentinela', 'baixa o arco e sorri.', '', 'Em algum lugar, o Dobrador', 'fecha um livro e diz:', '"Até que enfim."'], { n: 260 });
+  // de volta ao vale
+  cena3(t => bgCerco7(t, 'alvorada'), so7([...grupo7(96), atHor7(150, 180), atM7('quirino', 178, 182, 'sentado'), atM7('lurdinha', 206, 182), atGaia7(236, 190)])); await fadeIn(16);
+  await say('* No vale, o Zacarias já está serrando tábua para a casa cinco. O Juvenal pinta com a esquerda. O Vô Quirino conta a história do cerco para as crianças, e a cada vez o exército fica maior. Na terceira vez, eram dez mil.');
+  await say('* A Lurdinha pendura o escudo de tampa de barril na porta de casa. Com o baú pintado de dedo.');
+  await say('* De tarde, chega uma carta pelo correio de Auren, com cera dourada. É do Brann, com letra de quem escreve com garra: "O CONSELHO SE REÚNE. A CADEIRA ESTÁ ESPERANDO. TRAGA O ÔNIBUS."');
+  await say('[Votos: o Brann, o Kaarvo, a Santa, o Martelo, a Sentinela. Cinco de oito. — Mas o mundo inteiro ouviu. E um FEITO que o mundo inteiro ouve... conta como voto. O Brann disse. A regra é dele.]', 'sis');
+  await fadeOut(14);
+  // o casal, no coreto
+  cena3(t => { bgVale3(t, 'tarde'); if (typeof coretoArt19 === 'function' && G.flags.coreto19) { try { const c = coretoArt19(t, false); bx.drawImage(c, Math.round(W / 2 - c.width / 2), 196 - c.height); } catch (e) { } } }, [atorEu(110, 184), atorLume3(142, 180, 'frente')]); await fadeIn(16);
+  await say('* No fim da tarde, tem baile no coreto. Ninguém achou que ia ter. A Dona Marlene disse que ia ter, e teve.');
+  await say('* A Lume puxa o baú pela alça até o meio da praça. Na frente de todo mundo. A Rita olhando feio. O Tiago fingindo que não olha.');
+  await say('Você prometeu. No escuro do Vão. — Na frente de todo mundo.', 'lume');
+  await say('* O baú dança mal. Muito mal. Pisa no pé dela quatro vezes. O vale inteiro bate palma no compasso para ajudar, e erra o compasso de propósito para ele não ficar sozinho errando.');
+  await say('* Na última volta, a Lume para. Segura a tampa com as duas mãos. E beija. Devagar. Na frente do vale inteiro, que assobia.');
+  await say('Você voltou sendo você.', 'lume');
+  await say('[Registro: promessa cumprida. — E beijo público número... não. Hoje eu não conto. Hoje eu só olho.]', 'sis');
+  await fadeOut(20);
+  G.flags.c7Fim = true; G.flags.c7Sep = false; G.flags.visto_cerco7 = true;
+  if (G.flags.votos5 && !G.flags.votos5.includes('feito')) G.flags.votos5.push('feito');
+  salvar3();
+  await cartaoFim7();
+}
+async function cartaoFim7() {
+  V.scene = 'card3';
+  const p = cartao3(['FIM DO CAPÍTULO 7', 'O Cerco do Vale'], { n: 220 }); await fadeIn(20); await p;
+  await cartao3(['Num quarto alto do Palácio,', 'uma luz que nunca apaga', 'aprende a tremular.'], { n: 300 });
+  await cartao3(['Num Salão com oito cadeiras,', 'alguém tira as conchas', 'de cima da oitava.'], { n: 300 });
+  await cartao3(['Capítulo 8 — A Oitava Cadeira', 'em produção.'], { n: 260 });
+  await fadeOut(16);
+}
+
+// ---------- o capítulo inteiro (com pontos de volta) ----------
+async function c7Cerco() {
+  const F = G.flags;
+  if (!F.c7Pt) { await abertura7(); F.c7Pt = 1; F.c7Horas = 72; salvar3(); }
+  if (F.c7Pt === 1) { G.humano3 = false; await correRota6(ATALHO7); F.c7Folga = horas7(); F.c7Pt = 2; salvar3(); }
+  if (F.c7Pt === 2) { await cerco7(); F.c7Pt = 3; salvar3(); await say('[O vale é seu até o pôr do sol. Descanse, troque o equipamento, fale com quem precisar. — Quando estiver pronto, o quadro de avisos leva até as lanternas.]', 'sis'); return 'saiu'; }
+  if (F.c7Pt === 3) { G.humano3 = false; await correRota6(ACAMP7); F.c7Pt = 4; salvar3(); }
+  if (F.c7Pt === 4) { await feito7(); F.c7Pt = 5; salvar3(); }
+  return 'saiu';
+}
+HIST_EXTRA3.push(() => { const F = G.flags; if (!F.c6Vidro || F.c7Fim) return null; return { nm: F.c7Pt >= 3 ? 'As lanternas na ponte' : 'O Cerco do Vale', d: F.c7Pt >= 3 ? 'O acampamento das lanternas, na ponte de pedra. Antes do pôr do sol.' : F.c7Pt ? 'Continuar: o vale precisa de você.' : 'Quinhentas lanternas brancas na estrada do vale. Três noites.', run: c7Cerco }; });
+// o diário: o Capítulo 7 de verdade
+{ const i = PRINC7.findIndex(p => p.cap === 'Capítulo 7'); const c7 = { cap: 'Capítulo 7', tit: 'O Cerco do Vale', vis: () => fl7('c7Aviso17') || fl7('c6Vidro'), feita: () => fl7('c7Fim'),
+  desc: 'Quinhentas lanternas brancas na estrada do vale. Três noites. Pelo Vão, de ônibus.', passos: [['Cortar caminho pelo Vão', () => (G.flags.c7Pt || 0) >= 2], ['Segurar o vale', () => (G.flags.c7S || 0) >= 4], ['O que é adiado, chega', () => fl7('c7Cinza')], ['Ir até as lanternas', () => fl7('c7Marechal')], ['Guardar', () => fl7('c7Fim')]] };
+  if (i >= 0) PRINC7[i] = c7; else PRINC7.push(c7);
+  PRINC7.push({ cap: 'Capítulo 8', tit: 'A Oitava Cadeira', vis: () => fl7('c7Fim'), feita: () => false, desc: 'O Conselho se reúne. A cadeira está esperando. (Em produção.)', passos: [['Ir ao Salão dos Pilares', () => false]] }); }
+// o vale depois do cerco: cada um tem uma fala nova (uma vez)
+const FALA7 = {
+  zacarias: 'A casa cinco vai ficar melhor que antes. Janela maior. O Quirino pediu uma janela que dá para o coreto. Ele diz que é para ver o baile. É para ver a Dona Fia.',
+  fia: 'Eu cobri os pés dele. Eu achei que era a última coisa. — Não me olha assim. Toma esse chá e não me olha assim.',
+  quirino: 'Na primeira vez que eu contei, eram quinhentos. Hoje de manhã eram dez mil. Amanhã vai ter um dragão a mais. A história é minha, eu aumento.',
+  juvenal: 'A esquerda é mais honesta. Ela não sabe fazer o sete bonito, então ela faz o sete do jeito que ele é.',
+  osvaldo: 'Eles olharam para os nossos lampiões a noite inteira. Eu fiquei acordado para eles não apagarem. Nenhum apagou.',
+  lurdinha: 'O Mestre Zacarias disse que eu sou de proteger. — Eu protegi. Eu bati num soldado com a espada de pau e ele pediu desculpa.',
+  josue: 'A minha rede pegou um soldado da Coroa. Eu soltei. Peixe pequeno a gente devolve.',
+  neide: 'Chamada do cerco: todo mundo presente. TODO MUNDO. Eu fiz a chamada quatro vezes. Eu vou fazer de novo amanhã.'
+};
+{ const _fm7 = falaMorador5; falaMorador5 = function (k) { if (G.flags.c7Fim && FALA7[k] && !(G.flags.f7v || {})[k]) { (G.flags.f7v = G.flags.f7v || {})[k] = 1; return FALA7[k]; } return _fm7.apply(this, arguments); }; }
+// a "areia paga" do Horácio: o Guardado do Tempo sai da tampa um pouco mais fraco
+{ const T = TEC3.chamarAmp; if (T) { const _r = T.run; T.run = async function (u) { const antes = new Set(AR.u); await _r.apply(this, arguments); if (G.flags.c7Preco === 'areia') { const g = AR.u.find(o => !antes.has(o) && o.guardado); if (g) { g.mhp = Math.round(g.mhp * 0.85); g.hp = Math.min(g.hp, g.mhp); } } }; } }
 
 boot3();
 </script>

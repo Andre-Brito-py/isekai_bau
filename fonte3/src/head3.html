@@ -989,6 +989,67 @@
        (vmConstruir) e o 1º quadro depois precisava montar o chão inteiro + gerar desenhos novos de uma vez. Chão por azulejos
        prontos (8 variações por tipo; o pico caiu de ~1,1 s para ~0,06 s com CPU 4x mais lenta) e PRÉ-AQUECIMENTO (t3_fluido19.js:
        um desenho caro por vez em segundo plano: dragão nas 4 direções e na escala da luta, coreto, o casal).
+
+   - CAPÍTULO 7 — O CERCO DO VALE (t3_cap7.js motor + t3_cap7b.js história, v20; "crie o próximo capítulo"). O "Falmuth" do baú.
+     . PARTE A, A CORRIDA (rota ATALHO7 "O Atalho pelo Vão", 13 lugares): MECÂNICA NOVA, AS HORAS: 72 h até a 3ª noite; cada lugar
+       custa horas (4-8), dormir 12 h (40%) ou cochilar 4 h (15%), d20 falho 2-3 h, cair numa luta 6 h. O que sobra = G.flags.c7Folga
+       ('cedo' >= 16, 'justo' >= 8, 'tarde'): muda quantas rodadas o vale aguenta sozinho e quantas ondas a praça tem. O baú abre uma
+       Dobra do tamanho do 31 (voz de sistema: Aviso/Proposta/Pergunta "Deseja executar?"). O GAIA voa na frente com o HORÁCIO nas
+       costas (G.flags.c7Sep: sem filhote e sem "Chamar" na corrida). ARENA DO VÃO (cfg.vao7): chão violeta, PORTAS soltas (o baú que
+       pisa do lado de uma porta sai em outra, perto dos inimigos, 1x por rodada), pilhas do que foi guardado. Bichos novos
+       capturáveis: MASTIM DE DOBRA (pula por portas, marca; batizado Matilha de Portas) e TRAÇA DO VÃO (come página = selado, pó de
+       índice; batizada Nuvem de Traças COME golpes preparados). Total 23. MINI-CHEFE BRÁS GARROTE (mestre-caçador, Rede Grande;
+       "quem paga com âmbar cheiroso, só tem num lugar"; contrato acaba na 3ª noite) -> Rede de Dobra. SEGREDO (precisa da chave sem
+       porta da fonte da Floresta): o quarto do ALMIRANTE no Vão, onde nenhum relógio anda: a página arrancada ("não abra a gaveta
+       até os SETE relógios estarem parados ao mesmo tempo. Antes disso, ela vê. — A."; a gaveta fica trancada) + Luneta do
+       Almirante (G.flags.c7Pagina). Se o baú mandou RECADO pela Cândida: o Recruta Elias (da cozinha) traz o recado de volta "em uma
+       via só" + atalho do moinho (+3 h, c7Candida). Senão, as ordens: "Trazer o Guardado e o dragão. O resto, inventariar."
+       CASAL 1 (1ª noite, teto do ônibus no Vão): "promete que não vai fazer nada que te faça deixar de ser VOCÊ" (c7Promessa).
+       CASAL 2 (2ª noite): a VALSA no escuro (a do coreto, se coreto19); o baú dança mal; "no coreto, na frente de todo mundo".
+       ENQUANTO ISSO NO VALE (cartões + cenas): o Gaia pousa na praça; o Zacarias faz o portão de três camadas; a Neide faz a chamada;
+       o Quirino "já viu um cerco aos seis anos"; o Osvaldo acende os lampiões mesmo assim ("lampião é pra dizer: tem gente aqui");
+       o Juvenal pinta "ESTE VALE TEM DONO" no portão; a Lurdinha ganha um escudo de tampa de barril ("você é de proteger").
+     . PARTE B, O CERCO (cfg.c7 + cfg.cerco7; arena do vale de noite: casas acesas, algumas queimando, barricadas de carroça,
+       lampiões do Osvaldo, brancos se a Oficina fez a pedra-luz): o ARAUTO lê o decreto ("Guardado proibido pelo Juramento" +
+       "dragão roubado do Ninho"); o Horácio: "o dono da casa não está, deixe recado"; o CINZA volta ("vim buscar o lote. De novo");
+       alarme = Trompa do Vale (ou a panela do Quirino). MECÂNICAS: ONDAS (quando a linha cai, entra outra); MORADORES na grade que
+       agem sozinhos e é preciso proteger (Zacarias segura o portão, Lurdinha bate, Fia cura 9%, Josué joga rede = lento, Osvaldo
+       ilumina = inimigos LIDOS; caídos ficam feridos); HORÁCIO luta como gente da casa (kit dos Guardados); o SAEL com arco se
+       c6Sael17 = 'vale'; O 31: faróis cegam (azar + lido) no começo e a técnica "O 31 Avança" (1x: atravessa 3 linhas, 14% e cai).
+       B1 o vale segura sozinho (sobreviver 4-6 rodadas) -> o 31 sai de uma Dobra no meio da estrada, buzinando -> B2 a praça em ondas
+       -> B3 O CINZA: "eu não perco, eu ADIO": o dano vira DÍVIDA (contador ADIADO); o RELÓGIO DA PRAÇA bate a cada 3 rodadas e a
+       conta chega; o Horácio COBRA A HORA (+25% de juros; A Hora Certa também cobra). Ele perde pela 1ª vez: "Isso é... perder?" /
+       a Rita: "dói um pouco no começo"; a máscara racha, atrás só cinza que o vento leva; "a luz vai acender outro" -> Máscara Rachada.
+     . O CUSTO: a última Lanterna Branca cai na casa cinco. O JUVENAL tira o Tonico e a Lurdinha do fogo (a mão direita não volta:
+       ele passa a pintar com a esquerda, "o sete vai ficar mais torto"). O VÔ QUIRINO segurou a porta do quarto das crianças, sentou
+       no banco da praça e deitou; a Dona Fia cobre os pés dele com o xale. O HORÁCIO (mãos de areia, sem luvas pela 1ª vez) pode voltar
+       uns minutos: PREÇO escolhido (G.flags.c7Preco): 'areia' (o Horácio fica mais fraco para sempre: -15% de vida no Chamar e na
+       luta) ou 'lembranca' (a moça paga com uma lembrança DESTA vida: a primeira noite no vale; as da Terra ela continua guardando;
+       a Lume conta a noite de volta: "eu lembro por você, eu enfeitei um pouco"). Quirino: "Que cara é essa? — A história acabou bem.
+       Por enquanto." Pausa no vale depois do cerco (o quadro leva até as lanternas).
+     . PARTE C, A RESPOSTA (rota ACAMP7, 7 lugares; arena cfg.acamp7: tendas, postes de lanterna branca): tenda dos feridos (dar 2
+       frascos: c7Feridos, rel Auren +1), o recruta Elias e o ESTANDARTE ("o medo não chega até a mão"), a última fogueira (a Rita
+       encosta no ombro do Tiago; chaveirinho dos dois), ELITE os Acendedores. CHEFE: MARECHAL AURÉLIO BRASÃO (31 anos de farda,
+       "eu não gostei, eu assinei embaixo"; espada larga + mago Sal/Luz, Decreto de Sal) + O ESTANDARTE DA LANTERNA (enquanto brilha:
+       GRITO nos soldados e o Marechal cura 3%; apagado = Marechal fraco). Rende a 30%.
+     . O FEITO: "Engolir em massa" (Avaliar: 487 pessoas, 212 cavalos, 41 carroças, 603 lanternas; Aviso: nenhum recipiente guardou
+       tanta gente viva, "exceto, talvez, os de antes, os que fecharam os Sete"). A tampa maior que o céu. De manhã, na escadaria do
+       Palácio de Auren: 487 soldados de MEIA, sem arma e sem lanterna (as armas ficam no Vão). O Marechal dobra a capa branca e põe em
+       cima do baú: "Ninguém morreu. É a primeira vez que eu escrevo isso num relatório." Recado do baú (c7Recado). A janela onde a luz
+       nunca apaga TREMULA pela 1ª vez ("quarta vez que eu vejo a assinatura; a primeira que ela tem medo"). O mundo ouve: o Brann ri
+       e o lustre cai; o Kaarvo "eu mordi bem"; a Santa reza; o Martelo bate uma vez; a Sentinela sorri; o DOBRADOR fecha um livro: "Até
+       que enfim." Carta do Brann: "O CONSELHO SE REÚNE. A CADEIRA ESTÁ ESPERANDO. TRAGA O ÔNIBUS." votos5 + 'feito'.
+       CASAL 3/4: depois do custo (a lembrança contada ou "eu achei que ia perder tudo"); "volta sendo você"; o BAILE no coreto na frente
+       do vale inteiro, o beijo, "você voltou sendo você". Cartão: "Capítulo 8 — A Oitava Cadeira — em produção."
+     . VALE DEPOIS: fala nova (uma vez) do Zacarias, Fia, Quirino (o exército cresce a cada vez que ele conta), Juvenal, Osvaldo,
+       Lurdinha, Josué, Neide. Diário: Cap. 7 com 5 passos; Cap. 8 aparece. REACAO19: Brás, Cinza (cinza7), Marechal.
+     . HUD: os cartões do grupo na luta não mostram os moradores e cortam o nome para caber a vida (o "Horácio" encostava no número).
+     . BALANÇO (robô nv 54, só ataque básico): corrida 30-100% por luta; Brás vence com 1 frasco; o vale + praça com ondas: ~15 rodadas
+       e 1 frasco; Cinza 9-12 rodadas; o Marechal: o robô (que não mira o Estandarte) perde 2; o jogador avisado pela moça e pelo Elias
+       apaga a lanterna primeiro.
+     . PRÓXIMO (CAP. 8, A OITAVA CADEIRA): o Conselho no Salão dos Pilares; o Chanceler e a "luz" contra; o título (O Que Guarda / O Baú
+       Sem Fundo / A Tampa do Mundo); a forma de PILAR; a vila vira CIDADE na reconstrução (a casa cinco com janela para o coreto). Usar:
+       c7Preco, c7Recado, c7Pagina (a gaveta dos sete relógios), o Marechal (capa branca no baú: aliado futuro?), o Elias, o Brás.
 -->
 <style>
 :root{
