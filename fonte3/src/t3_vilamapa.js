@@ -75,17 +75,20 @@ function vmChao() {
   const G0 = ramp('#5a9a4a'), Tr = ramp('#a88a5a'), Pr = ramp('#b8a07a'), Ho = ramp('#6a4a2a');
   // v19 (travamentos): os pixels do chão vão direto num ImageData (antes eram ~430 mil fillRect: ~0,3 s travado ao entrar no vale)
   const ID = x.createImageData(c.width, c.height), D = ID.data, RGB = {}, rgb = h => RGB[h] || (RGB[h] = [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]);
-  for (let ty = 0; ty < VMH; ty++) for (let tx = 0; tx < VMW; tx++) {
-    const k = vmTile(tx, ty), ox = tx * 16, oy = ty * 16;
-    for (let py = 0; py < 16; py++) for (let px = 0; px < 16; px++) {
-      const n = (hash(ox + px, oy + py, 3) % 9) - 4; let col;
+  // v19b: cada tipo de chão tem 8 variações de 16x16 prontas (antes: hash por pixel, ~0,1 s; num celular lento, quase 1 s
+  // travado depois de cada missão ou estudo da oficina, que reconstroem o vale)
+  const VAR = {}, varTile = (k, v) => { const kk = k + v; if (VAR[kk]) return VAR[kk]; const A = new Uint8ClampedArray(16 * 16 * 4), ox = v * 16 + 400, oy = v * 32 + 400;
+    for (let py = 0; py < 16; py++) for (let px = 0; px < 16; px++) { const n = (hash(ox + px, oy + py, 3) % 9) - 4; let col;
       if (k === 'agua' || k === 'ponte') col = '#2a6a9a';
       else if (k === 'terra') col = Tr[2 + (n > 2 ? 1 : n < -2 ? -1 : 0)];
       else if (k === 'praca') col = ((px + (Math.floor(py / 4) % 2) * 4) % 8 === 0 || py % 4 === 0) ? Pr[1] : Pr[2 + (n > 3 ? 1 : 0)];
       else if (k === 'horta') col = py % 4 === 0 ? Ho[3] : Ho[2];
       else col = G0[2 + (n > 2 ? 1 : n < -3 ? -1 : 0)];
-      const q = rgb(col), o = ((oy + py) * c.width + ox + px) * 4; D[o] = q[0]; D[o + 1] = q[1]; D[o + 2] = q[2]; D[o + 3] = 255;
-    }
+      const q = rgb(col), o = (py * 16 + px) * 4; A[o] = q[0]; A[o + 1] = q[1]; A[o + 2] = q[2]; A[o + 3] = 255; }
+    return VAR[kk] = A; };
+  for (let ty = 0; ty < VMH; ty++) for (let tx = 0; tx < VMW; tx++) {
+    const k = vmTile(tx, ty), A = varTile(k === 'ponte' ? 'agua' : (['agua', 'terra', 'praca', 'horta'].includes(k) ? k : 'grama'), hash(tx, ty, 11) % 8);
+    for (let py = 0; py < 16; py++) D.set(A.subarray(py * 64, py * 64 + 64), ((ty * 16 + py) * c.width + tx * 16) * 4);
   }
   x.putImageData(ID, 0, 0);
   for (let ty = 0; ty < VMH; ty++) for (let tx = 0; tx < VMW; tx++) {
