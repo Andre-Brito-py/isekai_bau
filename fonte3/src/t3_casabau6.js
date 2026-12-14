@@ -77,7 +77,7 @@ function casaBauArt6(o, noite) {
   const o = casaBau6() && VMG.objs && VMG.objs.find(q => q.casaBau); if (!o) return r;
   const noite = ['noite', 'madrugada', 'entardecer'].includes(fase3()), c = vmArt(o, noite), [cx, cy] = VM.cam, ox = o.x * 16 - cx, oy = (o.y + o.h) * 16 - c.height - cy;
   if (ox > W || ox + c.width < 0 || oy > H || oy + c.height < 0) return r;
-  if (UI.top()) return r;
+  if (UI.top() || !o._mastro6) return r;
   // a bandeira do vale no mastro da torrinha (tampa com dentes num pano vinho)
   const [mx, my] = o._mastro6, V = VM.vento || 0; bx.fillStyle = '#2a2a30'; bx.fillRect(ox + mx + 6, oy + my - 2, 1, 14);
   for (let i = 0; i < 14; i++) { const ond = Math.round(Math.sin(t / 8 - i / 2) * (1 + Math.abs(V)) ), ax = ox + mx + 7 + i, ay = oy + my - 2 + ond + Math.round(i * Math.max(0, 0.6 - Math.abs(V)) * 0.3); bx.fillStyle = '#7a1a2a'; bx.fillRect(ax, ay, 1, 8); if (i >= 4 && i <= 9) { bx.fillStyle = '#e8c050'; bx.fillRect(ax, ay + 2, 1, 1); if (i % 2) { bx.fillStyle = '#f4ecd8'; bx.fillRect(ax, ay + 4, 1, 1); } } }

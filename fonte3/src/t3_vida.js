@@ -54,6 +54,13 @@ function vida6Atualiza(t) {
   for (const n of VIDA6.nuvens) { n.x += 0.12 + (VM.vento || 0) * 0.25; if (n.x - n.rx > VMW * 16) { n.x = -n.rx; n.y = Math.random() * VMH * 16; } }
 }
 // chão vivo: tufos de grama e flores que balançam, poças e respingos de chuva
+// v19 (travamentos): cada tufo de capim vira uma imagenzinha guardada por (cor, altura, flor, balanço), em vez de ~18 fillRect
+const TUFO19 = new Map();
+function tufo19(cor, alt, flor, sw) { const k = cor * 1000 + alt * 100 + (flor + 1) * 20 + Math.round(sw * 2 + 20); let c = TUFO19.get(k); if (c) return c;
+  c = mk(24, 14); const g = c.getContext('2d'), gx = 8, gy = 10; g.fillStyle = cor ? '#4a8a3a' : '#6aaa4a';
+  for (let b = -1; b <= 1; b++) { const top = Math.round(sw * (1 + Math.abs(b) * 0.3)); g.fillRect(gx + b * 2, gy - 1, 1, 2); g.fillRect(gx + b * 2 + Math.round(top / 2), gy - alt + 1, 1, alt - 2); g.fillRect(gx + b * 2 + top, gy - alt, 1, 1); }
+  if (flor >= 0) { const top = Math.round(sw * 1.3); g.fillStyle = '#5a9a4a'; g.fillRect(gx + 4 + Math.round(top / 2), gy - 4, 1, 4); g.fillStyle = ['#f0d040', '#e86a8a', '#f4f4f0', '#a86ae8'][flor]; g.fillRect(gx + 3 + top, gy - 6, 3, 2); g.fillRect(gx + 4 + top, gy - 7, 1, 1); g.fillStyle = '#e8a030'; g.fillRect(gx + 4 + top, gy - 6, 1, 1); }
+  TUFO19.set(k, c); return c; }
 function vmChaoVivo(t, cx, cy) {
   if (VIDA6.sig !== VMG.sig || !VIDA6.L) vida6Iniciar();
   VM.vento = vento6(t); vida6Atualiza(t);
@@ -63,9 +70,7 @@ function vmChaoVivo(t, cx, cy) {
     const hsh = hash(tx, ty, 77); if (hsh % 3 === 0) continue;
     for (let i = 0; i < 2; i++) { const hh = hash(tx, ty, 80 + i), gx = tx * 16 + 2 + hh % 12 - cx, gy = ty * 16 + 6 + (hh >> 4) % 9 - cy, alt = 3 + hh % 3;
       const sw = Math.sin(t / 30 + tx * 0.7 + ty * 0.4 + i) * (0.6 + Math.abs(V) * 0.8) + V * 2.2;
-      bx.fillStyle = (hh % 4) ? '#4a8a3a' : '#6aaa4a';
-      for (let b = -1; b <= 1; b++) { const top = Math.round(sw * (1 + Math.abs(b) * 0.3)); bx.fillRect(gx + b * 2, gy - 1, 1, 2); bx.fillRect(gx + b * 2 + Math.round(top / 2), gy - alt + 1, 1, alt - 2); bx.fillRect(gx + b * 2 + top, gy - alt, 1, 1); }
-      if (hh % 11 === 0) { const top = Math.round(sw * 1.3); bx.fillStyle = '#5a9a4a'; bx.fillRect(gx + 4 + Math.round(top / 2), gy - 4, 1, 4); bx.fillStyle = ['#f0d040', '#e86a8a', '#f4f4f0', '#a86ae8'][hh % 4]; bx.fillRect(gx + 3 + top, gy - 6, 3, 2); bx.fillRect(gx + 4 + top, gy - 7, 1, 1); bx.fillStyle = '#e8a030'; bx.fillRect(gx + 4 + top, gy - 6, 1, 1); }
+      bx.drawImage(tufo19(hh % 4 ? 1 : 0, alt, hh % 11 === 0 ? hh % 4 : -1, Math.round(sw * 2) / 2), gx - 8, gy - 10);   // v19: tufo pronto (era ~18 retângulos por tufo)
     }
     if (chov && hash(tx, ty, 91) % 9 === 0) { bx.fillStyle = 'rgba(120,150,190,0.35)'; bx.beginPath(); bx.ellipse(tx * 16 + 8 - cx, ty * 16 + 10 - cy, 6, 2, 0, 0, 7); bx.fill(); if (Math.random() < 0.05) VM.part.push({ x: tx * 16 + 6 + Math.random() * 4, y: ty * 16 + 10, vx: 0, vy: -0.4, life: 8, c: 'rgba(200,220,255,0.7)', s: 1 }); }
   }

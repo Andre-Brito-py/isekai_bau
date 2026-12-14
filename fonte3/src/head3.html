@@ -950,6 +950,40 @@
      continuam filhotes) e no retrato. CENA DE CRESCER no vale andável (VM.acao 'crescer18'), uma por fase: +10% vida/ataque, +4 DEF/RES,
      fase 3+ = 5 passos. Técnicas: RASANTE (2), ASAS DE TEMPESTADE (3, empurra), SOPRO MAIOR (4, com a animação do sopro). Painel
      "O dragão" mostra a fase e o que falta. FUTURO: o Juiz do Ninho quer ver o dragão adulto; na T4 a forma ligada aos Sopros.
+
+   - v19 (pacote de pedidos de 10-13/12/2026):
+     . TRAVAMENTOS: (1) o laço principal não empilha mais 4 atualizações por quadro quando o aparelho está lento (TKC3: média do
+       custo do tick; acima de 9 ms faz 1 por quadro e descarta o atraso) — era uma espiral; (2) o capim animado do vale virou
+       tufos prontos (tufo19) em vez de ~6.000 fillRect por quadro; (3) o chão do vale é montado com ImageData (era ~430 mil
+       fillRect: 0,3 s travado a cada entrada no vale); (4) a tela de fundo do celular tem no máximo ~1,6 milhão de pixels (em
+       DPR 3 chegava a 3 milhões) e o CSS amplia com pixelated.
+     . MENU NA LUTA NÃO PAUSA: updateArena3 roda mesmo com janela aberta (cenário e personagens continuam animando).
+     . GAIA DE FRENTE E DE COSTAS (t3_dragaoVista19.js): 4 fases x 5 elementos, 4 quadros de passo; vale, cidades, expedições.
+     . O CORETO E O CASAL PÉ DE VALSA (t3_coreto19.js): cena no vale depois da Rua do 31 (a Neide para no banco 4 e 5: os de
+       FORA do 31; a Lume cantarola a Valsa do Coreto; o coreto sai do Vão com a Dona Marlene e o Seu Valdir — de gente se a
+       herança tem valdirHumano, senão jabuti dormindo). PRAÇA DO CORETO a leste do rio, ao norte da Rua do 31 (x35-43,y9-14),
+       dois lampiões de praça, banco riscado "V + M, 1972 + B + L". Rotinas (aula de valsa de manhã, pastelaria, fogo, baile no
+       fim da tarde, noite do rádio). BAILE 1x/dia: próximas 3 lutas com o grupo em VELA (G.valsa19). G.flags.coreto19.
+     . A CASA DO BAÚ POR DENTRO (t3_casa19.js; mapa 'casaBau' 30x20 em cidades/mapas12.py, tema 'casa'): quarto da Lume (cama
+       de estrelas, coleção de LÂMPADAS vazias de porta aberta, janela de estrela, livros), varanda (rede com almofada de tampa e
+       de chama, escada), quarto do casal (cama larga, criados-mudos, guarda-roupa = equipamento, cadeira de balanço), cozinha
+       (fogão com a sopa que alguém sempre deixa, bilhete da Dona Fia), sala (lareira, ESTANTE DAS LEMBRANÇAS, mesa = formação,
+       quadro do Juvenal), o canto do baú (cama-tampa, PRATELEIRA DA ESQUERDA "DA MOÇA. NÃO MEXER.", mesa do Grimório, bauzinho
+       que salva). A Lume é NPC dentro de casa à noite. BUG corrigido: o interior9 (vila9) abria o Barracão velho na porta.
+     . GUARDADOS (t3_guardados19.js): ficam 4 rodadas e têm KIT na vez deles (cria:true): Ampulheta = Serviço de Chá, Areia nos
+       Olhos, Adiantar o Ponteiro, A HORA CERTA (1x, todos PARADOS); Sino = Badalada, Dobre, Muralha de Bronze, TOQUE DE RECOLHER
+       (1x, sem escudo + caído). LORE: cena "O que nós somos" (noite, fogueira; o Vô Quirino lembra a Hora Roubada pela avó; o
+       Horácio explica os Sete, as sete guerras, a gente de antes da Coroa, "a primeira casa com porta"; não termina a frase dos
+       sete) + página do Catálogo "Os Guardados" (menu do vale). REAÇÕES na luta ao chamar (Sabre, Kaarvo, Sarça, Acendedor-Mor,
+       Sentinela, Cândida, capas cinzas, leiloeiro; gente comum entra em PÂNICO) e fora (Auren: a lenda do sino que fazia marchar,
+       livros queimados pela Chancelaria; Oriel; a Sentinela na torre: "nunca tenha os sete"). FUTURO: todo chefe novo que
+       conhece a história ganha uma linha em REACAO19.
+     . VOZ DE SISTEMA DA MOÇA (t3_sistema19.js), estilo "Grande Sábio": Aviso:/Resposta:/Pergunta:/Registro:/Proposta:/
+       Habilidade Avaliar: (em amarelo). Avaliar com "análise concluída" + PROPOSTA tática; análise do campo nas lutas de chefe;
+       "condições de captura cumpridas, deseja executar Engolir?"; engolir registrado; BATIZAR virou procedimento (análise do
+       indivíduo, pergunta, execução, conclusão); invocação de Guardado; o dragão cresce ("condições de evolução cumpridas");
+       nível aumentado. A personalidade dela continua (comentário depois do procedimento). DIRETRIZ: cenas novas usam esse modo
+       nos momentos de sistema (evolução, nome, aprendizado, análise), e a voz normal no resto. Fonte não tem « » (viram ?).
 -->
 <style>
 :root{

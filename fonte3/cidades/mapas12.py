@@ -180,6 +180,42 @@ npcs=[dict(id='oriel',x=21,y=8,rot=[[21,8,'olhar',500,'down'],[17,8,'ler',400,'d
   dict(id='elfo3',x=8,y=19,rot=[[8,19,'olhar',400,'right'],[14,22,'rezar',500,'up']],p='elfo3',falas='elfo',casa=True),
   dict(id='elfoC',x=22,y=15,rot=[[22,15,'brincar',300,'down'],[17,16,'brincar',300,'left']],p='elfoC',falas='elfoC')]
 fim('copa',g,dict(nm='A Copa de Vidro',tema='vidro',pr=prF,deco=deco,spots=spots,saidas=saidas,npcs=npcs,chega=[2,22]))
+# ======================= A CASA DO BAÚ por dentro (30x20) — T3 v19 =======================
+g=grid(30,20,'.')
+deco=[]
+for x in range(30):
+    g[0][x]='#'; g[1][x]='#'; g[19][x]='#'
+for y in range(20): g[y][0]='#'; g[y][29]='#'
+for x in range(30): g[9][x]='#'
+for x in (5,6,17,18,23,24): g[9][x]='.'
+for y in range(2,9): g[y][10]='#'; g[y][19]='#'
+for y in range(10,19): g[y][9]='#'; g[y][20]='#'
+for y in (13,14): g[y][9]='.'; g[y][20]='.'
+g[19][14]='.'; g[19][15]='.'
+def D(k,x,y,w=1,h=1,solid=True,**kw):
+    if solid:
+        for yy in range(y-h+1,y+1):
+            for xx in range(x,x+w): g[yy][xx]='W'
+    o=dict(k=k,x=x,y=y,w=w); o.update(kw); deco.append(o)
+# quarto da Lume (cima, esquerda)
+D('camaEstrelas',2,4,3,2); D('lampadas',6,2,3,1); D('janelaEstrela',4,1,2,1,solid=False); D('livrosLume',8,6,1,2); D('tapeteLume',3,7,1,1,solid=False)
+# varanda e escada (cima, meio)
+D('parapeito',11,2,8,1); D('vaso',11,4); D('vaso',18,4); D('escada',12,7,2,2); D('rede',16,5,2,1)
+# quarto do casal (cima, direita)
+D('camaCasal',23,5,4,3); D('criado',22,3); D('criado',27,3); D('guardaRoupa',20,2,2,1); D('janela',24,1,2,1,solid=False); D('cadeiraBalanco',27,7)
+# cozinha (baixo, esquerda)
+D('fogao',2,10,2,1); D('armario',2,18,3,1); D('barris',7,11,1,2); D('mesinha',3,15,3,1); D('panelas',1,13)
+# sala (baixo, meio)
+D('estante',10,10,2,1); D('lareira',13,10,3,1); D('quadro',17,1,2,1,solid=False); D('mesa',14,15,2,1); D('cadeira',13,15); D('cadeira',16,15); D('vaso',19,18)
+# o canto do baú (baixo, direita)
+D('prateleira',21,10,2,1); D('mesaGrim',25,10,3,1); D('camaTampa',23,16,3,2); D('bauPequeno',28,17)
+spots=[dict(x=23,y=5,w=4,ks=['dormir'],nome='A cama do casal'),dict(x=23,y=16,w=3,ks=['dormir'],nome='A cama-tampa'),dict(x=10,y=10,w=2,ks=['lemb'],nome='A estante das lembranças'),
+  dict(x=25,y=10,w=3,ks=['grim'],nome='A mesa do Grimório'),dict(x=20,y=2,w=2,ks=['equip'],nome='O guarda-roupa'),dict(x=14,y=15,w=2,ks=['form'],nome='A mesa da sala'),
+  dict(x=21,y=10,w=2,fn='prateleira19',nome='A prateleira da esquerda'),dict(x=2,y=4,w=3,fn='camaEstrelas19',nome='A cama de estrelas'),dict(x=6,y=2,w=3,fn='lampadas19',nome='As lâmpadas da Lume'),
+  dict(x=13,y=10,w=3,fn='lareira19',nome='A lareira'),dict(x=2,y=10,w=2,fn='fogao19',nome='O fogão'),dict(x=11,y=2,w=8,fn='varanda19',nome='A varanda'),dict(x=12,y=7,w=2,ks=['formas6'],nome='A escada'),dict(x=28,y=17,w=1,ks=['salvar'],nome='O bauzinho')]
+saidas=[dict(x=14,y=19,w=2,h=1,ks=['sair'],nome='A porta-boca (sair)')]
+npcs=[dict(id='lumeC',x=5,y=6,rot=[[5,6,'ler',500,'down'],[14,12,'olhar',400,'up'],[5,12,'mexer',300,'up'],[16,4,'olhar',300,'up']],p='lume',falas='lumeCasa',ks=['lume'])]
+fim('casaBau',g,dict(nm='A Casa do Baú',tema='casa',pr=[],deco=deco,spots=spots,saidas=saidas,npcs=npcs,chega=[14,18],tapetes=[[12,12,6,4,'#8a2a3a'],[22,14,5,4,'#5a3a6a'],[2,6,4,2,'#6a5aa8'],[22,6,6,2,'#7a3a2a']]))
 # ======================= validação =======================
 def andavel(c): return c not in SOLID and c!='X' and c!='n'
 for nome,d in MAPAS.items():

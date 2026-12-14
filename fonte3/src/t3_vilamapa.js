@@ -73,6 +73,8 @@ function vmChao() {
   if (VMG.chao) return VMG.chao;
   const c = mk(VMW * 16, VMH * 16), x = c.getContext('2d');
   const G0 = ramp('#5a9a4a'), Tr = ramp('#a88a5a'), Pr = ramp('#b8a07a'), Ho = ramp('#6a4a2a');
+  // v19 (travamentos): os pixels do chão vão direto num ImageData (antes eram ~430 mil fillRect: ~0,3 s travado ao entrar no vale)
+  const ID = x.createImageData(c.width, c.height), D = ID.data, RGB = {}, rgb = h => RGB[h] || (RGB[h] = [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]);
   for (let ty = 0; ty < VMH; ty++) for (let tx = 0; tx < VMW; tx++) {
     const k = vmTile(tx, ty), ox = tx * 16, oy = ty * 16;
     for (let py = 0; py < 16; py++) for (let px = 0; px < 16; px++) {
@@ -82,8 +84,12 @@ function vmChao() {
       else if (k === 'praca') col = ((px + (Math.floor(py / 4) % 2) * 4) % 8 === 0 || py % 4 === 0) ? Pr[1] : Pr[2 + (n > 3 ? 1 : 0)];
       else if (k === 'horta') col = py % 4 === 0 ? Ho[3] : Ho[2];
       else col = G0[2 + (n > 2 ? 1 : n < -3 ? -1 : 0)];
-      x.fillStyle = col; x.fillRect(ox + px, oy + py, 1, 1);
+      const q = rgb(col), o = ((oy + py) * c.width + ox + px) * 4; D[o] = q[0]; D[o + 1] = q[1]; D[o + 2] = q[2]; D[o + 3] = 255;
     }
+  }
+  x.putImageData(ID, 0, 0);
+  for (let ty = 0; ty < VMH; ty++) for (let tx = 0; tx < VMW; tx++) {
+    const k = vmTile(tx, ty), ox = tx * 16, oy = ty * 16;
     if (k === 'grama' || k === 'arv') { for (let i = 0; i < 3; i++) { const a = hash(tx, ty, 20 + i); x.fillStyle = a % 5 === 0 ? '#e8e070' : a % 7 === 0 ? '#e88aa8' : '#7aba5a'; x.fillRect(ox + a % 15, oy + (a >> 4) % 15, 1, a % 5 === 0 || a % 7 === 0 ? 1 : 2); } }
     if (k === 'horta') for (let i = 0; i < 4; i++) { x.fillStyle = '#6aba4a'; x.fillRect(ox + 2 + i * 4, oy + 6, 2, 3); x.fillStyle = '#e8a040'; if (hash(tx, ty, i) % 3 === 0) x.fillRect(ox + 2 + i * 4, oy + 9, 2, 2); }
     if (k === 'agua') { const L = vmTile(tx - 1, ty), R = vmTile(tx + 1, ty); x.fillStyle = '#c8b888'; if (L !== 'agua' && L !== 'ponte') x.fillRect(ox, oy, 2, 16); if (R !== 'agua' && R !== 'ponte') x.fillRect(ox + 14, oy, 2, 16); }

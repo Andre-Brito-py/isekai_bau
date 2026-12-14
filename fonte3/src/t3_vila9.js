@@ -220,5 +220,5 @@ async function interior9(tipo, o) {
   if (o && ['barracao', 'forja', 'cozinha', 'tenda', 'casa'].includes(o.k)) { const r = await interior9(o.k, o); return r === 'saiu' ? 'saiu' : undefined; }
   return _vu9.apply(this, arguments); }; }
 // o aviso da formação: na volta para a vila depois do Tiago
-{ const _vd9 = vilaMapa3; vilaMapa3 = async function () { if (FORMA_OK3() && !G.flags.avisoForm9b) { (async () => { await wait(40); while (UI.top() || V.fade > 0.3) await wait(5); await avisoFormacao9(); })(); } return _vd9.apply(this, arguments); }; }
+{ const _vd9 = vilaMapa3; vilaMapa3 = async function () { if (FORMA_OK3() && !G.flags.avisoForm9b) { (async () => { await wait(40); while (UI.top() || V.fade > 0.3 || VM.ocup || VM.acao) await wait(5); await avisoFormacao9(); })(); } return _vd9.apply(this, arguments); }; }
 try { if (typeof SEDE_SUB3 !== 'undefined' && SEDE_SUB3.formacao) SEDE_SUB3.formacao.run = telaFormacao7; } catch (e) { }

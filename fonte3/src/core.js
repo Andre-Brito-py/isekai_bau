@@ -34,9 +34,12 @@ function resize() {
   else { W = 240; const avail = Math.min(sw, sh); S = DPR >= 2 ? avail / W : Math.max(1, Math.floor(avail / W)); }
   S = Math.max(1, S);
   if (buf.width !== W) { buf.width = W; lightC.width = W; buf.getContext('2d').imageSmoothingEnabled = false; }
+  // v19 (travamentos no celular): a tela de fundo não passa de ~1,6 milhão de pixels (em DPR 3 chegava a 3 milhões por quadro);
+  // o CSS amplia o resto com image-rendering: pixelated, então o pixel art continua nítido
+  if (W * S * H * S > 1.6e6) S = Math.max(1, Math.sqrt(1.6e6 / (W * H)));
   cvs.width = Math.round(W * S); cvs.height = Math.round(H * S);
   S = cvs.width / W;
-  cvs.style.width = (cvs.width / DPR) + 'px'; cvs.style.height = (cvs.height / DPR) + 'px';
+  { const k = Math.min(st.width / (cvs.width / DPR), st.height / (cvs.height / DPR)); const f = (W * S * H * S >= 1.59e6 && k > 1) ? k : 1; cvs.style.width = (cvs.width / DPR * f) + 'px'; cvs.style.height = (cvs.height / DPR * f) + 'px'; }
   TSD = DPR >= 2 ? S * 0.75 : Math.max(1, Math.floor(S * 0.75));
   ctx.imageSmoothingEnabled = false;
 }

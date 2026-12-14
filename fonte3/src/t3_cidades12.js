@@ -279,7 +279,7 @@ async function cidade12(grupo, ops) {
       const E = CID12.esc || (CID12.esc = mk(W, H)); if (E.width !== W || E.height !== H) { E.width = W; E.height = H; } const x = E.getContext('2d'); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W, H);
       const a = subterr ? 0.45 : noite ? 0.68 : 0.3; x.fillStyle = subterr ? `rgba(20,8,6,${a})` : `rgba(8,10,34,${a})`; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'destination-out';
       const furo = (wx, wy, r, k = 1) => { const sx = wx - cx, sy = wy - cy; if (sx < -r || sx > W + r || sy < -r || sy > H + r) return; const g = x.createRadialGradient(sx, sy, 0, sx, sy, r); g.addColorStop(0, `rgba(0,0,0,${k})`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(sx - r, sy - r, r * 2, r * 2); };
-      for (const o of d.deco) if (['poste', 'braseiro', 'lanternaGrande', 'cristal', 'pedraQuente'].includes(o.k)) furo(o.x * 16 + 8, o.y * 16 + (o.k === 'poste' ? -6 : 4), o.k === 'lanternaGrande' ? 70 : 46, 0.9);
+      for (const o of d.deco) if (['poste', 'braseiro', 'lanternaGrande', 'cristal', 'pedraQuente', 'lareira', 'fogao', 'lampadas', 'musgoLuz', 'janelaEstrela', 'criado'].includes(o.k)) furo(o.x * 16 + 8, o.y * 16 + (o.k === 'poste' ? -6 : 4), o.k === 'lanternaGrande' ? 70 : 46, 0.9);
       for (const p of d.pr) { furo((p.x + p.w / 2) * 16, (p.y + p.h) * 16 - 10, p.e === 'forjaMae' ? 90 : p.e === 'palacio' ? 80 : 30, p.e === 'forjaMae' ? 1 : 0.7); if (p.e === 'farol') furo((p.x + p.w / 2) * 16, p.y * 16 - 8, 80 + Math.sin(t / 20) * 10, 0.9); }
       if (subterr) for (let ty = Math.floor(cy / 16); ty <= Math.floor((cy + H) / 16); ty += 1) for (let tx = Math.floor(cx / 16); tx <= Math.floor((cx + W) / 16); tx += 2) if (tile12(d, tx, ty) === 'L') furo(tx * 16 + 8, ty * 16 + 8, 34, 0.7);
       if (d.tema === 'ninho') furo(19 * 16, 3 * 16, 90, 0.6);
@@ -295,7 +295,7 @@ async function cidade12(grupo, ops) {
     }
   };
   cena3(draw, []); if (V.fade > 0.5) await fadeIn(10);
-  if (!G.flags.tutCidade12) { G.flags.tutCidade12 = true; ocupado = true; await say('[A cidade inteira é andável agora. Cada porta e cada barraca é uma escolha. O que não tem lugar — formação, equipamento, salvar — fica no menu (X).]', 'sis'); ocupado = false; }
+  if (!G.flags.tutCidade12 && d.tema !== 'casa') { G.flags.tutCidade12 = true; ocupado = true; await say('[A cidade inteira é andável agora. Cada porta e cada barraca é uma escolha. O que não tem lugar — formação, equipamento, salvar — fica no menu (X).]', 'sis'); ocupado = false; }
   for (;;) {
     while (!acao) await wait(1);
     const A = acao; ocupado = true;

@@ -120,7 +120,7 @@ function tick() {
   if (V.tw) { const t = V.tw; t.t++; V.fade = t.from + (t.to - t.from) * Math.min(1, t.t / t.n); if (t.t >= t.n) { V.tw = null; t.r(); } }
   if (V.scene === 'arena' || V.scene === 'cena') G.time = (G.time || 0) + 1 / 60;
   const top = UI.top();
-  if (top) top.update(); else if (V.scene === 'arena') updateArena3(); else if (V.scene === 'title') updateTitle3();
+  if (top) { top.update(); if (V.scene === 'arena') updateArena3(); } else if (V.scene === 'arena') updateArena3(); else if (V.scene === 'title') updateTitle3();   // v19: com menu aberto a luta continua animando
   if (V.scene === 'arena') drawArena3();
   else if (V.scene === 'cena') drawCena3();
   else if (V.scene === 'card3') drawCard3();
@@ -136,12 +136,14 @@ function tick() {
   if (sx || sy) for (const t of TQ) { t.x += sx; t.y += sy; }
   flushText();
 }
-let FT3 = 0, AC3 = 0;
+let FT3 = 0, AC3 = 0, TKC3 = 0;
 function frame(ts) {
   if (!FT3) FT3 = ts; AC3 += Math.min(100, ts - FT3); FT3 = ts;
-  let n = 0;
-  while (AC3 >= 1000 / 60 - 1 && n < 4) { AC3 -= 1000 / 60; try { tick(); } catch (e) { console.error('tick', e); } n++; }
-  if (AC3 < 0) AC3 = 0;
+  // v19 (travamentos): se o aparelho está lento (tick caro), faz NO MÁXIMO uma atualização por quadro e joga fora o atraso,
+  // em vez de empilhar 4 por quadro (isso virava uma espiral: quadro mais pesado, mais atraso, mais travado)
+  let n = 0; const lim = TKC3 > 9 ? 1 : 2;
+  while (AC3 >= 1000 / 60 - 1 && n < lim) { AC3 -= 1000 / 60; const a = performance.now(); try { tick(); } catch (e) { console.error('tick', e); } TKC3 = TKC3 * 0.9 + (performance.now() - a) * 0.1; n++; }
+  if (AC3 < 0 || n >= lim) AC3 = 0;
   requestAnimationFrame(frame);
 }
 function run3(f) { V.busy++; return Promise.resolve().then(f).catch(e => console.error(e)).finally(() => V.busy--); }

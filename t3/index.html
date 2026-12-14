@@ -954,6 +954,40 @@
      continuam filhotes) e no retrato. CENA DE CRESCER no vale andável (VM.acao 'crescer18'), uma por fase: +10% vida/ataque, +4 DEF/RES,
      fase 3+ = 5 passos. Técnicas: RASANTE (2), ASAS DE TEMPESTADE (3, empurra), SOPRO MAIOR (4, com a animação do sopro). Painel
      "O dragão" mostra a fase e o que falta. FUTURO: o Juiz do Ninho quer ver o dragão adulto; na T4 a forma ligada aos Sopros.
+
+   - v19 (pacote de pedidos de 10-13/12/2026):
+     . TRAVAMENTOS: (1) o laço principal não empilha mais 4 atualizações por quadro quando o aparelho está lento (TKC3: média do
+       custo do tick; acima de 9 ms faz 1 por quadro e descarta o atraso) — era uma espiral; (2) o capim animado do vale virou
+       tufos prontos (tufo19) em vez de ~6.000 fillRect por quadro; (3) o chão do vale é montado com ImageData (era ~430 mil
+       fillRect: 0,3 s travado a cada entrada no vale); (4) a tela de fundo do celular tem no máximo ~1,6 milhão de pixels (em
+       DPR 3 chegava a 3 milhões) e o CSS amplia com pixelated.
+     . MENU NA LUTA NÃO PAUSA: updateArena3 roda mesmo com janela aberta (cenário e personagens continuam animando).
+     . GAIA DE FRENTE E DE COSTAS (t3_dragaoVista19.js): 4 fases x 5 elementos, 4 quadros de passo; vale, cidades, expedições.
+     . O CORETO E O CASAL PÉ DE VALSA (t3_coreto19.js): cena no vale depois da Rua do 31 (a Neide para no banco 4 e 5: os de
+       FORA do 31; a Lume cantarola a Valsa do Coreto; o coreto sai do Vão com a Dona Marlene e o Seu Valdir — de gente se a
+       herança tem valdirHumano, senão jabuti dormindo). PRAÇA DO CORETO a leste do rio, ao norte da Rua do 31 (x35-43,y9-14),
+       dois lampiões de praça, banco riscado "V + M, 1972 + B + L". Rotinas (aula de valsa de manhã, pastelaria, fogo, baile no
+       fim da tarde, noite do rádio). BAILE 1x/dia: próximas 3 lutas com o grupo em VELA (G.valsa19). G.flags.coreto19.
+     . A CASA DO BAÚ POR DENTRO (t3_casa19.js; mapa 'casaBau' 30x20 em cidades/mapas12.py, tema 'casa'): quarto da Lume (cama
+       de estrelas, coleção de LÂMPADAS vazias de porta aberta, janela de estrela, livros), varanda (rede com almofada de tampa e
+       de chama, escada), quarto do casal (cama larga, criados-mudos, guarda-roupa = equipamento, cadeira de balanço), cozinha
+       (fogão com a sopa que alguém sempre deixa, bilhete da Dona Fia), sala (lareira, ESTANTE DAS LEMBRANÇAS, mesa = formação,
+       quadro do Juvenal), o canto do baú (cama-tampa, PRATELEIRA DA ESQUERDA "DA MOÇA. NÃO MEXER.", mesa do Grimório, bauzinho
+       que salva). A Lume é NPC dentro de casa à noite. BUG corrigido: o interior9 (vila9) abria o Barracão velho na porta.
+     . GUARDADOS (t3_guardados19.js): ficam 4 rodadas e têm KIT na vez deles (cria:true): Ampulheta = Serviço de Chá, Areia nos
+       Olhos, Adiantar o Ponteiro, A HORA CERTA (1x, todos PARADOS); Sino = Badalada, Dobre, Muralha de Bronze, TOQUE DE RECOLHER
+       (1x, sem escudo + caído). LORE: cena "O que nós somos" (noite, fogueira; o Vô Quirino lembra a Hora Roubada pela avó; o
+       Horácio explica os Sete, as sete guerras, a gente de antes da Coroa, "a primeira casa com porta"; não termina a frase dos
+       sete) + página do Catálogo "Os Guardados" (menu do vale). REAÇÕES na luta ao chamar (Sabre, Kaarvo, Sarça, Acendedor-Mor,
+       Sentinela, Cândida, capas cinzas, leiloeiro; gente comum entra em PÂNICO) e fora (Auren: a lenda do sino que fazia marchar,
+       livros queimados pela Chancelaria; Oriel; a Sentinela na torre: "nunca tenha os sete"). FUTURO: todo chefe novo que
+       conhece a história ganha uma linha em REACAO19.
+     . VOZ DE SISTEMA DA MOÇA (t3_sistema19.js), estilo "Grande Sábio": Aviso:/Resposta:/Pergunta:/Registro:/Proposta:/
+       Habilidade Avaliar: (em amarelo). Avaliar com "análise concluída" + PROPOSTA tática; análise do campo nas lutas de chefe;
+       "condições de captura cumpridas, deseja executar Engolir?"; engolir registrado; BATIZAR virou procedimento (análise do
+       indivíduo, pergunta, execução, conclusão); invocação de Guardado; o dragão cresce ("condições de evolução cumpridas");
+       nível aumentado. A personalidade dela continua (comentário depois do procedimento). DIRETRIZ: cenas novas usam esse modo
+       nos momentos de sistema (evolução, nome, aprendizado, análise), e a voz normal no resto. Fonte não tem « » (viram ?).
 -->
 <style>
 :root{
@@ -1091,9 +1125,12 @@ function resize() {
   else { W = 240; const avail = Math.min(sw, sh); S = DPR >= 2 ? avail / W : Math.max(1, Math.floor(avail / W)); }
   S = Math.max(1, S);
   if (buf.width !== W) { buf.width = W; lightC.width = W; buf.getContext('2d').imageSmoothingEnabled = false; }
+  // v19 (travamentos no celular): a tela de fundo não passa de ~1,6 milhão de pixels (em DPR 3 chegava a 3 milhões por quadro);
+  // o CSS amplia o resto com image-rendering: pixelated, então o pixel art continua nítido
+  if (W * S * H * S > 1.6e6) S = Math.max(1, Math.sqrt(1.6e6 / (W * H)));
   cvs.width = Math.round(W * S); cvs.height = Math.round(H * S);
   S = cvs.width / W;
-  cvs.style.width = (cvs.width / DPR) + 'px'; cvs.style.height = (cvs.height / DPR) + 'px';
+  { const k = Math.min(st.width / (cvs.width / DPR), st.height / (cvs.height / DPR)); const f = (W * S * H * S >= 1.59e6 && k > 1) ? k : 1; cvs.style.width = (cvs.width / DPR * f) + 'px'; cvs.style.height = (cvs.height / DPR * f) + 'px'; }
   TSD = DPR >= 2 ? S * 0.75 : Math.max(1, Math.floor(S * 0.75));
   ctx.imageSmoothingEnabled = false;
 }
@@ -2289,7 +2326,7 @@ function tick() {
   if (V.tw) { const t = V.tw; t.t++; V.fade = t.from + (t.to - t.from) * Math.min(1, t.t / t.n); if (t.t >= t.n) { V.tw = null; t.r(); } }
   if (V.scene === 'arena' || V.scene === 'cena') G.time = (G.time || 0) + 1 / 60;
   const top = UI.top();
-  if (top) top.update(); else if (V.scene === 'arena') updateArena3(); else if (V.scene === 'title') updateTitle3();
+  if (top) { top.update(); if (V.scene === 'arena') updateArena3(); } else if (V.scene === 'arena') updateArena3(); else if (V.scene === 'title') updateTitle3();   // v19: com menu aberto a luta continua animando
   if (V.scene === 'arena') drawArena3();
   else if (V.scene === 'cena') drawCena3();
   else if (V.scene === 'card3') drawCard3();
@@ -2305,12 +2342,14 @@ function tick() {
   if (sx || sy) for (const t of TQ) { t.x += sx; t.y += sy; }
   flushText();
 }
-let FT3 = 0, AC3 = 0;
+let FT3 = 0, AC3 = 0, TKC3 = 0;
 function frame(ts) {
   if (!FT3) FT3 = ts; AC3 += Math.min(100, ts - FT3); FT3 = ts;
-  let n = 0;
-  while (AC3 >= 1000 / 60 - 1 && n < 4) { AC3 -= 1000 / 60; try { tick(); } catch (e) { console.error('tick', e); } n++; }
-  if (AC3 < 0) AC3 = 0;
+  // v19 (travamentos): se o aparelho está lento (tick caro), faz NO MÁXIMO uma atualização por quadro e joga fora o atraso,
+  // em vez de empilhar 4 por quadro (isso virava uma espiral: quadro mais pesado, mais atraso, mais travado)
+  let n = 0; const lim = TKC3 > 9 ? 1 : 2;
+  while (AC3 >= 1000 / 60 - 1 && n < lim) { AC3 -= 1000 / 60; const a = performance.now(); try { tick(); } catch (e) { console.error('tick', e); } TKC3 = TKC3 * 0.9 + (performance.now() - a) * 0.1; n++; }
+  if (AC3 < 0 || n >= lim) AC3 = 0;
   requestAnimationFrame(frame);
 }
 function run3(f) { V.busy++; return Promise.resolve().then(f).catch(e => console.error(e)).finally(() => V.busy--); }
@@ -8194,6 +8233,8 @@ function vmChao() {
   if (VMG.chao) return VMG.chao;
   const c = mk(VMW * 16, VMH * 16), x = c.getContext('2d');
   const G0 = ramp('#5a9a4a'), Tr = ramp('#a88a5a'), Pr = ramp('#b8a07a'), Ho = ramp('#6a4a2a');
+  // v19 (travamentos): os pixels do chão vão direto num ImageData (antes eram ~430 mil fillRect: ~0,3 s travado ao entrar no vale)
+  const ID = x.createImageData(c.width, c.height), D = ID.data, RGB = {}, rgb = h => RGB[h] || (RGB[h] = [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]);
   for (let ty = 0; ty < VMH; ty++) for (let tx = 0; tx < VMW; tx++) {
     const k = vmTile(tx, ty), ox = tx * 16, oy = ty * 16;
     for (let py = 0; py < 16; py++) for (let px = 0; px < 16; px++) {
@@ -8203,8 +8244,12 @@ function vmChao() {
       else if (k === 'praca') col = ((px + (Math.floor(py / 4) % 2) * 4) % 8 === 0 || py % 4 === 0) ? Pr[1] : Pr[2 + (n > 3 ? 1 : 0)];
       else if (k === 'horta') col = py % 4 === 0 ? Ho[3] : Ho[2];
       else col = G0[2 + (n > 2 ? 1 : n < -3 ? -1 : 0)];
-      x.fillStyle = col; x.fillRect(ox + px, oy + py, 1, 1);
+      const q = rgb(col), o = ((oy + py) * c.width + ox + px) * 4; D[o] = q[0]; D[o + 1] = q[1]; D[o + 2] = q[2]; D[o + 3] = 255;
     }
+  }
+  x.putImageData(ID, 0, 0);
+  for (let ty = 0; ty < VMH; ty++) for (let tx = 0; tx < VMW; tx++) {
+    const k = vmTile(tx, ty), ox = tx * 16, oy = ty * 16;
     if (k === 'grama' || k === 'arv') { for (let i = 0; i < 3; i++) { const a = hash(tx, ty, 20 + i); x.fillStyle = a % 5 === 0 ? '#e8e070' : a % 7 === 0 ? '#e88aa8' : '#7aba5a'; x.fillRect(ox + a % 15, oy + (a >> 4) % 15, 1, a % 5 === 0 || a % 7 === 0 ? 1 : 2); } }
     if (k === 'horta') for (let i = 0; i < 4; i++) { x.fillStyle = '#6aba4a'; x.fillRect(ox + 2 + i * 4, oy + 6, 2, 3); x.fillStyle = '#e8a040'; if (hash(tx, ty, i) % 3 === 0) x.fillRect(ox + 2 + i * 4, oy + 9, 2, 2); }
     if (k === 'agua') { const L = vmTile(tx - 1, ty), R = vmTile(tx + 1, ty); x.fillStyle = '#c8b888'; if (L !== 'agua' && L !== 'ponte') x.fillRect(ox, oy, 2, 16); if (R !== 'agua' && R !== 'ponte') x.fillRect(ox + 14, oy, 2, 16); }
@@ -9485,6 +9530,13 @@ function vida6Atualiza(t) {
   for (const n of VIDA6.nuvens) { n.x += 0.12 + (VM.vento || 0) * 0.25; if (n.x - n.rx > VMW * 16) { n.x = -n.rx; n.y = Math.random() * VMH * 16; } }
 }
 // chão vivo: tufos de grama e flores que balançam, poças e respingos de chuva
+// v19 (travamentos): cada tufo de capim vira uma imagenzinha guardada por (cor, altura, flor, balanço), em vez de ~18 fillRect
+const TUFO19 = new Map();
+function tufo19(cor, alt, flor, sw) { const k = cor * 1000 + alt * 100 + (flor + 1) * 20 + Math.round(sw * 2 + 20); let c = TUFO19.get(k); if (c) return c;
+  c = mk(24, 14); const g = c.getContext('2d'), gx = 8, gy = 10; g.fillStyle = cor ? '#4a8a3a' : '#6aaa4a';
+  for (let b = -1; b <= 1; b++) { const top = Math.round(sw * (1 + Math.abs(b) * 0.3)); g.fillRect(gx + b * 2, gy - 1, 1, 2); g.fillRect(gx + b * 2 + Math.round(top / 2), gy - alt + 1, 1, alt - 2); g.fillRect(gx + b * 2 + top, gy - alt, 1, 1); }
+  if (flor >= 0) { const top = Math.round(sw * 1.3); g.fillStyle = '#5a9a4a'; g.fillRect(gx + 4 + Math.round(top / 2), gy - 4, 1, 4); g.fillStyle = ['#f0d040', '#e86a8a', '#f4f4f0', '#a86ae8'][flor]; g.fillRect(gx + 3 + top, gy - 6, 3, 2); g.fillRect(gx + 4 + top, gy - 7, 1, 1); g.fillStyle = '#e8a030'; g.fillRect(gx + 4 + top, gy - 6, 1, 1); }
+  TUFO19.set(k, c); return c; }
 function vmChaoVivo(t, cx, cy) {
   if (VIDA6.sig !== VMG.sig || !VIDA6.L) vida6Iniciar();
   VM.vento = vento6(t); vida6Atualiza(t);
@@ -9494,9 +9546,7 @@ function vmChaoVivo(t, cx, cy) {
     const hsh = hash(tx, ty, 77); if (hsh % 3 === 0) continue;
     for (let i = 0; i < 2; i++) { const hh = hash(tx, ty, 80 + i), gx = tx * 16 + 2 + hh % 12 - cx, gy = ty * 16 + 6 + (hh >> 4) % 9 - cy, alt = 3 + hh % 3;
       const sw = Math.sin(t / 30 + tx * 0.7 + ty * 0.4 + i) * (0.6 + Math.abs(V) * 0.8) + V * 2.2;
-      bx.fillStyle = (hh % 4) ? '#4a8a3a' : '#6aaa4a';
-      for (let b = -1; b <= 1; b++) { const top = Math.round(sw * (1 + Math.abs(b) * 0.3)); bx.fillRect(gx + b * 2, gy - 1, 1, 2); bx.fillRect(gx + b * 2 + Math.round(top / 2), gy - alt + 1, 1, alt - 2); bx.fillRect(gx + b * 2 + top, gy - alt, 1, 1); }
-      if (hh % 11 === 0) { const top = Math.round(sw * 1.3); bx.fillStyle = '#5a9a4a'; bx.fillRect(gx + 4 + Math.round(top / 2), gy - 4, 1, 4); bx.fillStyle = ['#f0d040', '#e86a8a', '#f4f4f0', '#a86ae8'][hh % 4]; bx.fillRect(gx + 3 + top, gy - 6, 3, 2); bx.fillRect(gx + 4 + top, gy - 7, 1, 1); bx.fillStyle = '#e8a030'; bx.fillRect(gx + 4 + top, gy - 6, 1, 1); }
+      bx.drawImage(tufo19(hh % 4 ? 1 : 0, alt, hh % 11 === 0 ? hh % 4 : -1, Math.round(sw * 2) / 2), gx - 8, gy - 10);   // v19: tufo pronto (era ~18 retângulos por tufo)
     }
     if (chov && hash(tx, ty, 91) % 9 === 0) { bx.fillStyle = 'rgba(120,150,190,0.35)'; bx.beginPath(); bx.ellipse(tx * 16 + 8 - cx, ty * 16 + 10 - cy, 6, 2, 0, 0, 7); bx.fill(); if (Math.random() < 0.05) VM.part.push({ x: tx * 16 + 6 + Math.random() * 4, y: ty * 16 + 10, vx: 0, vy: -0.4, life: 8, c: 'rgba(200,220,255,0.7)', s: 1 }); }
   }
@@ -9722,7 +9772,7 @@ function casaBauArt6(o, noite) {
   const o = casaBau6() && VMG.objs && VMG.objs.find(q => q.casaBau); if (!o) return r;
   const noite = ['noite', 'madrugada', 'entardecer'].includes(fase3()), c = vmArt(o, noite), [cx, cy] = VM.cam, ox = o.x * 16 - cx, oy = (o.y + o.h) * 16 - c.height - cy;
   if (ox > W || ox + c.width < 0 || oy > H || oy + c.height < 0) return r;
-  if (UI.top()) return r;
+  if (UI.top() || !o._mastro6) return r;
   // a bandeira do vale no mastro da torrinha (tampa com dentes num pano vinho)
   const [mx, my] = o._mastro6, V = VM.vento || 0; bx.fillStyle = '#2a2a30'; bx.fillRect(ox + mx + 6, oy + my - 2, 1, 14);
   for (let i = 0; i < 14; i++) { const ond = Math.round(Math.sin(t / 8 - i / 2) * (1 + Math.abs(V)) ), ax = ox + mx + 7 + i, ay = oy + my - 2 + ond + Math.round(i * Math.max(0, 0.6 - Math.abs(V)) * 0.3); bx.fillStyle = '#7a1a2a'; bx.fillRect(ax, ay, 1, 8); if (i >= 4 && i <= 9) { bx.fillStyle = '#e8c050'; bx.fillRect(ax, ay + 2, 1, 1); if (i % 2) { bx.fillStyle = '#f4ecd8'; bx.fillRect(ax, ay + 4, 1, 1); } } }
@@ -14685,7 +14735,7 @@ async function interior9(tipo, o) {
   if (o && ['barracao', 'forja', 'cozinha', 'tenda', 'casa'].includes(o.k)) { const r = await interior9(o.k, o); return r === 'saiu' ? 'saiu' : undefined; }
   return _vu9.apply(this, arguments); }; }
 // o aviso da formação: na volta para a vila depois do Tiago
-{ const _vd9 = vilaMapa3; vilaMapa3 = async function () { if (FORMA_OK3() && !G.flags.avisoForm9b) { (async () => { await wait(40); while (UI.top() || V.fade > 0.3) await wait(5); await avisoFormacao9(); })(); } return _vd9.apply(this, arguments); }; }
+{ const _vd9 = vilaMapa3; vilaMapa3 = async function () { if (FORMA_OK3() && !G.flags.avisoForm9b) { (async () => { await wait(40); while (UI.top() || V.fade > 0.3 || VM.ocup || VM.acao) await wait(5); await avisoFormacao9(); })(); } return _vd9.apply(this, arguments); }; }
 try { if (typeof SEDE_SUB3 !== 'undefined' && SEDE_SUB3.formacao) SEDE_SUB3.formacao.run = telaFormacao7; } catch (e) { }
 
 // ================= CHEFES COM ARTE NOVA (pedido do usuário: "os chefes e mini chefes não têm uma aparência tão elaborada,
@@ -15335,7 +15385,7 @@ const REI12 = { pv: 1.5, atk: 1.25, limite: 0.2 };
 { const _du = desenhaUnidade3; desenhaUnidade3 = function (u, t) { if (u && !u.alt12 && (u.rei12 || u.mini7)) { NAT10.on = true; try { const c0 = u.spr(0, '', u), c = meia(c0); u.alt12 = (c ? c.height : 30) + 4; } catch (e) { u.alt12 = 34; } finally { NAT10.on = false; } } return _du.apply(this, arguments); }; }
 
 // gerado por arte_ia/../cidades/mapas12.py — NÃO editar à mão
-const CIDADES12 = {"baixo":{"nm":"Auren · Bairro Baixo","tema":"auren","pr":[{"x":0,"y":0,"w":5,"h":10,"e":"casaA","nome":"Casa","porta":null,"k":null,"placa":""},{"x":6,"y":0,"w":6,"h":9,"e":"papelaria","nome":"Papelaria Pena & Fuligem","porta":8,"k":"papelaria","placa":"PAPELARIA"},{"x":13,"y":0,"w":7,"h":8,"e":"casaB","nome":"Sobrado","porta":null,"k":null,"placa":""},{"x":21,"y":0,"w":8,"h":11,"e":"estalagem","nome":"Estalagem do Pavio Torto","porta":25,"k":"estalagem","placa":"ESTALAGEM"},{"x":31,"y":0,"w":4,"h":9,"e":"torre","nome":"O campanário","porta":32,"k":"sino","placa":""},{"x":37,"y":0,"w":7,"h":10,"e":"casaA","nome":"Casa","porta":null,"k":null,"placa":""},{"x":24,"y":15,"w":10,"h":4,"e":"quarteirao","nome":"Casas de costas","porta":null,"k":null,"placa":""}],"deco":[{"k":"poste","x":5,"y":12},{"k":"poste","x":19,"y":11},{"k":"poste","x":36,"y":12},{"k":"poste","x":11,"y":22},{"k":"poste","x":31,"y":21},{"k":"poste","x":40,"y":20},{"k":"arvore","x":12,"y":13},{"k":"arvore","x":22,"y":22},{"k":"arvore","x":38,"y":17},{"k":"arvore","x":3,"y":21},{"k":"barraca","x":9,"y":16,"w":3,"v":0},{"k":"barraca","x":14,"y":16,"w":3,"v":1},{"k":"barraca","x":17,"y":12,"w":3,"v":2},{"k":"bueiro","x":6,"y":22},{"k":"marco","x":3,"y":13},{"k":"cartaz","x":14,"y":7}],"spots":[{"x":9,"y":16,"w":3,"ks":["loja","mercado"],"nome":"Feira do Bairro Baixo"},{"x":14,"y":16,"w":3,"ks":["loja","mercado"],"nome":"Feira do Bairro Baixo"},{"x":17,"y":12,"w":3,"ks":["loja","mercado"],"nome":"Barraca de frascos"},{"x":3,"y":13,"w":1,"fn":"marco","nome":"O Marco (salvar)"},{"x":6,"y":22,"w":1,"fn":"bueiro","nome":"A grade do bueiro"},{"x":14,"y":7,"w":1,"fn":"cartaz","nome":"Cartaz na parede"}],"saidas":[{"x":0,"y":17,"w":1,"h":3,"ks":["volta"],"nome":"Estrada de Auren (sair)"},{"x":43,"y":13,"w":1,"h":4,"para":"avenida","chega":[1,15],"nome":"Avenida do Festival"}],"npcs":[{"id":"tico","x":32,"y":12,"rot":[[32,9,"limpar",500,"up"],[34,10,"olhar",300,"down"],[38,12,"contar",400,"right"]],"p":"tico","falas":"tico"},{"id":"feir1","x":10,"y":17,"rot":[[10,17,"vender",900,"down"],[9,17,"arrumar",300,"up"]],"casa":1,"p":"feira","falas":"feira","ks":["loja","mercado"]},{"id":"feir2","x":15,"y":17,"rot":[[15,17,"vender",800,"down"],[16,17,"arrumar",300,"up"]],"casa":1,"p":"feira2","falas":"feira","ks":["loja","mercado"]},{"id":"velha","x":3,"y":15,"rot":[[3,15,"olhar",400,"right"],[7,20,"varrer",600,"left"],[4,19,"sentar",500,"down"]],"casa":1,"p":"velha","falas":"baixo"},{"id":"crianca","x":13,"y":15,"p":"crianca","falas":"crianca","rot":[[11,15,"brincar",300,"down"],[16,19,"brincar",300,"down"],[20,14,"olhar",200,"left"]],"casa":1},{"id":"lavadeira","x":34,"y":22,"rot":[[34,22,"varal",500,"up"],[30,22,"olhar",300,"down"],[27,22,"varal",400,"up"]],"casa":1,"p":"lavadeira","falas":"baixo"},{"id":"guarda","x":41,"y":13,"rot":[[41,13,"vigiar",900,"left"],[41,17,"vigiar",400,"left"]],"p":"guarda","falas":"guarda"},{"id":"poeta","x":14,"y":20,"rot":[[14,20,"ler",600,"down"],[19,21,"olhar",400,"right"]],"casa":1,"p":"poeta","falas":"poeta"},{"id":"passante","x":20,"y":13,"p":"passante","falas":"baixo","rot":[[19,13,"olhar",200,"left"],[27,13,"olhar",200,"right"],[36,19,"conversar",300,"up"],[22,20,"olhar",200,"down"]],"casa":1}],"chega":[1,18],"rows":["XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXX,,,,,,,,,XXXXXXXX,,XXXX,,XXXXXXX","XXXXX,,,,,,,,,,,,,,,,XXXXXXXX,,,,,,,,XXXXXXX",",,,,,,,,,,,,,,,,,,,,,XXXXXXXX,,,,,,,,,,,,,,,",",,,,,,,,,,,,,,,,,,,W,,,,,,,,,,,,,,,,,,,,,,,,",",,,,,W,,,,,,,,,,,WWW,,,,,,,,,,,,,,,,W,,,,,,,",",,,W,,,,;;;;W;;;;,,,,,,,,,,,,,,,,,,,,,,,,,,,",",,,,,,,,;;;;;;;;;,,,,,,,,,,,,,,,,,,,,,,,,,,,",",,,,,,,,;;;;;;;;;,,,,,,,XXXXXXXXXX,,,,,,,,,,",",,,,,,,,;WWW;;WWW,,,,,,,XXXXXXXXXX,,,,,,,,,,","tt,,,,,,;;;;;;;;;,,,,,,,XXXXXXXXXX,,,,W,,,,,","tt,,,,,,;;;;;;;;;,,,,,,,XXXXXXXXXX,,,,,,,,,,","tt,,,,,,;;;;;;;;;,,,,,,,,,,,,,,,,,,,,,,,,,,,",",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,W,,,",",,,W,,,,,,,,,,,,,,,,,,,,,,,,,,,W,,,,,,,,,,,,",",,,,,,,,,,,W,,,,,,,,,,W,,,,,,,,,,,,,,,,,,,,,",",,,,,,,,,,#############,,,,,,,,,,,,,,,,,,,,,",",,,,,#####~~~~~~~~~~~~~######,,,,,,,,,,,,,##","#####~~~~~~~~~~~~~~~~~~~~~~~~#############~~","~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~","~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~","~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~","~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"],"w":44,"h":30},"avenida":{"nm":"Auren · Avenida do Festival","tema":"auren","pr":[{"x":1,"y":0,"w":7,"h":7,"e":"palacete","nome":"Palacete","porta":null,"k":null,"placa":""},{"x":9,"y":0,"w":7,"h":7,"e":"palacete","nome":"Palacete","porta":null,"k":null,"placa":""},{"x":35,"y":0,"w":7,"h":7,"e":"palacete","nome":"Palacete","porta":null,"k":null,"placa":""},{"x":43,"y":0,"w":7,"h":7,"e":"palacete","nome":"Palacete","porta":null,"k":null,"placa":""},{"x":16,"y":0,"w":4,"h":6,"e":"casaB","nome":"Casa da Guarda","porta":null,"k":null,"placa":""},{"x":32,"y":0,"w":3,"h":6,"e":"casaB","nome":"Casa","porta":null,"k":null,"placa":""},{"x":20,"y":0,"w":12,"h":6,"e":"palacio","nome":"O Palácio da Lanterna","porta":26,"k":"palacio","placa":""}],"deco":[{"k":"arvore","x":2,"y":10},{"k":"arvore","x":10,"y":10},{"k":"arvore","x":41,"y":10},{"k":"arvore","x":49,"y":10},{"k":"arvore","x":2,"y":20},{"k":"arvore","x":10,"y":20},{"k":"arvore","x":18,"y":20},{"k":"arvore","x":34,"y":20},{"k":"arvore","x":42,"y":20},{"k":"arvore","x":50,"y":20},{"k":"poste","x":6,"y":10},{"k":"poste","x":14,"y":10},{"k":"poste","x":37,"y":10},{"k":"poste","x":45,"y":10},{"k":"poste","x":6,"y":20},{"k":"poste","x":14,"y":20},{"k":"poste","x":22,"y":20},{"k":"poste","x":30,"y":20},{"k":"poste","x":38,"y":20},{"k":"poste","x":46,"y":20},{"k":"barraca","x":3,"y":13,"w":3,"v":3},{"k":"barraca","x":40,"y":13,"w":3,"v":4},{"k":"barraca","x":45,"y":13,"w":3,"v":5},{"k":"barraca","x":12,"y":17,"w":3,"v":6},{"k":"barraca","x":36,"y":17,"w":3,"v":7},{"k":"barraca","x":44,"y":17,"w":3,"v":8},{"k":"canteiro","x":6,"y":23},{"k":"canteiro","x":14,"y":23},{"k":"canteiro","x":22,"y":23},{"k":"canteiro","x":30,"y":23},{"k":"canteiro","x":38,"y":23},{"k":"canteiro","x":46,"y":23},{"k":"quadro","x":24,"y":12},{"k":"lanternaGrande","x":26,"y":9}],"spots":[{"x":26,"y":5,"w":1,"ks":["aud","salao"],"nome":"O Palácio da Lanterna"},{"x":25,"y":5,"w":1,"ks":["aud","salao"],"nome":"O Palácio da Lanterna"},{"x":27,"y":5,"w":1,"ks":["aud","salao"],"nome":"O Palácio da Lanterna"},{"x":24,"y":12,"w":1,"ks":["rua","ouvir"],"nome":"Quadro de avisos da Coroa"},{"x":26,"y":9,"w":1,"fn":"lanterna","nome":"A Lanterna da praça"},{"x":3,"y":13,"w":3,"fn":"pastel","nome":"Pastel de festa"},{"x":40,"y":13,"w":3,"ks":["loja","mercado"],"nome":"Mercado da Avenida"},{"x":45,"y":13,"w":3,"ks":["loja","mercado"],"nome":"Mercado da Avenida"}],"saidas":[{"x":0,"y":14,"w":1,"h":2,"para":"baixo","chega":[42,14],"nome":"Bairro Baixo"},{"x":51,"y":13,"w":1,"h":4,"fn":"largo","nome":"Largo do Hospital"}],"npcs":[{"id":"pregoeiro","x":23,"y":13,"rot":[[23,13,"pregar",600,"down"],[23,13,"olhar",200,"up"]],"casa":1,"p":"pregoeiro","falas":"pregoeiro","ks":["rua","ouvir"]},{"id":"g1","x":24,"y":7,"rot":[[24,7,"vigiar",900,"down"]],"p":"guarda","falas":"guardaPal"},{"id":"g2","x":28,"y":7,"rot":[[28,7,"vigiar",900,"down"]],"p":"guarda","falas":"guardaPal"},{"id":"pasteleira","x":4,"y":14,"rot":[[4,14,"vender",900,"down"],[6,14,"arrumar",300,"up"]],"casa":1,"p":"feira2","falas":"pastel"},{"id":"dama","x":31,"y":15,"p":"dama","falas":"avenida","rot":[[29,15,"olhar",300,"left"],[36,15,"olhar",300,"right"],[33,22,"sentar",500,"down"]],"casa":1},{"id":"rapaz","x":18,"y":18,"p":"passante","falas":"avenida","rot":[[16,18,"olhar",200,"left"],[30,18,"olhar",200,"right"],[26,11,"olhar",400,"up"]],"casa":1},{"id":"iolanda","x":40,"y":15,"rot":[[40,15,"olhar",400,"up"],[44,15,"ler",400,"down"]],"casa":1,"p":"iolanda","falas":"iolanda"},{"id":"velho2","x":10,"y":24,"rot":[[10,24,"sentar",800,"down"],[18,24,"olhar",300,"up"]],"casa":1,"p":"velha","falas":"avenida"},{"id":"vendedor","x":41,"y":14,"rot":[[41,14,"vender",900,"down"],[42,14,"arrumar",300,"up"]],"casa":1,"p":"feira","falas":"feira","ks":["loja","mercado"]}],"chega":[1,15],"rows":["XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",",XXXXXXX,XXXXXXX,,,,............,,,XXXXXXX,XXXXXXX,,",",,,,,,,,,,,,,,,,,,,,............,,,,,,,,,,,,,,,,,,,,",",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",",,,,,,,,,,,,,,,,,,,,,,,,,,W,,,,,,,,,,,,,,,,,,,,,,,,,",",,W,,,W,,,W,,,W,,,,,,,,,,,,,,,,,,,,,,W,,,W,,,W,,,W,,",",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",",,,,,,,,,,,,,,,,,,,,,,,,W,,,,,,,,,,,,,,,,,,,,,,,,,,,",",,,WWW,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,WWW,,WWW,,,,",",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",",,,,,,,,,,,,WWW,,,,,,,,,,,,,,,,,,,,,WWW,,,,,WWW,,,,,",",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",",,W,,,W,,,W,,,W,,,W,,,W,,,,,,,W,,,W,,,W,,,W,,,W,,,W,",",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;",";;;;;;W;;;;;;;W;;;;;;;W;;;;;;;W;;;;;;;W;;;;;;;W;;;;;",";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;",";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;","####################################################","####################################################"],"w":52,"h":28},"salgema":{"nm":"Salgema","tema":"salgema","pr":[{"x":2,"y":3,"w":7,"h":5,"e":"santuario","nome":"O Santuário do Sal","porta":5,"k":"santuario","placa":"SANTUÁRIO"},{"x":16,"y":3,"w":6,"h":5,"e":"casaSal","nome":"Casa de pescador","porta":null,"k":null,"placa":""},{"x":23,"y":3,"w":5,"h":5,"e":"casaSal","nome":"Casa de pescador","porta":null,"k":null,"placa":""},{"x":2,"y":13,"w":6,"h":5,"e":"casaSal","nome":"Casa de pescador","porta":null,"k":null,"placa":""},{"x":16,"y":13,"w":6,"h":4,"e":"armazem","nome":"Armazém de sal","porta":null,"k":null,"placa":""},{"x":33,"y":2,"w":4,"h":6,"e":"farol","nome":"O Farol","porta":34,"k":"farol","placa":""}],"deco":[{"k":"poste","x":10,"y":7},{"k":"poste","x":22,"y":11},{"k":"poste","x":13,"y":18},{"k":"poste","x":27,"y":8},{"k":"barraca","x":18,"y":9,"w":3,"v":6},{"k":"barraca","x":23,"y":9,"w":3,"v":7},{"k":"barco","x":4,"y":20},{"k":"barco","x":9,"y":21},{"k":"barco","x":24,"y":19},{"k":"redes","x":6,"y":11}],"spots":[{"x":5,"y":7,"w":1,"ks":["bencao"],"nome":"O Santuário do Sal"},{"x":18,"y":9,"w":3,"ks":["porto"],"nome":"Mercado do porto"},{"x":23,"y":9,"w":3,"ks":["porto"],"nome":"Mercado do porto"},{"x":39,"y":12,"w":1,"ks":["mar"],"nome":"A ponta do cais"},{"x":34,"y":7,"w":1,"fn":"farol","nome":"O Farol"}],"saidas":[{"x":0,"y":8,"w":1,"h":3,"ks":["volta"],"nome":"Voltar pelo Vão"}],"npcs":[{"id":"santa","x":5,"y":9,"rot":[[5,9,"rezar",900,"down"],[8,9,"olhar",300,"right"]],"p":"santa","falas":"santa","ks":["bencao"]},{"id":"bento","x":35,"y":9,"rot":[[35,9,"olhar",500,"right"],[38,10,"pescar",600,"right"]],"p":"bento","falas":"bento"},{"id":"pesc1","x":30,"y":12,"rot":[[30,12,"pescar",800,"down"],[36,11,"olhar",300,"right"]],"casa":1,"p":"pescador","falas":"salgema"},{"id":"crianca2","x":14,"y":15,"p":"crianca","falas":"salgemaC","rot":[[13,12,"brincar",300,"down"],[13,20,"brincar",300,"down"],[9,20,"olhar",200,"down"]],"casa":1},{"id":"peixeira","x":19,"y":10,"rot":[[19,10,"vender",900,"down"],[24,10,"arrumar",300,"up"]],"casa":1,"p":"feira2","falas":"salgema","ks":["porto"]},{"id":"velhoSal","x":8,"y":12,"rot":[[8,12,"remendar",900,"down"],[10,12,"olhar",200,"right"]],"casa":1,"p":"velha","falas":"salgema"}],"chega":[1,9],"rows":["rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrXXXXrrrrr","ssXXXXXXXsss,,,sXXXXXXsXXXXXsssrrXXXXrr~~~","ssXXXXXXXsss,,,sXXXXXXsXXXXXsssrrXXXXrr~~~","ssXXXXXXXsss,,,sXXXXXXsXXXXXsssrrXXXXrr~~~","ssXXXXXXXsss,,,sXXXXXXsXXXXXsssrrXXXXrr~~~","ssXXXXXXXsWs,,,sXXXXXXsXXXXXsssrrXXXXrr~~~",",,,,,,,,,,,,,,,,,,,,,,,,,,,W,,srrr.rrrr~~~",",,,,,,,,,,,,,,,,,,WWW,,WWW,,,...........~~",",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,~~~~~~~~..~~","ssssssWsssss,,,sssssssWsssss............~~","ssssssssssss,,,sssssssssssss............~~","ssXXXXXXssss,,,sXXXXXXsssssss~~~~~~~~~..~~","ssXXXXXXssss,,,sXXXXXXsssssss~~~~~~~~~..~~","ssXXXXXXssss,,,sXXXXXXsssssss~~~~~~~~~~~~~","ssXXXXXXssss,,,sXXXXXXsssssss~~~~~~~~~~~~~","ssXXXXXXssss,,,ssssssssssssss~~~~~~~~~~~~~","ssssssssssss,W,sssssssssssssss~~~~~~~~~~~~","ssssssssssss,,,sssssssssWsssss~~~~~~~~~~~~","ssssWsssssss,,,ssssssssssssssss~~~~~~~~~~~","sssssssssWss,,,ssssssssssssssss~~~~~~~~~~~","ssssssssssss,,,ssssssssssssssss~~~~~~~~~~~","~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~","~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~","~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"],"w":42,"h":26},"forja":{"nm":"Fundo-de-Forja","tema":"forja","pr":[{"x":15,"y":3,"w":10,"h":5,"e":"forjaMae","nome":"A Forja-Mãe","porta":20,"k":"forjaMae","placa":""},{"x":4,"y":4,"w":7,"h":4,"e":"oficinaAnao","nome":"Oficina de ferro","porta":7,"k":"ferro","placa":"FERRO"},{"x":29,"y":4,"w":7,"h":4,"e":"casaAnao","nome":"Salão dos Mestres","porta":32,"k":"mestres","placa":"MESTRES"},{"x":5,"y":16,"w":6,"h":4,"e":"casaAnao","nome":"Casa de anão","porta":null,"k":null,"placa":""},{"x":29,"y":16,"w":6,"h":4,"e":"casaAnao","nome":"Casa de anão","porta":null,"k":null,"placa":""}],"deco":[{"k":"braseiro","x":13,"y":9},{"k":"braseiro","x":26,"y":9},{"k":"braseiro","x":13,"y":18},{"k":"braseiro","x":26,"y":18},{"k":"pedraVesper","x":33,"y":10},{"k":"bigorna","x":20,"y":10}],"spots":[{"x":20,"y":7,"w":1,"ks":["forja"],"nome":"A Forja-Mãe"},{"x":19,"y":7,"w":1,"ks":["forja"],"nome":"A Forja-Mãe"},{"x":21,"y":7,"w":1,"ks":["forja"],"nome":"A Forja-Mãe"},{"x":7,"y":7,"w":1,"ks":["ferro"],"nome":"Oficina de ferro"},{"x":33,"y":10,"w":2,"ks":["tumulo"],"nome":"A pedra do Vesper"},{"x":20,"y":10,"w":1,"fn":"bigorna","nome":"A bigorna velha"},{"x":32,"y":7,"w":1,"fn":"mestres","nome":"Salão dos Mestres"}],"saidas":[{"x":2,"y":19,"w":2,"h":3,"ks":["volta"],"nome":"Voltar pelo Vão"}],"npcs":[{"id":"durgo","x":21,"y":10,"rot":[[21,10,"martelar",600,"left"],[22,8,"olhar",300,"up"]],"p":"durgo","falas":"durgo","ks":["forja"]},{"id":"hilda","x":8,"y":9,"rot":[[8,9,"martelar",500,"up"],[11,9,"olhar",300,"right"]],"p":"hilda","falas":"hilda"},{"id":"anao1","x":17,"y":17,"p":"anao","falas":"anao","rot":[[14,17,"carregar",200,"left"],[25,17,"carregar",200,"right"],[19,20,"olhar",200,"down"]]},{"id":"anao2","x":30,"y":11,"rot":[[30,11,"olhar",300,"up"],[33,11,"rezar",500,"up"]],"p":"anao2","falas":"anao"},{"id":"anao3","x":24,"y":20,"rot":[[24,20,"varrer",500,"left"],[18,20,"varrer",400,"right"]],"p":"anao3","falas":"anao"}],"chega":[4,20],"rows":["rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrrrrrrrrrrrrrrXXXXXXXXXXrrrrrrrrrrrrrrr","rrBBXXXXXXXBBBBXXXXXXXXXXBBBBXXXXXXXBBrr","rrBBXXXXXXXBBBBXXXXXXXXXXBBBBXXXXXXXBBrr","rrBBXXXXXXXBBBBXXXXXXXXXXBBBBXXXXXXXBBrr","rrBBXXXXXXXBBBBXXXXXXXXXXBBBBXXXXXXXBBrr","rrBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBrr","rrBBBBBBBBBBBWBBBBBBBBBBBBWBBBBBBBBBBBrr","rrBBBBBBBBBBBBBBBBBBWBBBBBBBBBBBBWWBBBrr","rrBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBrr","rrBBBBBBBBBBBBBLLLLLLLLLBBBBBBBBBBBBBBrr","rrLBBBBBBBBBBLLBBBBBBBBBLLLBBBBBBBBBLLrr","rrBLLLLLLLLBBBBBBBBBBBBBBBBBBLLLLLLLBBrr","rrBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBrr","rrBBBXXXXXXBBBBBBBBBBBBBBBBBBXXXXXXBBBrr","rrBBBXXXXXXBBBBBBBBBBBBBBBBBBXXXXXXBBBrr","rrBBBXXXXXXBBWBBBBBBBBBBBBWBBXXXXXXBBBrr","rrBBBXXXXXXBBBBBBBBBBBBBBBBBBXXXXXXBBBrr","rrBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBrr","rrBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"],"w":40,"h":24},"ninho":{"nm":"O Ninho do Norte","tema":"ninho","pr":[],"deco":[{"k":"juiz","x":13,"y":0,"w":12,"h":5},{"k":"pedraQuente","x":18,"y":8},{"k":"cristal","x":5,"y":7},{"k":"cristal","x":32,"y":7},{"k":"cristal","x":5,"y":19},{"k":"cristal","x":32,"y":19}],"spots":[{"x":18,"y":8,"w":2,"ks":["calor"],"nome":"A pedra quente"},{"x":16,"y":4,"w":6,"ks":["juiz"],"nome":"O Juiz (ouvir)"}],"saidas":[{"x":2,"y":20,"w":2,"h":2,"ks":["volta"],"nome":"Voltar pelo Vão"}],"npcs":[{"id":"sarca","x":28,"y":13,"p":"sarca","falas":"sarca"},{"id":"drag1","x":9,"y":13,"p":"dragaoP","falas":"dragao"},{"id":"drag2","x":14,"y":19,"p":"dragaoP2","falas":"dragao"}],"chega":[4,20],"rows":["rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBrr","rrBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBrr","rrBBBWBBBBBBBBBBBBBBBBBBBBBBBBBBWBBBrr","rrBBBBnnnnnnnBBBBBWWBBBBBnnnnnnnBBBBrr","rrBBBBnnnnnnnBBBBBBBBBBBBnnnnnnnBBBBrr","rrBBBBnnnnnnnBBBBBBBBBBBBnnnnnnnBBBBrr","rrBBBBnnnnnnnBBBBBBBBBBBBnnnnnnnBBBBrr","rrBBBBnnnnnnnBBBBBBBBBBBBnnnnnnnBBBBrr","rrBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBrr","rrBBBBBBBBBBLLLLLBBBBBBBBBBBBBBLLLLBrr","rrBBBBBBLLLLBBBBBBBBLBBBBBBLLLLBBBBBrr","rrBLLLLLBBBBBBBnnnnnnLLLLLLBBBBBBBBBrr","rrBBBBBBBBBBBBBnnnnnnnBBBBBBBBBBBBBBrr","rrBBBBBBBBBBBBBnnnnnnnBBBBBBBBBBBBBBrr","rrBBBWBBBBBBBBBnnnnnnnBBBBBBBBBBWBBBrr","rrBBBBBBBBBBBBBnnnnnnnBBBBBBBBBBBBBBrr","rrBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"],"w":38,"h":24},"copa":{"nm":"A Copa de Vidro","tema":"vidro","pr":[{"x":13,"y":2,"w":11,"h":5,"e":"salaoVidro","nome":"O Conselho da Copa","porta":19,"k":"conselho","placa":""},{"x":33,"y":1,"w":4,"h":6,"e":"torreVidro","nome":"A torre da Sentinela","porta":34,"k":"torre","placa":""},{"x":4,"y":3,"w":6,"h":4,"e":"casaVidro","nome":"Casa","porta":null,"k":null,"placa":""},{"x":4,"y":15,"w":6,"h":4,"e":"casaVidro","nome":"Casa","porta":null,"k":null,"placa":""},{"x":31,"y":15,"w":6,"h":4,"e":"casaVidro","nome":"Casa","porta":33,"k":"casaElfo","placa":""},{"x":23,"y":17,"w":5,"h":4,"e":"casaVidro","nome":"Casa","porta":null,"k":null,"placa":""}],"deco":[{"k":"arvoreVidro","x":0,"y":0,"v":0},{"k":"arvoreVidro","x":2,"y":0,"v":2},{"k":"arvoreVidro","x":4,"y":0,"v":1},{"k":"arvoreVidro","x":6,"y":0,"v":0},{"k":"arvoreVidro","x":8,"y":0,"v":2},{"k":"arvoreVidro","x":10,"y":0,"v":1},{"k":"arvoreVidro","x":10,"y":25,"v":2},{"k":"arvoreVidro","x":12,"y":0,"v":0},{"k":"arvoreVidro","x":12,"y":25,"v":1},{"k":"arvoreVidro","x":14,"y":0,"v":2},{"k":"arvoreVidro","x":14,"y":25,"v":0},{"k":"arvoreVidro","x":16,"y":0,"v":1},{"k":"arvoreVidro","x":16,"y":25,"v":2},{"k":"arvoreVidro","x":18,"y":25,"v":1},{"k":"arvoreVidro","x":20,"y":25,"v":0},{"k":"arvoreVidro","x":22,"y":0,"v":1},{"k":"arvoreVidro","x":22,"y":25,"v":2},{"k":"arvoreVidro","x":24,"y":0,"v":0},{"k":"arvoreVidro","x":24,"y":25,"v":1},{"k":"arvoreVidro","x":26,"y":0,"v":2},{"k":"arvoreVidro","x":26,"y":25,"v":0},{"k":"arvoreVidro","x":28,"y":0,"v":1},{"k":"arvoreVidro","x":28,"y":25,"v":2},{"k":"arvoreVidro","x":30,"y":0,"v":0},{"k":"arvoreVidro","x":32,"y":0,"v":2},{"k":"arvoreVidro","x":32,"y":25,"v":0},{"k":"arvoreVidro","x":34,"y":0,"v":1},{"k":"arvoreVidro","x":34,"y":25,"v":2},{"k":"arvoreVidro","x":36,"y":0,"v":0},{"k":"arvoreVidro","x":36,"y":25,"v":1},{"k":"arvoreVidro","x":38,"y":0,"v":2},{"k":"arvoreVidro","x":38,"y":25,"v":0},{"k":"arvoreVidro","x":0,"y":1,"v":1},{"k":"arvoreVidro","x":39,"y":1,"v":0},{"k":"arvoreVidro","x":0,"y":3,"v":0},{"k":"arvoreVidro","x":39,"y":3,"v":2},{"k":"arvoreVidro","x":0,"y":5,"v":2},{"k":"arvoreVidro","x":39,"y":5,"v":1},{"k":"arvoreVidro","x":0,"y":7,"v":1},{"k":"arvoreVidro","x":39,"y":7,"v":0},{"k":"arvoreVidro","x":0,"y":9,"v":0},{"k":"arvoreVidro","x":39,"y":9,"v":2},{"k":"arvoreVidro","x":0,"y":11,"v":2},{"k":"arvoreVidro","x":0,"y":13,"v":1},{"k":"arvoreVidro","x":0,"y":15,"v":0},{"k":"arvoreVidro","x":39,"y":15,"v":2},{"k":"arvoreVidro","x":0,"y":17,"v":2},{"k":"arvoreVidro","x":39,"y":17,"v":1},{"k":"arvoreVidro","x":0,"y":19,"v":1},{"k":"arvoreVidro","x":39,"y":19,"v":0},{"k":"arvoreVidro","x":0,"y":21,"v":0},{"k":"arvoreVidro","x":39,"y":21,"v":2},{"k":"arvoreVidro","x":0,"y":23,"v":2},{"k":"arvoreVidro","x":39,"y":23,"v":1},{"k":"arvoreVidro","x":10,"y":9,"v":1},{"k":"arvoreVidro","x":27,"y":10,"v":1},{"k":"arvoreVidro","x":15,"y":19,"v":1},{"k":"arvoreVidro","x":33,"y":22,"v":1},{"k":"arvoreVidro","x":8,"y":7,"v":0},{"k":"arvoreVidro","x":24,"y":4,"v":1},{"k":"fonteVidro","x":19,"y":14,"w":2},{"k":"barraca","x":10,"y":13,"w":3,"v":6},{"k":"barraca","x":14,"y":13,"w":3,"v":3},{"k":"musgoLuz","x":9,"y":11},{"k":"musgoLuz","x":16,"y":11},{"k":"musgoLuz","x":24,"y":11},{"k":"musgoLuz","x":11,"y":21},{"k":"musgoLuz","x":35,"y":11}],"spots":[{"x":10,"y":13,"w":3,"ks":["mercado"],"nome":"Mercado de Orvalho"},{"x":14,"y":13,"w":3,"ks":["mercado"],"nome":"Mercado de Orvalho"},{"x":19,"y":14,"w":2,"ks":["fonte"],"nome":"A fonte de vidro"},{"x":34,"y":6,"w":1,"fn":"torreVidro","nome":"A torre da Sentinela"}],"saidas":[{"x":19,"y":0,"w":2,"h":1,"ks":["rota"],"nome":"O Bosque Fosco"},{"x":0,"y":21,"w":1,"h":3,"ks":["volta"],"nome":"A Orla (voltar)"},{"x":39,"y":11,"w":1,"h":3,"ks":["clareira"],"nome":"A clareira do leste"}],"npcs":[{"id":"oriel","x":21,"y":8,"rot":[[21,8,"olhar",500,"down"],[17,8,"ler",400,"down"]],"p":"oriel","falas":"oriel","ks":["conselho"]},{"id":"sael","x":4,"y":21,"rot":[[4,21,"vigiar",600,"left"],[6,22,"olhar",300,"down"]],"p":"sael","falas":"sael","ks":["sael"]},{"id":"elfo1","x":12,"y":14,"rot":[[12,14,"vender",600,"up"]],"p":"elfo1","falas":"elfo"},{"id":"elfo2","x":25,"y":12,"rot":[[25,12,"olhar",300,"up"],[34,12,"varrer",400,"left"],[22,9,"ler",300,"up"]],"p":"elfo2","falas":"elfo"},{"id":"elfo3","x":8,"y":19,"rot":[[8,19,"olhar",400,"right"],[14,22,"rezar",500,"up"]],"p":"elfo3","falas":"elfo","casa":true},{"id":"elfoC","x":22,"y":15,"rot":[[22,15,"brincar",300,"down"],[17,16,"brincar",300,"left"]],"p":"elfoC","falas":"elfoC"}],"chega":[2,22],"rows":["W;W;W;W;W;W;W;W;W;;;;;W;W;W;W~W;W;W;W;W;","W;;;;;;;;;;;;;;;;;;;;;;;;;;;;~;;;XXXX;;W",";;;;;;;;;;;;;XXXXXXXXXXX;;;;;;~;;XXXX;;;","W;;;XXXXXX;;;XXXXXXXXXXX;;;;;;~;;XXXX;;W",";;;;XXXXXX;;;XXXXXXXXXXXW;;;;;~;;XXXX;;;","W;;;XXXXXX;;;XXXXXXXXXXX;;;;;;~;;XXXX;;W",";;;;XXXXXX;;;XXXXXXXXXXX;;;;;;~;;XXXX;;;","W;;;;;;;W;;;;;;;;;;ttttttttttttttttt;;;W",";;;;;;;;;;;;;;;;;;;tt;;;;;;;;;~;;;;;;;;;","W;;;;;;;;;W;;;;;;;;tt;;;;;;;;~;;;;;;;;;W",";;;;;;;;;;;;;;;;;;;tt;;;;;;W;~;;;;;;;;;;","W;;;;;;;;;;;;;;;;;;tt;;;;;;;~;;;;;;;;;;;",";;tttttttttttttttttttttttttttttttttttt;;","W;;t;;;;;;;;;;;;;;;tt;;;;;;;~;;;;;;;;;;;",";;;t;;;;;;;;;;;;;;;WW;;;;;;;~;;;;;;;;;;;","W;;tXXXXXX;;;;;;;;;tt;;;;;;;~;;XXXXXX;;W",";;;tXXXXXX;;;;;;;;;tt;;;;;;;~;;XXXXXX;;;","W;;tXXXXXX;;;;;;;;;tt;;XXXXX~;;XXXXXX;;W",";;;tXXXXXX;;;;;;;;;tt;;XXXXX;~;XXXXXX;;;","W;;t;;;;;;;;;;;W;;;tt;;XXXXX;~;;;;;;;;;W",";;;t;;;;;;;;;;;;;;;tt;;XXXXX;~;;;;;;;;;;","W;;t;;;;;;;;;;;;;;;tt;;;;;;;;;~;;;;;;;;W",";;ttttttt;;;;;;;;;;tt;;;;;;;;;~;;W;;;;;;","W;;;;;;;;;;;;;;;;;;tt;;;;;;;;;~;;;;;;;;W",";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;~;;;;;;;;;",";;;;;;;;;;W;W;W;W;W;W;W;W;W;W;~;W;W;W;W;"],"w":40,"h":26}};
+const CIDADES12 = {"baixo":{"nm":"Auren · Bairro Baixo","tema":"auren","pr":[{"x":0,"y":0,"w":5,"h":10,"e":"casaA","nome":"Casa","porta":null,"k":null,"placa":""},{"x":6,"y":0,"w":6,"h":9,"e":"papelaria","nome":"Papelaria Pena & Fuligem","porta":8,"k":"papelaria","placa":"PAPELARIA"},{"x":13,"y":0,"w":7,"h":8,"e":"casaB","nome":"Sobrado","porta":null,"k":null,"placa":""},{"x":21,"y":0,"w":8,"h":11,"e":"estalagem","nome":"Estalagem do Pavio Torto","porta":25,"k":"estalagem","placa":"ESTALAGEM"},{"x":31,"y":0,"w":4,"h":9,"e":"torre","nome":"O campanário","porta":32,"k":"sino","placa":""},{"x":37,"y":0,"w":7,"h":10,"e":"casaA","nome":"Casa","porta":null,"k":null,"placa":""},{"x":24,"y":15,"w":10,"h":4,"e":"quarteirao","nome":"Casas de costas","porta":null,"k":null,"placa":""}],"deco":[{"k":"poste","x":5,"y":12},{"k":"poste","x":19,"y":11},{"k":"poste","x":36,"y":12},{"k":"poste","x":11,"y":22},{"k":"poste","x":31,"y":21},{"k":"poste","x":40,"y":20},{"k":"arvore","x":12,"y":13},{"k":"arvore","x":22,"y":22},{"k":"arvore","x":38,"y":17},{"k":"arvore","x":3,"y":21},{"k":"barraca","x":9,"y":16,"w":3,"v":0},{"k":"barraca","x":14,"y":16,"w":3,"v":1},{"k":"barraca","x":17,"y":12,"w":3,"v":2},{"k":"bueiro","x":6,"y":22},{"k":"marco","x":3,"y":13},{"k":"cartaz","x":14,"y":7}],"spots":[{"x":9,"y":16,"w":3,"ks":["loja","mercado"],"nome":"Feira do Bairro Baixo"},{"x":14,"y":16,"w":3,"ks":["loja","mercado"],"nome":"Feira do Bairro Baixo"},{"x":17,"y":12,"w":3,"ks":["loja","mercado"],"nome":"Barraca de frascos"},{"x":3,"y":13,"w":1,"fn":"marco","nome":"O Marco (salvar)"},{"x":6,"y":22,"w":1,"fn":"bueiro","nome":"A grade do bueiro"},{"x":14,"y":7,"w":1,"fn":"cartaz","nome":"Cartaz na parede"}],"saidas":[{"x":0,"y":17,"w":1,"h":3,"ks":["volta"],"nome":"Estrada de Auren (sair)"},{"x":43,"y":13,"w":1,"h":4,"para":"avenida","chega":[1,15],"nome":"Avenida do Festival"}],"npcs":[{"id":"tico","x":32,"y":12,"rot":[[32,9,"limpar",500,"up"],[34,10,"olhar",300,"down"],[38,12,"contar",400,"right"]],"p":"tico","falas":"tico"},{"id":"feir1","x":10,"y":17,"rot":[[10,17,"vender",900,"down"],[9,17,"arrumar",300,"up"]],"casa":1,"p":"feira","falas":"feira","ks":["loja","mercado"]},{"id":"feir2","x":15,"y":17,"rot":[[15,17,"vender",800,"down"],[16,17,"arrumar",300,"up"]],"casa":1,"p":"feira2","falas":"feira","ks":["loja","mercado"]},{"id":"velha","x":3,"y":15,"rot":[[3,15,"olhar",400,"right"],[7,20,"varrer",600,"left"],[4,19,"sentar",500,"down"]],"casa":1,"p":"velha","falas":"baixo"},{"id":"crianca","x":13,"y":15,"p":"crianca","falas":"crianca","rot":[[11,15,"brincar",300,"down"],[16,19,"brincar",300,"down"],[20,14,"olhar",200,"left"]],"casa":1},{"id":"lavadeira","x":34,"y":22,"rot":[[34,22,"varal",500,"up"],[30,22,"olhar",300,"down"],[27,22,"varal",400,"up"]],"casa":1,"p":"lavadeira","falas":"baixo"},{"id":"guarda","x":41,"y":13,"rot":[[41,13,"vigiar",900,"left"],[41,17,"vigiar",400,"left"]],"p":"guarda","falas":"guarda"},{"id":"poeta","x":14,"y":20,"rot":[[14,20,"ler",600,"down"],[19,21,"olhar",400,"right"]],"casa":1,"p":"poeta","falas":"poeta"},{"id":"passante","x":20,"y":13,"p":"passante","falas":"baixo","rot":[[19,13,"olhar",200,"left"],[27,13,"olhar",200,"right"],[36,19,"conversar",300,"up"],[22,20,"olhar",200,"down"]],"casa":1}],"chega":[1,18],"rows":["XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXX,,,,,,,,,XXXXXXXX,,XXXX,,XXXXXXX","XXXXX,,,,,,,,,,,,,,,,XXXXXXXX,,,,,,,,XXXXXXX",",,,,,,,,,,,,,,,,,,,,,XXXXXXXX,,,,,,,,,,,,,,,",",,,,,,,,,,,,,,,,,,,W,,,,,,,,,,,,,,,,,,,,,,,,",",,,,,W,,,,,,,,,,,WWW,,,,,,,,,,,,,,,,W,,,,,,,",",,,W,,,,;;;;W;;;;,,,,,,,,,,,,,,,,,,,,,,,,,,,",",,,,,,,,;;;;;;;;;,,,,,,,,,,,,,,,,,,,,,,,,,,,",",,,,,,,,;;;;;;;;;,,,,,,,XXXXXXXXXX,,,,,,,,,,",",,,,,,,,;WWW;;WWW,,,,,,,XXXXXXXXXX,,,,,,,,,,","tt,,,,,,;;;;;;;;;,,,,,,,XXXXXXXXXX,,,,W,,,,,","tt,,,,,,;;;;;;;;;,,,,,,,XXXXXXXXXX,,,,,,,,,,","tt,,,,,,;;;;;;;;;,,,,,,,,,,,,,,,,,,,,,,,,,,,",",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,W,,,",",,,W,,,,,,,,,,,,,,,,,,,,,,,,,,,W,,,,,,,,,,,,",",,,,,,,,,,,W,,,,,,,,,,W,,,,,,,,,,,,,,,,,,,,,",",,,,,,,,,,#############,,,,,,,,,,,,,,,,,,,,,",",,,,,#####~~~~~~~~~~~~~######,,,,,,,,,,,,,##","#####~~~~~~~~~~~~~~~~~~~~~~~~#############~~","~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~","~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~","~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~","~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"],"w":44,"h":30},"avenida":{"nm":"Auren · Avenida do Festival","tema":"auren","pr":[{"x":1,"y":0,"w":7,"h":7,"e":"palacete","nome":"Palacete","porta":null,"k":null,"placa":""},{"x":9,"y":0,"w":7,"h":7,"e":"palacete","nome":"Palacete","porta":null,"k":null,"placa":""},{"x":35,"y":0,"w":7,"h":7,"e":"palacete","nome":"Palacete","porta":null,"k":null,"placa":""},{"x":43,"y":0,"w":7,"h":7,"e":"palacete","nome":"Palacete","porta":null,"k":null,"placa":""},{"x":16,"y":0,"w":4,"h":6,"e":"casaB","nome":"Casa da Guarda","porta":null,"k":null,"placa":""},{"x":32,"y":0,"w":3,"h":6,"e":"casaB","nome":"Casa","porta":null,"k":null,"placa":""},{"x":20,"y":0,"w":12,"h":6,"e":"palacio","nome":"O Palácio da Lanterna","porta":26,"k":"palacio","placa":""}],"deco":[{"k":"arvore","x":2,"y":10},{"k":"arvore","x":10,"y":10},{"k":"arvore","x":41,"y":10},{"k":"arvore","x":49,"y":10},{"k":"arvore","x":2,"y":20},{"k":"arvore","x":10,"y":20},{"k":"arvore","x":18,"y":20},{"k":"arvore","x":34,"y":20},{"k":"arvore","x":42,"y":20},{"k":"arvore","x":50,"y":20},{"k":"poste","x":6,"y":10},{"k":"poste","x":14,"y":10},{"k":"poste","x":37,"y":10},{"k":"poste","x":45,"y":10},{"k":"poste","x":6,"y":20},{"k":"poste","x":14,"y":20},{"k":"poste","x":22,"y":20},{"k":"poste","x":30,"y":20},{"k":"poste","x":38,"y":20},{"k":"poste","x":46,"y":20},{"k":"barraca","x":3,"y":13,"w":3,"v":3},{"k":"barraca","x":40,"y":13,"w":3,"v":4},{"k":"barraca","x":45,"y":13,"w":3,"v":5},{"k":"barraca","x":12,"y":17,"w":3,"v":6},{"k":"barraca","x":36,"y":17,"w":3,"v":7},{"k":"barraca","x":44,"y":17,"w":3,"v":8},{"k":"canteiro","x":6,"y":23},{"k":"canteiro","x":14,"y":23},{"k":"canteiro","x":22,"y":23},{"k":"canteiro","x":30,"y":23},{"k":"canteiro","x":38,"y":23},{"k":"canteiro","x":46,"y":23},{"k":"quadro","x":24,"y":12},{"k":"lanternaGrande","x":26,"y":9}],"spots":[{"x":26,"y":5,"w":1,"ks":["aud","salao"],"nome":"O Palácio da Lanterna"},{"x":25,"y":5,"w":1,"ks":["aud","salao"],"nome":"O Palácio da Lanterna"},{"x":27,"y":5,"w":1,"ks":["aud","salao"],"nome":"O Palácio da Lanterna"},{"x":24,"y":12,"w":1,"ks":["rua","ouvir"],"nome":"Quadro de avisos da Coroa"},{"x":26,"y":9,"w":1,"fn":"lanterna","nome":"A Lanterna da praça"},{"x":3,"y":13,"w":3,"fn":"pastel","nome":"Pastel de festa"},{"x":40,"y":13,"w":3,"ks":["loja","mercado"],"nome":"Mercado da Avenida"},{"x":45,"y":13,"w":3,"ks":["loja","mercado"],"nome":"Mercado da Avenida"}],"saidas":[{"x":0,"y":14,"w":1,"h":2,"para":"baixo","chega":[42,14],"nome":"Bairro Baixo"},{"x":51,"y":13,"w":1,"h":4,"fn":"largo","nome":"Largo do Hospital"}],"npcs":[{"id":"pregoeiro","x":23,"y":13,"rot":[[23,13,"pregar",600,"down"],[23,13,"olhar",200,"up"]],"casa":1,"p":"pregoeiro","falas":"pregoeiro","ks":["rua","ouvir"]},{"id":"g1","x":24,"y":7,"rot":[[24,7,"vigiar",900,"down"]],"p":"guarda","falas":"guardaPal"},{"id":"g2","x":28,"y":7,"rot":[[28,7,"vigiar",900,"down"]],"p":"guarda","falas":"guardaPal"},{"id":"pasteleira","x":4,"y":14,"rot":[[4,14,"vender",900,"down"],[6,14,"arrumar",300,"up"]],"casa":1,"p":"feira2","falas":"pastel"},{"id":"dama","x":31,"y":15,"p":"dama","falas":"avenida","rot":[[29,15,"olhar",300,"left"],[36,15,"olhar",300,"right"],[33,22,"sentar",500,"down"]],"casa":1},{"id":"rapaz","x":18,"y":18,"p":"passante","falas":"avenida","rot":[[16,18,"olhar",200,"left"],[30,18,"olhar",200,"right"],[26,11,"olhar",400,"up"]],"casa":1},{"id":"iolanda","x":40,"y":15,"rot":[[40,15,"olhar",400,"up"],[44,15,"ler",400,"down"]],"casa":1,"p":"iolanda","falas":"iolanda"},{"id":"velho2","x":10,"y":24,"rot":[[10,24,"sentar",800,"down"],[18,24,"olhar",300,"up"]],"casa":1,"p":"velha","falas":"avenida"},{"id":"vendedor","x":41,"y":14,"rot":[[41,14,"vender",900,"down"],[42,14,"arrumar",300,"up"]],"casa":1,"p":"feira","falas":"feira","ks":["loja","mercado"]}],"chega":[1,15],"rows":["XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX","XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",",XXXXXXX,XXXXXXX,,,,............,,,XXXXXXX,XXXXXXX,,",",,,,,,,,,,,,,,,,,,,,............,,,,,,,,,,,,,,,,,,,,",",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",",,,,,,,,,,,,,,,,,,,,,,,,,,W,,,,,,,,,,,,,,,,,,,,,,,,,",",,W,,,W,,,W,,,W,,,,,,,,,,,,,,,,,,,,,,W,,,W,,,W,,,W,,",",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",",,,,,,,,,,,,,,,,,,,,,,,,W,,,,,,,,,,,,,,,,,,,,,,,,,,,",",,,WWW,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,WWW,,WWW,,,,",",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",",,,,,,,,,,,,WWW,,,,,,,,,,,,,,,,,,,,,WWW,,,,,WWW,,,,,",",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",",,W,,,W,,,W,,,W,,,W,,,W,,,,,,,W,,,W,,,W,,,W,,,W,,,W,",",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,",";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;",";;;;;;W;;;;;;;W;;;;;;;W;;;;;;;W;;;;;;;W;;;;;;;W;;;;;",";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;",";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;","####################################################","####################################################"],"w":52,"h":28},"salgema":{"nm":"Salgema","tema":"salgema","pr":[{"x":2,"y":3,"w":7,"h":5,"e":"santuario","nome":"O Santuário do Sal","porta":5,"k":"santuario","placa":"SANTUÁRIO"},{"x":16,"y":3,"w":6,"h":5,"e":"casaSal","nome":"Casa de pescador","porta":null,"k":null,"placa":""},{"x":23,"y":3,"w":5,"h":5,"e":"casaSal","nome":"Casa de pescador","porta":null,"k":null,"placa":""},{"x":2,"y":13,"w":6,"h":5,"e":"casaSal","nome":"Casa de pescador","porta":null,"k":null,"placa":""},{"x":16,"y":13,"w":6,"h":4,"e":"armazem","nome":"Armazém de sal","porta":null,"k":null,"placa":""},{"x":33,"y":2,"w":4,"h":6,"e":"farol","nome":"O Farol","porta":34,"k":"farol","placa":""}],"deco":[{"k":"poste","x":10,"y":7},{"k":"poste","x":22,"y":11},{"k":"poste","x":13,"y":18},{"k":"poste","x":27,"y":8},{"k":"barraca","x":18,"y":9,"w":3,"v":6},{"k":"barraca","x":23,"y":9,"w":3,"v":7},{"k":"barco","x":4,"y":20},{"k":"barco","x":9,"y":21},{"k":"barco","x":24,"y":19},{"k":"redes","x":6,"y":11}],"spots":[{"x":5,"y":7,"w":1,"ks":["bencao"],"nome":"O Santuário do Sal"},{"x":18,"y":9,"w":3,"ks":["porto"],"nome":"Mercado do porto"},{"x":23,"y":9,"w":3,"ks":["porto"],"nome":"Mercado do porto"},{"x":39,"y":12,"w":1,"ks":["mar"],"nome":"A ponta do cais"},{"x":34,"y":7,"w":1,"fn":"farol","nome":"O Farol"}],"saidas":[{"x":0,"y":8,"w":1,"h":3,"ks":["volta"],"nome":"Voltar pelo Vão"}],"npcs":[{"id":"santa","x":5,"y":9,"rot":[[5,9,"rezar",900,"down"],[8,9,"olhar",300,"right"]],"p":"santa","falas":"santa","ks":["bencao"]},{"id":"bento","x":35,"y":9,"rot":[[35,9,"olhar",500,"right"],[38,10,"pescar",600,"right"]],"p":"bento","falas":"bento"},{"id":"pesc1","x":30,"y":12,"rot":[[30,12,"pescar",800,"down"],[36,11,"olhar",300,"right"]],"casa":1,"p":"pescador","falas":"salgema"},{"id":"crianca2","x":14,"y":15,"p":"crianca","falas":"salgemaC","rot":[[13,12,"brincar",300,"down"],[13,20,"brincar",300,"down"],[9,20,"olhar",200,"down"]],"casa":1},{"id":"peixeira","x":19,"y":10,"rot":[[19,10,"vender",900,"down"],[24,10,"arrumar",300,"up"]],"casa":1,"p":"feira2","falas":"salgema","ks":["porto"]},{"id":"velhoSal","x":8,"y":12,"rot":[[8,12,"remendar",900,"down"],[10,12,"olhar",200,"right"]],"casa":1,"p":"velha","falas":"salgema"}],"chega":[1,9],"rows":["rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrXXXXrrrrr","ssXXXXXXXsss,,,sXXXXXXsXXXXXsssrrXXXXrr~~~","ssXXXXXXXsss,,,sXXXXXXsXXXXXsssrrXXXXrr~~~","ssXXXXXXXsss,,,sXXXXXXsXXXXXsssrrXXXXrr~~~","ssXXXXXXXsss,,,sXXXXXXsXXXXXsssrrXXXXrr~~~","ssXXXXXXXsWs,,,sXXXXXXsXXXXXsssrrXXXXrr~~~",",,,,,,,,,,,,,,,,,,,,,,,,,,,W,,srrr.rrrr~~~",",,,,,,,,,,,,,,,,,,WWW,,WWW,,,...........~~",",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,~~~~~~~~..~~","ssssssWsssss,,,sssssssWsssss............~~","ssssssssssss,,,sssssssssssss............~~","ssXXXXXXssss,,,sXXXXXXsssssss~~~~~~~~~..~~","ssXXXXXXssss,,,sXXXXXXsssssss~~~~~~~~~..~~","ssXXXXXXssss,,,sXXXXXXsssssss~~~~~~~~~~~~~","ssXXXXXXssss,,,sXXXXXXsssssss~~~~~~~~~~~~~","ssXXXXXXssss,,,ssssssssssssss~~~~~~~~~~~~~","ssssssssssss,W,sssssssssssssss~~~~~~~~~~~~","ssssssssssss,,,sssssssssWsssss~~~~~~~~~~~~","ssssWsssssss,,,ssssssssssssssss~~~~~~~~~~~","sssssssssWss,,,ssssssssssssssss~~~~~~~~~~~","ssssssssssss,,,ssssssssssssssss~~~~~~~~~~~","~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~","~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~","~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"],"w":42,"h":26},"forja":{"nm":"Fundo-de-Forja","tema":"forja","pr":[{"x":15,"y":3,"w":10,"h":5,"e":"forjaMae","nome":"A Forja-Mãe","porta":20,"k":"forjaMae","placa":""},{"x":4,"y":4,"w":7,"h":4,"e":"oficinaAnao","nome":"Oficina de ferro","porta":7,"k":"ferro","placa":"FERRO"},{"x":29,"y":4,"w":7,"h":4,"e":"casaAnao","nome":"Salão dos Mestres","porta":32,"k":"mestres","placa":"MESTRES"},{"x":5,"y":16,"w":6,"h":4,"e":"casaAnao","nome":"Casa de anão","porta":null,"k":null,"placa":""},{"x":29,"y":16,"w":6,"h":4,"e":"casaAnao","nome":"Casa de anão","porta":null,"k":null,"placa":""}],"deco":[{"k":"braseiro","x":13,"y":9},{"k":"braseiro","x":26,"y":9},{"k":"braseiro","x":13,"y":18},{"k":"braseiro","x":26,"y":18},{"k":"pedraVesper","x":33,"y":10},{"k":"bigorna","x":20,"y":10}],"spots":[{"x":20,"y":7,"w":1,"ks":["forja"],"nome":"A Forja-Mãe"},{"x":19,"y":7,"w":1,"ks":["forja"],"nome":"A Forja-Mãe"},{"x":21,"y":7,"w":1,"ks":["forja"],"nome":"A Forja-Mãe"},{"x":7,"y":7,"w":1,"ks":["ferro"],"nome":"Oficina de ferro"},{"x":33,"y":10,"w":2,"ks":["tumulo"],"nome":"A pedra do Vesper"},{"x":20,"y":10,"w":1,"fn":"bigorna","nome":"A bigorna velha"},{"x":32,"y":7,"w":1,"fn":"mestres","nome":"Salão dos Mestres"}],"saidas":[{"x":2,"y":19,"w":2,"h":3,"ks":["volta"],"nome":"Voltar pelo Vão"}],"npcs":[{"id":"durgo","x":21,"y":10,"rot":[[21,10,"martelar",600,"left"],[22,8,"olhar",300,"up"]],"p":"durgo","falas":"durgo","ks":["forja"]},{"id":"hilda","x":8,"y":9,"rot":[[8,9,"martelar",500,"up"],[11,9,"olhar",300,"right"]],"p":"hilda","falas":"hilda"},{"id":"anao1","x":17,"y":17,"p":"anao","falas":"anao","rot":[[14,17,"carregar",200,"left"],[25,17,"carregar",200,"right"],[19,20,"olhar",200,"down"]]},{"id":"anao2","x":30,"y":11,"rot":[[30,11,"olhar",300,"up"],[33,11,"rezar",500,"up"]],"p":"anao2","falas":"anao"},{"id":"anao3","x":24,"y":20,"rot":[[24,20,"varrer",500,"left"],[18,20,"varrer",400,"right"]],"p":"anao3","falas":"anao"}],"chega":[4,20],"rows":["rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrrrrrrrrrrrrrrXXXXXXXXXXrrrrrrrrrrrrrrr","rrBBXXXXXXXBBBBXXXXXXXXXXBBBBXXXXXXXBBrr","rrBBXXXXXXXBBBBXXXXXXXXXXBBBBXXXXXXXBBrr","rrBBXXXXXXXBBBBXXXXXXXXXXBBBBXXXXXXXBBrr","rrBBXXXXXXXBBBBXXXXXXXXXXBBBBXXXXXXXBBrr","rrBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBrr","rrBBBBBBBBBBBWBBBBBBBBBBBBWBBBBBBBBBBBrr","rrBBBBBBBBBBBBBBBBBBWBBBBBBBBBBBBWWBBBrr","rrBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBrr","rrBBBBBBBBBBBBBLLLLLLLLLBBBBBBBBBBBBBBrr","rrLBBBBBBBBBBLLBBBBBBBBBLLLBBBBBBBBBLLrr","rrBLLLLLLLLBBBBBBBBBBBBBBBBBBLLLLLLLBBrr","rrBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBrr","rrBBBXXXXXXBBBBBBBBBBBBBBBBBBXXXXXXBBBrr","rrBBBXXXXXXBBBBBBBBBBBBBBBBBBXXXXXXBBBrr","rrBBBXXXXXXBBWBBBBBBBBBBBBWBBXXXXXXBBBrr","rrBBBXXXXXXBBBBBBBBBBBBBBBBBBXXXXXXBBBrr","rrBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBrr","rrBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"],"w":40,"h":24},"ninho":{"nm":"O Ninho do Norte","tema":"ninho","pr":[],"deco":[{"k":"juiz","x":13,"y":0,"w":12,"h":5},{"k":"pedraQuente","x":18,"y":8},{"k":"cristal","x":5,"y":7},{"k":"cristal","x":32,"y":7},{"k":"cristal","x":5,"y":19},{"k":"cristal","x":32,"y":19}],"spots":[{"x":18,"y":8,"w":2,"ks":["calor"],"nome":"A pedra quente"},{"x":16,"y":4,"w":6,"ks":["juiz"],"nome":"O Juiz (ouvir)"}],"saidas":[{"x":2,"y":20,"w":2,"h":2,"ks":["volta"],"nome":"Voltar pelo Vão"}],"npcs":[{"id":"sarca","x":28,"y":13,"p":"sarca","falas":"sarca"},{"id":"drag1","x":9,"y":13,"p":"dragaoP","falas":"dragao"},{"id":"drag2","x":14,"y":19,"p":"dragaoP2","falas":"dragao"}],"chega":[4,20],"rows":["rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBrr","rrBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBrr","rrBBBWBBBBBBBBBBBBBBBBBBBBBBBBBBWBBBrr","rrBBBBnnnnnnnBBBBBWWBBBBBnnnnnnnBBBBrr","rrBBBBnnnnnnnBBBBBBBBBBBBnnnnnnnBBBBrr","rrBBBBnnnnnnnBBBBBBBBBBBBnnnnnnnBBBBrr","rrBBBBnnnnnnnBBBBBBBBBBBBnnnnnnnBBBBrr","rrBBBBnnnnnnnBBBBBBBBBBBBnnnnnnnBBBBrr","rrBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBrr","rrBBBBBBBBBBLLLLLBBBBBBBBBBBBBBLLLLBrr","rrBBBBBBLLLLBBBBBBBBLBBBBBBLLLLBBBBBrr","rrBLLLLLBBBBBBBnnnnnnLLLLLLBBBBBBBBBrr","rrBBBBBBBBBBBBBnnnnnnnBBBBBBBBBBBBBBrr","rrBBBBBBBBBBBBBnnnnnnnBBBBBBBBBBBBBBrr","rrBBBWBBBBBBBBBnnnnnnnBBBBBBBBBBWBBBrr","rrBBBBBBBBBBBBBnnnnnnnBBBBBBBBBBBBBBrr","rrBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr","rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"],"w":38,"h":24},"copa":{"nm":"A Copa de Vidro","tema":"vidro","pr":[{"x":13,"y":2,"w":11,"h":5,"e":"salaoVidro","nome":"O Conselho da Copa","porta":19,"k":"conselho","placa":""},{"x":33,"y":1,"w":4,"h":6,"e":"torreVidro","nome":"A torre da Sentinela","porta":34,"k":"torre","placa":""},{"x":4,"y":3,"w":6,"h":4,"e":"casaVidro","nome":"Casa","porta":null,"k":null,"placa":""},{"x":4,"y":15,"w":6,"h":4,"e":"casaVidro","nome":"Casa","porta":null,"k":null,"placa":""},{"x":31,"y":15,"w":6,"h":4,"e":"casaVidro","nome":"Casa","porta":33,"k":"casaElfo","placa":""},{"x":23,"y":17,"w":5,"h":4,"e":"casaVidro","nome":"Casa","porta":null,"k":null,"placa":""}],"deco":[{"k":"arvoreVidro","x":0,"y":0,"v":0},{"k":"arvoreVidro","x":2,"y":0,"v":2},{"k":"arvoreVidro","x":4,"y":0,"v":1},{"k":"arvoreVidro","x":6,"y":0,"v":0},{"k":"arvoreVidro","x":8,"y":0,"v":2},{"k":"arvoreVidro","x":10,"y":0,"v":1},{"k":"arvoreVidro","x":10,"y":25,"v":2},{"k":"arvoreVidro","x":12,"y":0,"v":0},{"k":"arvoreVidro","x":12,"y":25,"v":1},{"k":"arvoreVidro","x":14,"y":0,"v":2},{"k":"arvoreVidro","x":14,"y":25,"v":0},{"k":"arvoreVidro","x":16,"y":0,"v":1},{"k":"arvoreVidro","x":16,"y":25,"v":2},{"k":"arvoreVidro","x":18,"y":25,"v":1},{"k":"arvoreVidro","x":20,"y":25,"v":0},{"k":"arvoreVidro","x":22,"y":0,"v":1},{"k":"arvoreVidro","x":22,"y":25,"v":2},{"k":"arvoreVidro","x":24,"y":0,"v":0},{"k":"arvoreVidro","x":24,"y":25,"v":1},{"k":"arvoreVidro","x":26,"y":0,"v":2},{"k":"arvoreVidro","x":26,"y":25,"v":0},{"k":"arvoreVidro","x":28,"y":0,"v":1},{"k":"arvoreVidro","x":28,"y":25,"v":2},{"k":"arvoreVidro","x":30,"y":0,"v":0},{"k":"arvoreVidro","x":32,"y":0,"v":2},{"k":"arvoreVidro","x":32,"y":25,"v":0},{"k":"arvoreVidro","x":34,"y":0,"v":1},{"k":"arvoreVidro","x":34,"y":25,"v":2},{"k":"arvoreVidro","x":36,"y":0,"v":0},{"k":"arvoreVidro","x":36,"y":25,"v":1},{"k":"arvoreVidro","x":38,"y":0,"v":2},{"k":"arvoreVidro","x":38,"y":25,"v":0},{"k":"arvoreVidro","x":0,"y":1,"v":1},{"k":"arvoreVidro","x":39,"y":1,"v":0},{"k":"arvoreVidro","x":0,"y":3,"v":0},{"k":"arvoreVidro","x":39,"y":3,"v":2},{"k":"arvoreVidro","x":0,"y":5,"v":2},{"k":"arvoreVidro","x":39,"y":5,"v":1},{"k":"arvoreVidro","x":0,"y":7,"v":1},{"k":"arvoreVidro","x":39,"y":7,"v":0},{"k":"arvoreVidro","x":0,"y":9,"v":0},{"k":"arvoreVidro","x":39,"y":9,"v":2},{"k":"arvoreVidro","x":0,"y":11,"v":2},{"k":"arvoreVidro","x":0,"y":13,"v":1},{"k":"arvoreVidro","x":0,"y":15,"v":0},{"k":"arvoreVidro","x":39,"y":15,"v":2},{"k":"arvoreVidro","x":0,"y":17,"v":2},{"k":"arvoreVidro","x":39,"y":17,"v":1},{"k":"arvoreVidro","x":0,"y":19,"v":1},{"k":"arvoreVidro","x":39,"y":19,"v":0},{"k":"arvoreVidro","x":0,"y":21,"v":0},{"k":"arvoreVidro","x":39,"y":21,"v":2},{"k":"arvoreVidro","x":0,"y":23,"v":2},{"k":"arvoreVidro","x":39,"y":23,"v":1},{"k":"arvoreVidro","x":10,"y":9,"v":1},{"k":"arvoreVidro","x":27,"y":10,"v":1},{"k":"arvoreVidro","x":15,"y":19,"v":1},{"k":"arvoreVidro","x":33,"y":22,"v":1},{"k":"arvoreVidro","x":8,"y":7,"v":0},{"k":"arvoreVidro","x":24,"y":4,"v":1},{"k":"fonteVidro","x":19,"y":14,"w":2},{"k":"barraca","x":10,"y":13,"w":3,"v":6},{"k":"barraca","x":14,"y":13,"w":3,"v":3},{"k":"musgoLuz","x":9,"y":11},{"k":"musgoLuz","x":16,"y":11},{"k":"musgoLuz","x":24,"y":11},{"k":"musgoLuz","x":11,"y":21},{"k":"musgoLuz","x":35,"y":11}],"spots":[{"x":10,"y":13,"w":3,"ks":["mercado"],"nome":"Mercado de Orvalho"},{"x":14,"y":13,"w":3,"ks":["mercado"],"nome":"Mercado de Orvalho"},{"x":19,"y":14,"w":2,"ks":["fonte"],"nome":"A fonte de vidro"},{"x":34,"y":6,"w":1,"fn":"torreVidro","nome":"A torre da Sentinela"}],"saidas":[{"x":19,"y":0,"w":2,"h":1,"ks":["rota"],"nome":"O Bosque Fosco"},{"x":0,"y":21,"w":1,"h":3,"ks":["volta"],"nome":"A Orla (voltar)"},{"x":39,"y":11,"w":1,"h":3,"ks":["clareira"],"nome":"A clareira do leste"}],"npcs":[{"id":"oriel","x":21,"y":8,"rot":[[21,8,"olhar",500,"down"],[17,8,"ler",400,"down"]],"p":"oriel","falas":"oriel","ks":["conselho"]},{"id":"sael","x":4,"y":21,"rot":[[4,21,"vigiar",600,"left"],[6,22,"olhar",300,"down"]],"p":"sael","falas":"sael","ks":["sael"]},{"id":"elfo1","x":12,"y":14,"rot":[[12,14,"vender",600,"up"]],"p":"elfo1","falas":"elfo"},{"id":"elfo2","x":25,"y":12,"rot":[[25,12,"olhar",300,"up"],[34,12,"varrer",400,"left"],[22,9,"ler",300,"up"]],"p":"elfo2","falas":"elfo"},{"id":"elfo3","x":8,"y":19,"rot":[[8,19,"olhar",400,"right"],[14,22,"rezar",500,"up"]],"p":"elfo3","falas":"elfo","casa":true},{"id":"elfoC","x":22,"y":15,"rot":[[22,15,"brincar",300,"down"],[17,16,"brincar",300,"left"]],"p":"elfoC","falas":"elfoC"}],"chega":[2,22],"rows":["W;W;W;W;W;W;W;W;W;;;;;W;W;W;W~W;W;W;W;W;","W;;;;;;;;;;;;;;;;;;;;;;;;;;;;~;;;XXXX;;W",";;;;;;;;;;;;;XXXXXXXXXXX;;;;;;~;;XXXX;;;","W;;;XXXXXX;;;XXXXXXXXXXX;;;;;;~;;XXXX;;W",";;;;XXXXXX;;;XXXXXXXXXXXW;;;;;~;;XXXX;;;","W;;;XXXXXX;;;XXXXXXXXXXX;;;;;;~;;XXXX;;W",";;;;XXXXXX;;;XXXXXXXXXXX;;;;;;~;;XXXX;;;","W;;;;;;;W;;;;;;;;;;ttttttttttttttttt;;;W",";;;;;;;;;;;;;;;;;;;tt;;;;;;;;;~;;;;;;;;;","W;;;;;;;;;W;;;;;;;;tt;;;;;;;;~;;;;;;;;;W",";;;;;;;;;;;;;;;;;;;tt;;;;;;W;~;;;;;;;;;;","W;;;;;;;;;;;;;;;;;;tt;;;;;;;~;;;;;;;;;;;",";;tttttttttttttttttttttttttttttttttttt;;","W;;t;;;;;;;;;;;;;;;tt;;;;;;;~;;;;;;;;;;;",";;;t;;;;;;;;;;;;;;;WW;;;;;;;~;;;;;;;;;;;","W;;tXXXXXX;;;;;;;;;tt;;;;;;;~;;XXXXXX;;W",";;;tXXXXXX;;;;;;;;;tt;;;;;;;~;;XXXXXX;;;","W;;tXXXXXX;;;;;;;;;tt;;XXXXX~;;XXXXXX;;W",";;;tXXXXXX;;;;;;;;;tt;;XXXXX;~;XXXXXX;;;","W;;t;;;;;;;;;;;W;;;tt;;XXXXX;~;;;;;;;;;W",";;;t;;;;;;;;;;;;;;;tt;;XXXXX;~;;;;;;;;;;","W;;t;;;;;;;;;;;;;;;tt;;;;;;;;;~;;;;;;;;W",";;ttttttt;;;;;;;;;;tt;;;;;;;;;~;;W;;;;;;","W;;;;;;;;;;;;;;;;;;tt;;;;;;;;;~;;;;;;;;W",";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;~;;;;;;;;;",";;;;;;;;;;W;W;W;W;W;W;W;W;W;W;~;W;W;W;W;"],"w":40,"h":26},"casaBau":{"nm":"A Casa do Baú","tema":"casa","pr":[],"deco":[{"k":"camaEstrelas","x":2,"y":4,"w":3},{"k":"lampadas","x":6,"y":2,"w":3},{"k":"janelaEstrela","x":4,"y":1,"w":2},{"k":"livrosLume","x":8,"y":6,"w":1},{"k":"tapeteLume","x":3,"y":7,"w":1},{"k":"parapeito","x":11,"y":2,"w":8},{"k":"vaso","x":11,"y":4,"w":1},{"k":"vaso","x":18,"y":4,"w":1},{"k":"escada","x":12,"y":7,"w":2},{"k":"rede","x":16,"y":5,"w":2},{"k":"camaCasal","x":23,"y":5,"w":4},{"k":"criado","x":22,"y":3,"w":1},{"k":"criado","x":27,"y":3,"w":1},{"k":"guardaRoupa","x":20,"y":2,"w":2},{"k":"janela","x":24,"y":1,"w":2},{"k":"cadeiraBalanco","x":27,"y":7,"w":1},{"k":"fogao","x":2,"y":10,"w":2},{"k":"armario","x":2,"y":18,"w":3},{"k":"barris","x":7,"y":11,"w":1},{"k":"mesinha","x":3,"y":15,"w":3},{"k":"panelas","x":1,"y":13,"w":1},{"k":"estante","x":10,"y":10,"w":2},{"k":"lareira","x":13,"y":10,"w":3},{"k":"quadro","x":17,"y":1,"w":2},{"k":"mesa","x":14,"y":15,"w":2},{"k":"cadeira","x":13,"y":15,"w":1},{"k":"cadeira","x":16,"y":15,"w":1},{"k":"vaso","x":19,"y":18,"w":1},{"k":"prateleira","x":21,"y":10,"w":2},{"k":"mesaGrim","x":25,"y":10,"w":3},{"k":"camaTampa","x":23,"y":16,"w":3},{"k":"bauPequeno","x":28,"y":17,"w":1}],"spots":[{"x":23,"y":5,"w":4,"ks":["dormir"],"nome":"A cama do casal"},{"x":23,"y":16,"w":3,"ks":["dormir"],"nome":"A cama-tampa"},{"x":10,"y":10,"w":2,"ks":["lemb"],"nome":"A estante das lembranças"},{"x":25,"y":10,"w":3,"ks":["grim"],"nome":"A mesa do Grimório"},{"x":20,"y":2,"w":2,"ks":["equip"],"nome":"O guarda-roupa"},{"x":14,"y":15,"w":2,"ks":["form"],"nome":"A mesa da sala"},{"x":21,"y":10,"w":2,"fn":"prateleira19","nome":"A prateleira da esquerda"},{"x":2,"y":4,"w":3,"fn":"camaEstrelas19","nome":"A cama de estrelas"},{"x":6,"y":2,"w":3,"fn":"lampadas19","nome":"As lâmpadas da Lume"},{"x":13,"y":10,"w":3,"fn":"lareira19","nome":"A lareira"},{"x":2,"y":10,"w":2,"fn":"fogao19","nome":"O fogão"},{"x":11,"y":2,"w":8,"fn":"varanda19","nome":"A varanda"},{"x":12,"y":7,"w":2,"ks":["formas6"],"nome":"A escada"},{"x":28,"y":17,"w":1,"ks":["salvar"],"nome":"O bauzinho"}],"saidas":[{"x":14,"y":19,"w":2,"h":1,"ks":["sair"],"nome":"A porta-boca (sair)"}],"npcs":[{"id":"lumeC","x":5,"y":6,"rot":[[5,6,"ler",500,"down"],[14,12,"olhar",400,"up"],[5,12,"mexer",300,"up"],[16,4,"olhar",300,"up"]],"p":"lume","falas":"lumeCasa","ks":["lume"]}],"chega":[14,18],"tapetes":[[12,12,6,4,"#8a2a3a"],[22,14,5,4,"#5a3a6a"],[2,6,4,2,"#6a5aa8"],[22,6,6,2,"#7a3a2a"]],"rows":["##############################","##############################","#.....WWW.#WWWWWWWW#WW.......#","#.WWW.....#........#..WWWWWW.#","#.WWW.....#W......W#...WWWW..#","#.......W.#.....WW.#...WWWW..#","#.......W.#.WW.....#.........#","#.........#.WW.....#.......W.#","#.........#........#.........#","#####..##########..####..#####","#.WW...W.#WW.WWW....#WW..WWW.#","#......W.#..........#........#","#........#..........#........#","#W...........................#","#............................#","#..WWW...#...WWWW...#..WWW...#","#........#..........#..WWW...#","#........#..........#.......W#","#.WWW....#.........W#........#","##############..##############"],"w":30,"h":20}};
 
 // ================= T3: CIDADES EXPLORÁVEIS (v13) =================
 // Pedido do usuário: "Auren não tem mapa explorável, o que é um desperdício, já que tínhamos todo o conteúdo do jogo da T2,
@@ -15618,7 +15668,7 @@ async function cidade12(grupo, ops) {
       const E = CID12.esc || (CID12.esc = mk(W, H)); if (E.width !== W || E.height !== H) { E.width = W; E.height = H; } const x = E.getContext('2d'); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W, H);
       const a = subterr ? 0.45 : noite ? 0.68 : 0.3; x.fillStyle = subterr ? `rgba(20,8,6,${a})` : `rgba(8,10,34,${a})`; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'destination-out';
       const furo = (wx, wy, r, k = 1) => { const sx = wx - cx, sy = wy - cy; if (sx < -r || sx > W + r || sy < -r || sy > H + r) return; const g = x.createRadialGradient(sx, sy, 0, sx, sy, r); g.addColorStop(0, `rgba(0,0,0,${k})`); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(sx - r, sy - r, r * 2, r * 2); };
-      for (const o of d.deco) if (['poste', 'braseiro', 'lanternaGrande', 'cristal', 'pedraQuente'].includes(o.k)) furo(o.x * 16 + 8, o.y * 16 + (o.k === 'poste' ? -6 : 4), o.k === 'lanternaGrande' ? 70 : 46, 0.9);
+      for (const o of d.deco) if (['poste', 'braseiro', 'lanternaGrande', 'cristal', 'pedraQuente', 'lareira', 'fogao', 'lampadas', 'musgoLuz', 'janelaEstrela', 'criado'].includes(o.k)) furo(o.x * 16 + 8, o.y * 16 + (o.k === 'poste' ? -6 : 4), o.k === 'lanternaGrande' ? 70 : 46, 0.9);
       for (const p of d.pr) { furo((p.x + p.w / 2) * 16, (p.y + p.h) * 16 - 10, p.e === 'forjaMae' ? 90 : p.e === 'palacio' ? 80 : 30, p.e === 'forjaMae' ? 1 : 0.7); if (p.e === 'farol') furo((p.x + p.w / 2) * 16, p.y * 16 - 8, 80 + Math.sin(t / 20) * 10, 0.9); }
       if (subterr) for (let ty = Math.floor(cy / 16); ty <= Math.floor((cy + H) / 16); ty += 1) for (let tx = Math.floor(cx / 16); tx <= Math.floor((cx + W) / 16); tx += 2) if (tile12(d, tx, ty) === 'L') furo(tx * 16 + 8, ty * 16 + 8, 34, 0.7);
       if (d.tema === 'ninho') furo(19 * 16, 3 * 16, 90, 0.6);
@@ -15634,7 +15684,7 @@ async function cidade12(grupo, ops) {
     }
   };
   cena3(draw, []); if (V.fade > 0.5) await fadeIn(10);
-  if (!G.flags.tutCidade12) { G.flags.tutCidade12 = true; ocupado = true; await say('[A cidade inteira é andável agora. Cada porta e cada barraca é uma escolha. O que não tem lugar — formação, equipamento, salvar — fica no menu (X).]', 'sis'); ocupado = false; }
+  if (!G.flags.tutCidade12 && d.tema !== 'casa') { G.flags.tutCidade12 = true; ocupado = true; await say('[A cidade inteira é andável agora. Cada porta e cada barraca é uma escolha. O que não tem lugar — formação, equipamento, salvar — fica no menu (X).]', 'sis'); ocupado = false; }
   for (;;) {
     while (!acao) await wait(1);
     const A = acao; ocupado = true;
@@ -17895,6 +17945,565 @@ async function cenaCrescer18() {
   L.push(cabe7(fz >= 4 ? 'Fase final, por enquanto.' : 'Próxima fase: ' + NOME_FASE18[fz + 1] + ' (' + ['', 'nv 18 + fim do Cap. 5', 'nv 30 + Salgema', 'nv 42 + Floresta de Vidro'][fz] + ').', pw - 16));
   const _p = panel; panel = (lines, o) => _p(L, Object.assign({}, o, { title: 'O dragão', w: pw, x: -OXW() + Math.max(8, (W - pw) / 2) }));
   try { return await _r.apply(this, arguments); } finally { panel = _p; } }; } }
+
+// ================= T3 v19: GAIA DE FRENTE E DE COSTAS (andando) =================
+// Pedido: "adicionar sprites de caminhada do Gaia, ele não tem sprites de frente e costas, só de lado, isso deixa ele bem
+// travado". Para as 4 fases (filhote de cabeção, dragonete, jovem, adulto) e os 5 elementos: vista de FRENTE (focinho para
+// a câmera, os dois olhos, asas abertas atrás) e de COSTAS (espinhos da coluna, asas por cima, o rabo vindo para a câmera).
+// 4 quadros de passo (pernas alternando, corpo balançando, asas batendo). Usado no vale, nas cidades e nas expedições.
+function dragaoVista19(fase, vista, f, el) {
+  const kk = 'dv19' + fase + vista + (f % 4) + el; if (A3[kk]) return A3[kk];
+  const E = EL_FILHOTE3[el] || EL_FILHOTE3.ambar, bebe = fase === 1, s = [0, 0.8, 1, 1.4, 1.85][fase];
+  const asaW = [0, 7, 15, 19, 24][fase], W0 = Math.round((22 + asaW * 2) * s) + 4, topo = Math.round([0, 2, 10, 14, 22][fase] * s), H0 = Math.round(34 * s) + topo;
+  const P = new Pix(W0, H0), C = ramp(E.corpo), Cd = ramp(shadeHex(E.corpo, 0.72)), B = ramp(E.barriga), brilho = E.brilho;
+  const Mc = mixHex18(shadeHex(E.corpo, 0.62), E.barriga, 0.22), M = ramp(Mc), osso = ramp('#d8c8a4');
+  const cx = Math.round(W0 / 2), Y = v => Math.round(v * s) + topo, R = v => v * s, chao = H0 - 2;
+  const pas = f % 4, bob = [0, 1, 0, 1][pas], fl = [0, -2, -3, -1][pas] * (fase >= 3 ? 1.3 : 1), costas = vista === 'c';
+  const chifre = (x0, y0, x1, y1, w) => { const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, px = -dy / L * w / 2, py = dx / L * w / 2;
+    P.poly([[x0 + px, y0 + py], [x1, y1], [x0 - px, y0 - py]], (x, y) => P.tone(osso, 0.35 + 0.6 * (1 - Math.hypot(x - x1, y - y1) / L), x, y)); P.p(Math.round(x1), Math.round(y1), '#ffffff'); };
+  // ASAS (as duas, espelhadas): atrás do corpo de frente; por cima das costas de costas
+  const asas = (frente) => { if (bebe && !frente) return; for (const sd of [-1, 1]) {
+    const A = v => v * s * (bebe ? 0.6 : 1), sx = cx + sd * R(4.5), sy = Y(16 + bob);
+    const wr = [sx + sd * A(asaW * 0.45), sy - A(fase >= 4 ? 13 : 10) + fl], t1 = [wr[0] + sd * A(asaW * 0.45), wr[1] - A(fase >= 4 ? 5 : 3)], t2 = [wr[0] + sd * A(asaW * 0.6), wr[1] + A(6)], t3 = [wr[0] + sd * A(asaW * 0.3), wr[1] + A(13)], bk = [sx + sd * A(2), sy + A(5)];
+    const puxa = (a, b, k) => [(a[0] + b[0]) / 2 + (wr[0] - (a[0] + b[0]) / 2) * k, (a[1] + b[1]) / 2 + (wr[1] - (a[1] + b[1]) / 2) * k];
+    const pts = [[sx, sy], wr, t1, puxa(t1, t2, 0.3), t2, puxa(t2, t3, 0.3), t3, puxa(t3, bk, 0.28), bk];
+    const yT = Math.min(...pts.map(q => q[1])), yB = Math.max(...pts.map(q => q[1]));
+    P.poly(pts, (x, y) => P.tone(costas ? M : ramp(shadeHex(Mc, 0.85)), (costas ? 0.3 : 0.2) + 0.5 * (1 - (y - yT) / (yB - yT + 1)), x, y));
+    for (const t of [t1, t2, t3]) P.line(wr[0], wr[1], t[0], t[1], C[1]);
+    P.line(sx, sy, wr[0], wr[1], C[costas ? 3 : 2], fase >= 3 ? 2 : 1); P.p(Math.round(wr[0]), Math.round(wr[1]) - 1, '#f0e8d0'); } };
+  // o rabo: de frente aparece de lado atrás do corpo; de costas vem para a câmera
+  const rabo = () => { if (costas) { seg18(P, [[cx, Y(24 + bob)], [cx + R(2), Y(28)], [cx + R(1), Y(31)], [cx - R(1), Y(33)]], R(bebe ? 2.6 : 3.6), R(1.2), C); pontaRabo18(P, cx - Math.round(R(1)), chao - Math.round(R(1)), el, E, s * 0.8, f); }
+    else { seg18(P, [[cx + R(5), Y(26 + bob)], [cx + R(10), Y(27)], [cx + R(13), Y(23 - (f % 2))]], R(bebe ? 2 : 2.8), R(1), Cd); pontaRabo18(P, cx + Math.round(R(13)), Y(21 - (f % 2)), el, E, s * 0.8, f); } };
+  // pernas: dois pés na frente, alternando o passo
+  const pernas = () => { for (const sd of [-1, 1]) { const up = (pas === 1 && sd < 0) || (pas === 3 && sd > 0) ? 1 : 0, x = cx + sd * R(bebe ? 3.5 : 4.5);
+    P.ball(x, Y(25 + bob), R(bebe ? 2.4 : 3), R(bebe ? 2.6 : 3.4), costas ? Cd : C); P.rect(Math.round(x - R(1.6)), chao - 2 - up * 2, Math.max(3, Math.round(R(3.2))), 3, C[1]);
+    if (!costas) for (let i = 0; i < 3; i++) P.p(Math.round(x - R(1.2)) + i * Math.max(1, Math.round(R(1.1))), chao - up * 2, '#f0e8d0'); } };
+  if (!costas) asas(false);
+  if (!costas) rabo();
+  pernas();
+  // corpo
+  P.ball(cx, Y(21 + bob), R(bebe ? 6.5 : 7.5), R(bebe ? 6 : 7), C, { amb: 0.28 });
+  if (!costas) { P.ball(cx, Y(22.5 + bob), R(bebe ? 4 : 4.6), R(bebe ? 4.2 : 5), B, { amb: 0.35 }); for (let i = 0; i < 3; i++) P.line(Math.round(cx - R(3)), Y(20 + i * 2.2 + bob), Math.round(cx + R(3)), Y(20 + i * 2.2 + bob), B[1]); }
+  else { const nE = fase >= 3 ? 5 : bebe ? 2 : 4; for (let i = 0; i < nE; i++) { const y = Y(15 + i * (10 / nE) + bob); P.poly([[cx - R(1.5), y + R(1.2)], [cx, y - R(fase >= 3 ? 2.6 : 1.8)], [cx + R(1.5), y + R(1.2)]], i % 2 ? B[3] : brilho); } }
+  if (costas) { asas(true); rabo(); }
+  // pescoço + cabeça
+  if (!bebe) seg18(P, [[cx, Y(16 + bob)], [cx, Y(costas ? 12 : 11) + bob]], R(costas ? 4 : 3.4), R(3.4), C);
+  const hy = Y((bebe ? 10 : costas ? 9 : 8) + bob), hr = R(bebe ? 6.4 : costas ? 5.6 : 5);
+  // chifres (atrás da cabeça)
+  const ch = bebe ? [[R(2.5), R(3.5), R(4.5), R(6.5), 2]] : [[R(2.4), R(3.2), R(7.5), R(fase >= 4 ? 11 : 8.5), R(2.8)]];
+  if (fase >= 3) ch.push([R(4), R(1), R(9), R(2.5), R(2)]);
+  for (const [ax, ay, bx2, by2, w] of ch) for (const sd of [-1, 1]) chifre(cx + sd * ax, hy - ay, cx + sd * bx2, hy - by2, Math.max(2, w));
+  P.ball(cx, hy, hr, hr * 0.9, C, { amb: 0.3 });
+  if (!costas) {
+    P.ball(cx, hy + R(bebe ? 2.6 : 3), R(bebe ? 3.4 : 3.2), R(bebe ? 2.4 : 2.6), ramp(C[3]), { amb: 0.4 });   // focinho para a câmera
+    P.p(cx - Math.round(R(1.2)), hy + Math.round(R(3.2)), C[0]); P.p(cx + Math.round(R(1.2)), hy + Math.round(R(3.2)), C[0]);
+    const ey = hy - Math.round(R(bebe ? 0.8 : 1)), ex = Math.round(R(bebe ? 3 : 2.6)), oc = fase >= 4 ? brilho : '#ffe080';
+    for (const sd of [-1, 1]) { const x = cx + sd * ex; P.rect(x - (bebe ? 1 : 1), ey - (bebe ? 1 : 0), bebe ? 3 : 2, bebe ? 3 : Math.max(1, Math.round(R(1.3))), bebe ? '#1a0c08' : oc); if (bebe) P.p(x, ey - 1, '#ffffff'); else P.p(x, ey, '#1a0c08');
+      P.line(x - sd * 1, ey - 2, x + sd * 2, ey - 3, C[0]); }   // sobrancelha
+    for (const sd of [-1, 1]) P.poly([[cx + sd * hr * 0.8, hy + R(1)], [cx + sd * (hr + R(2.5)), hy + R(2.5)], [cx + sd * hr * 0.7, hy + R(2.6)]], C[3]);   // espinhos da bochecha
+    if (fase >= 3) for (let i = 0; i < 3; i++) P.line(cx - Math.round(R(1)) + i * Math.max(1, Math.round(R(1))), Y(19 + bob), cx - Math.round(R(1.5)) + i * Math.max(1, Math.round(R(1.5))), Y(24 + bob), i === 1 ? '#ffffff' : brilho);
+    if (fase >= 4) { P.ball(cx, Y(21.5 + bob), R(1.7), R(1.9), ramp(brilho), { amb: 0.85 }); P.p(cx, Y(21.5 + bob), '#ffffff'); }
+  } else { P.line(cx, hy - Math.round(hr * 0.6), cx, hy + Math.round(hr * 0.7), C[1]); if (fase >= 4) for (let i = 0; i < 4; i++) P.p(cx + (i % 2 ? 2 : -2), Y(17 + i * 2 + bob), brilho); }
+  const c = P.outline().canvas(); c._esq = false; return A3[kk] = c;
+}
+// a fase atual: 1 usa a vista do filhote de cabeção; 2-4 a do dragão
+const vistaGaia19 = (dir, t, anda) => { const fz = fase18(); return dragaoVista19(fz, dir[1] < 0 ? 'c' : 'f', anda ? Math.floor(t / 7) : 0, elF3()); };
+{ const _vs19 = vmSprNPC; vmSprNPC = function (n, t) { if (n && n.k === 'filhote' && n.dir && n.dir[1] && !n.dir[0] && filhote3()) return meia(vistaGaia19(n.dir, t, n.anda)); return _vs19.apply(this, arguments); }; }
+{ const _sg19 = sprSeg7; sprSeg7 = function (id, t, dir, anda) { if (id === 'filhote' && dir && dir[1] && !dir[0] && filhote3()) return meia(vistaGaia19(dir, t, anda)); return _sg19.apply(this, arguments); }; }
+// de lado, andando: o passo do lado também ganha quadros (o corpo balança com as pernas)
+
+// ================= T3 v19: A CASA DO BAÚ POR DENTRO (andável) =================
+// Pedido: "a casa do baú está com o mesmo interior do barracão, quando é descrito que tem o quarto da Lume, o quarto do
+// casal, um lugar do baú, entre outros cômodos". Agora a porta-boca leva a um MAPA ANDÁVEL (motor das cidades, mapa
+// 'casaBau', tema 'casa'): em cima, o QUARTO DA LUME (cama de estrelas, a coleção de lâmpadas, a janela de estrela, os
+// livros), a VARANDA (rede, parapeito, vasos do Musgo, a escada) e o QUARTO DO CASAL (cama larga, criados-mudos, guarda-roupa,
+// cadeira de balanço); embaixo, a COZINHA (fogão a lenha, armário, barris, mesinha, panelas), a SALA (lareira, a ESTANTE DAS
+// LEMBRANÇAS, a mesa com duas cadeiras, o quadro do Juvenal) e O CANTO DO BAÚ (a cama-tampa no tapete redondo, a
+// PRATELEIRA DA ESQUERDA da moça, a mesa do Grimório, um bauzinho onde se salva). A Lume anda pela casa de noite (lê no
+// quarto, mexe a panela, olha a lareira). Os do grupo não entram atrás: a casa é dos dois.
+GRUPO12.casa = ['casaBau'];
+TEMA12.casa = { base: '.', cor: { '.': '#8a5a32', '#': '#c8b494', 'X': '#5a3a22', 't': '#8a5a32' } };
+{ const _gt19 = grupoTitulo12; grupoTitulo12 = function (title) { if (/^Casa do Baú/.test(String(title || ''))) return 'casa'; return _gt19.apply(this, arguments); }; }
+let CASA19 = false;
+{ const _pp19 = partyPadrao3; partyPadrao3 = function () { const L = _pp19.apply(this, arguments); return CASA19 ? L.filter(m => m.id === 'bau') : L; }; }
+// chão: tábuas + tapetes; paredes com rodapé
+{ const _ch19 = chao12; chao12 = function (d) { if (!d || d.tema !== 'casa') return _ch19.apply(this, arguments);
+  const k = 'chao12' + d.nm; if (A3[k]) return A3[k]; const c = _ch19.apply(this, arguments), g = c.getContext('2d');
+  for (let y = 0; y < d.h; y++) for (let x = 0; x < d.w; x++) if (tile12(d, x, y) === '#' && tile12(d, x, y + 1) !== '#') { g.fillStyle = '#6a4a2a'; g.fillRect(x * 16, y * 16 + 12, 16, 4); g.fillStyle = '#8a6a3a'; g.fillRect(x * 16, y * 16 + 12, 16, 1); }
+  for (const [x, y, w, h, cor] of d.tapetes || []) { const R = ramp(cor), X = x * 16 + 2, Y = y * 16 + 2, Wd = w * 16 - 4, Hd = h * 16 - 4;
+    g.fillStyle = R[1]; g.fillRect(X, Y, Wd, Hd); g.fillStyle = R[2]; g.fillRect(X + 2, Y + 2, Wd - 4, Hd - 4); g.strokeStyle = '#e8c050'; g.strokeRect(X + 4.5, Y + 4.5, Wd - 9, Hd - 9);
+    for (let i = X + 6; i < X + Wd - 6; i += 8) { g.fillStyle = R[3]; g.fillRect(i, Y + Hd / 2 - 1, 4, 2); } for (let i = X; i < X + Wd; i += 3) { g.fillStyle = '#e8d8b0'; g.fillRect(i, Y - 2, 1, 2); g.fillRect(i, Y + Hd, 1, 2); } }
+  return A3[k] = c; }; }
+// os móveis
+function moveis19(o, t, noite) {
+  const k = o.k, w = (o.w || 1) * 16, fogo = Math.floor(t / 7) % 3;
+  const tem = ['camaEstrelas', 'lampadas', 'janelaEstrela', 'livrosLume', 'parapeito', 'vaso', 'escada', 'rede', 'camaCasal', 'criado', 'guardaRoupa', 'janela', 'cadeiraBalanco', 'fogao', 'armario', 'barris', 'mesinha', 'panelas', 'estante', 'lareira', 'quadro', 'mesa', 'cadeira', 'prateleira', 'mesaGrim', 'camaTampa', 'bauPequeno', 'tapeteLume'].includes(k);
+  if (!tem) return null;
+  const anim = ['lareira', 'fogao', 'lampadas', 'camaEstrelas', 'janelaEstrela'].includes(k);
+  return memo3('mv19' + k + w + (noite ? 'N' : '') + (anim ? fogo : '') + (k === 'estante' ? TROFEUS6.filter(q => q.cond()).length : ''), () => {
+    const hh = { camaEstrelas: 44, lampadas: 30, janelaEstrela: 20, livrosLume: 36, parapeito: 18, vaso: 22, escada: 34, rede: 20, camaCasal: 52, criado: 16, guardaRoupa: 38, janela: 20, cadeiraBalanco: 22, fogao: 30, armario: 34, barris: 34, mesinha: 18, panelas: 18, estante: 40, lareira: 38, quadro: 20, mesa: 18, cadeira: 20, prateleira: 32, mesaGrim: 24, camaTampa: 32, bauPequeno: 16, tapeteLume: 4 }[k] || 20;
+    const c = mk(w, hh), g = c.getContext('2d'), R = (x, y, ww, h, col) => { g.fillStyle = col; g.fillRect(Math.round(x), Math.round(y), Math.round(ww), Math.round(h)); }, B = hh;
+    const mad = ['#4a2e18', '#6a4228', '#8a5a34', '#a8784a'];
+    switch (k) {
+      case 'camaEstrelas': R(2, B - 30, w - 4, 26, mad[1]); R(4, B - 28, w - 8, 22, '#e8e0f0'); R(4, B - 18, w - 8, 12, '#6a5aa8'); R(6, B - 27, 12, 7, '#f4f0ff');
+        R(1, 0, 3, B - 4, mad[0]); R(w - 4, 0, 3, B - 4, mad[0]); R(1, 0, w - 2, 3, mad[0]); g.fillStyle = 'rgba(180,170,230,0.45)'; g.fillRect(3, 3, w - 6, 10);
+        for (let i = 0; i < 5; i++) { const x = 6 + i * ((w - 12) / 4); R(x, 3, 1, 4 + (i % 3) * 2, 'rgba(255,255,255,0.5)'); R(x - 1, 7 + (i % 3) * 2, 3, 3, (fogo + i) % 3 ? '#fff0a0' : '#c8b860'); } break;
+      case 'lampadas': R(0, B - 24, w, 3, mad[1]); R(0, B - 12, w, 3, mad[1]); R(1, B - 24, 2, 24, mad[0]); R(w - 3, B - 24, 2, 24, mad[0]);
+        for (let i = 0; i < 6; i++) { const x = 4 + i * ((w - 10) / 5), y = i % 2 ? B - 13 : B - 25, cor = ['#ffd860', '#ff9a5a', '#a8e0ff', '#e8a8ff', '#c8ff9a', '#ffe8c0'][i];
+          R(x, y - 7, 5, 6, '#3a3a40'); R(x + 1, y - 6, 3, 4, (fogo + i) % 3 === 0 ? '#ffffff' : cor); R(x + 2, y - 9, 1, 2, '#3a3a40'); } break;
+      case 'janelaEstrela': { g.fillStyle = noite ? '#ffe0a0' : '#a8d8f0'; g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? 4 : 9; g.lineTo(w / 2 + Math.cos(a) * rr, 10 + Math.sin(a) * rr); } g.fill(); g.strokeStyle = mad[0]; g.stroke(); break; }
+      case 'livrosLume': R(1, 0, 14, B, mad[1]); for (let r = 0; r < 4; r++) { R(1, r * 9 + 7, 14, 2, mad[0]); for (let i = 0; i < 4; i++) R(3 + i * 3, r * 9 + 1, 2, 6, ['#a83a3a', '#3a6aa8', '#e8c050', '#5a8a3a'][(i + r) % 4]); } break;
+      case 'tapeteLume': return mk(1, 1);
+      case 'parapeito': R(0, B - 6, w, 6, mad[1]); R(0, B - 16, w, 3, mad[2]); for (let x = 2; x < w; x += 6) R(x, B - 14, 2, 9, mad[1]); for (let i = 0; i < w; i += 24) { R(i + 6, B - 20, 10, 4, '#4a8a3a'); R(i + 8, B - 22, 3, 2, '#e86a8a'); } break;
+      case 'vaso': R(3, B - 9, 10, 9, '#b8603a'); R(3, B - 9, 10, 2, '#d87a4a'); g.fillStyle = '#4a8a3a'; g.beginPath(); g.ellipse(8, B - 14, 7, 7, 0, 0, 7); g.fill(); R(5, B - 18, 2, 2, '#e8e070'); break;
+      case 'escada': for (let i = 0; i < 6; i++) { R(2, B - 6 - i * 5, w - 4, 4, mad[2 - (i % 2)]); R(2, B - 2 - i * 5, w - 4, 1, mad[0]); } R(0, 0, 2, B, mad[0]); R(w - 2, 0, 2, B, mad[0]); break;
+      case 'rede': R(0, 0, 2, B, mad[0]); R(w - 2, 0, 2, B, mad[0]); g.fillStyle = '#c8a050'; g.beginPath(); g.moveTo(2, 4); g.quadraticCurveTo(w / 2, B + 4, w - 2, 4); g.lineTo(w - 2, 7); g.quadraticCurveTo(w / 2, B + 8, 2, 7); g.fill(); for (let x = 4; x < w - 4; x += 4) R(x, B / 2 + 2, 2, 2, '#a83a3a'); break;
+      case 'camaCasal': R(0, 0, w, 14, mad[0]); R(2, 2, w - 4, 10, mad[2]); for (let i = 6; i < w - 4; i += 10) R(i, 4, 6, 6, mad[1]);   // cabeceira entalhada
+        R(2, 14, w - 4, B - 16, '#f0e8d8'); R(2, B - 22, w - 4, 20, '#7a2a3a'); R(2, B - 22, w - 4, 2, '#a83a4a'); for (let i = 6; i < w - 6; i += 8) R(i, B - 14, 3, 3, '#e8c050');
+        R(6, 15, w / 2 - 10, 8, '#ffffff'); R(w / 2 + 4, 15, w / 2 - 10, 8, '#ffffff'); R(0, B - 3, w, 3, mad[0]); break;
+      case 'criado': R(1, B - 12, 14, 12, mad[1]); R(1, B - 12, 14, 2, mad[2]); R(6, B - 7, 4, 1, '#e8c050'); R(5, B - 16, 5, 4, '#f0e8d0'); R(7, B - 18, 1, 2, noite ? '#ffd860' : '#8a8a8a'); break;
+      case 'guardaRoupa': R(1, 0, w - 2, B, mad[1]); R(3, 2, w / 2 - 4, B - 6, mad[2]); R(w / 2 + 1, 2, w / 2 - 4, B - 6, mad[2]); R(w / 2 - 3, B / 2, 2, 3, '#e8c050'); R(w / 2 + 1, B / 2, 2, 3, '#e8c050'); break;
+      case 'janela': R(2, 2, w - 4, 16, mad[0]); R(4, 4, w - 8, 12, noite ? '#2a3a6a' : '#a8d8f0'); R(w / 2 - 1, 4, 2, 12, mad[0]); if (noite) { R(8, 6, 1, 1, '#ffffff'); R(w - 10, 9, 1, 1, '#ffffff'); } break;
+      case 'cadeiraBalanco': R(3, 0, 2, B - 4, mad[0]); R(3, 10, 10, 3, mad[2]); R(11, 10, 2, 8, mad[0]); g.strokeStyle = mad[0]; g.beginPath(); g.arc(8, B - 12, 10, 0.4, 2.7); g.stroke(); R(5, 6, 6, 4, '#e8d8b0'); break;
+      case 'fogao': R(1, B - 22, w - 2, 22, '#6a6a70'); R(1, B - 22, w - 2, 3, '#8a8a90'); R(4, B - 12, 10, 8, '#2a1a14'); if (fogo !== 1) { R(6, B - 10, 6, 5, '#ff8a30'); R(8, B - 9, 2, 3, '#ffe890'); } R(18, B - 26, 10, 6, '#3a3a40'); R(20, B - 30, 6, 4, '#4a4a52'); R(w - 6, 0, 4, B - 22, '#5a5a60'); break;
+      case 'armario': R(0, B - 30, w, 30, mad[1]); for (let i = 0; i < 3; i++) R(2 + i * (w / 3), B - 28, w / 3 - 3, 12, mad[2]); R(0, B - 14, w, 2, mad[0]); for (let i = 0; i < 5; i++) R(4 + i * 9, B - 12, 5, 7, ['#e8d8b0', '#c86a3a', '#e8e8e0', '#8aa860', '#d8a050'][i]); break;
+      case 'barris': for (const y of [B - 15, B - 32]) { R(2, y, 12, 14, mad[2]); R(2, y + 3, 12, 1, '#5a5a5a'); R(2, y + 10, 12, 1, '#5a5a5a'); R(5, y, 6, 2, mad[1]); } break;
+      case 'mesinha': R(2, B - 14, w - 4, 4, mad[2]); R(4, B - 10, 2, 10, mad[0]); R(w - 6, B - 10, 2, 10, mad[0]); R(8, B - 18, 8, 4, '#e8e8e0'); R(w - 18, B - 17, 6, 3, '#c83a3a'); R(w / 2, B - 19, 6, 5, '#e8c050'); break;
+      case 'panelas': R(2, B - 10, 12, 8, '#3a3a40'); R(1, B - 11, 14, 2, '#5a5a60'); R(5, B - 16, 6, 4, '#b8603a'); break;
+      case 'estante': { R(0, 0, w, B, mad[1]); for (let r = 0; r < 3; r++) R(1, 10 + r * 12, w - 2, 2, mad[0]); const L = TROFEUS6.filter(q => q.cond());
+        L.slice(0, 9).forEach((q, i) => { const x = 3 + (i % 3) * 9, y = 9 + Math.floor(i / 3) * 12; R(x, y - 6, 5, 6, q.cor); R(x + 1, y - 5, 1, 1, '#ffffff'); }); break; }
+      case 'lareira': R(0, 0, w, B, '#8a7a6a'); for (let y = 2; y < B; y += 6) for (let x = (y / 6) % 2 * 6; x < w; x += 12) R(x, y, 11, 5, '#9a8a7a'); R(10, B - 20, w - 20, 20, '#2a1a14'); R(6, B - 24, w - 12, 4, '#6a5a4a');
+        for (let i = 0; i < 3; i++) { const h = 6 + ((fogo + i) % 3) * 3; R(14 + i * 7, B - 4 - h, 5, h, '#ff8a30'); R(15 + i * 7, B - 2 - h, 3, h - 2, '#ffe890'); } R(12, B - 3, w - 24, 2, '#4a2a1a');
+        R(w / 2 - 10, 2, 20, 12, mad[0]); R(w / 2 - 8, 4, 16, 8, '#e8d8b0'); R(w / 2 - 5, 7, 3, 4, '#7a3a2a'); R(w / 2 + 2, 6, 2, 5, '#e8c070'); break;
+      case 'quadro': R(4, 2, w - 8, 15, mad[0]); R(6, 4, w - 12, 11, '#e8d8b0'); R(9, 8, 4, 6, '#7a3a2a'); R(15, 7, 3, 7, '#e8c070'); R(w - 14, 9, 3, 5, '#5a7aa8'); R(w - 10, 8, 3, 6, '#c86a3a'); break;
+      case 'mesa': R(0, B - 14, w, 5, mad[2]); R(0, B - 14, w, 1, mad[3]); R(3, B - 9, 2, 9, mad[0]); R(w - 5, B - 9, 2, 9, mad[0]); R(6, B - 18, 7, 4, '#e8e8e0'); R(w - 12, B - 19, 4, 5, '#c83a3a'); R(w / 2 - 2, B - 22, 3, 8, '#f0e8d0'); R(w / 2 - 1, B - 24, 1, 2, '#ffd860'); break;
+      case 'cadeira': R(3, 0, 2, B, mad[0]); R(11, 0, 2, B, mad[0]); R(3, 2, 10, 5, mad[2]); R(3, B - 8, 10, 3, mad[2]); break;
+      case 'prateleira': R(0, B - 30, w, 2, mad[0]); R(0, B - 16, w, 2, mad[0]); R(1, B - 30, 2, 30, mad[0]); R(w - 3, B - 30, 2, 30, mad[0]);
+        R(4, B - 28, 3, 12, '#5a3a6a'); R(8, B - 27, 3, 11, '#3a5a6a'); R(13, B - 26, 8, 10, '#e8c050'); R(15, B - 24, 4, 6, '#ffe890'); R(24, B - 27, 4, 11, '#8a2a3a');   // a "plaquinha" e os livros dela
+        R(4, B - 14, 10, 6, '#f0e8d0'); R(5, B - 12, 8, 1, '#5a3a20'); R(18, B - 14, 8, 8, '#c8a050'); g.fillStyle = '#ffd860'; g.fillRect(21, B - 12, 2, 2); break;
+      case 'mesaGrim': R(0, B - 12, w, 5, mad[2]); R(2, B - 7, 2, 7, mad[0]); R(w - 4, B - 7, 2, 7, mad[0]); R(w / 2 - 10, B - 18, 20, 6, '#5a2a2a'); R(w / 2 - 9, B - 17, 8, 4, '#f0e8d0'); R(w / 2 + 1, B - 17, 8, 4, '#f0e8d0');
+        g.fillStyle = 'rgba(200,160,255,0.6)'; g.fillRect(w / 2 - 4, B - 22 - fogo, 1, 1); g.fillRect(w / 2 + 4, B - 23 + fogo, 1, 1); R(w - 10, B - 20, 2, 8, '#e8e8f0'); R(6, B - 16, 4, 4, '#3a3a6a'); break;
+      case 'camaTampa': { const RR = ramp('#7a3a2a'); g.fillStyle = RR[1]; g.beginPath(); g.ellipse(w / 2, B - 10, w / 2 - 1, 10, 0, 0, 7); g.fill(); g.fillStyle = RR[2]; g.beginPath(); g.ellipse(w / 2, B - 12, w / 2 - 4, 8, 0, 0, 7); g.fill();
+        R(4, B - 16, w - 8, 3, '#e8c050'); for (let i = 8; i < w - 6; i += 6) { R(i, B - 13, 3, 3, '#f0e8d0'); } R(w / 2 - 3, B - 20, 6, 4, '#c8a050'); break; }
+      case 'bauPequeno': R(1, B - 10, 14, 10, mad[1]); R(1, B - 12, 14, 3, mad[2]); R(7, B - 8, 2, 3, '#e8c050'); break;
+    }
+    return c; });
+}
+{ const _dc19 = decoArt12; decoArt12 = function (o, t, noite) { const c = moveis19(o, t, noite); return c || _dc19.apply(this, arguments); }; }
+// a Lume, andando pela casa (é NPC aqui dentro)
+{ const _sg19 = sprGente12; sprGente12 = function (n, t) { if (n && n.p === 'lume') return meia(sprLume3(t, '', { dir: n.dir, andando: n.mov, st: {}, lado: 'p' })); return _sg19.apply(this, arguments); }; }
+NOME12.lumeC = 'Falar com a Lume'; NOME12.lume = 'Falar com a Lume'; NOME12.lumeCasa = 'Falar com a Lume';
+FALA12.lumeCasa = () => ['* A Lume.'];
+Object.assign(FN12, {
+  prateleira19: async () => { await say('* A PRATELEIRA DA ESQUERDA. Uma plaquinha de madeira, letra caprichada do Juvenal: "DA MOÇA. NÃO MEXER." Em cima, dois livros que ninguém aqui sabe ler, um vidrinho de tinta azul e um sino pequeno.');
+    await say('[...Eu não tenho mãos. Eu não leio livros de papel. Eu não toco sino. — É a coisa mais bonita que já fizeram para mim. Não comente.]', 'sis'); },
+  camaEstrelas19: async () => say(temBeijo3() ? '* A cama de estrelas da Lume. Arrumada demais: quase ninguém dorme nela. Em cima do travesseiro, um livro aberto virado para baixo, marcando a página com um fio de cabelo de fogo.' : '* A cama de estrelas da Lume, com as estrelas de pano que a Dona Cotinha costurou. Trinta furos no dedo. Ela conta para todo mundo.'),
+  lampadas19: async () => { await say('* A coleção da Lume: lâmpadas. Seis. De lata, de vidro, uma de igreja, uma de mineiro. Todas VAZIAS, de porta aberta.');
+    await say('* Ela não explica a coleção. Mas toda lâmpada que ela acha presa, fechada, com alguma coisa dentro, ela abre. E guarda aqui, aberta, para lembrar.'); },
+  lareira19: async () => say(H5() >= 18 || H5() < 6 ? '* A lareira estala. A Lume acendeu de manhã e ela continua acesa sozinha: lenha boa do Zacarias e um pouco de teimosia de quem acendeu.' : '* A lareira, com brasa guardada debaixo da cinza. Em cima, o quadro do Juvenal: o grupo inteiro, com o baú no meio e uma Lume do tamanho de uma casa.'),
+  fogao19: async () => say(['* O fogão a lenha. Uma panela de sopa que alguém do vale sempre deixa "só para esquentar a casa". Nunca é a mesma pessoa. Nunca falta.', '* No fogão, um bilhete da Dona Fia: "Comam. Os dois. Eu sei que o baú não precisa. Coma assim mesmo."'][Math.floor(Math.random() * 2)]),
+  varanda19: async () => { await say('* A VARANDA. Daqui dá para ver o vale inteiro: a praça, o rio, a Rua do 31, o ninho, o portão.' + (G.flags.coreto19 ? ' E, do outro lado do rio, o coreto, de luzinhas acesas.' : ''));
+    if (temBeijo3()) await say('* Na rede, duas almofadas: uma com uma tampa bordada, outra com uma chama. A Dona Zélia jura que não foi ela.'); }
+});
+// a entrada: o mesmo menu de antes, mas o mapa é a casa
+{ const _ec19 = entrarCasaBau6_; entrarCasaBau6_ = async function () {
+  const D = CIDADES12.casaBau; if (!D) return _ec19.apply(this, arguments);
+  D._npcs0 = D._npcs0 || D.npcs.slice();
+  CASA19 = true;
+  try {
+    if (!G.flags.casaDentro6 || !G.flags.casaAndavel19) { cena3(t => bgCasaBau6(t), [Object.assign(atorEu(104, 174), { aura: true })]); await fadeIn(12);
+      if (!G.flags.casaDentro6) await say('* Cheiro de madeira nova, de cera de vela e da sopa que alguém deixou na lareira "só para esquentar a casa".');
+      await say('[A CASA DO BAÚ: ande pelos cômodos. Em cima, o quarto da Lume, a varanda e o quarto de vocês; embaixo, a cozinha, a sala e o seu canto (a cama-tampa, o Grimório, a minha prateleira). O bauzinho do canto salva.]', 'sis');
+      G.flags.casaDentro6 = true; G.flags.casaAndavel19 = true; await fadeOut(8); }
+    for (;;) {
+      const comLume = lumeEmCasa6(); D.npcs = comLume ? D._npcs0 : [];
+      const ops = [{ k: 'dormir', label: 'Descansar', d: temBeijo3() ? 'Dormir até de manhã (o quarto de vocês, ou a cama-tampa).' : 'Dormir até de manhã na cama-tampa.' },
+        { k: 'lume', label: 'Falar com a Lume', d: comLume ? 'Ela está em casa.' : 'Ela não está em casa agora (volta à noite).', disabled: !comLume },
+        ...((G.flags.formaDragao6 || G.flags.formaPandora6) ? [{ k: 'formas6', label: 'Formas (lá em cima)', d: 'As formas do baú.' }] : []),
+        { k: 'lemb', label: 'A estante das lembranças', d: 'Os troféus da história.' }, { k: 'grim', label: 'O Grimório', d: 'Reescrever e apagar páginas.' },
+        { k: 'equip', label: 'Guarda-roupa (equipamento)', d: 'Trocar o equipamento.' }, { k: 'form', label: 'Mesa da sala (formação)', d: 'Quem sai com o baú; o viveiro.' },
+        { k: 'salvar', label: 'Salvar', d: 'No bauzinho do canto.' }, { k: 'sair', label: 'Sair pela porta-boca', d: '' }];
+      const i = await list({ x: -OXW() + Math.max(6, W - 170), y: 40, w: 160, title: 'Casa do Baú', items: ops, desc: n => ops[n] && ops[n].d, descY: 210, allowDisabled: true });
+      const k = i < 0 ? 'sair' : ops[i].k; if (k === 'sair') break;
+      if (k === 'grim') { const X = SEDE_EXTRA3.find(q => q.k === 'grim8') || (typeof SEDE_SUB3 !== 'undefined' && SEDE_SUB3.grim8); if (X) await X.run(); else if (typeof telaGrimorio8 === 'function') await telaGrimorio8(); continue; }
+      if (k === 'dormir' || k === 'lume' || k === 'formas6' || k === 'equip' || k === 'form' || k === 'salvar' || k === 'lemb') {
+        // reaproveita o que a casa já fazia (cenas de dormir, falas da Lume, estante)
+        const r = await casaAcao19(k, comLume); if (r === 'saiu') break; }
+    }
+  } finally { CASA19 = false; D.npcs = D._npcs0; }
+  await fadeOut(8);
+}; }
+async function casaAcao19(k, comLume) {
+  if (k === 'formas6') return telaFormas6();
+  if (k === 'equip') return telaEquip3();
+  if (k === 'form') { const X = SEDE_EXTRA3.find(q => q.k === 'grupoC'); if (X) return X.run(); return; }
+  if (k === 'salvar') { salvar3(); sfx('item'); return say('* Salvo. Em casa.'); }
+  if (k === 'lume') { const L = FALA_LUME_CASA6(), n = (G.flags.lumeCasaN6 = (G.flags.lumeCasaN6 || 0) + 1); for (const [s, w] of L[(n - 1) % L.length]) await say(s, w); return; }
+  if (k === 'lemb') { const L = TROFEUS6.filter(q => q.cond()); const o2 = L.map(q => ({ label: q.nm, d: q.d })); return list({ x: -OXW() + Math.max(6, (W - 240) / 2), y: 40, w: 240, title: 'A estante das lembranças (' + L.length + ')', items: o2, desc: n => o2[n] && o2[n].d, descY: 210 }); }
+  if (k === 'dormir') {
+    cena3(t => bgCasaBau6(t), [Object.assign(atorEu(104, 174), { aura: true }), ...(comLume ? [atorLume3(54, 170, 'dorme')] : [])]); await fadeIn(8);
+    if (comLume && temBeijo3()) await say(['* A Lume apaga a vela do criado-mudo. A lareira lá embaixo cuida do resto. Você deixa a forma de gente acesa só mais um pouco, porque ela pediu.', '* "Fica de gente hoje?", ela pergunta, já sabendo a resposta. A porta do quarto grande fecha devagar.', '* A casa range, se acomoda, fica quieta. Lá fora, os olhos vermelhos da porta apagam sozinhos. Até a casa sabe a hora de não olhar.'][(G.flags.lumeCasaN6 || 0) % 3]);
+    else await say('* A cama-tampa é macia do jeito certo. Você dorme como baú: de tampa encostada, ouvindo a casa.');
+    await descansar3(); return 'saiu';
+  }
+}
+// a porta-boca abre a CASA (antes o interior do Barracão, de outro arquivo, pegava a porta primeiro)
+{ const _vuC19 = vmUsar; vmUsar = async function (o) { if (o && o.k === 'barracao' && casaBau6()) { await entrarCasaBau6(); return 'saiu'; } return _vuC19.apply(this, arguments); }; }
+
+// ================= T3 v19: O CORETO E O CASAL PÉ DE VALSA NO VALE =================
+// Pedido: "na saída do ônibus, no capítulo 5, falou o pessoal que ficava fora dele, nosso casal pé de valsa, pode adicionar
+// eles também? com o coreto (a praça em cima da casca de tartaruga) à vila?". Da T2: a DONA MARLENE (52 anos de casada) e o
+// SEU VALDIR (virou o jabuti do coreto na masmorra; na missão "Dois Pés para a Valsa" voltou a ser gente: cabo do exército,
+// bigode fino, dois pés esquerdos; o casco ficou de calço segurando o coreto). Eles moravam no Vão, fora do 31.
+// - A CENA (no vale, depois da Rua do 31): noite do rádio; a Profª Neide faz a chamada e para no banco 4 e no banco 5:
+//   faltou gente, os de FORA do ônibus. A Lume cantarola a VALSA DO CORETO, a tampa abre, e o coreto sai do Vão inteiro,
+//   com a Dona Marlene sentada na grade (e o Seu Valdir de gente, ou o jabuti dormindo embaixo, conforme a herança).
+// - A PRAÇA DO CORETO: do outro lado do rio, ao norte da Rua do 31 (piso de praça, dois lampiões de praça, o coreto de
+//   luzinhas no casco). Os dois MORAM no coreto. Rotina: de manhã a Marlene dá aula de valsa para a criançada na praça e o
+//   Valdir cochila no banco; de tarde, ela na pastelaria do Ozório e ele contando do exército para o Vô Quirino; no fim da
+//   tarde, OS DOIS DANÇAM no coreto (noite do rádio: vão para o 31 com todo mundo).
+// - BAILE NO CORETO (1x por dia, falando com eles ou no coreto): o vale dança; as próximas 3 lutas começam com o grupo em
+//   VELA (o primeiro golpe em cada um sai pela metade). Igual à T2: "Sábado é todo dia agora".
+const herCoreto19 = () => { const H = G.her2 || {}, b = H.base || {};
+  const marl = b.marlene || (H.t1 && H.t1.esc && H.t1.esc.marlene) || 'conosco', valdirH = !!(b.valdirHumano || (H.flags && H.flags.valdirHumano));
+  return { marlene: !!marl, valdirH, veio: !b.comodos || b.comodos.includes('coreto') || !!(H.flags && H.flags.coretoVeio) }; };
+const coretoVale19 = () => !!(G.flags && G.flags.coreto19);
+// ---------- a arte: o coreto de Velhágua nas costas do jabuti (ou no casco de calço) ----------
+function coretoArt19(t, noite) {
+  const sem = herCoreto19().valdirH, f = Math.floor(t / 40) % 2, luz = Math.floor(t / 12) % 3, k = 'cor19' + f + luz + (sem ? 's' : '') + (noite ? 'n' : '');
+  if (A3[k]) return A3[k];
+  const P = new Pix(104, 92), Cs = ramp('#6a7a3a'), Cp = ramp('#8a9a4a'), Pe = ramp('#8a8a5a'), Br = ramp('#e8e0d0'), Tl = ramp('#b84a3a');
+  if (!sem) for (const [x, y] of [[14, 80], [32, 84], [66, 84], [84, 80]]) { P.ball(x, y, 7, 5, Pe); P.rect(x - 5, y + 2, 10, 3, Pe[1]); }
+  else for (const x of [16, 40, 60, 84]) P.rect(x - 4, 84, 8, 5, '#7a6a5a');
+  P.ball(50, 72, 44, 18, Cs, { amb: 0.3 });
+  for (let i = 0; i < 7; i++) { const cx = 14 + i * 12, cy = 70 + (i % 2) * 6; for (let a = 0; a < 6; a++) { const an = a / 6 * Math.PI * 2; P.p(Math.round(cx + Math.cos(an) * 5), Math.round(cy + Math.sin(an) * 3), Cs[0]); } P.p(cx, cy, Cp[3]); }
+  P.rect(8, 86, 84, 2, Cs[0]);
+  const hy = 74 + f;
+  if (!sem) { P.ball(98, hy, 6, 6, Pe); P.ball(92, hy + 2, 5, 4, Pe); P.rect(98, hy - 2, 3, 1, '#2a2418'); P.p(102, hy + 2, '#2a2418'); if (f) { P.p(103, hy - 6, '#f4ecff'); P.p(101, hy - 9, '#c8c0e8'); } }
+  else { P.ball(93, 76, 4, 3, ramp('#3a3a2a')); for (let i = 0; i < 5; i++) P.p(90 + i * 2, 70 - (i % 2), '#ffe066'); }
+  P.ball(50, 56, 34, 7, ramp('#c8b898'), { amb: 0.5 }); P.rect(18, 56, 64, 4, '#8a7a5a');
+  for (let x = 20; x <= 80; x += 3) P.rect(x, 48, 1, 8, Br[1]); P.rect(18, 47, 64, 2, Br[3]);
+  for (const x of [20, 36, 50, 64, 80]) P.cyl(x - 1, 24, 3, 32, Br);
+  P.poly([[14, 26], [50, 2], [86, 26]], (x, y) => P.tone(Tl, 0.75 - (y / 30) + (x < 50 ? 0.1 : -0.1), x, y));
+  P.rect(14, 25, 72, 3, Tl[0]); for (let x = 16; x < 86; x += 4) P.p(x, 28, Tl[1]); P.rect(49, 0, 2, 4, '#d8b050'); P.p(50, 0, '#ffe680');
+  const cs = ['#ffe066', '#ff8aa8', '#8fe3ff']; for (let i = 0; i < 12; i++) { const x = 16 + i * 6, y = 30 + Math.round(Math.sin(i / 11 * Math.PI) * 4); P.p(x, y, cs[(i + luz) % 3]); if (noite) P.p(x, y + 1, cs[(i + luz) % 3]); }
+  P.rect(30, 40, 1, 8, '#3a3440'); P.rect(27, 38, 7, 3, '#f2ecdc'); P.rect(60, 42, 6, 2, '#7a5a3a'); P.rect(60, 44, 1, 4, '#5a3a2a'); P.rect(65, 44, 1, 4, '#5a3a2a');
+  const c0 = P.canvas(), r = reduz10(c0, 0.8) || c0; return A3[k] = r;
+}
+function lampPraca19(noite, t) { return memo3('lpp19' + (noite ? 'n' : '') + (Math.floor(t / 14) % 2), () => { const c = mk(10, 34), g = c.getContext('2d'); g.fillStyle = '#3a3a48'; g.fillRect(4, 8, 2, 24); g.fillRect(2, 31, 6, 3); g.fillRect(1, 2, 8, 6);
+  g.fillStyle = noite ? (Math.floor(t / 14) % 2 ? '#ffe890' : '#fff4c0') : '#d8d0b0'; g.fillRect(2, 3, 6, 4); g.fillStyle = '#3a3a48'; g.fillRect(4, 0, 2, 2); return c; }); }
+// ---------- o lugar no vale ----------
+{ const _vx19 = vmExtraObjs; vmExtraObjs = function (obj, set, T) { _vx19.apply(this, arguments);
+  if (!coretoVale19()) return;
+  for (let y = 9; y <= 14; y++) for (let x = 35; x <= 43; x++) if (T[y] && (T[y][x] === 'grama' || T[y][x] === 'terra')) set(x, y, 'praca');
+  for (let y = 14; y <= 15; y++) set(39, y, 'praca');
+  obj('coreto19', 37, 10, 5, 3, { nome: 'O Coreto' });
+  obj('lampP19', 35, 12, 1, 1, { nome: 'Lampião da praça' }); obj('lampP19', 43, 12, 1, 1, { nome: 'Lampião da praça' });
+}; }
+{ const _va19 = vmArt; vmArt = function (o, noite) { if (o.k === 'coreto19') return coretoArt19(FRAME, noite); if (o.k === 'lampP19') return lampPraca19(noite, FRAME); return _va19.apply(this, arguments); }; }
+{ const _vl19 = vmLuzesExtra; vmLuzesExtra = function (furo) { _vl19.apply(this, arguments); if (!coretoVale19()) return; const o = VMG.objs.find(q => q.k === 'coreto19'); if (o) { furo(o.x * 16 + 40, o.y * 16 + 10, 52, 0.8); }
+  for (const l of VMG.objs.filter(q => q.k === 'lampP19')) furo(l.x * 16 + 8, l.y * 16 - 10, 30, 0.85); }; }
+Object.assign(VMLUG, { coreto19: [[38, 13], [40, 13], [36, 11], [42, 11]], baile19: [[39, 13], [38, 13]], aulaValsa19: [[37, 13], [41, 13], [39, 14]] });
+// ---------- o casal ----------
+Object.assign(HUM13, {
+  marlene19: { h: 44, skin: '#e0b090', hair: '#e8e4ec', hairStyle: 'coque', top: '#8ab0d8', bottom: '#8ab0d8', coat: '#a87ac8',
+    extra: (P, o) => { if (o.view === 'f') for (let i = 0; i < 4; i++) P.p(o.cx - 3 + i * 2, o.tT + 8 + (i % 2) * 4, '#f0e8f8'); } },
+  valdir19: { h: 46, skin: '#d8a882', hair: '#e8e4e0', top: '#5a6a8a', bottom: '#3a3a48', acc: '#d8b050',
+    extra: (P, o) => { if (o.view === 'f') { P.p(o.cx - 2, o.hcY + 2, '#c8c4c0'); P.p(o.cx - 1, o.hcY + 2, '#e8e4e0'); P.p(o.cx + 1, o.hcY + 2, '#e8e4e0'); P.p(o.cx + 2, o.hcY + 2, '#c8c4c0'); } else if (o.view === 's') { P.p(o.cx + 2, o.hcY + 2, '#e8e4e0'); P.p(o.cx + 3, o.hcY + 2, '#c8c4c0'); } } }
+});
+const sprHum19 = k => (n, t) => { const H13 = humano13(k), lado = n.dir[0] !== 0, costas = !lado && n.dir[1] < 0, L = lado ? H13.s : costas ? H13.b : H13.f, fr = n.anda ? Math.floor(t / 9) % L.length : 0;
+  const c = L[fr], key = '_v19'; return c[key] || (c[key] = (() => { const r = reduz10(c, 0.62) || c; r._esq = false; return r; })()); };
+const ROT19 = {
+  marlene19: h => h >= 7 && h < 11 ? ['aulaValsa19', 'treinar'] : h >= 11 && h < 14 ? ['pastelaria', 'sentado'] : h >= 14 && h < 17.5 ? ['coreto19', 'sentado'] : (typeof radio5 === 'function' && radio5()) ? ['onibusR', 'sentado'] : h >= 17.5 && h < 22 ? ['baile19', 'correr'] : ['coreto19', 'sentado'],
+  valdir19: h => h >= 7 && h < 11 ? ['coreto19', 'sentado'] : h >= 11 && h < 15 ? ['fogo', 'sentado'] : h >= 15 && h < 17.5 ? ['coreto19', 'ler'] : (typeof radio5 === 'function' && radio5()) ? ['onibusR', 'sentado'] : h >= 17.5 && h < 22 ? ['baile19', 'correr'] : ['coreto19', 'sentado']
+};
+const DEF19 = {
+  marlene19: { k: 'marlene19', nome: 'Dona Marlene', papel: 'a professora de valsa', casa: 6, voz: 520, spr: sprHum19('marlene19'), rot: ROT19.marlene19, cond: () => coretoVale19() && herCoreto19().marlene, conv19: true },
+  valdir19: { k: 'valdir19', nome: 'Seu Valdir', papel: 'o cabo do coreto', casa: 6, voz: 200, spr: sprHum19('valdir19'), rot: ROT19.valdir19, cond: () => coretoVale19() && herCoreto19().valdirH, conv19: true }
+};
+for (const [k, D] of Object.entries(DEF19)) { MORADORES3.push(D); M3[k] = D; }
+WHO.marlene = WHO.marlene || { name: () => 'Dona Marlene', portrait: () => PT('marlene'), voice: () => sfx('blip', 520), col: '#f0e0f0' };
+WHO.valdir = WHO.valdir || { name: () => 'Seu Valdir', portrait: () => PT('valdir'), voice: () => sfx('blipLow', 200), col: '#e0e4f0' };
+WHO.marlene19 = WHO.marlene; WHO.valdir19 = WHO.valdir;
+// conversa (vale): o baile e as falas
+const FALA_MARL19 = ['Um, dois, três. Um, dois, três. — Não, Tonico, o três não é um pulo. O três é um SUSPIRO.', 'Cinquenta e dois anos de casada e ele ainda pisa no meu pé. Eu ainda deixo. É o segredo.', 'Esse vale tem chão bom para dançar. Chão de quem trabalhou o dia inteiro e ainda tem perna para a noite.', 'Ô, mala! — Desculpa. Baú. O senhor vai ser sempre a mala para mim. É carinho.', 'A Lume dança bem. Ela conduz, sabia? Você deixa ela conduzir. Homem esperto.'];
+const FALA_VALD19 = ['Eu fui cabo do exército. Dois anos. Ela me mandava uma carta toda semana com um passo de dança desenhado.', '...O casco ficou lá embaixo, de calço. Eu durmo nele às vezes. Hábito de jabuti.', 'Moço baú. Agora eu sei a minha cara. É a cara de quem foi muito feliz.', 'Um vale de verdade. Com chão. Com céu. Com gente que não esquece. — A Marlene chorou a noite inteira. De alegria. Não conta que eu contei.'];
+async function baile19() {
+  const dia = Math.floor(hora3() / 1440);
+  if (G.flags.baileDia19 === dia) { await say(herCoreto19().valdirH ? 'Hoje já teve baile, filho. Amanhã tem de novo. Sábado é todo dia agora.' : '...Zzz... ...amanhã... tem baile... de novo... zzz...', herCoreto19().valdirH ? 'valdir' : 'marlene'); return; }
+  G.flags.baileDia19 = dia; G.valsa19 = 3; await fadeOut(14);
+  V.scene = 'card3'; const p = cartao3(['Baile no coreto', 'um, dois, três; um, dois, três'], { n: 160 }); await fadeIn(10); await p; await fadeOut(10);
+  await say('* O vale inteiro desce para a praça do coreto. As luzinhas acendem no tempo da música. ' + (herCoreto19().valdirH ? 'O Seu Valdir conduz a Lume. A Dona Marlene conduz a Rita, que reclama e não erra um passo.' : 'A Dona Marlene conduz a Lume, e o jabuti embaixo balança devagar, no tempo.') + ' O Tiago dança com a Lurdinha em cima dos pés dele. Você gira sozinho, de tampa aberta, e ninguém acha estranho.');
+  if (temBeijo3()) await say('* Na última valsa, a Lume vem buscar você. Ela não pergunta. Ela nunca pergunta.');
+  sfx('heal'); await say('[BAILE NO CORETO: nas próximas 3 lutas, o grupo começa em VELA (o primeiro golpe em cada um sai pela metade).]', 'sis');
+}
+async function falaCasal19(n) {
+  const ops = [{ curto: 'Baile no coreto', txt: 'Pedir um baile (1 por dia).' }, { curto: 'Conversar', txt: 'Puxar conversa.' }, { curto: 'Deixar', txt: 'Até mais.' }];
+  const r = await choose('* ' + (n.k === 'valdir19' ? 'O Seu Valdir ajeita o bigode.' : 'A Dona Marlene te olha por cima dos óculos.'), ops.map(o => o.curto), n.k === 'valdir19' ? 'valdir' : 'marlene', 2);
+  if (r === 0) return baile19();
+  if (r === 1) { const L = n.k === 'valdir19' ? FALA_VALD19 : FALA_MARL19, i = (G.flags['fc19' + n.k] = ((G.flags['fc19' + n.k] || 0) + 1)) % L.length; await say(L[i], n.k === 'valdir19' ? 'valdir' : 'marlene'); }
+}
+{ const _fm19 = vmFalar; vmFalar = async function (n) { if (n && n.def && n.def.conv19) { n.dir = [Math.sign(VM.px - n.x) || 0, 0]; return falaCasal19(n); } return _fm19.apply(this, arguments); }; }
+{ const _vu19 = vmUsar; vmUsar = async function (o) {
+  if (o && o.k === 'coreto19') { const sem = herCoreto19().valdirH;
+    const r = await choose('* O CORETO de Velhágua, ' + (sem ? 'em cima do casco vazio que ficou de calço.' : 'nas costas do Seu Valdir, que dorme de jabuti.') + ' A grade, as colunas brancas, o telhado vermelho, o varal de luzinhas.', ['Baile no coreto', 'Ler o banco', 'Sair'], 'n', 2);
+    if (r === 0) return baile19();
+    if (r === 1) return say('* No banco de dentro do coreto, riscado a canivete, bem antigo: "V + M, 1972". Embaixo, mais novo, numa letra que você conhece: "+ B + L". A Lume jura que não foi ela.');
+    return; }
+  if (o && o.k === 'lampP19') return say('* Um lampião de praça. Ele acende sozinho quando alguém começa a valsa.');
+  return _vu19.apply(this, arguments); }; }
+// a valsa vale nas lutas
+{ const _a19 = arena3; arena3 = function (cfg) { const p = _a19.apply(this, arguments);
+  try { if (AR && (G.valsa19 || 0) > 0 && !(cfg && (cfg.treino || cfg.teste))) { G.valsa19--; for (const u of AR.u) if (u.lado === 'p' && !u.invocada) aplicarEst3(u, 'vela', 1, 100, true); (async () => { await wait(40); falaArena('A valsa do coreto ainda está nos pés: VELA.'); })(); } } catch (e) { }
+  return p; }; }
+// ---------- a cena: o coreto atravessa o Vão ----------
+const pendCoreto19 = () => !coretoVale19() && typeof onibusFora3 === 'function' && onibusFora3() && G.flags.ruas31 && herCoreto19().marlene && !(typeof VM !== 'undefined' && VM.cut5);
+async function cenaCoreto19() {
+  const H = herCoreto19();
+  G.hora3 = Math.floor(hora3() / 1440) * 1440 + 19 * 60 + 30; vmConstruir(); vmMontarNPCs();
+  VM.px = 40 * 16; VM.py = 15 * 16 + 4; VM.dir = [0, -1]; VM.ocup = true;
+  for (const n of VM.npcs) if (n.def || ['lume', 'rita', 'tiago'].includes(n.k)) { n.sumiu = false; n.cam = []; n.espera = 9999; const [tx, ty] = vmPerto(36 + Math.floor(Math.random() * 10), 14 + Math.floor(Math.random() * 3)); n.x = tx * 16 + 8; n.y = ty * 16 + 12; n.dir = [0, -1]; }
+  const fx = { t: 0, fase: '' };
+  cena3(t => { VM.tk++; vmDesenha(t); fx.t++;
+    if (fx.fase) { const [cx, cy] = VM.cam, rx = 39 * 16 + 8 - cx, ry = 11 * 16 - cy; const k = Math.min(1, fx.t / 40);
+      if (fx.fase === 'rasgo' || fx.fase === 'sai') { bx.fillStyle = '#100810'; bx.beginPath(); bx.ellipse(rx, ry, 36 * k + 2, 28 * k, 0, 0, 7); bx.fill(); bx.strokeStyle = '#ffb040'; bx.lineWidth = 2; bx.beginPath(); bx.ellipse(rx, ry, 36 * k + 3, 28 * k + 1, 0, 0, 7); bx.stroke(); bx.lineWidth = 1; }
+      if (fx.fase === 'sai') { const a = Math.min(1, fx.s++ / 80), c = coretoArt19(t, true); bx.globalAlpha = a; bx.drawImage(c, Math.round(rx - c.width / 2), Math.round(ry + 22 - c.height * a)); bx.globalAlpha = 1; luz3(rx, ry - 10, 60, '#ffe890', 0.3 * a); }
+      if (fx.fase === 'luz') { const cs = ['#ffe066', '#ff8aa8', '#8fe3ff']; for (let i = 0; i < 8; i++) { bx.fillStyle = cs[(i + Math.floor(t / 10)) % 3]; bx.fillRect(Math.round(rx - 40 + i * 11), Math.round(ry - 30 + Math.sin(t / 20 + i) * 6), 2, 2); } } } }, []); await fadeIn(20);
+  await say('* Noite de rádio. O vale inteiro em volta do 31, o Ozório servindo pastel, a gata no teto. A Profª Neide, por hábito, faz a chamada.');
+  await say('Ozório, presente. Musgo, presente. Ofélia, Madame, Dona Cida, presentes. — Banco quatro.', 'neide');
+  await say('* Silêncio. A Neide abaixa a prancheta.');
+  await say('...Banco quatro. Banco cinco. — Valdir e Marlene Souza. — Eles não viajavam DENTRO do ônibus, viajavam do lado de FORA. No Vão. Eles ficaram lá. Ninguém trouxe eles.', 'neide');
+  await say('* A Lume para de comer o pastel. Ela olha para o baú. E começa a cantarolar, baixinho, sem querer, uma valsa. A VALSA DO CORETO, que ela aprendeu lá embaixo, na masmorra, de uma banda que tocou até o fim.');
+  await say('Um, dois, três... — Eu sei onde eles estão. Eles estão onde a valsa termina.', 'lume');
+  await say('* A sua tampa vibra no tempo da música. Um, dois, três. Você abre. Mais. Mais do que uma tampa abre.');
+  fx.fase = 'rasgo'; fx.t = 0; sfx('rune'); shake(8); await wait(50);
+  await say('* Do outro lado do rio, no capim alto, o ar RASGA. E de dentro do rasgo vem música: uma valsa de banda, com tuba e pratos, longe, como rádio de vizinho.');
+  fx.fase = 'sai'; fx.s = 0; sfx('crit'); shake(10); await wait(90);
+  fx.fase = 'luz';
+  await say(H.valdirH ? '* E sai um CORETO. Inteiro: grade, colunas brancas, telhado vermelho, varal de luzinhas piscando no tempo da valsa. Embaixo, de calço, um casco enorme de jabuti, vazio. Em cima, na grade, uma senhora de coque branco e um senhor de bigode fino, de braço dado.'
+    : '* E sai um CORETO. Inteiro: grade, colunas brancas, telhado vermelho, varal de luzinhas piscando no tempo da valsa. Embaixo, carregando tudo nas costas, um jabuti enorme, dormindo. Em cima, na grade, uma senhora de coque branco, de leque na mão.');
+  await say('Ora, se não é a MALA! — A gente ouviu a valsa lá do Vão e ' + (H.valdirH ? 'esse teimoso aqui pegou na minha mão e disse "é agora, Marlene".' : 'o teimoso aqui embaixo LEVANTOU. Cinquenta e dois anos sem levantar pra nada, e levantou pra isso.'), 'marlene');
+  if (H.valdirH) await say('...Um vale. — Um vale de verdade, Marlene. Com chão. Com céu. — Com GENTE.', 'valdir');
+  else await say('* O jabuti abre um olho, olha o vale, o rio, o povo. Fecha o olho. Sorri. Dá para ver um jabuti sorrir, se você já viu um.');
+  await say('Banco quatro, presente. Banco cinco, presente. — Pronto. Agora a chamada fecha.', 'neide');
+  await say('* E o vale, que nunca viu uma valsa na vida, aprende uma naquela noite. O Zacarias dança com a Dona Fia. O Tonico pisa em todo mundo. A Profª Neide não dança: ela fica sentada no degrau do 31, de prancheta no colo, sorrindo.');
+  if (temBeijo3()) await say('* E a Lume, no meio da praça, estende a mão para você. "Um, dois, três", ela diz. "Eu conduzo."');
+  await fadeOut(20); VM.ocup = false;
+  G.flags.coreto19 = true; G.hora3 = Math.floor(hora3() / 1440) * 1440 + 1440 * 2 + 10 * 60; vmConstruir(); vmMontarNPCs();
+  V.scene = 'card3'; const p = cartao3(['Dois dias depois.'], { n: 120 }); await fadeIn(16); await p; await fadeOut(10);
+  VM.px = 39 * 16 + 8; VM.py = 15 * 16 + 4;
+  cena3(t => { VM.tk++; for (const n of VM.npcs) vmAtualizaNPC(n); vmDesenha(t); }, []); await fadeIn(20);
+  await say('* A PRAÇA DO CORETO, do outro lado do rio, ao norte da Rua do 31: o Zacarias calçou o chão, o Juvenal pintou os bancos, e a Madame Pavio doou dois lampiões de praça (e cobrou a instalação).');
+  await say('[O CORETO: a Dona Marlene' + (H.valdirH ? ' e o Seu Valdir moram nele' : ' mora nele, com o Seu Valdir de jabuti embaixo') + '. De manhã tem aula de valsa para a criançada; no fim da tarde, os dois dançam. Peça um BAILE (1 por dia): as próximas 3 lutas começam com o grupo em VELA.]', 'sis');
+  salvar3();
+}
+{ const _vmA19 = vmAtualiza; vmAtualiza = function () { const r = _vmA19.apply(this, arguments);
+  try { if (!VM.acao && !VM.ocup && !UI.top() && V.fade < 0.3 && pendCoreto19() && !pendente18()) VM.acao = { tipo: 'obj', o: { k: 'coretoChega19' } }; } catch (e) { }
+  return r; }; }
+{ const _vu19b = vmUsar; vmUsar = async function (o) { if (o && o.k === 'coretoChega19') { await cenaCoreto19(); return 'saiu'; } return _vu19b.apply(this, arguments); }; }
+
+// ================= T3 v19: OS GUARDADOS GANHAM KIT, LORE E REAÇÕES =================
+// Pedidos: "os guardados terem apenas uma habilidade é bem pouco para uma invocação tão especial"; "não vi muitas explicações
+// sobre o que são os guardados e sua relevância e poder no mundo"; "reação de alguns personagens que conheçam a história
+// escondida dos guardados reagindo ao ver o Baú invocando um, ou vendo que agora é um subordinado dele".
+// 1) KIT: a chegada (Hora Roubada / O Chamado) continua; agora eles ficam 4 rodadas e, na vez deles, têm QUATRO técnicas:
+//    AMPULHETA: Serviço de Chá (cura 22% e limpa), Areia nos Olhos (x0,9 e LENTO), Adiantar o Ponteiro (um aliado age logo
+//    em seguida, com Passo Ligeiro), A HORA CERTA (1x: todos os inimigos PARADOS NO TEMPO 1 rodada).
+//    SINO: Badalada (x1,25 e TONTO), Dobre (x0,7 em volta e FRACO), Muralha de Bronze (Guarda + Vela em volta),
+//    TOQUE DE RECOLHER (1x: inimigos perdem o escudo inteiro e podem CAIR).
+// 2) LORE: cena única no vale, "O QUE NÓS SOMOS" (o Horácio explica: sete seres, sete recipientes, sete guerras, a gente de
+//    antes da Coroa, o "nunca mais"; e por que eles querem o baú: um RECIPIENTE VIVO). O Vô Quirino ouve e conta o que a avó
+//    dele contava. + página do Catálogo "Os Guardados" (no menu do vale), que cresce com o que se descobre.
+// 3) REAÇÕES: quando o baú chama um Guardado, quem sabe a história reage (a Sabre, o Kaarvo, a Sarça, o Acendedor-Mor, a
+//    Sentinela, a Mestra-Escriba, as capas cinzas, o leiloeiro...); gente comum entra em pânico. Fora da luta: falas em
+//    Auren (a lenda do sino que fazia marchar), na Copa (a Sentinela tem mil anos e lembra), no Ninho (os dragões lembram).
+const nmAmp19 = () => G.flags.nomeAmp3 || 'a Ampulheta', nmSino19 = () => G.flags.nomeSino11 || 'o Sino';
+// ---------- 1) o kit ----------
+const vivos19 = l => AR.u.filter(o => o.hp > 0 && (l === 'e' ? o.lado === 'e' : o.lado === 'p'));
+Object.assign(TEC3, {
+  g_cha19: { quem: 'ampulhetaG', cria: true, nm: 'Serviço de Chá', ac: 2, pm: 0, rec: 2, alc: [1, 4], alvo: 'ali', d: 'Uma xícara no tempo certo: cura 22% da vida de um aliado e tira os estados ruins.',
+    run: async (u, o) => { const h = Math.round(o.mhp * 0.22); o.hp = Math.min(o.mhp, o.hp + h); num(o, '+' + h, '#8aff9a'); if (typeof limparEst3 === 'function') limparEst3(o); sfx('heal'); falaArena(u.nome + ': "Açúcar? Não. O senhor já é doce o bastante."'); } },
+  g_areia19: { quem: 'ampulhetaG', cria: true, nm: 'Areia nos Olhos', ac: 3, pm: 0, rec: 1, alc: [1, 4], alvo: 'ini', d: 'Um punhado de areia do tempo: x0,9 (mágico) e LENTO por 2 rodadas (70%).',
+    run: async (u, o) => { const t0 = TIPO3; TIPO3 = 'ambar'; try { await golpe(u, o, 0.9, true, true); } finally { TIPO3 = t0; } if (o.hp > 0) aplicarEst3(o, 'lento', 2, 70); poeira3(cxu(o), cyu(o) - 10, 14, '#e8c070', { v: 1.2 }); } },
+  g_ponteiro19: { quem: 'ampulhetaG', cria: true, nm: 'Adiantar o Ponteiro', ac: 2, pm: 0, rec: 3, alc: [1, 6], alvo: 'ali', d: 'Empurra o ponteiro de um aliado: ele age LOGO EM SEGUIDA, com Passo Ligeiro.',
+    run: async (u, o) => { const i = AR.fila.indexOf(o); if (i > 0) AR.fila.splice(i, 1); if (i !== 0) AR.fila.unshift(o); aplicarEst3(o, 'esquiva', 1, 100, true); num(o, 'AGORA', '#e8c070'); sfx('rune'); if (typeof relogio15 === 'function') relogio15(o, 'anda'); falaArena(u.nome + ' adianta o relógio de ' + o.nome + '.'); } },
+  g_hora19: { quem: 'ampulhetaG', cria: true, nm: 'A Hora Certa', ac: 5, pm: 0, rec: 99, alvo: 'si', d: 'GOLPE-LENDA (1 por luta): o tempo dos inimigos PARA por 1 rodada. Aliados ganham Seiva.',
+    run: async (u) => { shake(8); sfx('crit'); if (typeof corteSuper3 === 'function') await corteSuper3(u, 'A HORA CERTA'); for (const o of vivos19('e')) { aplicarEst3(o, 'parado', 1, 100, true); if (typeof relogio15 === 'function') relogio15(o, 'para'); } for (const o of vivos19('p')) aplicarEst3(o, 'regen', 2, 100, true);
+      falaArena(u.nome + ': "São três da tarde. Para os senhores, para sempre um pouco."'); } },
+  g_badalada19: { quem: 'sinoG', cria: true, nm: 'Badalada', ac: 3, pm: 0, rec: 0, alc: [1, 1], alvo: 'ini', d: 'O sino inteiro na cabeça de alguém: x1,25 e TONTO (40%).',
+    run: async (u, o) => { await golpe(u, o, 1.25); if (o.hp > 0) aplicarEst3(o, 'tonto', 1, 40); shake(5); } },
+  g_dobre19: { quem: 'sinoG', cria: true, nm: 'Dobre', ac: 4, pm: 0, rec: 2, alvo: 'si', d: 'Um dobre grave: x0,7 em todo inimigo a até 2, e FRACO (60%).',
+    run: async (u) => { sfx('crit'); if (typeof ondaSom11 === 'function') ondaSom11(u, u.x, u.y); for (const o of vivos19('e').filter(o => ad(o, u) <= 2)) { await golpe(u, o, 0.7, false, true); if (o.hp > 0) aplicarEst3(o, 'fraco', 1, 60); } } },
+  g_muralha19: { quem: 'sinoG', cria: true, nm: 'Muralha de Bronze', ac: 2, pm: 0, rec: 2, alvo: 'si', d: 'Planta o pé: GUARDA nele e VELA nos aliados colados.',
+    run: async (u) => { u.st.guarda = 1; for (const o of vivos19('p').filter(o => o !== u && ad(o, u) <= 1)) aplicarEst3(o, 'vela', 1, 100, true); sfx('guard'); falaArena(u.nome + ': "Atrás de mim. É para isso que bronze serve."'); } },
+  g_recolher19: { quem: 'sinoG', cria: true, nm: 'Toque de Recolher', ac: 5, pm: 0, rec: 99, alvo: 'si', d: 'GOLPE-LENDA (1 por luta): todo inimigo perde o ESCUDO inteiro e pode CAIR (50%).',
+    run: async (u) => { shake(10); sfx('crit'); if (typeof corteSuper3 === 'function') await corteSuper3(u, 'TOQUE DE RECOLHER'); for (const o of vivos19('e')) { if (o.escMax) o.esc = 0; aplicarEst3(o, 'caido', 1, 50); num(o, 'SEM ESCUDO', '#f0b060'); }
+      falaArena(u.nome + ': "RECOLHER. Todo mundo para casa. Quem não tem casa, para o chão."'); } }
+});
+// ficam 4 rodadas (eram 3)
+for (const k of ['chamarAmp', 'chamarSino']) { const T = TEC3[k]; if (!T) continue; const _r = T.run; T.run = async function (u) { const antes = new Set(AR.u); await _r.apply(this, arguments); const g = AR.u.find(o => !antes.has(o) && o.guardado); if (g) { g.dura = 4; await reacao19(k === 'chamarAmp' ? 'amp' : 'sino', g); } }; }
+try { const dA = Object.getOwnPropertyDescriptor(TEC3.chamarAmp, 'd'); Object.defineProperty(TEC3.chamarAmp, 'd', { get() { return 'GUARDADO. ' + nmAmp19().replace(/^a /, 'A ') + ' sai da tampa por 4 rodadas. Ao chegar: HORA ROUBADA (inimigos LENTOS; aliados com Passo Ligeiro e Seiva). Na vez dele: Serviço de Chá, Areia nos Olhos, Adiantar o Ponteiro e A HORA CERTA (golpe-lenda).'; } }); } catch (e) { }
+try { Object.defineProperty(TEC3.chamarSino, 'd', { get() { return 'GUARDADO. ' + nmSino19().replace(/^o /, 'O ') + ' sai da tampa por 4 rodadas e TOCA O CHAMADO (inimigos perdem metade do escudo, aliados com Grito). Na vez dele: Badalada, Dobre, Muralha de Bronze e TOQUE DE RECOLHER (golpe-lenda).'; } }); } catch (e) { }
+// ---------- 3) reações na luta ----------
+const REACAO19 = {
+  sabre: { amp: ['Sabre', 'Isso... isso é a AMPULHETA. A da Hora Roubada. — Os caçadores têm um cartaz desse aí há duzentos anos. Ninguém nunca recebeu a recompensa.'], sino: ['Sabre', 'O Sino do Chamado. — Você engoliu uma GUERRA, baú. Tem ideia do que está carregando?'] },
+  kaarvo: { amp: ['Kaarvo', '...O ladrão de horas. Eu era filhote quando ele parou o inverno de uma cidade inteira. — Ele te OBEDECE?'], sino: ['Kaarvo', 'Esse sino tocou e os homens do sul subiram a montanha sem saber por quê. Eu comi muitos. — Ele lembra de mim.'] },
+  sarca: { amp: ['Sarça', 'Não. Não. Um GUARDADO fora do vidro. Quem quebrou o juramento?'], sino: ['Sarça', 'Os de antes da Coroa morreram para calar esse sino. E você TOCA ele.'] },
+  vesper6: { amp: ['O Acendedor-Mor', 'Interessante. Muito interessante. — Um baú que coleciona Guardados. A Coroa vai querer saber disso. EU queria saber disso primeiro.'], sino: ['O Acendedor-Mor', 'O Sino do Chamado. Dois. Você tem DOIS. — Isso muda contas que eu fiz há muito tempo.'] },
+  ithrien17: { amp: ['Ithrien', 'Mil anos e eu ainda conheço esse tique-taque. A Hora Roubada. — Ele chama você de MESTRE? Que o vidro nos proteja.'], sino: ['Ithrien', 'Eu vi exércitos subirem a Floresta atrás desse som. Eu atirei em todos. Eles não paravam. — Agora ele toca para você.'] },
+  candida17: { amp: ['Cândida', 'Item... item não catalogado. A Chancelaria tem um arquivo INTEIRO sobre isso, lacrado. Eu nunca tive autorização para ler.'], sino: ['Cândida', 'Isso está no índice proibido. Página um. — Eu vou precisar de três vias para descrever o que eu estou vendo.'] },
+  leiloeiro: { amp: ['Benedito', 'Uma AMPULHETA DOS SETE! Eu dou— eu dou qualquer coisa. Eu dou a minha MÃE.'], sino: ['Benedito', 'O sino do campanário! Lote fechado, lote FECHADO!'] },
+  faroleiro: { amp: ['Capa Cinza', 'Registrado. O baú carrega um dos Sete. — Ordem de cima vai querer saber.'], sino: ['Capa Cinza', 'Dois dos Sete. — Isso não estava no relatório.'] },
+  fundidor: { amp: ['Capa Cinza', 'Registrado. O baú carrega um dos Sete. — Ordem de cima vai querer saber.'], sino: ['Capa Cinza', 'Dois dos Sete. — Isso não estava no relatório.'] },
+  semRef17: { amp: ['O Vigia Sem Reflexo', 'Um Guardado. Fora do vidro. Obedecendo. — Lá em cima disseram que isso era impossível.'], sino: ['O Vigia Sem Reflexo', 'O Chamado. — A máscara treme. Até quem não tem rosto tem medo desse som.'] }
+};
+const POVO19 = { amp: ['UMA AMPULHETA QUE ANDA! É a da história! A que rouba os anos!', 'Ele... ele está ficando mais velho só de olhar?! EU ESTOU FICANDO MAIS VELHO?!', 'Minha avó dizia: quando a areia sobe, corre. A AREIA ESTÁ SUBINDO!'], sino: ['O sino da guerra! Quem ouvir, marcha! TAMPEM OS OUVIDOS!', 'Isso é o Sino do Chamado! Ele... ele está do lado DELE?!', 'Não olha pra ele, não escuta ele, não MARCHA!'] };
+async function reacao19(qual, g) {
+  if (!AR) return; await wait(20);
+  const e = AR.u.find(o => o.lado === 'e' && o.hp > 0 && REACAO19[o.id]);
+  if (e) { const [quem, txt] = REACAO19[e.id][qual]; falaArena(quem + ': "' + txt + '"'); G.flags['reac19' + e.id + qual] = true; await wait(50); return; }
+  const gente = AR.u.find(o => o.lado === 'e' && o.hp > 0 && INIM3[o.id] && !INIM3[o.id].cap && !INIM3[o.id].chefe);
+  if (gente && Math.random() < 0.7) { const L = POVO19[qual]; falaArena(gente.nome + ': "' + L[Math.floor(Math.random() * L.length)] + '"'); if (Math.random() < 0.35) { aplicarEst3(gente, 'tonto', 1, 100); num(gente, 'PÂNICO', '#ffd890'); } await wait(40); }
+}
+// ---------- 2) a cena "O que nós somos" e o Catálogo ----------
+const pendLore19 = () => !!(G.flags.c5Amp3 && !G.flags.lore19 && !(typeof VM !== 'undefined' && (VM.cut5 || VM.cut6)) && !pendente18() && !(typeof pendCoreto19 === 'function' && pendCoreto19()));
+async function cenaLore19() {
+  G.flags.lore19 = true; const sino = !!G.flags.sinoFim11, amp = nmAmp19().replace(/^a /, 'A ');
+  const atAmp = { x: 160, y: 176, img: t => ampDesp11() && typeof iaq === 'function' ? (iaq('ad_frente', Math.floor(t / 30) % 3) || ampulhetaArt(Math.floor(t / 16), '', true)) : ampulhetaArt(Math.floor(t / 16), '', true) };
+  cena3(t => bgVale3(t, 'noite'), [atorEu(96, 172), atorLume3(128, 170), atAmp, ...(M3.quirino ? [{ x: 58, y: 176, img: () => pessoa5(M3.quirino, 0, 'f', 'sentado') }] : [])]); await fadeIn(14);
+  await say('* Noite, na fogueira da praça. O Vô Quirino conta uma história de assombração para a criançada. ' + amp + ' serve o chá de todo mundo, impecável. No meio da história, o velho para. Olha para o mordomo. Olha muito.');
+  await say('...A Hora Roubada. — Minha avó contava. Um rei que acordava moço toda manhã, e a cidade dele acordava velha. Diziam que ele tinha um relógio de areia que andava sozinho. Que servia o chá.', 'quirino');
+  await say('* ' + amp + ' pousa o bule. Pela primeira vez desde que entrou na tampa, ele não sorri.');
+  await say('A sua avó tinha boa memória, senhor. Melhor que a da maioria dos reis. — Com sua licença, mestre. Eu acho que está na hora de eu contar o que nós somos.', 'amp');
+  await say('Antes da Coroa, antes das cidades de pedra, houve SETE coisas que as pessoas queriam mais do que ouro. O tempo. A voz que manda. O rosto. O nome. O sono. A memória dos mortos. O céu aberto.', 'amp');
+  await say('Nós ÉRAMOS essas coisas. Não as tínhamos: éramos. E as pessoas não se matam por ouro, mestre. Se matam pelo que o ouro não compra. Houve sete guerras, uma por nós. Eu fui o prêmio de uma que durou trinta e um anos.', 'amp');
+  if (sino) await say('E EU FUI O MOTIVO DE OUTRA! — Eu tocava e os exércitos MARCHAVAM. Nenhum deles sabia por quê. ERA LINDO.', 'sino');
+  if (sino) await say('Ninguém perguntou, Badaró.', 'amp');
+  await say('Quando acabou a última guerra, os que sobraram, uma aliança de povos que nem existe mais, juraram "nunca mais". Pegaram cada um de nós e FECHARAM dentro de um objeto. Um vidro. Um bronze. Uma moldura. Em lugares onde ninguém pudesse nos ter.', 'amp');
+  await say('Séculos presos fizeram de nós o próprio objeto. Por isso eu sou uma ampulheta que serve chá. E por isso o mundo nos teme sem lembrar por quê.', 'amp');
+  await say('E... por que vocês seguem ele?', 'lume');
+  await say('* O mordomo olha para o baú do jeito que um náufrago olha para um barco.');
+  await say('Porque nós fomos FEITOS recipientes, senhorita. Prisões. — E ele é um recipiente VIVO. Que abre a tampa por dentro. Que deixa sair. Para nós, mestre, o senhor não é um dono. É a primeira casa com porta.', 'amp');
+  await say('E... se alguém juntasse os sete?', 'me');
+  await say('* ' + amp + ' recolhe as xícaras, uma por uma. Demora. Quando fala, a voz é baixa.');
+  await say('Então o mundo ia lembrar. De tudo. De uma vez. — Mais chá, senhor Quirino?', 'amp');
+  await say('[{y}Registro:{/} Informação adicionada ao Catálogo: OS GUARDADOS. Sete seres, sete recipientes, sete guerras. Confirmados no inventário: ' + (sino ? 'dois' : 'um') + '. {y}Observação:{/} Ele não terminou a frase de propósito. Eu também não vou terminar.]', 'sis');
+  await fadeOut(14);
+}
+{ const _vmA19L = vmAtualiza; vmAtualiza = function () { const r = _vmA19L.apply(this, arguments);
+  try { if (!VM.acao && !VM.ocup && !UI.top() && V.fade < 0.3 && pendLore19() && H5() >= 18) VM.acao = { tipo: 'obj', o: { k: 'lore19' } }; } catch (e) { }
+  return r; }; }
+{ const _vuL19 = vmUsar; vmUsar = async function (o) { if (o && o.k === 'lore19') { await cenaLore19(); return 'saiu'; } return _vuL19.apply(this, arguments); }; }
+
+// a página do Catálogo
+const GUERRAS19 = [
+  { k: 'amp', g: 'A Guerra da Hora Roubada', cond: () => G.flags.c5Amp3, nm: () => 'A AMPULHETA (' + nmAmp19().replace(/^a /, '') + ')', d: () => 'O tempo. Quem a tinha roubava anos dos outros para não envelhecer. Trinta e um anos de guerra. Hoje serve chá e chama o baú de mestre.' },
+  { k: 'sino', g: 'A Guerra do Chamado', cond: () => G.flags.sinoFim11, nm: () => 'O SINO (' + nmSino19().replace(/^o /, '') + ')', d: () => 'A voz que manda. Tocava e exércitos marchavam sem saber por quê. Tem orgulho disso. Só segue quem o vence no braço.' },
+  { k: 'espelho', g: 'A Guerra dos Reis Repetidos', cond: () => G.flags.c6Espelho17, nm: () => 'O ESPELHO (?)', d: () => 'O rosto. Três reinos coroaram o rei errado. Na Floresta de Vidro há uma moldura vazia: "aqui dormiu o rosto de três reis". Saiu, ou foi levado.' },
+  { k: 'tinteiro', g: 'A Guerra dos Nomes Riscados', cond: () => false, nm: () => '???', d: () => 'Um boato: tratados reescritos, linhagens apagadas. Ninguém sabia mais quem era herdeiro.' },
+  { k: 'caixa', g: 'A Guerra do Sono', cond: () => false, nm: () => '???', d: () => 'Um boato: uma canção pôs uma capital inteira para dormir.' },
+  { k: 'urna', g: 'A Guerra das Cinzas', cond: () => false, nm: () => '???', d: () => 'Um boato: o fogo dos mortos, que queimava sem parar.' },
+  { k: 'gaiola', g: 'A Guerra do Céu Fechado', cond: () => false, nm: () => '???', d: () => 'Um boato: sem ela nenhum navio saía; com ela nenhum inimigo chegava.' }];
+async function telaGuardados19() {
+  const it = GUERRAS19.map(q => ({ label: q.cond() ? q.nm() : q.g, right: q.cond() ? 'no baú' : (q.k === 'espelho' && G.flags.c6Espelho17 ? 'pista' : '?'), d: (q.cond() ? q.g + '. ' : '') + q.d() }));
+  it.unshift({ label: 'O que são', d: 'Sete seres antiquíssimos que ERAM o que o ouro não compra. Cada um foi o motivo de uma guerra. A gente de antes da Coroa os fechou em objetos e jurou "nunca mais". Querem o baú: um recipiente vivo é uma casa com porta.' });
+  await list({ x: -OXW() + Math.max(6, (W - 260) / 2), y: 40, w: Math.min(W - 12, 260), title: 'Catálogo: Os Guardados', items: it, desc: n => it[n] && it[n].d, descY: 200 });
+}
+SEDE_EXTRA3.push({ k: 'guardados19', label: 'Os Guardados', cond: () => !!G.flags.lore19, d: 'A página do Catálogo sobre os Sete.', run: telaGuardados19 });
+// ---------- fora da luta: quem sabe, reage ----------
+{ const F0 = FALA12.avenida, F1 = FALA12.baixo;
+  if (F0) FALA12.avenida = () => { const L = F0().slice(); if (G.flags.sinoFim11) L.push('* Um senhor de cartola, baixinho: "O sino do campanário sumiu. Minha bisavó dizia que, quando ele tocava, os homens iam para a guerra sem saber por quê. — Dizem que agora ele mora num baú. Eu não quero saber."'); if (G.flags.c5Amp3) L.push('* Uma dama de leque: "Um mordomo de areia andando atrás do baú. A Chancelaria mandou queimar os livros que falavam disso, sabia? Eu li um antes."'); return L; };
+  if (F1) FALA12.baixo = () => { const L = F1().slice(); if (G.flags.sinoFim11) L.push('* A lavadeira para de bater roupa: "Ouvi dizer que o sino do campanário tocou uma vez antes de sumir. Meu marido levantou da cama e foi até a porta, de olho fechado. Eu segurei ele."'); return L; }; }
+{ const F2 = FALA12.oriel; if (F2) FALA12.oriel = () => { const L = F2().slice(); if (G.flags.c5Amp3) L.push('* Oriel olha para a sua tampa por muito tempo. "Você carrega um dos Sete. A floresta sente. As árvores ficam quietas quando você passa, como ficavam na Guerra da Hora Roubada. — Cuidado com quem quer juntá-los."'); return L; }; }
+{ const T0 = FN12.torreVidro; FN12.torreVidro = async () => { if (G.flags.c6Vidro && G.flags.c5Amp3 && !G.flags.ithLore19) { G.flags.ithLore19 = true;
+  await say('* Lá em cima da torre, a Sentinela desce dois degraus para olhar você de perto. Para a tampa. Para o que está dentro.');
+  await say('Eu tinha cem anos na Guerra da Hora Roubada. Eu vi uma cidade envelhecer numa noite. — E agora ele mora em você, e te chama de mestre.', 'ithrien17');
+  await say('Os de antes da Coroa morreram jurando que ninguém nunca mais teria dois deles juntos. ' + (G.flags.sinoFim11 ? 'Você tem DOIS. ' : '') + '— Eu não vou te pedir para soltar. Eu vou te pedir para nunca ter os sete.', 'ithrien17'); return; }
+  return T0(); }; }
+
+// ================= T3 v19: A VOZ DE SISTEMA DA MOÇA DE ÂMBAR =================
+// Pedido: "as falas dela não se parecem com o Grande Sábio... ela precisa de mais momentos como o batismo, por exemplo:
+// 'Utilizando habilidade Avaliar para realizar análise... Análise completa, deseja realizar procedimento?'".
+// A moça continua com a personalidade dela (ciúme formal, humor seco), mas agora tem um MODO DE SISTEMA em momentos-chave,
+// marcado com Aviso:, Resposta:, Pergunta:, Registro:, Proposta:, Habilidade X: (em amarelo)
+//  - AVALIAR: "Utilizando a habilidade Avaliar... Análise concluída." + no painel, uma linha de PROPOSTA (o que fazer).
+//  - COMEÇO DE LUTA DIFÍCIL: análise do campo (quantos, ameaça, proposta).
+//  - ALVO CAPTURÁVEL: "Condições de captura cumpridas. Deseja executar Engolir?" (aviso, 1 vez por alvo).
+//  - ENGOLIR: "Indivíduo registrado no inventário vivo."
+//  - BATIZAR: procedimento completo (análise do indivíduo, pergunta de confirmação, conclusão, evolução).
+//  - GUARDADO: "Confirmado. Abrindo o Vão. Invocação de Guardado em execução."
+//  - O DRAGÃO CRESCE: "Condições de evolução do indivíduo cumpridas. Iniciando o procedimento..."
+//  - NÍVEL: "Aviso: nível aumentado." (na vitória, uma linha).
+const sis19 = (tipo, txt) => say('[{y}' + tipo + ':{/} ' + txt + ']', 'sis');
+const sisB19 = (tipo, txt, k, cd) => { if (typeof falaMoca6 === 'function') falaMoca6(tipo + ': ' + txt, k, cd || 600); };
+// ---------- AVALIAR ----------
+let AVAL19 = false;
+{ const _an19 = analisar3; analisar3 = async function (u) { AVAL19 = true; try { return await _an19.apply(this, arguments); } finally { AVAL19 = false; } }; }
+function proposta19(o) {
+  if (!o || o.lado !== 'e') return o && o.hp / o.mhp < 0.35 ? 'curar ' + o.nome + ' antes da próxima vez dos inimigos.' : 'manter a formação.';
+  const I = INIM3[o.id] || {};
+  if (o.prep && I.mago) return 'ele está escrevendo uma página. Quebrar o escudo dele AGORA cancela o feitiço.';
+  if (o.prep) return 'golpe preparado. Sair das casas vermelhas ou quebrar o escudo dele.';
+  if (o.id === 'cantora17') return 'ela cura os aliados. Eliminar primeiro.';
+  if (I.cap && o.hp <= o.mhp * 0.4) return 'condições de captura cumpridas (vida ≤ 40%). Executar Engolir.';
+  const fr = Object.keys(TIPOS3).filter(t => t !== 'fisico' && eFraco3(o, t) && (o.st.revelado || (o.conhece || {})[t]));
+  if (fr.length) return 'atacar com ' + fr.map(t => TIPOS3[t]).join(' ou ') + '.';
+  if ((o.esc || 0) > 0) return 'quebrar o escudo (' + o.esc + ') para abrir a guarda.';
+  if (I.capa17 && typeof oculto17 === 'function' && oculto17(o)) return 'oculto no vidro. Atacar de perto de uma árvore LIMPA.';
+  return 'fraquezas desconhecidas. Acertar com elementos diferentes para descobrir.';
+}
+{ const _pn19 = panel; panel = function (L, o) {
+  if (AVAL19 && o && o.title === 'Avaliar' && Array.isArray(L) && L.length && AR) {
+    const alvo = AR.u.find(q => String(L[0]).startsWith(q.nome + '   '));
+    sisB19('Habilidade Avaliar', 'Analisando ' + (alvo ? alvo.nome : 'o alvo') + '... Análise concluída.', 'av19' + (alvo ? alvo.nome : ''), 30);
+    const pw = ((o.w || Math.min(W - 16, 380)) - 44), prop = []; let lin = 'Proposta:'; for (const w of proposta19(alvo).split(' ')) { const nv = lin + ' ' + w; if (lineW(rich(nv)) > pw) { prop.push(lin); lin = '  ' + w; } else lin = nv; } prop.push(lin);
+    L = ['Avaliar: análise concluída.', ...L, ...prop];
+  }
+  return _pn19.call(this, L, o); }; }
+// ---------- começo de luta: análise do campo (chefes e lutas grandes) ----------
+{ const _a19s = arena3; arena3 = function (cfg) { const p = _a19s.apply(this, arguments);
+  try { if (AR && mocaT3 && mocaT3()) { const E = AR.u.filter(u => u.lado === 'e'), boss = E.find(u => INIM3[u.id] && INIM3[u.id].chefe), mag = E.some(u => INIM3[u.id] && INIM3[u.id].mago);
+    if (boss || E.length >= 5) (async () => { await wait(70); sisB19('Análise do campo', E.length + ' hostis. Ameaça: ' + (boss ? 'ALTA (' + boss.nome + ')' : 'MÉDIA') + '.' + (mag ? ' Conjuradores detectados.' : '') + ' Proposta: Avaliar antes de agir.', 'campo19', 9999); })(); } } catch (e) { }
+  return p; }; }
+// ---------- alvo capturável ----------
+{ const _dn19 = dano; dano = function (u, d, cor, o) { const r = _dn19.apply(this, arguments);
+  try { if (AR && u && u.lado === 'e' && u.hp > 0 && INIM3[u.id] && INIM3[u.id].cap && u.hp <= u.mhp * 0.4 && !u.av19 && G.criaturas && G.criaturas.length < vagasVivo3()) { u.av19 = true; sisB19('Aviso', 'Condições de captura cumpridas: ' + u.nome + ' (vida ≤ 40%). Deseja executar Engolir?', 'cap19' + u.id, 120); } } catch (e) { }
+  return r; }; }
+{ const _en19 = engolir; engolir = async function (u, o) { const antes = o && o.capturado; await _en19.apply(this, arguments);
+  if (o && o.capturado && !antes) sisB19('Registro', 'Indivíduo ' + o.nome + ' registrado no inventário vivo (' + G.criaturas.length + '/' + vagasVivo3() + ').', 'eng19', 60); }; }
+// ---------- GUARDADO ----------
+for (const k of ['chamarAmp', 'chamarSino']) { const T = TEC3[k]; if (!T) continue; const _r = T.run; T.run = async function (u) { sisB19('Confirmado', 'Abrindo o Vão. Invocação de Guardado em execução: ' + (k === 'chamarAmp' ? (G.flags.nomeAmp3 || 'Ampulheta') : (G.flags.nomeSino11 || 'Sino')) + '.', 'gd19' + k, 60); return _r.apply(this, arguments); }; }
+// ---------- BATIZAR: o procedimento ----------
+telaBatizar3 = async function () {
+  if (!G.criaturas.length) { await sis19('Resposta', 'Nenhum indivíduo no inventário vivo. Procedimento indisponível.'); return; }
+  const ops = G.criaturas.map(c => ({ label: (c.batizado ? c.batizado + ' (' + INIM3[c.id].nome + ')' : c.nome), right: 'nv ' + c.lv, d: c.batizado ? 'Já tem nome. PV x1,4, ATQ x1,3. Segue você com mais vontade.' : 'Sem nome ainda.' }));
+  const i = await list({ x: -OXW() + Math.max(6, (W - 220) / 2), y: 60, w: 220, title: 'Batizar (' + batizados3() + '/' + BATIZAR_VAGAS3 + ' nomes)', items: ops, desc: n => ops[n] && ops[n].d, descY: 200 });
+  if (i < 0) return; const c = G.criaturas[i]; if (c.batizado) { await sis19('Resposta', c.batizado + ' já possui um Nome. Um segundo Nome não é possível.'); return; }
+  if (batizados3() >= BATIZAR_VAGAS3) { await sis19('Resposta', 'Negado. O Grimório comporta ' + BATIZAR_VAGAS3 + ' nomes de criatura nesta altura. Cada nome é um pedaço seu escrito fora de você.'); return; }
+  const bau = G.grupo3.find(m => m.id === 'bau'), custo = Math.round((bau.mmp || 100) * 0.06);
+  sfx('rune'); await sis19('Habilidade Avaliar', 'Utilizando Avaliar no indivíduo "' + c.nome + '"... Análise concluída. Espécie: ' + INIM3[c.id].nome + '. Nível ' + c.lv + '. Afinidade com o portador: alta. Vagas no Grimório: ' + batizados3() + '/' + BATIZAR_VAGAS3 + '.');
+  const r = await choose('[{y}Pergunta:{/} Deseja executar o procedimento de NOMEAÇÃO? Custo: PM máximo do baú -' + custo + '. O nome fica escrito no Grimório para sempre.]', ['Sim', 'Não'], 'sis', 1);
+  if (r !== 0) { await sis19('Resposta', 'Procedimento cancelado.'); return; }
+  let nm = ''; for (let k = 0; k < 3 && !nm; k++) nm = ((await textInput('O nome verdadeiro', '', 12, 'Como ' + c.nome + ' vai se chamar? (até 12 letras)')) || '').trim();
+  if (!nm) { await sis19('Resposta', 'Nenhum nome informado. Procedimento cancelado.'); return; }
+  await sis19('Confirmado', 'Executando NOMEAÇÃO: "' + nm + '"... Escrevendo no Grimório... Consumindo PM máximo...');
+  c.batizado = nm; bau.mmp = Math.max(20, (bau.mmp || 100) - custo); bau.mp = Math.min(bau.mp || 0, bau.mmp);
+  sfx('rune'); shake(4);
+  await say('* A tampa abre sozinha. Uma linha nova no Grimório, em letra vermelha, escrita por uma mão que é a sua e não é: "' + nm + '".');
+  await say('* De dentro, ' + c.nome + ' para de rosnar. Escuta o nome. E responde, do jeito dele.');
+  await sis19('Aviso', 'Nomeação concluída. Vínculo registrado. O indivíduo "' + nm + '" iniciou a evolução: PV x1,4, ATQ x1,3, técnica batizada liberada.');
+  await say('[...Ele agora é alguém. Não é mais "um ' + INIM3[c.id].nome.toLowerCase() + '". — Valeu cada gota do seu PM. Isso é opinião, não análise.]', 'sis');
+};
+{ const X = SEDE_EXTRA3.find(q => q.k === 'batizar') || (typeof SEDE_SUB3 !== 'undefined' && SEDE_SUB3.batizar); if (X) X.run = () => telaBatizar3(); }
+// ---------- O DRAGÃO CRESCE ----------
+{ const _cc19 = cenaCrescer18; cenaCrescer18 = async function () { const m = filhote3(); const para = Math.min(4, (G.flags.dragFase18 || 1) + 1);
+  if (m) { const _s = say; let primeiro = true; say = async function (t, w) { const r = await _s.apply(this, arguments); if (primeiro) { primeiro = false; say = _s; await sis19('Aviso', 'O indivíduo "' + m.nome + '" cumpriu as condições de evolução (nível ' + m.lv + '). Iniciando o procedimento: ' + NOME_FASE18[para].toUpperCase() + '...'); } return r; };
+    try { return await _cc19.apply(this, arguments); } finally { say = _s; } }
+  return _cc19.apply(this, arguments); }; }
+// ---------- vitória: nível ----------
+{ const _vt19 = vitoria3; vitoria3 = async function (A) { const antes = G.grupo3.map(m => m.lv); const r = await _vt19.apply(this, arguments);
+  try { const sub = G.grupo3.filter((m, i) => m.lv > antes[i]); if (sub.length && mocaT3()) await sis19('Aviso', 'Nível aumentado: ' + sub.map(m => m.nome + ' (' + m.lv + ')').join(', ') + '. Atributos atualizados.'); } catch (e) { }
+  return r; }; }
 
 boot3();
 </script>
