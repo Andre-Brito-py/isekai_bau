@@ -1128,6 +1128,35 @@
        oferece 3 mil pelo segredo: recusar (o preço sobe) ou vender LICENÇA (âmbar deles, Vão nosso: +20c/dia, Auren +1) (copia9r).
      . INVESTIR: oficinas maiores (+1/dia, 2 níveis), armazém grande, segunda carroça (o Tiago pinta "32"), casa de câmbio (material por
        cobre para a Oficina e a Forja), escolta da cidade. Acesso: a FEIRA do bairro novo ou o Catálogo ("Comércio da cidade").
+
+   - CAPÍTULO 9 — O CHÁ DA RAINHA (t3_cap9.js motor + t3_cap9b.js história, v23; "continue para o próximo capítulo"). FEITO.
+     . CONVITE (convite9): a carta da Rainha "só você". AVALIAR na carta (lacre de âmbar; o papel não envelhece). BRIGA do casal
+       (c9Briga: a Lume não quer que ele vá sozinho; ele vai): ela no telhado, depois o CACHECOL que ela tricotou "pra tampa não
+       esfriar". CASAL nº1 = briga + reconciliação.
+     . MECÂNICA NOVA: A LUZ QUE VÊ. No palácio cada lanterna é um olho; claro = manhattan ≤ 2. Baú no claro no começo da rodada =
+       ALARME (até 3, cada um chama um Guarda de Âmbar). No ESCURO o baú leva -30% de dano. Técnica APAGAR LANTERNA (só no palácio).
+       A mariposa-da-corte (capturável) COME LUZ. Tutorial pela moça (falaMoca6).
+     . PALACIO9 (SOLO, só o baú, solo14 0.78): a1 guarda+escrivão; a2 GALERIA DOS RETRATOS (percepção CD14: a plaqueta mais antiga
+       diz "ADA", c9Placa — SEGREDO do capítulo); b1 damas + mariposa; b2 carruagens; c1 MINI-CHEFE A CAMAREIRA-MOR (70 anos de casa,
+       112 chaves, "ela tinha a mesma cara"; rende 35%; Molho de Chaves) + mariposa; c2 JARDIM (o medo da moça, cura 45%); d1 arquivo
+       (Viagem: registros das 31 cadeiras, 0–3 achados); d2 COZINHA (c9Cozinha); e1 MINI-CHEFE O CHANCELER ("Sem Efeito" apaga buffs;
+       rende 35%; Pena do Chanceler).
+     . O CHÁ (cha9) = A REVIRAVOLTA: a Rainha é ADA. Ela chamou o ônibus 31 (a barca); "a luz é alguém"; o espelho moral da evolução
+       (ela também não envelhece); para a moça: "Olá, metade." / "Eu não sou sua." A OFERTA, com a lua cheia como prazo. O nome
+       verdadeiro → nomeAda9 (WHO.aurelia9 mostra 'Ada'). c9Resposta guarda a resposta do baú.
+     . CORACAO9 (a fornalha sob o palácio): f1 TODOS CHEGAM (Lume, Rita, filhote) + luta; f2 REENCONTRO com a moça (CASAL/família nº2;
+       c9Volta: "se você voltar, eu não existo lá"); G CHEFE O CORAÇÃO DE AUREN (fornalha das almas que acendem as lanternas; chama
+       CASCAS a cada 3 rodadas, máx. 2; casca que morre explode 5% nos vizinhos e cura o Coração 2%; abaixo de 50% o vidro racha e o
+       VÃO dobra de dano).
+     . FIM (fimCap9): o caco do Coração; AS LANTERNAS DE AUREN APAGAM; a caixa de música; a CIDADE DORME (gancho); CASAL nº3 = a Lume
+       dorme encostada na tampa. Cartão: "Capítulo 10 — A Tampa do Mundo (o final)".
+     . BALANÇO (bal.py): a1 vence 44–68%; Camareira (6000, def 36/50, Trancar selado 1t/60%, + 1 mariposa) bot vence 2/3 no limite
+       (o humano tem o escuro); Coração (17000, 205/225, def 70) vence 2/2 com 1–2 caídos. EQ: chaveMestra9, penaChanceler9,
+       cacoCoracao9. REACAO19: camareira9, chanceler9, coracao9.
+     . PRÓXIMO (CAP. 10, A TAMPA DO MUNDO, O FINAL): nomeAda9, c9Volta, c9Resposta, c9Briga; o prazo da lua cheia; a cidade dormindo;
+       a gaveta dos sete relógios (c7Pagina) e a caixa (c8Caixa); os 487 do Marechal (c8Marechal); a vila vira NAÇÃO; as almas do
+       Coração; a moça (Clara, metade de Ada) diante de Ada; o destino do Jorge; quem paga os caçadores; Vesper e a Oitava Cadeira;
+       tom de DESPEDIDA da trilogia original.
 -->
 <style>
 :root{
@@ -20792,6 +20821,606 @@ async function telaCambio9() {
   await fadeOut(10); return 'saiu'; } return _vu9b.apply(this, arguments); }; }
 // a licença rende um pouco todo dia
 { const _ds9b = descansar3; descansar3 = async function () { const r = await _ds9b.apply(this, arguments); if (G.flags.licenca9) G.cobres3 = (G.cobres3 || 0) + 20; return r; }; }
+
+// ================= CAPÍTULO 9 — O CHÁ DA RAINHA (T3 v23) — MOTOR =================
+// Pedido do usuário: "continue para o próximo capítulo". O penúltimo da T3. Segue a bíblia (SEGREDO DA TRILOGIA, pago SÓ no
+// jogo): o convite com a lanterna de um olho; o Palácio de Auren por dentro; o chá; a oferta da volta para a Terra; a fonte
+// da luz de Auren; a Guerra do Sono recomeça. Diretrizes: magos inimigos, 3+ momentos do casal (incluindo uma BRIGA de
+// verdade e a reconciliação), 2 mini-chefes + chefe, luta do baú SOZINHO, segredo, reviravolta, voz de sistema.
+// Este arquivo: arte, inimigos e MECÂNICAS NOVAS. A história fica em t3_cap9b.js.
+// - A LUZ QUE VÊ (cfg.palacio9): no Palácio, as LANTERNAS (postes) iluminam até 2 casas. Começar a rodada no claro dá
+//   ALARME (+1, até 3): cada alarme chama um Guarda de Âmbar. No ESCURO, o baú leva 30% menos dano. A técnica APAGAR
+//   LANTERNA (o baú engole a lanterna do lado) muda o mapa. A Mariposa da Corte (capturável) também come luz.
+// - O CORAÇÃO DE AUREN (chefe): uma fornalha de âmbar com rostos dentro. Ele CHAMA O LOTE (cascas de âmbar que explodem
+//   quando caem) e cada vez que uma casca cai perto dele, ele se cura. Abaixo de 50% abre o VIDRO e leva o dobro de Vão.
+
+// ---------- arte ----------
+function guardaAmbarArt9(f, est) {   // GUARDA DE ÂMBAR: armadura branca, alabarda, a pele do rosto e das mãos meio virada âmbar
+  const k = 'gam9' + (f % 2) + est; if (A3[k]) return A3[k];
+  const P = new Pix(30, 50), b = f % 2, M = ramp('#e8e4dc'), Am = ramp('#e0a040'), a = est === 'atk' ? -3 : 0;
+  P.rect(11, 40, 4, 10, M[1]); P.rect(17, 40, 4, 10, M[1]); P.rect(10, 48, 6, 2, '#4a3a2a'); P.rect(16, 48, 6, 2, '#4a3a2a');
+  P.poly([[8, 42], [9, 17 + b], [23, 17 + b], [24, 42]], M[2]); P.rect(15, 18 + b, 2, 23, '#c8a040'); P.rect(9, 30 + b, 15, 2, '#c8a040');
+  P.ball(16, 10 + b, 5, 6, Am, { amb: 0.35 }); P.rect(12, 9 + b, 8, 2, '#3a2a1a'); P.p(14, 9 + b, '#fff4c0'); P.p(18, 9 + b, '#fff4c0');   // o rosto de âmbar
+  P.poly([[10, 7 + b], [16, 1 + b], [22, 7 + b]], M[3]); P.rect(15, -1 + b + 1, 2, 2, '#fffcf0');
+  P.line(5 + a, 0, 5 + a, 48, '#7a5a3a'); P.poly([[5 + a, 2], [0 + a, 8], [5 + a, 12], [9 + a, 6]], '#d8dce8'); P.rect(3 + a, 26, 5, 3, Am[2]);   // alabarda e a mão de âmbar
+  return A3[k] = P.outline().canvas();
+}
+function damaArt9(f, est) {   // DAMA DE COMPANHIA (maga Luz + Âmbar): vestido branco armado, leque de luz, coque alto, véu
+  const k = 'dam9' + (f % 2) + est; if (A3[k]) return A3[k];
+  const P = new Pix(28, 46), b = f % 2, V = ramp('#f0ece4'), a = est === 'atk' ? -4 : 0;
+  P.poly([[3, 45], [9, 20 + b], [19, 20 + b], [25, 45]], V[2]); for (let x = 4; x < 25; x += 4) P.line(x, 45, 14, 22 + b, V[1]);
+  P.ball(14, 18 + b, 5, 4, V); P.ball(14, 11 + b, 4, 5, ramp('#e8c8b0'), { amb: 0.4 }); P.p(12, 11 + b, '#3a2a2a'); P.p(16, 11 + b, '#3a2a2a');
+  P.ball(14, 4 + b, 4, 4, ramp('#c8a060')); P.rect(9, 6 + b, 10, 1, 'rgba(255,255,255,0.7)');
+  P.poly([[6 + a, 22], [0 + a, 14], [3 + a, 12], [8 + a, 20]], '#fff4c8'); for (let i = 0; i < 3; i++) P.line(6 + a, 21, 1 + i * 2 + a, 13 + i, '#e8c060');   // o leque
+  return A3[k] = P.outline().canvas();
+}
+function escrivaoArt9(f, est) {   // ESCRIVÃO DE DECRETOS: toga preta, pena gigante, rolo de decreto, óculos
+  const k = 'esv9' + (f % 2) + est; if (A3[k]) return A3[k];
+  const P = new Pix(24, 44), b = f % 2, T = ramp('#2a2a34'), a = est === 'atk' ? -4 : 0;
+  P.poly([[5, 43], [7, 16 + b], [17, 16 + b], [19, 43]], T[2]); P.rect(11, 16 + b, 2, 27, '#e8e4dc');
+  P.ball(12, 10 + b, 4, 5, ramp('#d8b8a0'), { amb: 0.4 }); P.rect(9, 9 + b, 3, 2, '#a8c8e8'); P.rect(13, 9 + b, 3, 2, '#a8c8e8'); P.rect(9, 4 + b, 7, 2, '#1a1a24');
+  P.rect(1 + a, 20, 6, 12, '#f0e8d0'); P.rect(1 + a, 20, 6, 2, '#c8b890'); P.rect(1 + a, 30, 6, 2, '#c8b890'); P.p(3 + a, 25, '#c83a3a');
+  P.line(19, 18 + b, 23, 6 + b, '#f0f0f8'); P.line(20, 18 + b, 23, 8 + b, '#d8d8e8');
+  return A3[k] = P.outline().canvas();
+}
+function camareiraArt9(f, est) {   // A CAMAREIRA-MOR: velha, de preto, molho de chaves enorme na cintura, uma lanterna de um olho no peito
+  const k = 'cam9' + (f % 2) + est; if (A3[k]) return A3[k];
+  const P = new Pix(32, 52), b = f % 2, T = ramp('#1e1e26'), a = est === 'atk' ? -5 : 0;
+  P.poly([[5, 51], [9, 18 + b], [23, 18 + b], [27, 51]], T[2]); P.rect(9, 18 + b, 14, 3, '#e8e4dc');
+  P.ball(16, 11 + b, 5, 6, ramp('#d8c0a8'), { amb: 0.5 }); P.p(13, 11 + b, '#2a2a2a'); P.p(18, 11 + b, '#2a2a2a'); P.rect(13, 14 + b, 6, 1, '#8a6a5a');
+  P.ball(16, 5 + b, 6, 3, ramp('#c8c8d0'));   // coque grisalho
+  P.rect(14, 24 + b, 5, 6, '#3a3a44'); P.rect(15, 25 + b, 3, 4, '#fffcf0'); P.p(16, 26 + b, '#2a2a2a');   // a lanterna de um olho, no peito
+  for (let i = 0; i < 7; i++) P.line(9 + i * 2 + a / 2, 34 + b, 8 + i * 2 + a / 2, 40 + b + (i % 3), '#c8a040');   // as chaves
+  return A3[k] = P.outline().canvas();
+}
+function mariposaCorteArt9(f, est) {   // MARIPOSA DA CORTE: mariposa grande, asas de veludo creme com "olhos" desenhados, come luz (olha para a DIREITA)
+  const k = 'mrp9' + (f % 3) + est; if (A3[k]) return A3[k];
+  const P = new Pix(32, 26), b = f % 3, ab = [0, 4, 2][b];
+  P.poly([[15, 13], [2, 2 + ab], [1, 15], [13, 18]], '#e8dcc0'); P.poly([[17, 13], [30, 2 + ab], [31, 15], [19, 18]], '#d8ccb0');
+  P.ball(8, 9 + ab / 2, 3, 3, ramp('#8a6a4a')); P.ball(24, 9 + ab / 2, 3, 3, ramp('#8a6a4a')); P.p(8, 9 + ab / 2, '#1a1010'); P.p(24, 9 + ab / 2, '#1a1010');
+  P.ball(16, 14, 3, 7, ramp('#b8a080')); P.line(15, 7, 12, 2, '#c8b090'); P.line(17, 7, 20, 2, '#c8b090');
+  if (est === 'atk') P.ball(16, 4, 2, 2, ramp('#fff4c0'));
+  const c = P.outline().canvas(); c._esq = false; return A3[k] = c;
+}
+function coracaoArt9(f, est) {   // O CORAÇÃO DE AUREN: uma fornalha de âmbar do tamanho de uma casa; dentro do âmbar, ROSTOS; grades de ferro; fole
+  const k = 'cor9' + (f % 4) + est; if (A3[k]) return A3[k];
+  const P = new Pix(60, 64), b = f % 4, pul = [0, 1, 2, 1][b], Am = ramp(est === 'hit' ? '#fff0b0' : '#e09030');
+  P.rect(6, 56, 48, 8, '#3a2a20'); P.rect(4, 54, 52, 3, '#5a4030');
+  P.ball(30, 32, 22 + pul, 24 + pul, Am, { amb: 0.45 });
+  for (let i = 0; i < 7; i++) { const x = 14 + (i * 11) % 32, y = 18 + (i * 7) % 26; P.p(x, y, '#5a2a10'); P.p(x + 3, y, '#5a2a10'); P.rect(x + 1, y + 3, 2, 1, '#5a2a10'); }   // rostos no âmbar
+  for (let x = 10; x <= 50; x += 8) P.rect(x, 10, 2, 46, '#2a2a30');   // as grades
+  P.rect(8, 22, 44, 2, '#2a2a30'); P.rect(8, 40, 44, 2, '#2a2a30');
+  P.rect(26, 0, 8, 10, '#3a3a40'); for (let i = 0; i < 3; i++) P.rect(27 + i * 2, -2 + 2 - (b + i) % 3, 2, 2, '#9a9aa4');   // chaminé
+  return A3[k] = P.outline().canvas();
+}
+function cascaArt9(f, est) {   // CASCA DE ÂMBAR: uma pessoa de âmbar, sem rosto, andando devagar
+  const k = 'csc9' + (f % 2) + est; if (A3[k]) return A3[k];
+  const P = new Pix(22, 42), b = f % 2, Am = ramp(est === 'hit' ? '#ffe0a0' : '#d88a28');
+  P.rect(7, 32, 3, 10 - b, Am[1]); P.rect(12, 32, 3, 10 - (1 - b), Am[1]);
+  P.ball(11, 24, 6, 10, Am, { amb: 0.45 }); P.ball(11, 9, 5, 6, Am, { amb: 0.4 }); P.p(9, 18, '#fff4c0'); P.p(13, 26, '#fff4c0');
+  P.line(5, 20, 2, 30 + b, Am[1]); P.line(17, 20, 20, 30 - b, Am[1]);
+  return A3[k] = P.outline().canvas();
+}
+function aureliaArt9(f, est) {   // A SERENÍSSIMA AURÉLIA: vestido branco de gola alta, cabelo cor de mel até a cintura, olhos dourados, uma lanterninha pendurada no pescoço
+  const k = 'aur9' + (f % 4) + est; if (A3[k]) return A3[k];
+  const P = new Pix(30, 58), b = f % 4 === 1 ? 1 : 0, V = ramp('#f4f0e8');
+  P.poly([[4, 57], [10, 20 + b], [20, 20 + b], [26, 57]], V[2]); P.poly([[4, 57], [10, 20 + b], [12, 57]], V[1]); for (let y = 30; y < 56; y += 6) P.rect(10, y, 10, 1, '#e8dcc0');
+  P.poly([[8, 10 + b], [9, 4 + b], [21, 4 + b], [22, 12 + b], [24, 40 + b], [20, 22 + b], [10, 22 + b], [6, 40 + b]], '#d8a858');   // o cabelo, mel, até a cintura
+  P.ball(15, 11 + b, 5, 6, ramp('#f0d8c0'), { amb: 0.5 }); P.p(13, 11 + b, '#e8a020'); P.p(17, 11 + b, '#e8a020'); P.rect(14, 15 + b, 3, 1, '#c88a7a');
+  P.rect(11, 17 + b, 8, 3, V[3]);   // gola alta
+  P.rect(14, 22 + b, 3, 4, '#3a3a40'); P.rect(15, 23 + b, 1, 2, '#fffcf0');   // a lanterninha de um olho
+  for (let i = 0; i < 5; i++) P.p(10 + i * 2.5, 3 + b, '#fff4c0');   // diadema de luzinhas
+  if (est === 'olho') { P.p(13, 11 + b, '#fffcf0'); P.p(17, 11 + b, '#fffcf0'); }
+  return A3[k] = P.outline().canvas();
+}
+WHO.aurelia9 = { name: () => G.flags.nomeAda9 ? 'Ada' : 'Aurélia', portrait: () => retratoDe3('aur9', () => aureliaArt9(0, ''), 0, 1), voice: () => sfx('blipTri', 620), col: '#fff8e8', edge: '#c8a060' };
+WHO.camareira9 = { name: () => 'A Camareira-Mor', portrait: () => retratoDe3('cam9', () => camareiraArt9(0, ''), 1, 1), voice: () => sfx('blipLow', 200), col: '#e8e4dc' };
+WHO.dama9 = { name: () => 'Dama de Companhia', portrait: () => retratoDe3('dam9', () => damaArt9(0, ''), 0, 1), voice: () => sfx('blip', 520), col: '#fff8f0' };
+
+// ---------- inimigos ----------
+Object.assign(INIM3, {
+  guardaAmbar9: { nome: 'Guarda de Âmbar', mhp: 1350, atkF: 186, atkM: 40, defF: 66, defM: 40, vel: 12, ten: 26, des: 10, ps: 3, ia: 'cao', spr: (t, s) => guardaAmbarArt9(Math.floor(t / 22), s), xp: 180 },
+  dama9: { nome: 'Dama de Companhia', mhp: 1040, atkF: 30, atkM: 215, defF: 32, defM: 70, vel: 13, ten: 10, des: 12, ps: 3, ia: 'longe', alcance: 5, mago: { cor: '#fff4c8', sig: 'Luz', sin: 'Âmbar' }, spr: (t, s) => damaArt9(Math.floor(t / 22), s), xp: 180 },
+  escrivao9: { nome: 'Escrivão de Decretos', mhp: 980, atkF: 30, atkM: 205, defF: 30, defM: 68, vel: 12, ten: 10, des: 10, ps: 3, ia: 'longe', alcance: 5, mago: { cor: '#f0e8d0', sig: 'Sal', sin: 'Luz' }, spr: (t, s) => escrivaoArt9(Math.floor(t / 22), s), xp: 170 },
+  mariposa9: { nome: 'Mariposa da Corte', mhp: 760, atkF: 120, atkM: 160, defF: 30, defM: 50, vel: 20, ten: 8, des: 22, ps: 6, ia: 'cao', cap: true, spr: (t, s) => mariposaCorteArt9(Math.floor(t / 6), s), manso: f => mariposaCorteArt9(f, ''), xp: 110 },
+  camareira9: { nome: 'A Camareira-Mor', chefe: true, mhp: 6000, atkF: 150, atkM: 198, defF: 36, defM: 50, vel: 13, ten: 40, des: 12, ps: 3, ia: 'longe', alcance: 4, mago: { cor: '#c8a040', sig: 'Sal', sin: 'Sombra' }, spr: (t, s) => esc6m(camareiraArt9(Math.floor(t / 24), s), 2), xp: 900 },
+  chanceler9: { nome: 'O Chanceler', chefe: true, mhp: 12500, atkF: 120, atkM: 235, defF: 50, defM: 80, vel: 12, ten: 45, des: 10, ps: 2, ia: 'longe', alcance: 5, mago: { cor: '#f0e8d0', sig: 'Sal', sin: 'Luz' }, spr: (t, s) => esc6m(chancelerArt(Math.floor(t / 30)), 2), xp: 950 },
+  coracao9: { nome: 'O Coração de Auren', chefe: true, mhp: 17000, atkF: 205, atkM: 225, defF: 70, defM: 70, vel: 10, ten: 60, des: 4, ps: 0, ia: 'longe', alcance: 9, spr: (t, s) => esc6m(coracaoArt9(Math.floor(t / 12), s), 2), xp: 2000 },
+  casca9: { nome: 'Casca de Âmbar', mhp: 1100, atkF: 170, atkM: 40, defF: 40, defM: 40, vel: 8, ten: 6, des: 2, ps: 2, ia: 'cao', spr: (t, s) => cascaArt9(Math.floor(t / 28), s), xp: 40 }
+});
+Object.assign(RES3, { guardaAmbar9: { fisico: 20, luz: 40, vao: -20 }, dama9: { luz: 50, sombra: -30, vao: -20 }, escrivao9: { luz: 30, brasa: -30 }, mariposa9: { luz: 60, brasa: -40, vento: -20 },
+  camareira9: { sombra: 40, luz: 20, faisca: -30 }, chanceler9: { luz: 40, brasa: -30, mordida: -20 }, coracao9: { brasa: 80, luz: 80, geada: -20, vao: -30 }, casca9: { brasa: 50, luz: 50, geada: -30 } });
+Object.assign(ESC3, { guardaAmbar9: 6, dama9: 2, escrivao9: 2, mariposa9: 1, camareira9: 9, chanceler9: 10, coracao9: 14, casca9: 2 });
+Object.assign(FRAQ_FIS3, { guardaAmbar9: ['impacto'], dama9: ['corte'], escrivao9: ['corte', 'perfura'], mariposa9: ['corte'], camareira9: ['perfura'], chanceler9: ['mordida'], coracao9: ['impacto'], casca9: ['impacto'] });
+Object.assign(XP3, { guardaAmbar9: 180, dama9: 180, escrivao9: 170, mariposa9: 110, camareira9: 900, chanceler9: 950, coracao9: 2000, casca9: 40 });
+Object.assign(COBRE3, { guardaAmbar9: 24, dama9: 22, escrivao9: 20, mariposa9: 4, camareira9: 300, chanceler9: 600, coracao9: 0, casca9: 0 });
+Object.assign(DROP3, { guardaAmbar9: [['frasco', 0.14]], dama9: [['tinta', 0.35]], escrivao9: [['tinta', 0.35]], camareira9: [['frasco', 2]], chanceler9: [['frasco', 2], ['tinta', 2]] });
+ARMA3.mariposa9 = { nm: 'Pó de Veludo', min: 1, max: 2, forma: 'unico', pow: 0.8, mag: true };
+Object.assign(MOVES3, {
+  guardaAmbar9: [
+    { nm: 'Alabarda', alc: [1, 2], reta: true, pow: 1.0, def: { k: 'anel' }, p: 3 },
+    { nm: 'Varredura', alc: [1, 1], pow: 0.9, largo: true, def: { k: 'anel' }, st: ['caido', 1, 40], p: 2, rec: 2 },
+    { nm: 'Em Nome da Luz', alc: [1, 2], pow: 1.6, def: { k: 'anel' }, prep: true, p: 1, rec: 3, quer: 'bau' }],
+  dama9: [
+    { nm: 'Leque de Luz', alc: [1, 5], pow: 0.65, tipo: 'luz', def: { k: 'desvio' }, st: ['azar', 1, 60], p: 3 },
+    { nm: 'O Lustre', pag: 'Luz + Âmbar', alc: [2, 5], pow: 1.1, largo: true, tipo: 'luz', def: { k: 'anel' }, prep: true, stPrep: ['tonto', 1], p: 2, rec: 3 }],
+  escrivao9: [
+    { nm: 'Carimbo', alc: [1, 4], pow: 0.7, tipo: 'luz', def: { k: 'desvio' }, st: ['quebrado', 2, 50], p: 3 },
+    { nm: 'Decreto: Proibido Andar', pag: 'Sal + Luz', alc: [2, 5], pow: 0.8, largo: true, tipo: 'luz', def: { k: 'anel' }, prep: true, stPrep: ['enraizado', 1], p: 2, rec: 3 }],
+  mariposa9: [
+    { nm: 'Pó de Veludo', alc: [1, 2], pow: 0.8, tipo: 'sombra', def: { k: 'desvio' }, st: ['tonto', 1, 30], p: 3 },
+    { nm: 'Olhos nas Asas', alc: [1, 3], pow: 0.4, largo: true, def: { k: 'desvio' }, st: ['azar', 1, 60], p: 2, rec: 2 }],
+  camareira9: [
+    { nm: 'Molho de Chaves', alc: [1, 2], pow: 1.0, def: { k: 'seq', n: 4 }, st: ['quebrado', 1, 50], p: 3 },
+    { nm: 'Trancar', alc: [1, 4], pow: 0.6, tipo: 'sombra', def: { k: 'agarrao' }, prende: true, st: ['selado', 1, 60], p: 2, rec: 3, quer: 'bau' },
+    { nm: 'A Casa É Dela', pag: 'Sal + Sombra', alc: [1, 5], pow: 1.05, largo: true, tipo: 'sombra', def: { k: 'anel' }, prep: true, stPrep: ['fraco', 2], p: 2, rec: 3 }],
+  chanceler9: [
+    { nm: 'Sem Efeito', alc: [1, 5], pow: 0.8, tipo: 'luz', def: { k: 'desvio' }, apaga9: true, p: 3 },
+    { nm: 'Decreto de Expulsão', pag: 'Sal + Luz', alc: [1, 5], pow: 1.15, largo: true, tipo: 'luz', def: { k: 'anel' }, prep: true, stPrep: ['lento', 2], p: 2, rec: 3 },
+    { nm: 'Assinatura', alc: [1, 3], pow: 1.8, tipo: 'luz', def: { k: 'anel' }, prep: true, p: 1, rec: 4, quer: 'bau' }],
+  coracao9: [
+    { nm: 'Fornalha', alc: [1, 4], pow: 0.85, largo: true, tipo: 'brasa', def: { k: 'anel' }, st: ['queimando', 2, 50], p: 3 },
+    { nm: 'Luz de Cem Invernos', pag: 'Âmbar + Âmbar', alc: [1, 9], pow: 1.1, largo: true, tipo: 'luz', def: { k: 'anel' }, prep: true, stPrep: ['azar', 1], p: 2, rec: 3 },
+    { nm: 'Puxar Para Dentro', alc: [2, 9], pow: 0.9, tipo: 'luz', def: { k: 'agarrao' }, puxa: true, prende: true, st: ['fraco', 2, 100], p: 2, rec: 3, quer: 'bau' }],
+  casca9: [
+    { nm: 'Abraço de Âmbar', alc: [1, 1], pow: 1.0, def: { k: 'anel' }, st: ['enraizado', 1, 40], p: 3 }]
+});
+Object.assign(PAPEL_CRIA3, { mariposa9: 'Come luz: apaga lanternas e deixa os inimigos com azar' });
+Object.assign(TEC3, {
+  c_veludo9: { quem: 'mariposa9', cria: true, nm: 'Pó de Veludo', ac: 2, pm: 0, rec: 0, alc: [1, 2], alvo: 'ini', d: 'x0,8 (mágico) e TONTO (35%).', run: async (u, o) => { await golpe(u, o, 0.8, true); if (o.hp > 0) aplicarEst3(o, 'tonto', 1, 35); } },
+  c_comeLuz9: { quem: 'mariposa9', cria: true, nm: 'Comer a Luz', ac: 3, pm: 0, rec: 2, alvo: 'si', d: 'Apaga a lanterna mais perto (até 3) e os inimigos a até 3 ficam com AZAR.', run: async (u) => { apagaPerto9(u, 3); for (const q of AR.u) if (q.lado !== u.lado && q.hp > 0 && ad(q, u) <= 3) aplicarEst3(q, 'azar', 1, 80); } },
+  c_noite9: { quem: 'mariposa9', cria: true, batiz: true, nm: 'Noite de Veludo', ac: 4, pm: 0, rec: 3, alvo: 'si', d: 'BATIZADA: todas as luzes a até 4 apagam; os inimigos a até 4 ficam com AZAR e LENTOS (50%).', run: async (u) => { for (let i = 0; i < 4; i++) apagaPerto9(u, 4); for (const q of AR.u) if (q.lado !== u.lado && q.hp > 0 && ad(q, u) <= 4) { aplicarEst3(q, 'azar', 1, 100, true); aplicarEst3(q, 'lento', 1, 50); } } },
+  apagar9: { quem: 'bau', lv: 1, nm: 'Apagar Lanterna', ac: 1, pm: 0, rec: 0, alvo: 'si', humanoTb: true, d: 'Engole a lanterna do lado: o claro em volta dela vira escuro. (No escuro: menos 30% de dano e nenhum alarme.)', run: async (u) => { if (!apagaPerto9(u, 1)) { falaArena('Nenhuma lanterna encostada.'); return; } } }
+});
+EQ3.chaveMestra9 = { nm: 'O Molho da Camareira', slot: 'amuleto', who: ['bau', 'lume', 'rita', 'tiago'], mod: { def: 10, mdef: 14, mhp: 80 }, fx: [], d: 'Cento e doze chaves. Uma delas abre o quarto onde ninguém entra. Ninguém sabe qual. +10 DEF, +14 RESIST, +80 PV.' };
+EQ3.penaChanceler9 = { nm: 'A Pena do Chanceler', slot: 'amuleto', who: ['bau', 'lume', 'rita', 'tiago'], mod: { mag: 18, spd: 1 }, fx: [], d: 'Assinou trezentos decretos em nome de quem nunca assina. +18 MAG, +1 VEL.' };
+EQ3.cacoCoracao9 = { nm: 'Caco do Coração', slot: 'amuleto', who: ['bau', 'lume', 'rita', 'tiago'], mod: { atk: 16, mag: 16, mhp: 120 }, fx: [], d: 'Um caco de âmbar do Coração de Auren. Quente. Às vezes, se você encosta o ouvido, alguém dentro fala. +16 ATQ, +16 MAG, +120 PV.' };
+
+// ---------- A LUZ QUE VÊ ----------
+const pal9 = () => AR && AR.pele9 === 'palacio';
+function lanternas9() { const L = []; if (!AR) return L; for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (AR.m[y][x].t === 'arvore') L.push([x, y]); return L; }
+function aceso9(x, y) { return lanternas9().some(([a, b]) => Math.abs(a - x) + Math.abs(b - y) <= 2); }
+function apagaPerto9(u, r) { const L = lanternas9().filter(([a, b]) => Math.abs(a - u.x) + Math.abs(b - u.y) <= r).sort((p, q) => (Math.abs(p[0] - u.x) + Math.abs(p[1] - u.y)) - (Math.abs(q[0] - u.x) + Math.abs(q[1] - u.y)));
+  if (!L.length) return false; const [x, y] = L[0]; AR.m[y][x].t = 'pedra'; AR.m[y][x].apagada9 = true; poeira3(cx3(x), pyc(x, y) - 20, 10, '#2a2a30', { v: 0.6 }); sfx('door'); falaArena(u.id === 'bau' ? 'O baú engole a lanterna. O canto fica escuro.' : 'A luz some.'); return true; }
+{ const _a3P9 = arena3; arena3 = function (cfg) { const p = _a3P9.apply(this, arguments);
+  if (AR) { AR.pele9 = cfg.palacio9 ? 'palacio' : cfg.fornalha9 ? 'fornalha' : null;
+    if (AR.pele9) { AR.pele7 = AR.pele8 = null; for (const L of AR.m) for (const c of L) { if (c.t === 'grama' || c.t === 'agua') c.t = 'terra'; c.flor = false; c.h = 0; } }
+    if (AR.pele9 === 'palacio') { AR.alarme9 = 0; for (const L of AR.m) for (const c of L) if (c.t === 'arvore' && Math.random() < 0.25) c.t = 'terra';
+      const n0 = lanternas9().length; if (n0 < 4) for (let i = 0; i < 6; i++) { const x = 2 + Math.floor(Math.random() * (COLS - 4)), y = 1 + Math.floor(Math.random() * (ROWS - 2)); if (!unidadeEm(x, y) && AR.m[y][x].t === 'terra') AR.m[y][x].t = 'arvore'; } }
+    if (AR.pele9 === 'fornalha') for (const L of AR.m) for (const c of L) if (c.t === 'arvore') c.t = 'pedra';
+  }
+  return p; }; }
+{ const _nr9 = novaRodada; novaRodada = function () {
+  if (pal9() && AR.rodada >= 1 && !AR.fimFeito) { const b = AR.u.find(u => u.id === 'bau' && u.hp > 0);
+    if (b && aceso9(b.x, b.y) && AR.alarme9 < 3) { AR.alarme9++; const [x, y] = livrePerto3(COLS - 2, clamp(b.y + (AR.alarme9 % 2 ? 2 : -2), 0, ROWS - 1)); const e = novaUnidade(Object.assign({ id: 'guardaAmbar9' }, INIM3.guardaAmbar9), 'e', x, y); AR.u.push(e);
+      falaArena('ALARME ' + AR.alarme9 + '/3: a lanterna viu o baú. Um Guarda de Âmbar chega.'); sfx('cancel'); shake(4); }
+    if (!G.flags.tutLuz9) { G.flags.tutLuz9 = true; falaMoca6('A LUZ QUE VÊ: as lanternas veem até 2 casas. Se você começar a rodada no claro, toca o ALARME e vem um guarda. No escuro, você leva 30% menos. Técnica nova: APAGAR LANTERNA.', 'luz9', 9999); } }
+  if (AR && AR.u && AR.u.some(u => u.id === 'coracao9' && u.hp > 0) && AR.rodada >= 1 && !AR.fimFeito) { const c = AR.u.find(u => u.id === 'coracao9'), vivas = AR.u.filter(u => u.id === 'casca9' && u.hp > 0).length;
+    if ((AR.rodada + 1) % 3 === 0 && vivas < 2) { const [x, y] = livrePerto3(c.x - 2, clamp(c.y + (AR.rodada % 2 ? 2 : -2), 0, ROWS - 1)); AR.u.push(novaUnidade(Object.assign({ id: 'casca9' }, INIM3.casca9), 'e', x, y)); falaArena('O Coração CHAMA O LOTE (a cada 3 rodadas): uma casca de âmbar sai da fornalha.'); }
+    if (!AR.vidro9 && c.hp < c.mhp * 0.5) { AR.vidro9 = true; falaArena('O VIDRO DO CORAÇÃO RACHA. Lá dentro, os rostos olham para fora.'); falaMoca6('O vidro abriu: agora o Vão dói o DOBRO nele. — E os rostos... não. Depois. Bate.', 'vidro9', 9999); } }
+  return _nr9.apply(this, arguments);
+}; }
+{ const _dn9 = dano; dano = function (u, v, cor, o = {}) {
+  if (u && u.id === 'bau' && pal9() && v > 0 && !aceso9(u.x, u.y)) v = Math.round(v * 0.7);
+  if (u && u.id === 'coracao9' && AR && AR.vidro9 && v > 0 && TIPO3 === 'vao') v = Math.round(v * 2);
+  const antes = u ? u.hp : 0, r = _dn9.call(this, u, v, cor, o);
+  if (u && u.id === 'casca9' && antes > 0 && u.hp <= 0 && AR) { const c = AR.u.find(q => q.id === 'coracao9' && q.hp > 0);
+    for (const q of AR.u) if (q.lado === 'p' && q.hp > 0 && ad(q, u) <= 1) { const d = Math.round(q.mhp * 0.05); q.hp = Math.max(1, q.hp - d); num(q, '-' + d, '#ffb040'); }
+    if (c && ad(c, u) <= 3) { const h = Math.round(c.mhp * 0.02); c.hp = Math.min(c.mhp, c.hp + h); num(c, '+' + h, '#ffd070'); }
+    poeira3(cxu(u), cyu(u) - 10, 14, '#e8a040', { v: 1.4 }); }
+  return r; }; }
+// o "Sem Efeito" do Chanceler apaga os efeitos bons do alvo
+{ const _um9 = usarMove3; usarMove3 = async function (e, M, o) { const r = await _um9.apply(this, arguments); if (M && M.apaga9 && o && o.hp > 0) { for (const s of ['vela', 'grito', 'seiva', 'regen', 'esquiva', 'guarda']) if (o.st && o.st[s]) delete o.st[s]; num(o, 'SEM EFEITO', '#f0e8d0'); } return r; }; }
+{ const _td9 = tecsDe3; tecsDe3 = function (u) { const L = _td9.apply(this, arguments); const R = L.filter(k => k !== 'apagar9'); return u && u.id === 'bau' && pal9() ? R.concat(['apagar9']) : R; }; }
+// desenho: o claro e o escuro; as lanternas; o mármore
+{ const _dr9 = drawArena3; drawArena3 = function () { const r = _dr9.apply(this, arguments); if (!pal9()) return r;
+  const L = lanternas9(); for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) { const on = L.some(([a, b]) => Math.abs(a - x) + Math.abs(b - y) <= 2); bx.fillStyle = on ? 'rgba(255,236,170,0.10)' : 'rgba(10,8,30,0.22)'; bx.fillRect(GX + x * CEL, GY + y * CEL, CEL, CEL); }
+  box(6, H - 22, 78, 14, { fill: 'rgba(20,16,10,0.85)', edge: AR.alarme9 ? '#ff8a5a' : '#c8a060' }); txt('ALARME ' + AR.alarme9 + '/3', 45, H - 20, { align: 'center', col: AR.alarme9 ? '#ffb090' : '#f0e0b0' });
+  return r; }; }
+{ const _tt9 = tileTopo; tileTopo = function (t, v, f) { const P9 = AR && AR.pele9; if (!P9 || !['grama', 'terra', 'pedra', 'arvore'].includes(t)) return _tt9.apply(this, arguments); if (t === 'pedra' || t === 'arvore') { t = 'terra'; }
+  const k = 'tt9' + P9 + t + v; if (T3C[k]) return T3C[k]; const P = new Pix(CEL, CEL);
+  if (P9 === 'palacio') { const R = ramp('#d8d0c0'); for (let y = 0; y < CEL; y++) for (let x = 0; x < CEL; x++) { const borda = x === 0 || y === 0, veio = (x * 2 + y * 3 + v * 5) % 29 === 0; P.p(x, y, borda ? R[1] : veio ? '#b0a080' : P.tone(R, ((x >> 3) + (y >> 3)) % 2 ? 0.55 : 0.42, x, y)); } }
+  else { const R = ramp('#4a3020'); for (let y = 0; y < CEL; y++) for (let x = 0; x < CEL; x++) { const brasa = (x * 5 + y * 7 + v * 3) % 37 === 0; P.p(x, y, brasa ? '#ffa040' : P.tone(R, 0.42 + ((hash(x, y, v + 95) % 5) - 2) * 0.04, x, y)); } }
+  return T3C[k] = P.canvas(); }; }
+{ const _pa9 = pedraArt; pedraArt = function (v) { const P9 = AR && AR.pele9; if (!P9) return _pa9.apply(this, arguments);
+  return memo3('pd9' + P9 + v, () => { const P = new Pix(16, 26);
+    if (P9 === 'palacio') { P.rect(4, 4, 8, 20, '#e8e4dc'); P.rect(3, 2, 10, 3, '#c8c0b0'); P.rect(3, 22, 10, 3, '#c8c0b0'); P.rect(5, 4, 1, 18, '#f8f4ec'); return P.outline().canvas(); }   // coluna (ou lanterna apagada)
+    P.ball(8, 18, 7, 7, ramp('#c87a28'), { amb: 0.5 }); P.p(6, 16, '#5a2a10'); P.p(9, 16, '#5a2a10'); return P.outline().canvas(); }); }; }   // bloco de âmbar com um rosto
+{ const _ar9 = arvoreArena3; arvoreArena3 = function (x, y, t, i, q) { const P9 = AR && AR.pele9; if (!P9) return _ar9.apply(this, arguments); const X = Math.round(x), Y = Math.round(y);
+  bx.fillStyle = '#c8a040'; bx.fillRect(X - 1, Y - 30, 3, 30); bx.fillRect(X - 4, Y - 2, 9, 2); bx.fillStyle = '#3a3a40'; bx.fillRect(X - 4, Y - 38, 9, 9); bx.fillStyle = '#fffcf0'; bx.fillRect(X - 3, Y - 37, 7, 7); bx.fillStyle = '#2a2a2a'; bx.fillRect(X, Y - 34, 1, 1);   // a lanterna tem um olho
+  luz3(x, y - 34, 34, '#fff4d8', 0.3); }; }
+{ const _fa9 = fundoArena3; fundoArena3 = function (t) { const P9 = AR && AR.pele9; if (!P9) return _fa9.apply(this, arguments);
+  if (P9 === 'palacio') { bx.fillStyle = '#e8e0d0'; bx.fillRect(0, 0, W, GY + 20); for (let x = 0; x < W; x += 40) { bx.fillStyle = '#d0c8b4'; bx.fillRect(x + 4, 0, 10, GY + 20); bx.fillStyle = '#6a5a4a'; bx.fillRect(x + 20, 10, 14, 18); bx.fillStyle = '#c8a060'; bx.strokeStyle = '#c8a060'; bx.strokeRect(x + 19.5, 9.5, 15, 19); } bx.fillStyle = '#b8ac94'; bx.fillRect(0, GY + 8, W, H); return; }
+  const g = bx.createLinearGradient(0, 0, 0, GY + 20); g.addColorStop(0, '#1a0e08'); g.addColorStop(1, '#6a3810'); bx.fillStyle = g; bx.fillRect(0, 0, W, GY + 20);
+  for (let i = 0; i < 6; i++) { const x = (i * 71 + 20) % W; luz3(x, GY - 10, 40, '#ff9030', 0.2 + Math.sin(t / 8 + i) * 0.05); } bx.fillStyle = '#2a1a10'; bx.fillRect(0, GY + 8, W, H); }; }
+
+// ================= CAPÍTULO 9 — O CHÁ DA RAINHA (T3 v23) — HISTÓRIA =================
+// PARTE A, O CONVITE: o grupo lê a carta (a moça Avalia: papel de 900 anos, tinta de âmbar). "Só você." A BRIGA DE VERDADE do
+//   casal (a Lume quer ir; ele vai sozinho; c9Briga) e a noite sem ela (no telhado). Ele parte de manhã sem despedida.
+// PARTE B, O PALÁCIO (rota PALACIO9, o baú SOZINHO): a porta da frente está fechada ("venha pelos fundos; quero ver como você
+//   anda numa casa que não é sua"). A LUZ QUE VÊ (alarme, escuro, Apagar Lanterna). O CORREDOR DOS RETRATOS (900 anos da
+//   mesma mulher; o mais antigo pintado em tábua de barca, com um remo; a plaquinha: ADA; SEGREDO), a SALA DAS CARRUAGENS (uma
+//   barca, uma carruagem, um ônibus com 31 bonequinhos; um deles é um baú), o ARQUIVO DAS PASSAGENS (Viagem 0 a Viagem 3),
+//   a cozinha (chá às cinco que ninguém bebe). MINI-CHEFES: a CAMAREIRA-MOR e o CHANCELER.
+// PARTE C, O CHÁ: a Sereníssima Aurélia. Ela é DE LÁ (uma barca de pescadores, 900 anos atrás). Ela CHAMOU O 31. Toda luz de
+//   Auren é alguém. "Nós somos iguais" (o espelho moral da evolução). "Olá, metade" (a moça: "Eu não sou sua."). A OFERTA: a
+//   volta para a Terra para todos do 31 que ainda têm nome, em troca de não atrapalhar a próxima viagem; prazo: a lua cheia.
+//   O nome: ADA. "Venha ver de onde vem a luz."
+// PARTE D, O CORAÇÃO (rota curta CORACAO9): o grupo chega (a Cândida, o Marechal); a RECONCILIAÇÃO e "se você voltar, eu não
+//   existo lá" (c9Volta); CHEFE: O CORAÇÃO DE AUREN. A REVIRAVOLTA: as lanternas de Auren apagam; três notas, uma pausa; a
+//   cidade inteira dorme na rua; a Lume dorme nos braços dele no meio da frase. -> Cap. 10, A Tampa do Mundo (final).
+
+const atAur9 = (x, y, est = '') => ({ x, y, img: t => aureliaArt9(Math.floor(t / 40), est) });
+const nmAda9 = () => G.flags.nomeAda9 ? 'Ada' : 'a Rainha';
+
+// ---------- cenários ----------
+function bgPalacioInt9(t, sala = 'corredor') {   // o Palácio por dentro: mármore creme, colunas, molduras douradas, lanternas de um olho
+  bx.fillStyle = '#e8e0d0'; bx.fillRect(0, 0, W, H); const cx = W / 2;
+  for (let x = -10; x < W; x += 56) { bx.fillStyle = '#d8cfbc'; bx.fillRect(x, 0, 14, 196); bx.fillStyle = '#c8bca4'; bx.fillRect(x, 0, 14, 6); bx.fillRect(x, 190, 14, 6); }
+  if (sala === 'corredor' || sala === 'retratos') for (let i = 0; i < 6; i++) { const x = 20 + i * 56 - (W > 400 ? 0 : 10); bx.fillStyle = '#c8a040'; bx.fillRect(x + 14, 60, 30, 40); bx.fillStyle = sala === 'retratos' ? ['#5a3a2a', '#4a3a3a', '#3a3a4a', '#4a4030', '#3a2a20', '#2a2018'][i] : '#6a5a4a'; bx.fillRect(x + 16, 62, 26, 36);
+    if (sala === 'retratos') { bx.fillStyle = '#d8a858'; bx.fillRect(x + 22, 68, 14, 20); bx.fillStyle = '#f0d8c0'; bx.fillRect(x + 25, 70, 8, 8); bx.fillStyle = '#f4f0e8'; bx.fillRect(x + 23, 80, 12, 16); } }
+  if (sala === 'carruagens') { for (let i = 0; i < 3; i++) { const x = cx - 90 + i * 70; bx.fillStyle = 'rgba(200,220,240,0.35)'; bx.fillRect(x, 110, 50, 40); bx.strokeStyle = '#c8a040'; bx.strokeRect(x + 0.5, 110.5, 50, 40); bx.fillStyle = ['#6a4a2a', '#1a1a20', '#d8a020'][i]; bx.fillRect(x + 8, 132, 34, 10); if (i === 0) { bx.fillRect(x + 23, 118, 2, 14); } if (i === 1) { bx.fillRect(x + 12, 122, 22, 12); } if (i === 2) { bx.fillStyle = '#8ab8d8'; for (let j = 0; j < 4; j++) bx.fillRect(x + 11 + j * 7, 134, 4, 3); } } }
+  if (sala === 'arquivo') for (let i = 0; i < 8; i++) { const x = 10 + i * (W / 8); bx.fillStyle = '#5a3a2a'; bx.fillRect(x, 50, W / 8 - 6, 140); for (let j = 0; j < 7; j++) { bx.fillStyle = ['#8a2a2a', '#2a4a6a', '#6a5a2a', '#3a3a3a'][(i + j) % 4]; bx.fillRect(x + 3, 56 + j * 19, W / 8 - 12, 15); } }
+  if (sala === 'jardim') { bx.fillStyle = 'rgba(150,200,220,0.3)'; bx.fillRect(0, 0, W, 130); for (let i = 0; i < 8; i++) { bx.fillStyle = '#3a6a3a'; bx.beginPath(); bx.arc(20 + i * W / 8, 170, 18, 0, 7); bx.fill(); bx.fillStyle = '#e8c8e0'; bx.fillRect(16 + i * W / 8, 160, 3, 3); } }
+  if (sala === 'cozinha') { bx.fillStyle = '#8a6a4a'; bx.fillRect(0, 140, W, 60); bx.fillStyle = '#3a2a20'; bx.fillRect(cx - 30, 90, 60, 50); luz3(cx, 120, 50, '#ff9040', 0.3); }
+  for (let i = 0; i < 3; i++) { const x = 40 + i * (W - 80) / 2; bx.fillStyle = '#3a3a40'; bx.fillRect(x - 4, 30, 9, 10); bx.fillStyle = '#fffcf0'; bx.fillRect(x - 3, 31, 7, 8); bx.fillStyle = '#2a2a2a'; bx.fillRect(x, 34, 1, 1); luz3(x, 34, 40, '#fff4d8', 0.25); }
+  bx.fillStyle = '#c8bca4'; bx.fillRect(0, 196, W, H); for (let x = 0; x < W; x += 16) { bx.fillStyle = (x / 16) % 2 ? '#d8cfbc' : '#bcb098'; bx.fillRect(x, 196, 16, H); }
+}
+function bgCha9(t) {   // a sala do chá: mesa redonda, duas xícaras, janela grande para Auren ao entardecer
+  bgPalacioInt9(t, 'sala'); const cx = W / 2;
+  bx.fillStyle = '#2a3048'; bx.fillRect(cx - 70, 40, 140, 100); const g = bx.createLinearGradient(0, 40, 0, 140); g.addColorStop(0, '#e89860'); g.addColorStop(1, '#5a4a6a'); bx.fillStyle = g; bx.fillRect(cx - 66, 44, 132, 92);
+  for (let i = 0; i < 14; i++) { bx.fillStyle = '#2a2034'; const h = 10 + hash(i, 1, 96) % 30; bx.fillRect(cx - 66 + i * 10, 136 - h, 9, h); bx.fillStyle = '#ffe8a0'; bx.fillRect(cx - 62 + i * 10, 136 - h + 4, 2, 2); }
+  bx.fillStyle = '#c8a040'; bx.fillRect(cx - 70, 88, 140, 3); bx.fillRect(cx - 1, 40, 3, 100);
+  bx.fillStyle = '#5a3a2a'; bx.fillRect(cx - 34, 156, 68, 5); bx.fillRect(cx - 3, 161, 6, 10); bx.fillRect(cx - 12, 170, 24, 2); bx.fillStyle = '#f4f0e8'; bx.fillRect(cx - 36, 152, 72, 5); bx.fillStyle = '#e8e0d0'; bx.fillRect(cx - 36, 157, 72, 3);
+  bx.fillStyle = '#ffffff'; bx.fillRect(cx - 22, 146, 7, 6); bx.fillRect(cx + 15, 146, 7, 6); bx.fillStyle = '#c8a040'; bx.fillRect(cx - 4, 144, 8, 8); for (let i = 0; i < 2; i++) if (t % 30 < 20) { bx.fillStyle = 'rgba(232,192,112,0.5)'; bx.fillRect(cx - 19 + i * 37, 140 - (t % 30) / 4, 1, 4); }
+}
+function bgFornalha9(t, rach) {   // o Coração de Auren, embaixo do Palácio: uma fornalha de âmbar, rostos lá dentro
+  const g = bx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1a0c06'); g.addColorStop(1, '#4a2208'); bx.fillStyle = g; bx.fillRect(0, 0, W, H);
+  const cx = W / 2, c = coracaoArt9(Math.floor(t / 12), ''); bx.drawImage(c, Math.round(cx - c.width), 186 - c.height * 2, c.width * 2, c.height * 2); luz3(cx, 120, 120, '#ff9030', 0.35 + Math.sin(t / 10) * 0.05);
+  if (rach) { bx.strokeStyle = '#fff8d0'; bx.beginPath(); bx.moveTo(cx - 10, 60); bx.lineTo(cx + 4, 90); bx.lineTo(cx - 6, 120); bx.lineTo(cx + 8, 150); bx.stroke(); }
+  for (let i = 0; i < 4; i++) if (t % 9 === i) poeira3(cx + rand(-40, 40), 60, 1, '#ffb040', { g: -0.04, v: 0.6, life: 50 });
+  bx.fillStyle = '#2a1a10'; bx.fillRect(0, 186, W, H);
+}
+
+// ---------- PARTE A: o convite e a briga ----------
+async function convite9() {
+  G.humano3 = false;
+  cena3(t => bgCasaBau6(t), so7([...grupo7(96)])); await fadeIn(16);
+  await say('* A carta está aberta em cima da mesa da Casa do Baú. Ninguém encosta nela. Faz uma hora que todo mundo está olhando para ela, como se ela pudesse levantar e morder.');
+  await sis19('Habilidade Avaliar', 'Papel: fibra de linho. Idade: uns novecentos anos. Tinta: ÂMBAR diluído. A cera é recente. — A carta é mais velha que a Coroa. A letra é a mesma da última página do Catálogo da T... da masmorra. A mesma da primeira carta.');
+  await say('É armadilha. Eu não sei de quê, mas é. Toda vez que alguém educado demais me oferece chá, é armadilha.', 'rita');
+  await say('É chá, Rita. — Tá, é armadilha. Mas também é chá.', 'tiago');
+  await say('Só você. — Ela escreveu SÓ VOCÊ. Então eu vou junto.', 'lume');
+  const r = await escolhaD20('* A Lume já está de pé, com o casaco na mão.', [
+    { curto: '"Só eu."', txt: '"Ela escreveu só eu. Se eu levar vocês, ela tem quatro para machucar em vez de um."' },
+    { curto: '"Fica com a cidade."', txt: '"Alguém precisa ficar com a cidade. Se der errado, alguém precisa estar aqui."' },
+    { curto: '"Eu volto."', txt: '"É um chá. Eu volto antes da janta."' }], 'n');
+  G.flags.c9Briga = r.i;
+  await say(['Quatro para machucar. — Você está contando a gente como PESO? Como coisa que ela pode quebrar?', 'A cidade tem trezentas pessoas e um dragão. A cidade não precisa de mim. VOCÊ precisa de mim, seu baú cabeçudo.', 'Antes da janta. — Você fala como se fosse a padaria. É a mulher que escreve com âmbar, baú!'][r.i], 'lume');
+  await say('* E aí ela fala a coisa que nenhum dos dois esperava que ela falasse.');
+  await say('Você prometeu. No escuro do Vão, você prometeu que não ia fazer nada que te faça deixar de ser você. — E você é o que guarda. Quem guarda não manda os outros para longe.', 'lume');
+  await say('Eu não estou mandando ninguém para longe. Eu estou indo sozinho.', 'me');
+  await say('É A MESMA COISA!', 'lume');
+  await say('* A chama dela sobe até o teto e chamusca a viga. A Rita puxa o Tiago pelo braço e sai sem fazer barulho. A porta fica aberta.');
+  await say('Tá. Vai. Vai tomar o seu chá. — Eu não vou estar aqui na porta para dizer tchau. Para você aprender.', 'lume');
+  await say('* Ela sai. Bate a porta. A casa fica fria de uma vez, como fica quando alguém apaga o fogão. A cortina, metade de cada cor, balança.');
+  await fadeOut(14);
+  cena3(t => bgCidade8(t, 'noite'), so7([atorEu(96, 184), atorSp('rita', 136, 182)])); await fadeIn(14);
+  await say('* De noite. A Rita senta do lado do baú na varanda, de pernas cruzadas, com a lança no colo.');
+  await say('Você é muito burro, baú. Com todo o respeito. — Ela não está brava porque você vai. Ela está brava porque você DECIDIU sozinho.', 'rita');
+  await say('* O baú não responde. Lá em cima, no telhado da Casa do Baú, uma luz pequena, laranja, que não desce a noite inteira.');
+  await say('[Ela está no telhado. — Eu não vou dizer o que ela está fazendo. Ela me pediu. É a primeira vez que ela me pede alguma coisa.]', 'sis');
+  await fadeOut(14);
+  cena3(t => bgCidade8(t, 'manha'), so7([atorEu(110, 184), atorSp('tiago', 150, 182)])); await fadeIn(14);
+  await say('* De manhã cedo. A porta da Casa do Baú está fechada. A Lume não aparece. O Tiago entrega uma marmita embrulhada num pano.');
+  await say('Ela mandou isso. Ela disse para eu dizer que não foi ela que mandou.', 'tiago');
+  await say('* Dentro da marmita: nada para comer. Um cachecol amarelo e vermelho, metade de cada cor. Ainda quente.');
+  await say('[...Ela tricotou a noite inteira. Com fogo. Eu não sabia que dava para tricotar com fogo. — Leve. Eu vou fingir que não sei de quem é.]', 'sis');
+  await say('* O baú abre uma Dobra no meio da praça. Do outro lado, Auren. Ele olha uma vez para o telhado vazio. E vai.');
+  await fadeOut(16);
+}
+
+// ---------- PARTE B: o Palácio (rota, sozinho) ----------
+const PALACIO9 = { key: 'palacio9', titulo: 'O PALÁCIO DAS LANTERNAS', bg: t => { bgPalacioInt9(t, 'corredor'); bx.fillStyle = 'rgba(240,232,215,0.78)'; bx.fillRect(10, 10, W - 20, H - 20); bx.strokeStyle = '#c8a040'; bx.strokeRect(10.5, 10.5, W - 21, H - 21); }, inicio: 'S', fim: 'F',
+  arena: { bioma: 'pedreira', palacio9: true, hora: 15 * 60, solo14: 0.78 },
+  recuo: '[Os guardas levaram o baú de volta até o último canto escuro. Educadamente. Vida pela metade.]',
+  nos: {
+    S: { tipo: 'inicio', x: 0.05, y: 0.50, liga: ['a1', 'a2'] },
+    a1: { tipo: 'luta', nm: 'O portão de serviço', x: 0.15, y: 0.28, liga: ['b1'], d: 'Pelos fundos, como ela pediu. Guardas de rosto de âmbar.', antes: () => antesPortao9(), luta: { inimigos: ['guardaAmbar9', 'escrivao9'], tensao: 15 } },
+    a2: { tipo: 'evento', nm: 'O corredor dos retratos', x: 0.15, y: 0.76, liga: ['b1', 'b2'], d: 'Um corredor comprido de quadros. A mesma moldura, de novo e de novo.', run: () => retratos9() },
+    b1: { tipo: 'luta', nm: 'A ala das damas', x: 0.28, y: 0.40, liga: ['c1'], d: 'Damas de companhia de leque aceso. E mariposas grandes, atrás da luz.', luta: { inimigos: ['dama9', 'dama9', 'mariposa9'], tensao: 15 } },
+    b2: { tipo: 'tesouro', nm: 'A sala das carruagens', x: 0.28, y: 0.84, liga: ['c1'], d: 'Três redomas de vidro, com três miniaturas dentro.', run: () => carruagens9() },
+    c1: { tipo: 'mini', nm: 'A Camareira-Mor', x: 0.40, y: 0.58, liga: ['c2'], d: 'MINI-CHEFE: a velha das chaves. Nada abre nem fecha nesta casa sem ela.', antes: () => antesCamareira9(), luta: { inimigos: ['camareira9', 'mariposa9'], tensao: 20, rende: { camareira9: 0.35 } }, depois: () => depoisCamareira9() },
+    c2: { tipo: 'descanso', nm: 'O jardim de inverno', x: 0.51, y: 0.30, liga: ['d1', 'd2'], d: 'Uma estufa de vidro, quente, com flores que não deviam existir no inverno.', run: () => jardim9() },
+    d1: { tipo: 'luta', nm: 'O arquivo das passagens', x: 0.62, y: 0.48, liga: ['e1'], d: 'Estantes até o teto. Escrivães que não piscam.', luta: { inimigos: ['escrivao9', 'escrivao9', 'guardaAmbar9', 'mariposa9'], tensao: 15 }, depois: () => arquivo9() },
+    d2: { tipo: 'evento', nm: 'A cozinha', x: 0.62, y: 0.84, liga: ['e1'], d: 'Cheiro de pão. A única porta do Palácio que está aberta.', run: () => cozinha9() },
+    e1: { tipo: 'mini', nm: 'O Chanceler', x: 0.78, y: 0.62, liga: ['F'], d: 'MINI-CHEFE: o homem que diz NÃO em nome dela, esperando no corredor do chá.', antes: () => antesChanceler9(), luta: { inimigos: ['chanceler9', 'escrivao9', 'guardaAmbar9'], tensao: 20, rende: { chanceler9: 0.35 } }, depois: () => depoisChanceler9() },
+    F: { tipo: 'fim', x: 0.95, y: 0.88, liga: [] }
+  } };
+TRECHO7.palacio9 = { st: () => rota6(PALACIO9), nos: {} };
+{ const _lr9 = lutaRota6; lutaRota6 = async function (R, cfg) { if (R && R.key === 'palacio9') cfg = Object.assign({}, cfg, { party: soloParty14() }); return _lr9.call(this, R, cfg); }; }
+async function antesPortao9() {
+  cena3(t => bgAurenPortao3(t, 'tarde'), so7([atorEu(110, 184)])); await fadeIn(12);
+  if (!G.flags.c9Portao) { G.flags.c9Portao = true;
+    await say('* A porta da frente do Palácio está fechada. Uma porta de bronze do tamanho de uma casa, sem fechadura do lado de fora. Presa nela, com um alfinete de pérola, um bilhete.');
+    await say('[Eu leio. — "Venha pelos fundos. Quero ver como você anda numa casa que não é sua. Chá às cinco. — A."]', 'sis');
+    await say('[...Ela quer ver você ANDAR. Ela quer ver o que você faz. — Tudo o que você fizer aqui dentro, ela vai saber. As lanternas têm olho.]', 'sis'); }
+  await say('* No portão de serviço, dois guardas de armadura branca viram a cabeça ao mesmo tempo. O rosto deles brilha, devagar, como mel contra o sol. Âmbar.');
+  await fadeOut(8);
+}
+async function retratos9() {
+  cena3(t => bgPalacioInt9(t, 'retratos'), so7([atorEu(110, 184)])); await fadeIn(12);
+  await say('* Um corredor de retratos. Rainha depois de rainha, século depois de século. A roupa muda. O penteado muda. O pintor muda: dá para ver na pincelada.');
+  await say('* O rosto não muda. Nunca. É a mesma moça, com os mesmos olhos cor de mel, olhando do mesmo jeito, por novecentos anos de parede.');
+  const r = await escolhaD20('* No fim do corredor, o retrato mais velho: pintado em tábua, não em tela. Tábua de barco.', [{ curto: 'Olhar de perto', txt: 'Ler o que está escrito embaixo, sob a camada de verniz.', teste: { pericia: 'percepcao', cd: 14 } }, { curto: 'Seguir', txt: '(Não olhar. Seguir pelo corredor.)' }], 'n');
+  if (r.r && r.r.ok) {
+    G.flags.c9Placa = true;
+    await say('* No retrato mais velho, a moça não usa coroa. Usa um gorro de lã e segura um REMO. Atrás dela, neblina e uma barca de pescador. Embaixo, debaixo do verniz, raspado mas não o bastante, um nome de três letras.');
+    await say('[...A-D-A. — Ada.]', 'sis');
+    await say('[Eu conheço esse nome. Eu não sei de onde. — Eu não gosto de não saber de onde.]', 'sis');
+    G.inspira3 = Math.min(4, (G.inspira3 || 0) + 1); await say('[+1 Inspiração. E um frio que não é meu.]', 'sis');
+  } else await say('* O baú passa sem olhar. Mesmo assim, ele sente: todos os retratos viram os olhos, devagar, para acompanhar.');
+  await fadeOut(8);
+}
+async function carruagens9() {
+  cena3(t => bgPalacioInt9(t, 'carruagens'), so7([atorEu(110, 184)])); await fadeIn(12);
+  await say('* Três redomas de vidro, como num museu. Em cada uma, uma miniatura perfeita, do tamanho de um gato.');
+  await say('* A primeira: uma BARCA de pescador, de madeira escura, com uma vela remendada. Dentro, onze bonequinhos de pano.');
+  await say('* A segunda: uma CARRUAGEM preta, de quatro cavalos, com uma lanterna no teto. Dentro, nove bonequinhos de cera. Um deles segura um livro grosso e um carimbo.');
+  await say('* A terceira: um ÔNIBUS amarelo. Número 31 na frente. Dentro, trinta e um bonequinhos de porcelana, sentados nos lugares certos. O que senta no fundo, perto da janela, não é um bonequinho. É um baú do tamanho de um dado.');
+  await say('[...Ela coleciona. — Ela coleciona as viagens. Como quem guarda uma lembrança de cada férias.]', 'sis');
+  await say('* Embaixo da redoma do ônibus, uma gaveta destrancada. Dentro, frascos de âmbar novos, arrumados em fila, com etiqueta: "PARA O LOTE 3".');
+  itens3().frasco = (itens3().frasco || 0) + 2; itens3().tinta = (itens3().tinta || 0) + 1; sfx('item');
+  await say('[+2 frascos, +1 tinta. — Eu não vou ler a etiqueta de novo. Eu já li.]', 'sis');
+  await fadeOut(8);
+}
+async function antesCamareira9() {
+  cena3(t => bgPalacioInt9(t, 'corredor'), so7([atorEu(110, 184), { x: 200, y: 196, img: t => camareiraArt9(Math.floor(t / 24), '') }])); await fadeIn(12);
+  await say('* No meio do corredor, uma velha de preto, de coque grisalho, com um molho de chaves enorme na cintura. Ela não se mexe. As chaves tilintam sozinhas.');
+  await say('Setenta anos eu arrumo esta casa. — Nenhum móvel sai do lugar sem eu saber. Nenhuma porta abre. Nenhuma coisa entra. Coisa, sim. Você é uma COISA.', 'camareira9');
+  await say('Ela me disse para deixar você passar. — Ela também disse que eu podia ver se você é digno de passar. Eu escolho a segunda.', 'camareira9');
+  await sis19('Habilidade Avaliar', 'A Camareira-Mor. Maga: Sal e Sombra. TRANCAR agarra e sela você; A CASA É DELA é preparado, área, enfraquece. Rende a um terço. — E a lanterna no peito dela tem um olho. Não fique no claro.');
+  await fadeOut(8);
+}
+async function depoisCamareira9() {
+  cena3(t => bgPalacioInt9(t, 'corredor'), so7([atorEu(110, 184), { x: 200, y: 196, img: () => camareiraArt9(0, 'hit') }])); await fadeIn(10);
+  await say('* A Camareira-Mor senta no chão, devagar, como quem senta numa cadeira que só ela vê. Ela tira o molho de chaves da cintura e pesa na mão.');
+  await say('Setenta anos. — Eu entrei aqui com quinze. Ela tinha a mesma cara. Hoje eu tenho essa e ela tem a mesma. Eu nunca perguntei. A gente não pergunta, aqui.', 'camareira9');
+  await say('* Ela joga as chaves para o baú.');
+  await say('Cento e doze chaves. Uma delas abre o quarto onde ninguém entra. Eu nunca soube qual. — Pergunta você. Você não é daqui.', 'camareira9');
+  darEquip3('chaveMestra9'); sfx('item'); await say('[GANHOU: O MOLHO DA CAMAREIRA (+10 DEF, +14 RESIST, +80 PV).]', 'sis');
+  await fadeOut(8);
+}
+async function jardim9() {
+  const S = rota6(PALACIO9);
+  if (!G.flags.c9Jardim) { G.flags.c9Jardim = true;
+    cena3(t => bgPalacioInt9(t, 'jardim'), so7([atorEu(116, 184)])); await fadeIn(14);
+    await say('* Uma estufa de vidro, quente, cheia de flores que não deviam abrir no inverno. O baú senta debaixo de uma laranjeira. Pela primeira vez desde a Dobra, não tem ninguém olhando. Nem lanterna.');
+    await say('* O cachecol, metade de cada cor, está enrolado na alça. Ele ainda está quente.');
+    await say('[Posso falar uma coisa que não é de sistema?]', 'sis');
+    await say('[Desde a porta dos fundos eu ouço uma voz. Baixinha. Parecida com a minha. — Não. Igual à minha. Mais velha.]', 'sis');
+    await say('[Eu tenho medo. Eu nunca tive medo de nada, porque eu não tinha nada. Agora eu tenho você, a Lume, a estante das lembranças, um disco de cera. — Eu tenho medo de que ela me tire isso.]', 'sis');
+    const r = await escolhaD20('* A estufa fica em silêncio. Uma flor cai.', [{ curto: '"Ninguém tira."', txt: '"Ninguém tira. O que está guardado não é digerido. Você me ensinou."' }, { curto: '"Eu tenho medo também."', txt: '"Eu também tenho medo."' }], 'n');
+    if (r.i === 0) await say('[...Eu te ensinei. — É verdade. Eu esqueço que eu também estou guardada.]', 'sis');
+    else await say('[...Então somos dois. — Desculpa. Três. A Lume tem medo de mar. Ela me contou. Ela também conta coisas para mim, sabia?]', 'sis');
+    await fadeOut(12);
+  }
+  cena3(t => bgPalacioInt9(t, 'jardim'), []); await fadeIn(6);
+  for (const m of soloParty14()) S.pv[m.id] = Math.min(m.mhp, (S.pv[m.id] != null ? S.pv[m.id] : m.mhp) + Math.round(m.mhp * 0.45));
+  sfx('heal'); await say('[Descanso: 45% da vida. Se cair mais à frente, os guardas trazem você de volta para cá.]', 'sis');
+  await fadeOut(8);
+}
+async function arquivo9() {
+  cena3(t => bgPalacioInt9(t, 'arquivo'), so7([atorEu(110, 184)])); await fadeIn(12);
+  await say('* No fim do arquivo, num atril, um livro aberto, grosso como um baú pequeno. Na lombada, em letra de ouro: PASSAGENS.');
+  await say('[Eu leio. — "Viagem 0: uma barca. Onze almas. Mar do Norte, numa noite de neblina. Lote de âmbar: primeiro."]', 'sis');
+  await say('[— "Viagem 1: (página queimada)." — "Viagem 2: uma carruagem. Nove almas e uma escrivã. Junto, o Oitavo Pilar, que sabia demais. Lote de âmbar: completo."]', 'sis');
+  await say('[— "Viagem 3: um ônibus. Linha 31. Trinta e uma almas. Lote de âmbar: em andamento." — Embaixo, uma linha só, com outra letra, apertada: "uma delas não digere."]', 'sis');
+  await say('[...Viagem 3. — A masmorra dizia "Viagem 3", e a gente só conhecia duas. Agora são quatro. Ela contou todas.]', 'sis');
+  G.flags.c9Arquivo = true; await fadeOut(8);
+}
+async function cozinha9() {
+  cena3(t => bgPalacioInt9(t, 'cozinha'), so7([atorEu(100, 184), atP7({ k: 'coz9', pele: '#c89070', cab: '#5a3a2a', corte: 'coque', roupa: '#e8e4d8', roupa2: '#c8a040', voz: 300 }, 160, 180)])); await fadeIn(12);
+  await say('* A cozinha do Palácio, enorme, quente, a única porta aberta da casa. Uma cozinheira de avental, de bochecha vermelha, olha o baú e não grita.');
+  if (G.flags.c8Soldados && G.flags.c8Soldados !== 'casa') await say('* "O Elias mandou dizer que se o senhor passasse por aqui era para comer alguma coisa." Ela empurra um prato de pão com manteiga. "Ele é meu sobrinho. Ele escreve toda semana do seu vale. Diz que lá tem nome para todo mundo."');
+  else await say('* "Come alguma coisa. Ninguém nesta casa come. Eu cozinho para quarenta e ninguém come." Ela empurra um prato de pão com manteiga.');
+  await say('* Ela baixa a voz.');
+  await say('* "Toda tarde, às cinco, eu faço chá. Duas xícaras. Há trinta anos. Ninguém nunca bebeu. Hoje ela mandou fazer de um jeito diferente: com âmbar raspado dentro. Eu não sei o que isso quer dizer. Eu não gostei."');
+  const S = rota6(PALACIO9); for (const m of soloParty14()) S.pv[m.id] = Math.min(m.mhp, (S.pv[m.id] != null ? S.pv[m.id] : m.mhp) + Math.round(m.mhp * 0.25)); sfx('heal');
+  G.flags.c9Cozinha = true; await say('[+25% de vida. E um aviso: não beba o chá.]', 'sis');
+  await fadeOut(8);
+}
+async function antesChanceler9() {
+  cena3(t => bgPalacioInt9(t, 'corredor'), so7([atorEu(110, 184), atChan8(200, 186)])); await fadeIn(12);
+  await say('* No corredor do chá, de costas para uma porta dupla de vidro fosco, o Chanceler Ilídio Vaz. Sem o papel dela na mão, pela primeira vez. Ele parece menor sem o papel.');
+  await say('Ela vai te oferecer alguma coisa. Ela sempre oferece. — Ela me ofereceu esta casa, trinta anos atrás, e eu nunca saí dela.', 'chanceler');
+  await say('Trinta anos eu falei por ela. Eu nunca vi ela. Ela fala pela lanterna, e eu escrevo. — E eu não vou deixar uma COISA entrar onde eu nunca entrei.', 'chanceler');
+  await sis19('Habilidade Avaliar', 'O Chanceler. Mago de Sal e Luz: SEM EFEITO tira o que é bom de você; DECRETO DE EXPULSÃO é preparado e deixa lento; ASSINATURA é o golpe dele, preparado, em você. Rende a um terço. — Ele está com medo. Muito.');
+  await fadeOut(8);
+}
+async function depoisChanceler9() {
+  cena3(t => bgPalacioInt9(t, 'corredor'), so7([atorEu(110, 184), atChan8(200, 186)])); await fadeIn(10);
+  await say('* O Chanceler cai sentado contra a porta de vidro. A pena dele quebra ao meio. Ele olha para ela como quem olha para um dedo que perdeu.');
+  await say('...Pode passar. Ela está esperando. Ela sempre está esperando. — Diz a ela que eu tentei. Não. Não diz nada. Ela já sabe.', 'chanceler');
+  darEquip3('penaChanceler9'); sfx('item'); await say('[GANHOU: A PENA DO CHANCELER (+18 MAG, +1 VEL). — São cinco horas.]', 'sis');
+  G.flags.c9Chanceler = true; await fadeOut(10);
+}
+
+// ---------- PARTE C: o CHÁ ----------
+async function cha9() {
+  G.humano3 = true;
+  cena3(t => bgCha9(t), so7([atorEu(86, 184), atAur9(160, 182)])); await fadeIn(24);
+  await say('* A porta de vidro abre sozinha. Uma sala redonda, quente, com uma janela do tamanho da parede e Auren inteira lá embaixo, acendendo para a noite. Uma mesa. Duas xícaras. Uma cadeira só.');
+  await say('* E ela. Vestido branco de gola alta. Cabelo cor de mel até a cintura. Olhos dourados. Uma lanterninha pendurada no pescoço. Ela parece ter vinte anos. Ela parece ter visto todos os anos.');
+  await say('Sente. — Ah, não. Você não senta. Você é uma coisa onde as pessoas sentam. Que divertido. Fique de pé, então, como os meus guardas.', 'aurelia9');
+  await say('Você andou bem pela minha casa. Apagou as minhas lanternas. Venceu a minha camareira, coitada, e o meu Chanceler, coitado também. — Eu gosto de quem anda numa casa que não é sua como se fosse.', 'aurelia9');
+  await say('* Ela serve o chá. Cheira a mel e a alguma coisa velha, de museu. Ela não bebe o dela. Ele não bebe o dele.');
+  if (G.flags.c9Cozinha) await say('[Âmbar raspado no chá. — Não beba. A cozinheira avisou. Eu também aviso. Duas vezes.]', 'sis');
+  await say('Você ficou bonito de preto. As correntes. A primeira tranca. — Eu conheci a primeira tranca, sabia? Não pessoalmente. Mas eu li sobre ela quando ainda se escrevia em pedra.', 'aurelia9');
+  await fadeOut(10);
+  cena3(t => bgCha9(t), so7([atorEu(86, 184), atAur9(160, 182, 'olho')])); await fadeIn(10);
+  await say('Vou poupar você das perguntas. Eu sei todas. Todos fazem as mesmas, a cada trezentos anos.', 'aurelia9');
+  await say('Eu também era de lá. Do seu mundo. — Uma barca de pescador, no mar do norte, numa noite de neblina. Eu tinha dezenove anos. Eu remava. A neblina abriu e a água desceu.', 'aurelia9');
+  await say('Eu caí numa masmorra que digere. Como você. Ela me espremeu, degrau por degrau, lembrança por lembrança. E quando faltava pouco para eu virar âmbar, eu aprendi a única coisa que me salvou: CHAMAR.', 'aurelia9');
+  await say('Eu abri uma porta para o seu mundo e ofereci outra viagem no meu lugar. A masmorra aceitou. Ela sempre aceita. Ela tem fome.', 'aurelia9');
+  await say('* Ela vira a xícara devagar no pires, sem olhar para ela.');
+  await say('Desde então, a cada trezentos anos, eu chamo. Uma carruagem. Uma outra coisa, que eu não lembro mais. — E um ônibus. Linha 31. Trinta e uma almas.', 'aurelia9');
+  await say('Fui eu que chamei o 31.', 'aurelia9');
+  await say('* O baú não se mexe. Nas correntes dele, as letras acorrentadas começam a tremer.');
+  await say('O âmbar que sai delas me mantém assim. — E acende Auren. Toda luz desta cidade é alguém. A padaria do seu pão de baú assa com alguém. A sua cadeira de Pilar foi iluminada por alguém, na noite da votação.', 'aurelia9');
+  await say('[...]', 'sis');
+  await fadeOut(10);
+  cena3(t => bgCha9(t), so7([atorEu(86, 184), atAur9(160, 182)])); await fadeIn(10);
+  await say('E você. — Você é a parte que eu não esperava. A que não digere. Eu olho você subir os degraus e não virar âmbar, e eu sinto uma coisa que eu não sentia há seiscentos anos. Inveja.', 'aurelia9');
+  await say('Mas não se engane. Nós somos iguais. Eu não envelheço porque como âmbar. VOCÊ evolui porque come âmbar. Cada degrau que você subiu na superfície, alguém foi espremido para você subir.', 'aurelia9');
+  await say('A diferença é que eu admito.', 'aurelia9');
+  await say('* E aí ela olha para a tampa. Não para o baú. Para DENTRO da tampa. E sorri, um sorriso pequeno, quase carinhoso.');
+  await say('Olá, metade.', 'aurelia9');
+  await say('[...]', 'sis');
+  await say('Você ainda está aí dentro, minha metade que chora? Eu arranquei você de mim novecentos anos atrás, e você foi parar justo dentro de um baú. — Que poesia. Eu sempre disse que você era a parte dramática.', 'aurelia9');
+  await say('* Silêncio. Um silêncio comprido. E aí, pela primeira vez, a voz da moça sai da tampa sem colchete nenhum, alta, para a sala inteira ouvir.');
+  await say('Eu não sou sua.', 'sis');
+  await say('* A Rainha ri. Um riso bonito, de sino pequeno.');
+  await say('Todo mundo é de alguém, querida. — Bem. Vamos ao que interessa.', 'aurelia9');
+  await fadeOut(10);
+  cena3(t => bgCha9(t), so7([atorEu(86, 184), atAur9(160, 182, 'olho')])); await fadeIn(10);
+  await say('Eu sei abrir a passagem de volta. Só eu, no mundo inteiro. — Para a Terra. Para o ponto de ônibus. Para antes da neblina.', 'aurelia9');
+  await say('Você. A menina da lança. O menino do banco do lado. Todos do 31 que ainda têm nome. Eu devolvo vocês. É uma oferta sincera. Eu não minto. Mentir dá trabalho, e eu tenho a eternidade para não trabalhar.', 'aurelia9');
+  await say('Em troca, uma coisa só: não me atrapalhe a próxima viagem. — Daqui a trezentos anos. Você nem vai estar aqui para ver. Ninguém que você ama vai estar.', 'aurelia9');
+  const r = await escolhaD20('* Lá embaixo, Auren acende, lanterna por lanterna. Cada uma é alguém.', [
+    { curto: '"Não."', txt: '"Não."' },
+    { curto: '"Por que eu acreditaria?"', txt: '"Por que eu acreditaria em você?"' },
+    { curto: '(Não dizer nada)', txt: '(Não dizer nada. Olhar para a cidade acendendo.)' }], 'n');
+  G.flags.c9Resposta = r.i;
+  if (r.i === 0) await say('Ninguém diz sim na primeira vez. — Você vai pensar na menina da lança dormindo na cama dela, na Terra. Você vai pensar à noite. Eu conheço a noite.', 'aurelia9');
+  else if (r.i === 1) await say('Porque eu não preciso mentir para você. Você é UM baú. Eu sou a luz de uma cidade inteira. — Gente grande não mente para gente pequena. Não precisa.', 'aurelia9');
+  else await say('* Ela segue o olhar dele até a janela. "Bonita, não é? Novecentos anos e eu ainda acho bonita. É o que me resta de gente."');
+  await say('Lua cheia. A próxima. — Na lua cheia, eu abro a porta. Quem estiver na frente dela, volta. Quem não estiver, fica. E quem estiver no meio do caminho...', 'aurelia9');
+  await say('* Ela não termina a frase.');
+  await say('Ah. Você não perguntou o meu nome. Ninguém pergunta há novecentos anos. — Ada. Era Ada, na barca.', 'aurelia9');
+  G.flags.nomeAda9 = true;
+  await say('Antes de ir, desça. — Venha ver de onde vem a luz. Você é curioso. Coisas que guardam são sempre curiosas.', 'aurelia9');
+  await say('* O chão da sala abre em degraus, um por um, como as teclas de um piano descendo. Lá embaixo, um calor alaranjado. A Rainha já não está na cadeira. A xícara dela está cheia. A dele também.');
+  await fadeOut(18);
+}
+
+// ---------- PARTE D: o Coração ----------
+const CORACAO9 = { key: 'coracao9', titulo: 'O CORAÇÃO DE AUREN', bg: t => { bgFornalha9(t); bx.fillStyle = 'rgba(40,20,8,0.75)'; bx.fillRect(10, 10, W - 20, H - 20); bx.strokeStyle = '#e8a040'; bx.strokeRect(10.5, 10.5, W - 21, H - 21); }, inicio: 'S', fim: 'F',
+  arena: { bioma: 'pedreira', fornalha9: true, hora: 12 * 60 }, recuo: '[A escada devolveu vocês ao último patamar. Vida pela metade.]',
+  nos: {
+    S: { tipo: 'inicio', x: 0.08, y: 0.5, liga: ['f1'] },
+    f1: { tipo: 'luta', nm: 'A escada da fornalha', x: 0.3, y: 0.3, liga: ['f2'], d: 'Degraus de pedra quente. E passos atrás: alguém está descendo também.', antes: () => chegamTodos9(), luta: { inimigos: ['guardaAmbar9', 'guardaAmbar9', 'dama9', 'casca9'], tensao: 20 } },
+    f2: { tipo: 'descanso', nm: 'O patamar', x: 0.55, y: 0.66, liga: ['G'], d: 'Um patamar de pedra antes da porta de ferro. Dá para respirar. Dá para conversar.', run: () => reencontro9() },
+    G: { tipo: 'chefe', nm: 'O Coração de Auren', x: 0.82, y: 0.4, liga: ['F'], d: 'CHEFE.', antes: () => antesCoracao9(), luta: { inimigos: ['coracao9', 'casca9', 'casca9', 'dama9'], tensao: 25 }, depois: () => { G.flags.c9Coracao = true; } },
+    F: { tipo: 'fim', x: 0.96, y: 0.88, liga: [] }
+  } };
+TRECHO7.coracao9 = { st: () => rota6(CORACAO9), nos: {} };
+async function chegamTodos9() {
+  if (G.flags.c9Chegam) { cena3(t => bgFornalha9(t), grupo7(96)); await fadeIn(8); await say('* Guardas de âmbar subindo a escada, de alabarda em pé.'); await fadeOut(8); return; }
+  G.flags.c9Chegam = true; G.humano3 = false;
+  cena3(t => bgFornalha9(t), so7([atorEu(110, 184)])); await fadeIn(14);
+  await say('* A escada desce em caracol, cada vez mais quente. No meio dela, o baú para. Passos. Atrás. Rápidos, de bota, e um passo mais leve que não faz barulho nenhum, porque não pisa: flutua.');
+  cena3(t => bgFornalha9(t), so7([...grupo7(96)])); await fadeIn(6);
+  await say('Achou que ia se livrar da gente com uma marmita? — A Cândida desceu um cesto pela janela da Chancelaria. Com uma corda de quarenta metros. Eu nunca mais vou subir num cesto.', 'rita');
+  if (G.flags.c8Marechal) await say('E o Marechal abriu o portão de serviço com o botão de prata. Os guardas bateram continência para ele. Por hábito. Ele pediu desculpa para eles depois.', 'tiago');
+  else await say('E a gente entrou pela cozinha. A cozinheira deu pão para todo mundo. Ela disse que era sobrinha de alguém. Eu não entendi de quem.', 'tiago');
+  await say('* A Lume é a última. Ela não olha para ele. Ela passa por ele na escada, de queixo levantado, e fica na frente. Entre ele e o calor lá de baixo.');
+  await say('Eu não vim por você. Eu vim porque a Rita ia cair do cesto.', 'lume');
+  await say('Eu NÃO ia cair do cesto.', 'rita');
+  await say('* Lá embaixo, guardas de âmbar sobem a escada.');
+  await fadeOut(8);
+}
+async function reencontro9() {
+  const S = rota6(CORACAO9);
+  if (!G.flags.c9Reencontro) { G.flags.c9Reencontro = true;
+    cena3(t => bgFornalha9(t), [atorEu(106, 184), atorLume3(140, 182, 'frente')]); await fadeIn(14);
+    await say('* O patamar. A Rita e o Tiago descem na frente, sem falar nada, para dar espaço. A Lume fica. De braços cruzados. A chama dela está baixa e vermelha.');
+    await say('* O baú conta tudo. A barca. O 31. A luz que é alguém. A oferta. A Lume ouve sem interromper. Quando ele termina, ela fica um tempo calada.');
+    await say('A Terra. — Você e a Rita e o Tiago voltam para a Terra. Para o ponto de ônibus. Para antes da neblina.', 'lume');
+    await say('E eu? — Eu sou fogo de uma lâmpada DAQUI. Eu nunca estive no seu mundo. Se você voltar, eu não existo lá. Eu não existo em lugar nenhum lá.', 'lume');
+    await say('* A chama dela treme. Não de raiva.');
+    const r = await escolhaD20('* No patamar quente, ela espera a resposta. Ela tem medo da resposta.', [
+      { curto: '"Eu não vou."', txt: '"Eu não vou. Meu lugar é onde a cortina tem duas cores."' },
+      { curto: '"Eu não sei."', txt: '"Eu não sei. A Rita tem mãe lá. O Tiago tem tudo lá. Eu não sei."' },
+      { curto: '"Juntos ou ninguém."', txt: '"Ou a gente vai junto, de algum jeito, ou ninguém vai."' }], 'n');
+    G.flags.c9Volta = r.i;
+    if (r.i === 0) await say('* Ela ri e chora ao mesmo tempo, um riso molhado. "Seu baú cabeçudo." Ela bate na tampa, duas vezes, que é o jeito dela de dizer outra coisa.');
+    else if (r.i === 1) { await say('...Obrigada por não mentir. — Eu ia saber se você mentisse. Eu sempre sei.', 'lume'); await say('* Ela encosta a testa na tampa. "Então a gente descobre junto. Não sozinho. JUNTO. Essa era a briga inteira, sabia?"'); }
+    else await say('Juntos. — Isso não existe, sabia? Não tem porta para fogo no seu mundo. Mas eu gostei. Eu vou fingir que existe até a lua cheia.', 'lume');
+    await say('Desculpa ter decidido sozinho.', 'me');
+    await say('Desculpa ter queimado a viga. — Não. Eu não peço desculpa pela viga. A viga mereceu.', 'lume');
+    await say('* Ela desenrola o cachecol da alça e enrola de novo, direito. Depois pega a mão dele (a forma humana voltou sozinha, ninguém sabe como) e não solta mais até a porta de ferro.');
+    await say('[Registro: briga encerrada. Duração: um dia e uma noite. Viga: chamuscada. — Eu fiquei do lado da Lume a briga inteira. Eu não ia contar. Contei.]', 'sis');
+    await fadeOut(12);
+  }
+  cena3(t => bgFornalha9(t), []); await fadeIn(6);
+  for (const m of partyPadrao3()) S.pv[m.id] = Math.min(m.mhp, (S.pv[m.id] != null ? S.pv[m.id] : m.mhp) + Math.round(m.mhp * 0.5));
+  sfx('heal'); await say('[Descanso: 50% da vida.]', 'sis'); await fadeOut(8);
+}
+async function antesCoracao9() {
+  cena3(t => bgFornalha9(t), so7([...grupo7(80)])); await fadeIn(14);
+  await say('* A porta de ferro abre para uma sala do tamanho de uma catedral. No meio, presa por grades e correntes, uma fornalha de âmbar do tamanho de uma casa, batendo devagar como um coração. De dentro dela sobem canos para cima, para a cidade. Para cada lanterna de Auren.');
+  await say('* E no âmbar, olhando para fora, ROSTOS. Muitos. Parados. Um pescador de gorro. Uma moça de cabelo trançado. Um homem de farda de marinheiro, com três instrumentos no cinto.');
+  await sis19('Habilidade Avaliar', 'O Coração de Auren. Composição: quarenta e uma mil e duzentas lembranças espremidas. Ele CHAMA O LOTE: cascas de âmbar que explodem quando caem e o curam se caírem perto dele. Abaixo da metade, o VIDRO racha: o Vão dói o dobro.');
+  await say('[...Uma das lembranças lá dentro tem o meu cheiro. — Bate. Por favor. Antes que eu pense.]', 'sis');
+  await say('* O Coração sente o 31 na tampa. E abre a porta da fornalha, como uma boca.');
+  await fadeOut(10);
+}
+async function fimCap9() {
+  cena3(t => bgFornalha9(t, true), so7([...grupo7(96)])); await fadeIn(14);
+  await say('* O Coração para de bater. Não morre: para. A fornalha fica morna. O vidro, rachado de cima a baixo. Os rostos lá dentro, pela primeira vez em séculos, fecham os olhos.');
+  await say('* O baú pode abrir a tampa agora. Pode engolir tudo. Pode tirar cada lembrança de lá de dentro e guardar, como guardou as dele.');
+  await sis19('Aviso', 'Se o Coração for aberto agora, todas as lanternas de Auren apagam. Cem mil pessoas no escuro, no começo do inverno. Os hospitais. A padaria. As crianças do pão de baú.');
+  await sis19('Proposta', 'Não agora. Não assim. — Eu também quero. Eu QUERO. Mas não assim.');
+  await say('* O baú arranca um caco do vidro, do tamanho de uma mão, e guarda. Lá dentro, bem baixinho, alguém diz um nome. Não dá para entender qual.');
+  darEquip3('cacoCoracao9'); sfx('item'); await say('[GANHOU: CACO DO CORAÇÃO (+16 ATQ, +16 MAG, +120 PV). — Eu vou guardar o nome que ele disse, até eu entender.]', 'sis');
+  await fadeOut(16);
+  // a reviravolta
+  cena3(t => { bgAurenPortao3(t, 'noite'); bx.fillStyle = 'rgba(0,0,10,0.15)'; bx.fillRect(0, 0, W, H); }, so7([...grupo7(96)])); await fadeIn(16);
+  await say('* Lá fora, na escadaria do Palácio, é noite. Auren está acesa como sempre. Vocês descem os degraus em silêncio. A Lume segura a mão dele. A Rita boceja. O Tiago conta as estrelas.');
+  await say('* E aí, de uma vez, sem barulho, TODAS as lanternas de Auren apagam.');
+  cena3(t => { bgAurenPortao3(t, 'noite'); bx.fillStyle = 'rgba(0,0,8,0.7)'; bx.fillRect(0, 0, W, H); }, so7([...grupo7(96)]));
+  await say('* Escuro. Um escuro que Auren não conhecia há novecentos anos. Em algum lugar, um cachorro uiva. Em algum lugar, uma criança chora.');
+  await say('* E no silêncio, da Rua das Velas, vem uma música. Três notas. Uma pausa. Três notas.');
+  await say(G.flags.c8Caixa ? '[A caixa de música. — A do antiquário. Alguém quebrou a vitrine. Alguém DEU CORDA.]' : '[Uma caixa de música. — Alguém deu corda numa coisa que não devia ser tocada. Eu conheço essa música. Eu odeio essa música.]', 'sis');
+  await say('* Na rua, as pessoas param. Um guarda senta no degrau. Uma padeira deita no balcão. Um bardo abraça o alaúde e fecha os olhos. A cidade inteira, de uma vez, DORME. Na rua. Onde estiver.');
+  await say('* O Tiago cai sentado. A Rita encosta na coluna, tenta levantar a lança, não consegue. "Baú... isso não é... justo..." E dorme.');
+  await say('Ei. — Ei, não. Eu não estou com sono. Eu sou FOGO, fogo não dorme...', 'lume');
+  await say('* Ela encosta a cabeça no peito dele. A chama dela abaixa, abaixa, até virar uma brasa pequena.');
+  await say('Lua cheia, ela disse. — Se eu dormir até a lua cheia... me acorda. Promete. Me acorda antes da porta...', 'lume');
+  await say('* E ela dorme. No meio da frase.');
+  await say('* Em Auren inteira, no escuro, só duas coisas estão acordadas. Um baú, segurando uma moça que dorme. E, lá no alto do Palácio, na janela mais alta, uma luz. Uma só. A que nunca apaga.');
+  await say('[O que está guardado não dorme. — Eu estou aqui. Eu não vou dormir. Eu nunca vou dormir. Eu vou contar os dias até a lua cheia com você.]', 'sis');
+  G.flags.c9Fim = true; salvar3();
+  await fadeOut(24);
+  V.scene = 'card3';
+  const p = cartao3(['FIM DO CAPÍTULO 9', 'O Chá da Rainha'], { n: 220 }); await fadeIn(20); await p;
+  await cartao3(['Numa sala redonda do Palácio,', 'duas xícaras cheias', 'esfriam devagar.'], { n: 280 });
+  await cartao3(['Em Auren, cem mil pessoas', 'dormem na rua.', 'Três notas. Uma pausa.'], { n: 280 });
+  await cartao3(['Capítulo 10 — A Tampa do Mundo', '(o final)', 'em produção.'], { n: 280 });
+  await fadeOut(16);
+}
+
+// ---------- o capítulo inteiro ----------
+async function c9Cha() {
+  const F = G.flags;
+  if (!F.c9Pt) { await convite9(); F.c9Pt = 1; salvar3(); }
+  if (F.c9Pt === 1) { G.humano3 = false; await correRota6(PALACIO9); F.c9Pt = 2; salvar3(); }
+  if (F.c9Pt === 2) { await cha9(); F.c9Pt = 3; salvar3(); }
+  if (F.c9Pt === 3) { G.humano3 = false; await correRota6(CORACAO9); F.c9Pt = 4; salvar3(); }
+  if (F.c9Pt === 4) { await fimCap9(); F.c9Pt = 5; salvar3(); }
+  return 'saiu';
+}
+HIST_EXTRA3.push(() => { const F = G.flags; if (!F.c8Fim || F.c9Fim) return null; return { nm: 'O Chá da Rainha', d: F.c9Pt ? 'Continuar: o Palácio de Auren.' : 'Um convite com a lanterna de um olho. Só você.', run: c9Cha }; });
+{ const i = PRINC7.findIndex(p => p.cap === 'Capítulo 9'); const c9 = { cap: 'Capítulo 9', tit: 'O Chá da Rainha', vis: () => fl7('c8Fim'), feita: () => fl7('c9Fim'),
+  desc: 'Um convite com o selo da lanterna de um olho. Um chá no Palácio. Só você.', passos: [['Ler o convite', () => (G.flags.c9Pt || 0) >= 1], ['Andar pela casa dela', () => (G.flags.c9Pt || 0) >= 2], ['O chá', () => (G.flags.c9Pt || 0) >= 3], ['De onde vem a luz', () => fl7('c9Coracao')], ['Três notas', () => fl7('c9Fim')]] };
+  if (i >= 0) PRINC7[i] = c9; else PRINC7.push(c9);
+  PRINC7.push({ cap: 'Capítulo 10', tit: 'A Tampa do Mundo', vis: () => fl7('c9Fim'), feita: () => false, desc: 'Auren dorme. A lua cheia vem. O final. (Em produção.)', passos: [['Acordar a Lume', () => false]] }); }
+Object.assign(REACAO19, {
+  camareira9: { amp: ['A Camareira-Mor', 'Um relógio de areia de pé. — Tem um igual no quarto onde ninguém entra. Parado. Eu tiro o pó dele toda semana.'], sino: ['A Camareira-Mor', 'Sino nesta casa só toca quando ela manda. — Esse aí não pediu licença.'] },
+  chanceler9: { amp: ['O Chanceler', 'A Ampulheta! Isso é proibido pelo Juramento! Eu ESCREVI o Juramento! — Bom. Eu copiei.'], sino: ['O Chanceler', 'O Sino do Chamado no Palácio da Lanterna. Ela vai ficar... ela vai...  Eu nunca vi ela ficar nada.'] },
+  coracao9: { amp: ['* O Coração', 'para de bater por um segundo quando a Ampulheta abre. Os rostos no âmbar viram para ela. Todos.'], sino: ['* O Coração', 'responde ao Sino com um gemido grave, de casco de navio. Lá em cima, as lanternas da cidade piscam juntas.'] }
+});
 
 boot3();
 </script>

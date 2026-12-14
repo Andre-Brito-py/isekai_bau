@@ -1,0 +1,1 @@
+[["a1", {"bioma": "pedreira", "palacio9": true, "hora": 900, "solo14": 0.78, "soloX": true, "inimigos": ["guardaAmbar9", "escrivao9"], "tensao": 15}, "()=>SETUP_C7(false)"], ["c1cam", {"bioma": "pedreira", "palacio9": true, "hora": 900, "solo14": 0.78, "soloX": true, "inimigos": ["camareira9", "mariposa9"], "tensao": 20, "rende": {"camareira9": 0.35}}, null]]
