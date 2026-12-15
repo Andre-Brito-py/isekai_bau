@@ -298,7 +298,7 @@ function montarComodos() {
     npcT1('cidaGata', 'cida', 18, 2, { dir: 'down', talk: falaCidaGata }),
     { t: 'sign', x: 22, y: 2, h: 30, talk: falaBancoMotorista }, { t: 'sign', x: 23, y: 2, h: 30, talk: falaBancoMotorista },
     { t: 'sign', x: 20, y: 5, h: 30, talk: () => say('* A catraca. Trava no 31, como sempre travou. Tem um adesivo: "PASSE LIVRE PARA ALMAS". Letra do Tiago, o cobrador.') },
-    { t: 'sign', x: 1, y: 2, h: 30, talk: () => say(G.flags.c7Jorge ? '* O banco do fundo. Era onde a Lume cantava, na outra vida. Alguém deixou ali um caderninho de música, aberto na página do 31.' : '* O banco do fundo. Era onde a Lume cantava, na outra vida. A Lume senta um segundo, fecha os olhos e levanta rápido, como quem encostou numa lembrança quente.') },
+    { t: 'sign', x: 1, y: 2, h: 30, talk: () => (typeof bancoFundo2 === 'function' && bancoFundo2()) || say(G.flags.c7Jorge ? '* O banco do fundo. Era onde a Lume cantava, na outra vida. Alguém deixou ali um caderninho de música, aberto na página do 31.' : '* O banco do fundo. Era onde a Lume cantava, na outra vida. A Lume senta um segundo, fecha os olhos e levanta rápido, como quem encostou numa lembrança quente.') },
     portaCmd(22, 6, 'garagem', 14, 9, 'down')
   ], { onEnter: chegaOnibus31 });
 
