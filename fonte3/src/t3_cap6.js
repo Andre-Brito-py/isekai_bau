@@ -262,7 +262,7 @@ function desenhaRota6(R, t, sel) {
     bx.fillStyle = feito ? '#8a8070' : cor; bx.beginPath(); bx.arc(x, y, n.tipo === 'chefe' ? 7 : 5, 0, 7); bx.fill(); bx.strokeStyle = '#2a1a10'; bx.stroke();
     if (id === S.no) { const r = 9 + Math.sin(t / 6) * 1.5; bx.strokeStyle = '#ff5a3a'; bx.beginPath(); bx.arc(x, y, r, 0, 7); bx.stroke(); }
     if (id === sel) { bx.strokeStyle = '#ffffff'; bx.beginPath(); bx.arc(x, y, 11, 0, 7); bx.stroke(); } }
-  txt(R.titulo, W / 2, 6, { align: 'center', col: '#5a3a1a' });
+  txt(R.titulo, W / 2, 6, { align: 'center', col: R.corTit || '#5a3a1a' });
 }
 async function correRota6(R) {
   const S = rota6(R), N = R.nos;

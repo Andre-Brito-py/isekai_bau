@@ -1,0 +1,3 @@
+[["adaA",{"bioma":"pedreira","adaA10":true,"hora":0,"inimigos":["adaA10","guardaAmbar9","dama9"],"tensao":40,"rende":{"adaA10":0.2},"c7":{"horacio":true}},null],
+ ["adaB",{"bioma":"pedreira","adaB10":true,"hora":0,"inimigos":["adaB10","guardaAmbar9"],"tensao":50,"rende":{"adaB10":0.12},"pilares10":["brann","kaarvo","santa","durgo","ithrien","dobrador"],"marechal10":true,"soldados10":2,"guerra10":true,"c7":{}},null],
+ ["adaC",{"bioma":"pedreira","adaC10":true,"hora":0,"inimigos":["adaC10"],"tensao":50,"rende":{"adaC10":0.15},"c7":{}},null]]

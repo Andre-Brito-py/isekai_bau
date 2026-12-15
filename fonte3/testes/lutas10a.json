@@ -1,0 +1,3 @@
+[["sono_a1",{"bioma":"pedreira","sono10":true,"hora":120,"c7":{"horacio":true},"inimigos":["sonambulo10","sonambulo10","sonambulo10","notaNinar10"],"tensao":15},null],
+ ["sono_c2",{"bioma":"pedreira","sono10":true,"hora":120,"c7":{"horacio":true},"inimigos":["pavio10","pavio10","notaNinar10","notaNinar10","guardaAmbar9"],"tensao":20},null],
+ ["caixa",{"bioma":"pedreira","sono10":true,"hora":120,"c7":{"horacio":true},"inimigos":["caixa10","corda10","notaNinar10"],"tensao":25,"caixa10":true,"rende":{"caixa10":0.3}},null]]

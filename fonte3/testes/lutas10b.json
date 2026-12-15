@@ -1,0 +1,3 @@
+[["ponte",{"bioma":"pedreira","lua10":true,"hora":1380,"inimigos":["guardaAmbar9","pavio10","dama9"],"tensao":25,"guerra10":true,"marechal10":"se","soldados10":3,"c7":{"bus":true,"ondas":[["guardaAmbar9","escrivao9","pavio10"],["guardaAmbar9","guardaAmbar9","dama9","pavio10"]]}},null],
+ ["duo",{"bioma":"pedreira","lua10":true,"hora":1380,"inimigos":["guardaAmbar9","pavio10","dama9"],"tensao":30,"duo10":true},null],
+ ["jorge",{"bioma":"pedreira","lua10":true,"hora":1380,"inimigos":["jorge10","pavio10","pavio10"],"tensao":25,"jorge10":true,"rende":{"jorge10":0.35},"guerra10":true,"c7":{"bus":true}},null]]
