@@ -26,8 +26,19 @@ function tampinhaArt29(f, est) {   // porta-joias de veludo vinho com friso dour
   P.p(11, 1 + b - ab, '#c8e8ff');   // uma pedrinha na tampa
   const c = P.outline().canvas(); c._esq = false; return A3[k] = c;
 }
-const atTampa29 = (x, y) => ({ x, y, img: t => tampinhaArt29(Math.floor(t / 14), '') });
-WHO.tampa29 = { name: () => nmTampa29(), portrait: () => retratoDe3('tp29r', () => tampinhaArt29(0, ''), 0, 0), voice: () => sfx('blipTri', 1100), col: '#f8e8f0', edge: '#7a2a4a' };
+// arte do usuário (tp_*), quando carregada; senão a de código
+function tampaIA29(t, s, u) {
+  if (typeof IA3ok === 'undefined' || !IA3ok || !IA3.tp_frente) return null;
+  if (s === 'atk') return iaq('tp_ataque', Math.floor(t / 6));
+  if (s === 'hit') return iaq('tp_dano', 0);
+  if (s === 'dorme') return iaq('tp_dorme', Math.floor(t / 40));
+  const d = u && u.dir ? (u.dir[1] < 0 && !u.dir[0] ? 'costas' : u.dir[1] > 0 && !u.dir[0] ? 'frente' : 'lado') : 'frente';
+  if (u && u.andando) return iaq('tp_' + d + '_andar', Math.floor(t / 5));
+  if (d === 'frente' && Math.floor(t / 60) % 5 === 4) return iaq('tp_frente_abre', Math.floor(t / 10) % 3);
+  return iaq('tp_' + d, 0);
+}
+const atTampa29 = (x, y, s = '') => ({ x, y, img: t => tampaIA29(t, s) || tampinhaArt29(Math.floor(t / 14), '') });
+WHO.tampa29 = { name: () => nmTampa29(), portrait: () => (typeof IA3ok !== 'undefined' && IA3ok && IA3.tp_expr ? iaq('tp_expr', 0) : retratoDe3('tp29r', () => tampinhaArt29(0, ''), 0, 0)), voice: () => sfx('blipTri', 1100), col: '#f8e8f0', edge: '#7a2a4a' };
 
 // ---------- 1) A TAMPINHA ----------
 async function cenaTampinha29() {
@@ -36,7 +47,7 @@ async function cenaTampinha29() {
   await say('* De manhã, na Casa do Baú. A Lume está sentada na cama, olhando fixo para a prateleira.');
   await say('Baú. — Acorda. Acorda agora. O meu porta-joias... mordeu o meu dedo.', 'lume');
   await say('* O porta-joias de veludo vinho, o que ela ganhou na feira e deixou do lado da cama desde o primeiro dia. A tampinha abre. Fecha. Abre. Lá dentro, em vez dos brincos, duas fileiras de dentinhos de pérola.');
-  cena3(t => bgCasaBau6(t), so7([atorEu(96, 184), atorLume3(130, 184, 'frente'), atTampa29(168, 178)]));
+  cena3(t => bgCasaBau6(t), so7([atorEu(96, 184), atorLume3(130, 184, 'frente'), atTampa29(168, 180)]));
   await say('* E dois olhos. Pequenos, redondos, novíssimos. Olhando para o baú do jeito que um filhote olha para o primeiro rosto que vê.');
   await sis19('Aviso', 'Criatura detectada. Espécie: MÍMICO. Idade: dois dias. Origem: masmorra... [ERRO]. Origem: masmorra... [ERRO]. Origem: VOCÊ.');
   await say('[...Eu procurei três vezes. Mímicos não nascem. Mímicos são FEITOS: é a masmorra que faz, devagar, com fome e escuro. Nunca ninguém viu um mímico fazer outro mímico.]', 'sis');
@@ -59,7 +70,7 @@ TEC3.chamarTampa29 = { quem: 'bau', lv: 1, get nm() { return 'Chamar ' + nmTampa
   run: async (u) => {
     if (AR.u.some(o => o.id === 'tampinhaG' && o.hp > 0)) { falaArena('Ela já está aqui, mordendo alguma coisa.'); return; }
     const [x, y] = livrePerto3(u.x, u.y), lv = u.lv || 40;
-    const A = novaUnidade({ id: 'tampinhaG', nome: nmTampa29(), lv, mhp: 900 + lv * 18, mmp: 0, atkF: 100 + lv * 2, atkM: 100 + lv * 2, defF: 50, defM: 50, vel: 18, ten: 16, des: 16, dom: 0, ps: 4, spr: (t, s) => tampinhaArt29(Math.floor(t / 10), s), invocada: true, ia: null }, 'p', x, y);
+    const A = novaUnidade({ id: 'tampinhaG', nome: nmTampa29(), lv, mhp: 900 + lv * 18, mmp: 0, atkF: 100 + lv * 2, atkM: 100 + lv * 2, defF: 50, defM: 50, vel: 18, ten: 16, des: 16, dom: 0, ps: 4, spr: (t, s, u) => tampaIA29(t, s, u) || tampinhaArt29(Math.floor(t / 10), s), invocada: true, ia: null }, 'p', x, y);
     A.dura = 4; AR.u.push(A); AR.fila.unshift(A); sfx('door'); poeira3(cx3(x), pyc(x, y) - 8, 18, '#e8c060', { v: 1.4 });
     falaArena(nmTampa29() + ' pula da tampa, cai de cabeça, se ajeita e mostra os dentinhos.');
   } };
