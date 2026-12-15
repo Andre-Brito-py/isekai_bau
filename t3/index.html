@@ -22833,6 +22833,12 @@ const MITOS25 = [
   const p = _l25.apply(this, arguments);
   if (!dentro && o && o.title === 'Falar com' && Array.isArray(o.items) && p && p.then) return p.then(async i => { const it = o.items[i]; if (it && it.k === 'otavio' && G.flags.c5Fim3 && (!G.flags.ota25Amp || (G.flags.sinoFim11 && !G.flags.ota25Sino))) { dentro = true; try { if (!G.flags.ota25Amp) await otavioAmp25(); else await otavioSino25(); } finally { dentro = false; } return -1; } return i; });
   return p; }; }
+// quem já tem os Guardados não perde as cenas: elas tocam sozinhas na próxima vez que você volta para a vila
+{ const _vm25 = sede3; sede3 = async function () {
+  const F = G.flags;
+  try { if (F.c5Fim3 && !F.ota25Amp && F.c3Init3) { await otavioAmp25(); salvar3(); }
+    if (F.sinoFim11 && !F.ota25Sino && F.c3Init3) { await otavioSino25(); salvar3(); } } catch (e) { }
+  return _vm25.apply(this, arguments); }; }
 
 boot3();
 </script>
