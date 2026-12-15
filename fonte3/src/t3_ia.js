@@ -13,7 +13,7 @@ function carregarIA3() {
   return Promise.all(jobs).then(() => { for (const k in IA3) for (const c of IA3[k]) if (c) c._esq = false;   /* as artes de lado (baú, Dragão, Pandora) olham para a DIREITA (a tampa abre para a direita): antes marcadas como esquerda, o baú andava de costas */ IA3ok = true; });
 }
 const iaq = (k, i = 0) => { const L = IA3[k]; return L && L.length ? L[((i % L.length) + L.length) % L.length] : null; };
-const bauIA3 = () => IA3ok && (!!(G.flags && G.flags.forma6) || ((G.her2 && G.her2.evo7) || 'palimpsesto') === 'palimpsesto');
+const bauIA3 = () => IA3ok && (!!(G.flags && G.flags.forma6) || !!(G.flags && G.flags.apar28) || ['palimpsesto', 'bibliotecario'].includes((G.her2 && G.her2.evo7) || 'palimpsesto'));
 // ---------- o baú ----------
 { const _sb = sprBau3; sprBau3 = function (t, st) {
   if (!bauIA3()) return _sb(t, st);
@@ -25,7 +25,7 @@ const bauIA3 = () => IA3ok && (!!(G.flags && G.flags.forma6) || ((G.her2 && G.he
 // letras vermelhas orbitando (a aura que o usuário gostou), em volta de um ponto
 function letrasPalimpsesto3(x, y, t, raio = 14, n = 5, esc = 1) {
   const L = 'ABCDEFGHIJLMNOPQRSTUVXZ';
-  for (let i = 0; i < n; i++) { const ph = ((t * 0.6 + i * 40) % 200) / 200, a = ph * 6.28 + i, cx = x + Math.cos(a) * (raio + ph * 8) * esc, cy = y + 6 - ph * 40 * esc; txt(L[(i * 7 + (t / 60 | 0)) % L.length], cx, cy, { col: i % 2 ? '#c83a3a' : '#ff7a6a', alpha: Math.sin(ph * 3.14) * 0.9 }); }
+  for (let i = 0; i < n; i++) { const ph = ((t * 0.6 + i * 40) % 200) / 200, a = ph * 6.28 + i, cx = x + Math.cos(a) * (raio + ph * 8) * esc, cy = y + 6 - ph * 40 * esc; txt(L[(i * 7 + (t / 60 | 0)) % L.length], cx, cy, { col: (typeof corLetras28 === 'function' ? corLetras28() : ['#c83a3a', '#ff7a6a'])[i % 2], alpha: Math.sin(ph * 3.14) * 0.9 }); }
 }
 // ---------- retratos com expressão ----------
 const EXP3 = { me: 0, lume: 0 };
