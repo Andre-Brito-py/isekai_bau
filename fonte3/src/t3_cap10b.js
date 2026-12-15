@@ -342,7 +342,7 @@ async function hubVespera10() {
       { k: 'gar', label: (V10.gar ? '' : '* ') + 'A garagem do 31', d: 'O Tiago passou o dia inteiro dentro do ônibus.' },
       { k: 'ofi', label: (V10.ofi ? '' : '* ') + 'A Oficina', d: 'A Neide e o Otávio estão fazendo alguma coisa com cem lampiões de pedra.' },
       { k: 'rit', label: (V10.rit ? '' : '* ') + 'A Rita, na muralha', d: 'A Rita está sentada na muralha nova, olhando para o lado da Terra. Que não existe, mas ela olha.' },
-      { k: 'amp', label: (V10.amp ? '' : '* ') + 'O mordomo', d: 'O Horácio está dando corda em todos os relógios da casa. Um por um.' },
+      { k: 'amp', label: (V10.amp ? '' : '* ') + 'O mordomo', d: 'O ' + nomeHor7() + ' está dando corda em todos os relógios da casa. Um por um.' },
       { k: 'vai', label: 'A véspera (seguir)', d: 'A última noite antes da lua cheia.' }];
     const i = await list({ x: -OXW() + 10, y: 40, w: Math.min(180, W - 12), title: 'Antes da lua cheia', items: ops.map(o => ({ label: o.label, d: o.d })), desc: n => ops[n].d, descY: 196 });
     await fadeOut(6);
@@ -395,7 +395,7 @@ async function visitaRita10() {
 }
 async function visitaAmp10() {
   cena3(t => bgCasaBau6(t), so7([atorEu(110, 184), atHor7(150, 184)])); await fadeIn(10);
-  await say('* O Horácio dá corda em todos os relógios da Casa do Baú. Um por um. Acerta a hora, confere com o do bolso, acerta de novo.');
+  await say('* O ' + nomeHor7() + ' dá corda em todos os relógios da Casa do Baú. Um por um. Acerta a hora, confere com o do bolso, acerta de novo.');
   await say('A Guerra da Hora Roubada, patrão. Trinta e um anos. — Quem me tinha roubava tempo dos outros para não envelhecer. Uma cidade envelhecia numa noite para um rei acordar mais moço.', 'amp');
   await say('A Rainha faz o mesmo. Com âmbar, e não comigo, mas é o mesmo. Eu reconheci o cheiro no primeiro dia. — Eu não disse. Um mordomo não acusa uma dama sem prova.', 'amp');
   await say('Se o senhor quiser... eu posso DEVOLVER. Toda hora que ela tomou. Novecentos anos, de uma vez. — Eu nunca fiz isso. Eu só sei tirar. Mas eu acho que sei devolver.', 'amp');
@@ -804,7 +804,7 @@ async function epilogo10() {
 async function creditos10() {
   playMusic && TRACKS.creditos10 && playMusic('creditos10');
   const L = ['RENASCI COMO BAÚ', 'A Trilogia', '', 'Temporada 1 — a masmorra', 'Temporada 2 — a superfície', 'Temporada 3 — o Baú do Vão', '', 'Ideia, direção e teste', 'André', '', 'O baú', G.name || 'o baú', '', 'A Lume', '', 'A moça de âmbar', nmMoca10() + ', que um dia foi Clara', '',
-    'A Rita · O Tiago · O Otávio', 'O Horácio · ' + (filhote3() ? nmFil10() : 'o ovo'), 'O Seu Jorge, motorista da linha 31', '', 'Os Pilares', 'Brann · Kaarvo · a Santa · Durgo', 'Ithrien · o Dobrador', '',
+    'A Rita · O Tiago · O Otávio', 'O ' + nomeHor7() + ' · ' + (filhote3() ? nmFil10() : 'o ovo'), 'O Seu Jorge, motorista da linha 31', '', 'Os Pilares', 'Brann · Kaarvo · a Santa · Durgo', 'Ithrien · o Dobrador', '',
     'A Neide, o Zacarias, a Dona Fia', 'o Juvenal, o Quirino, a Lurdinha', 'e seiscentos que têm nome', '', 'Em memória de', 'Vesper', 'que pediu um lugar onde', 'o nome não fosse riscado', '', 'E de Ada,', 'que remava.', '', 'Tudo aqui é original:', 'arte, música, nomes e mundo.', '', 'Obrigado por jogar até o fim.'];
   const n = L.length * 26 + 260; let i = 0;
   cena3(t => { bx.fillStyle = '#06040c'; bx.fillRect(0, 0, W, H); for (let k = 0; k < W / 3; k++) { bx.fillStyle = `rgba(220,210,255,${0.2 + ((Math.sin(t / 25 + k) + 1) / 2) * 0.3})`; bx.fillRect(hash(k, 1, 44) % W, hash(k, 2, 44) % H, 1, 1); }

@@ -816,7 +816,7 @@ async function espelho17() {
   await say('* No chão, aos pés do altar, uma lasca de vidro antigo, que parece ter caído da moldura há muito tempo. Quando você a pega, o seu reflexo nela demora meio segundo para acompanhar.');
   darEquip3('cacoEspelho17'); G.inspira3 = Math.min(4, (G.inspira3 || 0) + 1); sfx('item');
   await say('[GANHOU: CACO DA MOLDURA (+10 MAG, +10 RESIST, +1 VEL) e +1 Inspiração. — SEGREDO DA FLORESTA: a moldura vazia. Eu vou fingir que não fiquei com medo.]', 'sis');
-  if (G.flags.c5Amp3) await say('* (No vale, dias depois, o Horácio ouve essa história e derruba uma xícara pela primeira vez em trezentos anos. "Vazia, o senhor disse? ...Vazia." Ele não fala mais nada sobre isso.)');
+  if (G.flags.c5Amp3) await say('* (No vale, dias depois, o ' + nomeHor7() + ' ouve essa história e derruba uma xícara pela primeira vez em trezentos anos. "Vazia, o senhor disse? ...Vazia." Ele não fala mais nada sobre isso.)');
 }
 async function antesCoro17() {
   cena3(t => bgVidro17(t, 'fosca'), [atorEu(100, 184), atorLume3(134, 180), atorSp('rita', 66, 182), { x: 196, y: 190, img: t => cantoraArt17(Math.floor(t / 22), '') }, { x: 230, y: 190, img: t => cantoraArt17(Math.floor(t / 22) + 1, '') }]); await fadeIn(10);
@@ -956,7 +956,7 @@ async function finalVidro17() {
   await say('No passo deles... três noites.', 'ithrien17');
   await wait(30); sfx('cancel');
   await say('* Ninguém respira. O Tiago deixa cair o chaveiro de ônibus que estava entalhando. A Rita fica branca. A Lume agarra a alça do baú com as duas mãos, com tanta força que a madeira estala.');
-  await say('[O vale. — O Zacarias, a Fia, a Lurdinha, o Vô Quirino, o Osvaldo... — O Horácio está lá. O filhote... ]', 'sis');
+  await say('[O vale. — O Zacarias, a Fia, a Lurdinha, o Vô Quirino, o Osvaldo... — O ' + nomeHor7() + ' está lá. O filhote... ]', 'sis');
   await fadeOut(14);
   // o voto e o adeus da floresta
   cena3(t => bgVidro17(t, 'limpa'), [atorEu(96, 184), atorLume3(128, 180), atorSp('rita', 62, 182), atorSp('tiago', 36, 182), atorHum17('sael', 160, 186), it(true), atorHum17('oriel', 226, 186)]); await fadeIn(12);

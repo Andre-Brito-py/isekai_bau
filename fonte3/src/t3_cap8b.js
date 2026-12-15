@@ -158,8 +158,8 @@ async function antiquario8() {
   await say('* Ninguém dá corda. Ela toca. Três notas, uma pausa, três notas. Uma canção de ninar que a Lume reconhece sem nunca ter ouvido.');
   await say('* O dono, um velho magrinho de óculos de fundo de garrafa, fala sem tirar os olhos da caixa: "Ela toca sozinha toda noite, desde que eu era menino. Meu avô dizia: nunca venda essa. Nunca deixe ninguém dar corda. E nunca, NUNCA, durma do lado dela."');
   await say('* O Otávio, que veio junto para ver livros velhos, está pálido.');
-  await say('Isso... está no livro do Horácio. O que ele não terminou de contar. — "A Guerra do Sono." Uma canção pôs uma capital inteira para dormir.', 'otavio');
-  await say('[Ela sentiu a tampa. A música mudou de tom quando você entrou. — Ela quer. Como o Horácio quis. Mas ainda não.]', 'sis');
+  await say('Isso... está no livro do ' + nomeHor7() + '. O que ele não terminou de contar. — "A Guerra do Sono." Uma canção pôs uma capital inteira para dormir.', 'otavio');
+  await say('[Ela sentiu a tampa. A música mudou de tom quando você entrou. — Ela quer. Como o ' + nomeHor7() + ' quis. Mas ainda não.]', 'sis');
   await say('* O baú não engole. A Lume põe a mão em cima da caixa, e a música para. Só por aquela noite.');
   await say('* Quando vocês saem, o velho fecha a vitrine com três cadeados. Da rua, mesmo assim, dá para ouvir. Três notas. Uma pausa.');
   await sis19('Registro', 'Terceiro dos Sete: localizado. Não tocar. Ainda não. — Eu odeio essa música. Eu não sei por que eu a conheço.');

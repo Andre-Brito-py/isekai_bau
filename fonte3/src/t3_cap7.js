@@ -369,7 +369,7 @@ TEC3.onibus7 = { quem: 'bau', lv: 1, nm: 'O 31 Avança', ac: 2, pm: 0, rec: 99, 
 
 // ---------- O CINZA: o que é adiado, chega ----------
 { const _dn7 = dano; dano = function (u, v, cor, o = {}) {
-  if (u && u.id === 'cinza7' && AR && AR.c7 && !AR.c7.pagando && v > 0) { AR.c7.adiado += Math.round(v); num(u, 'ADIADO', '#c8c8d0'); sfx('guard'); if (!G.flags.tutAdiado7) { G.flags.tutAdiado7 = true; falaMoca6('ADIADO: o dano no Cinza não some, vira DÍVIDA. O relógio da praça bate a cada 3 rodadas e a conta chega. O Horácio pode COBRAR antes, com juros.', 'adi7', 9999); } return; }
+  if (u && u.id === 'cinza7' && AR && AR.c7 && !AR.c7.pagando && v > 0) { AR.c7.adiado += Math.round(v); num(u, 'ADIADO', '#c8c8d0'); sfx('guard'); if (!G.flags.tutAdiado7) { G.flags.tutAdiado7 = true; falaMoca6('ADIADO: o dano no Cinza não some, vira DÍVIDA. O relógio da praça bate a cada 3 rodadas e a conta chega. O ' + nomeHor7() + ' pode COBRAR antes, com juros.', 'adi7', 9999); } return; }
   return _dn7.apply(this, arguments);
 }; }
 function cobraAdiado7(mult, msg) { const C = AR && AR.c7; if (!C) return; const c = AR.u.find(o => o.id === 'cinza7' && o.hp > 0); if (!c || C.adiado <= 0) return;

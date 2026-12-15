@@ -1247,6 +1247,7 @@
      Casa do Baú, a Lume canta a música do título INTEIRA pela primeira vez ("Você me ouviu cantar duas vidas... covarde" / "Eu
      virei agora."). Ganhos: cantiga O FIM DA CANÇÃO (Lume, 1x/luta: cura 40%, limpa, Grito; inimigos Tontos) e A PASSAGEM COM A
      LETRA (baú). Se c10Lembr 'voltaram', ele lembra a nuca dela no banco de trás.
+v30 (t3_cerco30.js) — CAP. 7, O VALE NÃO ESPERA: o nome do mordomo agora vem sempre de G.flags.nomeAmp3 (nomeHor7; tirado todo 'Horácio' fixo das falas). Depois de enquanto1_7: guardaAvancada30 — mordomo + dragão sozinhos contra batedores (batedor17 x2, mastim7, cacador7); vitória = c30Guarda 'win', +8 h no Atalho (gastaHoras7(-8)) e o portão vem sem o batedor17. Depois de enquanto2_7: vau30 — sapadores e a ponte de barcos (lanceiro7, besteiro7, cacador7; Zacarias corta as cordas na narração); vitória = c30Vau 'win', +10 h, portão sem reforço e sobreviver -1 (mín. 3). Perder não trava: c30* = 'lose', sem bônus. Ajuste via wrapper de lutaVila3 (seed 7101). Bot: Guarda ganha 3/3 (~80% PV); Vau ~50% (difícil de propósito).
 -->
 <style>
 :root{
@@ -17838,7 +17839,7 @@ async function espelho17() {
   await say('* No chão, aos pés do altar, uma lasca de vidro antigo, que parece ter caído da moldura há muito tempo. Quando você a pega, o seu reflexo nela demora meio segundo para acompanhar.');
   darEquip3('cacoEspelho17'); G.inspira3 = Math.min(4, (G.inspira3 || 0) + 1); sfx('item');
   await say('[GANHOU: CACO DA MOLDURA (+10 MAG, +10 RESIST, +1 VEL) e +1 Inspiração. — SEGREDO DA FLORESTA: a moldura vazia. Eu vou fingir que não fiquei com medo.]', 'sis');
-  if (G.flags.c5Amp3) await say('* (No vale, dias depois, o Horácio ouve essa história e derruba uma xícara pela primeira vez em trezentos anos. "Vazia, o senhor disse? ...Vazia." Ele não fala mais nada sobre isso.)');
+  if (G.flags.c5Amp3) await say('* (No vale, dias depois, o ' + nomeHor7() + ' ouve essa história e derruba uma xícara pela primeira vez em trezentos anos. "Vazia, o senhor disse? ...Vazia." Ele não fala mais nada sobre isso.)');
 }
 async function antesCoro17() {
   cena3(t => bgVidro17(t, 'fosca'), [atorEu(100, 184), atorLume3(134, 180), atorSp('rita', 66, 182), { x: 196, y: 190, img: t => cantoraArt17(Math.floor(t / 22), '') }, { x: 230, y: 190, img: t => cantoraArt17(Math.floor(t / 22) + 1, '') }]); await fadeIn(10);
@@ -17978,7 +17979,7 @@ async function finalVidro17() {
   await say('No passo deles... três noites.', 'ithrien17');
   await wait(30); sfx('cancel');
   await say('* Ninguém respira. O Tiago deixa cair o chaveiro de ônibus que estava entalhando. A Rita fica branca. A Lume agarra a alça do baú com as duas mãos, com tanta força que a madeira estala.');
-  await say('[O vale. — O Zacarias, a Fia, a Lurdinha, o Vô Quirino, o Osvaldo... — O Horácio está lá. O filhote... ]', 'sis');
+  await say('[O vale. — O Zacarias, a Fia, a Lurdinha, o Vô Quirino, o Osvaldo... — O ' + nomeHor7() + ' está lá. O filhote... ]', 'sis');
   await fadeOut(14);
   // o voto e o adeus da floresta
   cena3(t => bgVidro17(t, 'limpa'), [atorEu(96, 184), atorLume3(128, 180), atorSp('rita', 62, 182), atorSp('tiago', 36, 182), atorHum17('sael', 160, 186), it(true), atorHum17('oriel', 226, 186)]); await fadeIn(12);
@@ -19159,7 +19160,7 @@ TEC3.onibus7 = { quem: 'bau', lv: 1, nm: 'O 31 Avança', ac: 2, pm: 0, rec: 99, 
 
 // ---------- O CINZA: o que é adiado, chega ----------
 { const _dn7 = dano; dano = function (u, v, cor, o = {}) {
-  if (u && u.id === 'cinza7' && AR && AR.c7 && !AR.c7.pagando && v > 0) { AR.c7.adiado += Math.round(v); num(u, 'ADIADO', '#c8c8d0'); sfx('guard'); if (!G.flags.tutAdiado7) { G.flags.tutAdiado7 = true; falaMoca6('ADIADO: o dano no Cinza não some, vira DÍVIDA. O relógio da praça bate a cada 3 rodadas e a conta chega. O Horácio pode COBRAR antes, com juros.', 'adi7', 9999); } return; }
+  if (u && u.id === 'cinza7' && AR && AR.c7 && !AR.c7.pagando && v > 0) { AR.c7.adiado += Math.round(v); num(u, 'ADIADO', '#c8c8d0'); sfx('guard'); if (!G.flags.tutAdiado7) { G.flags.tutAdiado7 = true; falaMoca6('ADIADO: o dano no Cinza não some, vira DÍVIDA. O relógio da praça bate a cada 3 rodadas e a conta chega. O ' + nomeHor7() + ' pode COBRAR antes, com juros.', 'adi7', 9999); } return; }
   return _dn7.apply(this, arguments);
 }; }
 function cobraAdiado7(mult, msg) { const C = AR && AR.c7; if (!C) return; const c = AR.u.find(o => o.id === 'cinza7' && o.hp > 0); if (!c || C.adiado <= 0) return;
@@ -19314,7 +19315,7 @@ async function abertura7() {
   await say('O relógio, a casa, o fogão e a Dona Fia, mestre. Nessa ordem. — A Dona Fia, talvez primeiro.', 'amp');
   await say('* A Lume encosta a testa no focinho do dragão. "Cuida deles." O dragão faz um barulho baixo, de chaleira, que é o jeito dele de prometer. E sobe. Em três batidas, ele é um ponto no céu. Em cinco, nada.');
   G.flags.c7Sep = true;
-  await sis19('Registro', 'O Horácio e o ' + nomeGaia7() + ' foram na frente. Até a gente chegar, você não pode chamar o Horácio nas lutas, e o dragão não luta com a gente.');
+  await sis19('Registro', 'O ' + nomeHor7() + ' e o ' + nomeGaia7() + ' foram na frente. Até a gente chegar, você não pode chamar o ' + nomeHor7() + ' nas lutas, e o dragão não luta com a gente.');
   await fadeOut(10);
   cena3(t => bgVao7(t, true), []); await fadeIn(20);
   await say('* O baú abre a tampa. Não para engolir: para DOBRAR. O ar da Orla dobra como papel, e no meio da estrada aparece uma porta do tamanho de um ônibus, com o escuro do outro lado.');
@@ -19523,7 +19524,7 @@ async function antesRetaguarda7() {
   cena3(t => bgCerco7(t, 'antes'), grupo7(96)); await fadeIn(10);
   await say('* Do alto da estrada, pela primeira vez, o vale. A bandeira de baú no portão. Os lampiões amarelos do Osvaldo acesos. E, no morro do outro lado do rio, quinhentas lanternas brancas.');
   await say('* Entre o ônibus e o vale, a última linha: a retaguarda, de lanças viradas para o lado errado. Para vocês.');
-  await say('É a terceira noite. — Eu estou vendo o relógio da praça daqui. Ele está andando. O Horácio está dando corda nele.', 'lume');
+  await say('É a terceira noite. — Eu estou vendo o relógio da praça daqui. Ele está andando. O ' + nomeHor7() + ' está dando corda nele.', 'lume');
   await say('[Última luta antes de casa. — Depois desta, eu não vou mais contar horas. Vou contar gente.]', 'sis');
   await fadeOut(8);
 }
@@ -19630,7 +19631,7 @@ async function custo7() {
   await say('[...Ele tem razão. Voltar o tempo de alguém precisa de um pagamento que o tempo aceite. Areia de verdade. Ou uma coisa que nunca mais vai voltar.]', 'sis');
   await say('[Eu posso dar uma das lembranças que eu guardo. Mas essa iria embora de verdade. Do tempo não se guarda nada.]', 'sis');
   const r = await escolhaD20('* O relógio da praça faz tic. Tac.', [
-    { curto: 'A areia do Horácio', txt: '"Horácio. Use a sua areia." (Ele fica mais fraco para sempre.)' },
+    { curto: 'A areia do ' + nomeHor7() + '', txt: '"' + nomeHor7() + '. Use a sua areia." (Ele fica mais fraco para sempre.)' },
     { curto: 'Uma lembrança minha', txt: '"Pague com uma lembrança minha." (Uma lembrança do baú vai embora para sempre.)' }], 'n');
   if (r.i === 0) {
     G.flags.c7Preco = 'areia';
@@ -20290,8 +20291,8 @@ async function antiquario8() {
   await say('* Ninguém dá corda. Ela toca. Três notas, uma pausa, três notas. Uma canção de ninar que a Lume reconhece sem nunca ter ouvido.');
   await say('* O dono, um velho magrinho de óculos de fundo de garrafa, fala sem tirar os olhos da caixa: "Ela toca sozinha toda noite, desde que eu era menino. Meu avô dizia: nunca venda essa. Nunca deixe ninguém dar corda. E nunca, NUNCA, durma do lado dela."');
   await say('* O Otávio, que veio junto para ver livros velhos, está pálido.');
-  await say('Isso... está no livro do Horácio. O que ele não terminou de contar. — "A Guerra do Sono." Uma canção pôs uma capital inteira para dormir.', 'otavio');
-  await say('[Ela sentiu a tampa. A música mudou de tom quando você entrou. — Ela quer. Como o Horácio quis. Mas ainda não.]', 'sis');
+  await say('Isso... está no livro do ' + nomeHor7() + '. O que ele não terminou de contar. — "A Guerra do Sono." Uma canção pôs uma capital inteira para dormir.', 'otavio');
+  await say('[Ela sentiu a tampa. A música mudou de tom quando você entrou. — Ela quer. Como o ' + nomeHor7() + ' quis. Mas ainda não.]', 'sis');
   await say('* O baú não engole. A Lume põe a mão em cima da caixa, e a música para. Só por aquela noite.');
   await say('* Quando vocês saem, o velho fecha a vitrine com três cadeados. Da rua, mesmo assim, dá para ouvir. Três notas. Uma pausa.');
   await sis19('Registro', 'Terceiro dos Sete: localizado. Não tocar. Ainda não. — Eu odeio essa música. Eu não sei por que eu a conheço.');
@@ -22258,7 +22259,7 @@ async function hubVespera10() {
       { k: 'gar', label: (V10.gar ? '' : '* ') + 'A garagem do 31', d: 'O Tiago passou o dia inteiro dentro do ônibus.' },
       { k: 'ofi', label: (V10.ofi ? '' : '* ') + 'A Oficina', d: 'A Neide e o Otávio estão fazendo alguma coisa com cem lampiões de pedra.' },
       { k: 'rit', label: (V10.rit ? '' : '* ') + 'A Rita, na muralha', d: 'A Rita está sentada na muralha nova, olhando para o lado da Terra. Que não existe, mas ela olha.' },
-      { k: 'amp', label: (V10.amp ? '' : '* ') + 'O mordomo', d: 'O Horácio está dando corda em todos os relógios da casa. Um por um.' },
+      { k: 'amp', label: (V10.amp ? '' : '* ') + 'O mordomo', d: 'O ' + nomeHor7() + ' está dando corda em todos os relógios da casa. Um por um.' },
       { k: 'vai', label: 'A véspera (seguir)', d: 'A última noite antes da lua cheia.' }];
     const i = await list({ x: -OXW() + 10, y: 40, w: Math.min(180, W - 12), title: 'Antes da lua cheia', items: ops.map(o => ({ label: o.label, d: o.d })), desc: n => ops[n].d, descY: 196 });
     await fadeOut(6);
@@ -22311,7 +22312,7 @@ async function visitaRita10() {
 }
 async function visitaAmp10() {
   cena3(t => bgCasaBau6(t), so7([atorEu(110, 184), atHor7(150, 184)])); await fadeIn(10);
-  await say('* O Horácio dá corda em todos os relógios da Casa do Baú. Um por um. Acerta a hora, confere com o do bolso, acerta de novo.');
+  await say('* O ' + nomeHor7() + ' dá corda em todos os relógios da Casa do Baú. Um por um. Acerta a hora, confere com o do bolso, acerta de novo.');
   await say('A Guerra da Hora Roubada, patrão. Trinta e um anos. — Quem me tinha roubava tempo dos outros para não envelhecer. Uma cidade envelhecia numa noite para um rei acordar mais moço.', 'amp');
   await say('A Rainha faz o mesmo. Com âmbar, e não comigo, mas é o mesmo. Eu reconheci o cheiro no primeiro dia. — Eu não disse. Um mordomo não acusa uma dama sem prova.', 'amp');
   await say('Se o senhor quiser... eu posso DEVOLVER. Toda hora que ela tomou. Novecentos anos, de uma vez. — Eu nunca fiz isso. Eu só sei tirar. Mas eu acho que sei devolver.', 'amp');
@@ -22720,7 +22721,7 @@ async function epilogo10() {
 async function creditos10() {
   playMusic && TRACKS.creditos10 && playMusic('creditos10');
   const L = ['RENASCI COMO BAÚ', 'A Trilogia', '', 'Temporada 1 — a masmorra', 'Temporada 2 — a superfície', 'Temporada 3 — o Baú do Vão', '', 'Ideia, direção e teste', 'André', '', 'O baú', G.name || 'o baú', '', 'A Lume', '', 'A moça de âmbar', nmMoca10() + ', que um dia foi Clara', '',
-    'A Rita · O Tiago · O Otávio', 'O Horácio · ' + (filhote3() ? nmFil10() : 'o ovo'), 'O Seu Jorge, motorista da linha 31', '', 'Os Pilares', 'Brann · Kaarvo · a Santa · Durgo', 'Ithrien · o Dobrador', '',
+    'A Rita · O Tiago · O Otávio', 'O ' + nomeHor7() + ' · ' + (filhote3() ? nmFil10() : 'o ovo'), 'O Seu Jorge, motorista da linha 31', '', 'Os Pilares', 'Brann · Kaarvo · a Santa · Durgo', 'Ithrien · o Dobrador', '',
     'A Neide, o Zacarias, a Dona Fia', 'o Juvenal, o Quirino, a Lurdinha', 'e seiscentos que têm nome', '', 'Em memória de', 'Vesper', 'que pediu um lugar onde', 'o nome não fosse riscado', '', 'E de Ada,', 'que remava.', '', 'Tudo aqui é original:', 'arte, música, nomes e mundo.', '', 'Obrigado por jogar até o fim.'];
   const n = L.length * 26 + 260; let i = 0;
   cena3(t => { bx.fillStyle = '#06040c'; bx.fillRect(0, 0, W, H); for (let k = 0; k < W / 3; k++) { bx.fillStyle = `rgba(220,210,255,${0.2 + ((Math.sin(t / 25 + k) + 1) / 2) * 0.3})`; bx.fillRect(hash(k, 1, 44) % W, hash(k, 2, 44) % H, 1, 1); }
@@ -23422,6 +23423,77 @@ EQ3.passagem29 = { nm: 'A Passagem Com a Letra', slot: 'amuleto', who: ['bau'], 
   const r = await _ds29.apply(this, arguments);
   try { if (F.c5Fim3 && F.casaBau6 && !F.tampa29) { F.noitesCasa29 = (F.noitesCasa29 || 0) + 1; if (F.noitesCasa29 >= 6) { await cenaTampinha29(); salvar3(); } } } catch (e) { }
   return r; }; }
+
+// ================= T3 v30: NO CERCO, O GUARDADO E O DRAGÃO LUTAM PARA GANHAR TEMPO =================
+// Pedido do usuário: "o mordomo Ampulheta está sendo chamado de Horácio, esse não é o nome que dei" (corrigido: todas as falas
+// usam G.flags.nomeAmp3) e "ele foi mandado só como mensageiro? É um Guardado e um Dragão, eles podem fazer mais: ganhar
+// tempo lutando, algo mais relevante".
+// - 1ª NOITE, "A GUARDA AVANÇADA": batedores e um mastim chegam de noite para contar as portas do vale. O mordomo e o dragão
+//   lutam SOZINHOS (luta jogável). Vencer: a vanguarda nunca volta, o exército espera = +8 HORAS no relógio do Atalho
+//   (G.flags.c7Horas) e o cerco começa sem o batedor.
+// - 2ª NOITE, "O VAU": sapadores da Coroa montam uma ponte de barcos no vau do rio. O dragão queima a ponte e o mordomo
+//   "estica" a noite deles (luta jogável; o Zacarias corta as cordas por baixo). Vencer: +10 HORAS, e o ataque ao portão vem SEM os reforços e
+//   dura 1 rodada a menos.
+// - Perder não trava a história: eles recuam feridos e o exército chega no horário de antes.
+// - Mais horas = o 31 chega mais cedo (folga7: cedo/justo/tarde muda o tamanho do ataque e o estado do vale).
+const nmAmp30 = () => G.flags.nomeAmp3 || 'Horácio';
+async function guardaAvancada30() {
+  const F = G.flags, fil = filhote3(); if (F.c30Guarda) return;
+  cena3(t => bgCerco7(t, 'calmo'), so7([atHor7(120, 180), atGaia7(170, 188)])); await fadeIn(12);
+  await say('* Mais tarde, na mesma noite. O rio está quieto demais. Do outro lado, sem lanterna, quatro sombras atravessam a água pelo raso.');
+  await say('Batedores. — Vieram contar as nossas portas, as nossas camas e os nossos velhos. Amanhã o exército inteiro sabe onde bater.', 'amp');
+  await say('* O dragão abaixa a cabeça até a altura do mordomo. Os dois olham para a água. Nenhum dos dois acorda o vale.');
+  await say('O senhor da casa pediu que eu segurasse o relógio. — Segurar o relógio, às vezes, é não deixar ninguém contar as horas dos outros. Vamos, ' + nomeGaia7() + '. Sem barulho.', 'amp');
+  await say('[O MORDOMO E O DRAGÃO, SOZINHOS. Se a vanguarda não voltar, o exército vai ter que esperar. — Cada hora que eles ganham aqui é uma hora a mais para a gente chegar.]', 'sis');
+  await fadeOut(10);
+  const r = await lutaVila3({ inimigos: ['batedor17', 'batedor17', 'mastim7', 'cacador7'], seed: 7201, bioma: 'clareira', cerco7: true, hora: 1 * 60, obrigatoria: false, tensao: 20,
+    party: fil ? [fil] : [], bgPerda: t => bgCerco7(t, 'calmo'), c7: { horacio: true } });
+  cena3(t => bgCerco7(t, 'calmo'), so7([atHor7(120, 180), atGaia7(170, 188)])); await fadeIn(10);
+  if (r === 'win') {
+    F.c30Guarda = 'win'; gastaHoras7(-8);
+    await say('* Nenhum batedor volta para o outro lado do rio. O mordomo limpa as luvas num lenço e dobra o lenço em quatro.');
+    await say('Eles vão esperar a vanguarda até amanhã à tarde. Ninguém ataca um lugar que não contou. — É uma questão de educação militar.', 'amp');
+    await say('[+8 HORAS no relógio do Atalho. A vanguarda sumiu e o exército vai esperar. — Ele lutou sem nos chamar. Ele não precisava de nós. Isso me deu medo e orgulho, nessa ordem.]', 'sis');
+  } else {
+    F.c30Guarda = 'lose';
+    await say('* Um batedor escapa pelo raso, mancando, com o mapa debaixo do braço. O dragão sangra de leve numa asa. O mordomo tem a gravata torta pela primeira vez em trezentos anos.');
+    await say('Um escapou. — Amanhã eles sabem onde é a padaria. Eu sinto muito, mestre.', 'amp');
+    await say('[Sem horas a mais. Mas eles tentaram sozinhos, no escuro, sem ninguém pedir. — Eu vou contar isso para o baú.]', 'sis');
+  }
+  await fadeOut(10);
+}
+async function vau30() {
+  const F = G.flags, fil = filhote3(); if (F.c30Vau) return;
+  cena3(t => bgCerco7(t, 'antes'), so7([atHor7(100, 180), atGaia7(150, 188), atM7('zacarias', 196, 178)])); await fadeIn(12);
+  await say('* Meia-noite. No vau do rio, barulho de martelo abafado em pano. Sapadores da Coroa amarram barcos lado a lado com corda: uma ponte. De manhã, o exército atravessa sem molhar a bota.');
+  await say('Uma ponte de barcos leva meia noite para montar. — Eu posso fazer ela levar a noite INTEIRA. E o seu dragão pode fazer ela não existir de manhã.', 'amp');
+  await say('Eu vou junto. Se eu ficar aqui olhando, eu fico louco. — E eu sei desamarrar barco. Eu sou carpinteiro, eu sei onde a corda cansa.', 'zacarias');
+  await say('[O VAU: o mordomo e o dragão seguram os sapadores enquanto o Zacarias, por baixo da ponte, corta as cordas. Se a ponte cair, o ataque ao portão vem sem os reforços e mais curto.]', 'sis');
+  await fadeOut(10);
+  const r = await lutaVila3({ inimigos: ['lanceiro7', 'besteiro7', 'cacador7'], seed: 7202, bioma: 'clareira', cerco7: true, hora: 0, obrigatoria: false, tensao: 20,
+    party: fil ? [fil] : [], bgPerda: t => bgCerco7(t, 'antes'), c7: { horacio: true } });
+  cena3(t => bgCerco7(t, 'antes'), so7([atHor7(100, 180), atGaia7(150, 188), atM7('zacarias', 196, 178)])); await fadeIn(10);
+  if (r === 'win') {
+    F.c30Vau = 'win'; gastaHoras7(-10);
+    await say('* O dragão respira uma vez sobre o vau, devagar. A ponte de barcos pega fogo de ponta a ponta. O Zacarias corta a última corda e a ponte vai embora rio abaixo, acesa, como um cortejo.');
+    await say('* E o mordomo tira o relógio do bolso e gira a coroa para trás, só um pouco. Do outro lado do rio, os sapadores que fugiram acordam achando que ainda é meia-noite. Eles vão levar a noite inteira para entender.');
+    await say('Uma hora roubada, devolvida com atraso. — Na Guerra eu fazia isso com cidades. Hoje eu fiz com uma ponte. Eu prefiro a ponte.', 'amp');
+    await say('[+10 HORAS, e o ataque ao portão vem SEM os reforços e mais curto. — O vale está segurando o exército da Coroa com um dragão, um carpinteiro e um mordomo. E está ganhando.]', 'sis');
+  } else {
+    F.c30Vau = 'lose';
+    await say('* A ponte fica de pé, meio queimada. O Zacarias volta molhado até o pescoço, com um corte na testa. O dragão volta mancando.');
+    await say('Eles atravessam de manhã. — Mas atravessam com medo. Já é alguma coisa.', 'zacarias');
+  }
+  await fadeOut(10);
+}
+{ const _e1 = enquanto1_7; enquanto1_7 = async function () { await _e1.apply(this, arguments); try { await guardaAvancada30(); } catch (e) { } salvar3(); }; }
+{ const _e2 = enquanto2_7; enquanto2_7 = async function () { await _e2.apply(this, arguments); try { await vau30(); } catch (e) { } salvar3(); }; }
+// o ataque ao portão muda com o que eles fizeram
+{ const _lv30 = lutaVila3; lutaVila3 = function (cfg) {
+  if (cfg && cfg.seed === 7101 && cfg.cerco7) { const F = G.flags; cfg = Object.assign({}, cfg, { inimigos: cfg.inimigos.slice() }); cfg.c7 = Object.assign({}, cfg.c7);
+    if (F.c30Guarda === 'win') { const i = cfg.inimigos.indexOf('batedor17'); if (i >= 0) cfg.inimigos.splice(i, 1); }
+    if (F.c30Vau === 'win') { cfg.c7.reforco = null; if (cfg.sobreviver) cfg.sobreviver = Math.max(3, cfg.sobreviver - 1); } }
+  return _lv30.call(this, cfg); }; }
 
 boot3();
 </script>

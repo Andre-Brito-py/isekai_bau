@@ -127,7 +127,7 @@ async function abertura7() {
   await say('O relógio, a casa, o fogão e a Dona Fia, mestre. Nessa ordem. — A Dona Fia, talvez primeiro.', 'amp');
   await say('* A Lume encosta a testa no focinho do dragão. "Cuida deles." O dragão faz um barulho baixo, de chaleira, que é o jeito dele de prometer. E sobe. Em três batidas, ele é um ponto no céu. Em cinco, nada.');
   G.flags.c7Sep = true;
-  await sis19('Registro', 'O Horácio e o ' + nomeGaia7() + ' foram na frente. Até a gente chegar, você não pode chamar o Horácio nas lutas, e o dragão não luta com a gente.');
+  await sis19('Registro', 'O ' + nomeHor7() + ' e o ' + nomeGaia7() + ' foram na frente. Até a gente chegar, você não pode chamar o ' + nomeHor7() + ' nas lutas, e o dragão não luta com a gente.');
   await fadeOut(10);
   cena3(t => bgVao7(t, true), []); await fadeIn(20);
   await say('* O baú abre a tampa. Não para engolir: para DOBRAR. O ar da Orla dobra como papel, e no meio da estrada aparece uma porta do tamanho de um ônibus, com o escuro do outro lado.');
@@ -336,7 +336,7 @@ async function antesRetaguarda7() {
   cena3(t => bgCerco7(t, 'antes'), grupo7(96)); await fadeIn(10);
   await say('* Do alto da estrada, pela primeira vez, o vale. A bandeira de baú no portão. Os lampiões amarelos do Osvaldo acesos. E, no morro do outro lado do rio, quinhentas lanternas brancas.');
   await say('* Entre o ônibus e o vale, a última linha: a retaguarda, de lanças viradas para o lado errado. Para vocês.');
-  await say('É a terceira noite. — Eu estou vendo o relógio da praça daqui. Ele está andando. O Horácio está dando corda nele.', 'lume');
+  await say('É a terceira noite. — Eu estou vendo o relógio da praça daqui. Ele está andando. O ' + nomeHor7() + ' está dando corda nele.', 'lume');
   await say('[Última luta antes de casa. — Depois desta, eu não vou mais contar horas. Vou contar gente.]', 'sis');
   await fadeOut(8);
 }
@@ -443,7 +443,7 @@ async function custo7() {
   await say('[...Ele tem razão. Voltar o tempo de alguém precisa de um pagamento que o tempo aceite. Areia de verdade. Ou uma coisa que nunca mais vai voltar.]', 'sis');
   await say('[Eu posso dar uma das lembranças que eu guardo. Mas essa iria embora de verdade. Do tempo não se guarda nada.]', 'sis');
   const r = await escolhaD20('* O relógio da praça faz tic. Tac.', [
-    { curto: 'A areia do Horácio', txt: '"Horácio. Use a sua areia." (Ele fica mais fraco para sempre.)' },
+    { curto: 'A areia do ' + nomeHor7() + '', txt: '"' + nomeHor7() + '. Use a sua areia." (Ele fica mais fraco para sempre.)' },
     { curto: 'Uma lembrança minha', txt: '"Pague com uma lembrança minha." (Uma lembrança do baú vai embora para sempre.)' }], 'n');
   if (r.i === 0) {
     G.flags.c7Preco = 'areia';
