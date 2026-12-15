@@ -233,7 +233,7 @@ function checarFim() {
   if (!ini || !ali) { if (AR.fimFeito) return true; AR.fimFeito = true; const r = AR.res; setTimeout(() => r(ini ? 'lose' : 'win'), 900); falaArena(ini ? 'O grupo caiu.' : 'Vitória!'); return true; }
   return false;
 }
-function falaArena(s) { AR.msg.push({ s, t: 150 }); if (AR.msg.length > 3) AR.msg.shift(); }
+function falaArena(s) { AR.msg.push({ s, t: Math.min(420, 150 + Math.max(0, String(s).length - 50) * 3) }); if (AR.msg.length > 3) AR.msg.shift(); }
 
 // ---------- a vez do jogador ----------
 // o menu fica do lado oposto ao personagem (coordenadas das janelas: 240 centralizado)

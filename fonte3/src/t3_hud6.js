@@ -71,9 +71,12 @@ function desenhaHud6() {
   // ---- registro de ações: pílulas no alto, no centro ----
   const _tp9 = UI.stack[UI.stack.length - 1], _mx9 = _tp9 && _tp9.o && _tp9.o.batalha6 ? _tp9.o.x + OXW() - 4 : 1e9, _L9 = cartoes6() ? 88 : 0, _R9 = Math.min(topoW, _mx9 > _L9 + 80 ? _mx9 : 1e9);
   const cx = (_L9 + _R9) / 2, L = _mx9 < 1e9 && _mx9 <= _L9 + 80 ? [] : AR.msg.slice(-2);   /* tela estreita: o menu cobre tudo, o registro espera */   /* o registro não passa por baixo do menu da luta */
-  L.forEach((m, i) => { const s = m.s, w = Math.min(_R9 - _L9 - 8, lineW(rich(s)) + 12), y = 26 + i * 13, al = Math.min(1, m.t / 30);
-    bx.globalAlpha = al * 0.9; box(cx - w / 2, y, w, 12, { fill: 'rgba(12,10,24,0.9)', edge: '#c8b8ff', bw: 1 }); bx.globalAlpha = 1;
-    txt(s.length > Math.floor((w - 10) / 6) ? s.slice(0, Math.floor((w - 10) / 6) - 1) + '…' : s, cx, y + 1, { align: 'center', col: '#fff4e0', alpha: al }); });
+  { let y = 26; L.forEach(m => { const s = m.s, mxW = _R9 - _L9 - 8, cpl = Math.max(8, Math.floor((mxW - 10) / 6)), al = Math.min(1, m.t / 30);   /* v31: frase longa quebra em até 3 linhas (sem cortar fala) */
+    const ls = []; let cur = ''; for (const wd of s.split(' ')) { if ((cur ? cur + ' ' + wd : wd).length > cpl && cur) { ls.push(cur); cur = wd; } else cur = cur ? cur + ' ' + wd : wd; } if (cur) ls.push(cur);
+    if (ls.length > 3) { ls.length = 3; ls[2] = ls[2].slice(0, cpl - 1) + '…'; }
+    const w = Math.min(mxW, Math.max(...ls.map(l => lineW(rich(l)))) + 12), h = 12 + (ls.length - 1) * 11;
+    bx.globalAlpha = al * 0.9; box(cx - w / 2, y, w, h, { fill: 'rgba(12,10,24,0.9)', edge: '#c8b8ff', bw: 1 }); bx.globalAlpha = 1;
+    ls.forEach((l, k) => txt(l.length > cpl ? l.slice(0, cpl - 1) + '…' : l, cx, y + 1 + k * 11, { align: 'center', col: '#fff4e0', alpha: al })); y += h + 1; }); }
   // ---- dica do cursor ----
   if (AR.marca && !UI.stack.some(w => w.type === 'dialog')) {
     const o = unidadeEm(AR.cur.x, AR.cur.y), c = AR.m[AR.cur.y][AR.cur.x], X = cx3(AR.cur.x), Y = pyc(AR.cur.x, AR.cur.y) - 30;
