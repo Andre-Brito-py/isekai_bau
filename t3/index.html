@@ -1260,6 +1260,7 @@ v39 (t3_tampa39.js) — O VALE FALA DA TAMPINHA: FALA39 (uma fala de cada morado
 v40 (t3_amigos40.js) — ARCOS DO OTÁVIO E DA TEREZA (missões DO VALE, depois do c7Fim; o resumo inteiro está no topo do arquivo). OTÁVIO (ot40 0..4): a tenda alaga; ele pede uma TORRE; com 30 madeira/12 pedra/5 ferro o vale ergue o OBSERVATÓRIO DO OTÁVIO (a 'tenda' do mapa vira torre com cúpula e luneta; INT9.tenda vira INT_OBS40 com luneta, estantes, mesa de mapas, cama); de noite, na luneta: a luz que se mexe dentro do Vão ('uma porta que abre por dentro') -> a FENDA: luta com o Otávio de aliado automático (papel7 'estudo': revela, marca, às vezes QUEBRA) contra 3 traca40 + guardiao40 ('O Que Abre Por Dentro', uma porta em pé) -> CADERNO DO OTÁVIO (todas as lutas começam com inimigos REVELADOS 2 rodadas) e 'você é o meu colega de pesquisa'. GANCHO: a porta do Vão ficou desenhada no mapa dele, com um ponto de interrogação (quem mora no Vão?). TEREZA (te40 0..3, se sabreFica3): o cartaz dos VIDAL no portão (PROCURA-SE o baú e a 'traidora Sabre'); escolha vou junto/eu confio (te40Esc); luta no acampamento com a Tereza aliada controlável (Lâmina de Caçadora, Laço) contra cacador40 x2, mastim40 x2, Dório Vidal; ela queima o cartaz ('a primeira vez em vinte anos que lutei sem ninguém me pagar') e dá a FACA DA TEREZA (amuleto, +20 ATQ +2 VEL, crítico 1,8x); TREINO no portão: duelo solo contra sabre40 (se rende na metade) -> técnica GOLPE DE CAÇADORA (marca; x1.9 se já marcado). Os cachorros dos Vidal ficaram no vale (o Tonico deu nome). Bot: Fenda e Vidal 2/2 vitórias.
 v41 — MÁQUINA E MÍMICO CABEM: os mini-chefes de expedição Sentinela Rachada (sentinela) e Carroça-Mímica (imitador) agora podem ser engolidos como REI (REI_MAQ12 em t3_rei12.js; mesma regra: 20% da vida). Gente (Chefe da Pedreira, Barão) continua fora. Falas do Catálogo na primeira vez (tutMaq41).
 v42 — NOMES DO GRIMÓRIO: BATIZAR_VAGAS3 (fixo 2) virou vagasNome3(): 2; 3 no nível 45 do baú; 4 no nível 60 (máximo 4, pedido do usuário). batizados3() agora conta baú E Viveiro (antes, mandar um batizado ao Viveiro liberava um nome). Inventário vivo: ação 'Vagas e limites' em cada criatura explica as quatro contas (no baú 4; Viveiro capViveiro7; com nome; soltas na luta controle3). Obs.: vagasVivo3 é sempre MAX_BAU7 = 4 (o resto vai para o Viveiro).
+v43 — ARTE DA CRIATURA SOLTA: bicho sem arte 'mansa' (b.manso) saía da tampa como cachorro genérico (caoMansoArt). Agora sai com a própria arte (esqCopia43: cópia com _esq para olhar para o lado certo) — em soltar de t3_arena.js e de t3_domador.js. Vale para a Sentinela Rachada e a Carroça-Mímica engolidas (v41).
 -->
 <style>
 :root{
@@ -3519,11 +3520,15 @@ async function engolir(u, o) {
   await wait(28);
   if (!G.flags.tutEngolir3) { G.flags.tutEngolir3 = true; await say('[Registrado. ' + o.nome + ' agora mora aqui dentro. Ele está bravo. Ele vai se acostumar. Todo mundo se acostuma com você.]', 'sis'); }
 }
+// v43: bicho sem arte 'mansa' própria (ex.: Sentinela de Bronze, Carroça-Mímica) sai da tampa com a PRÓPRIA arte (antes virava
+// um cachorro genérico). A arte de inimigo olha para a esquerda: a cópia leva _esq para o lado do baú virar certo.
+const ESQ43 = new WeakMap();
+function esqCopia43(c) { if (!c) return c; let g = ESQ43.get(c); if (!g) { g = mk(c.width, c.height); g.getContext('2d').drawImage(c, 0, 0); g._esq = true; ESQ43.set(c, g); } return g; }
 async function soltar(u, x, y) {
   let c = G.criaturas[0];
   if (G.criaturas.length > 1) { const i = await list({ x: mx3(u), y: 46, w: 120, title: 'Inventário vivo', items: G.criaturas.map(c => ({ label: c.nome, right: 'nv ' + c.lv })) }); if (i < 0) return; c = G.criaturas[i]; }
   const b = INIM3[c.id], k = 1 + c.lv * 0.1;
-  const inv = novaUnidade(Object.assign({}, b, { id: c.id, nome: c.nome, mhp: Math.round(b.mhp * k), atkF: Math.round(b.atkF * (1 + c.lv * 0.08) * (1 + (u.dom || 10) / 100)), spr: (t) => (b.manso ? b.manso(Math.floor(t / 10)) : caoMansoArt(Math.floor(t / 10))), invocada: true, cria: c, ia: null }), 'p', x, y);
+  const inv = novaUnidade(Object.assign({}, b, { id: c.id, nome: c.nome, mhp: Math.round(b.mhp * k), atkF: Math.round(b.atkF * (1 + c.lv * 0.08) * (1 + (u.dom || 10) / 100)), spr: (t, st) => (b.manso ? b.manso(Math.floor(t / 10)) : b.spr ? esqCopia43(b.spr(t, st || '')) : caoMansoArt(Math.floor(t / 10))), invocada: true, cria: c, ia: null }), 'p', x, y);
   AR.u.push(inv); AR.fila.unshift(inv);
   u.st.atk = 24; sfx('door'); AR.fx.push({ k: 'solta', x, y, t: 0 }); poeira3(cx3(x), pyc(x, y) - 6, 14, '#ffd890', { v: 1.2 });
   falaArena('A tampa abre: ' + c.nome + ' pula para a luta!'); await wait(22);
@@ -8281,7 +8286,7 @@ soltar = async function (u, x, y, cEsc) {
   if (!cEsc && L.length > 1) { const i = await list({ x: mx3(u), y: 46, w: 150, title: 'Inventário vivo (' + emCampo3().length + '/' + controle3() + ' em campo)', items: L.map(c => ({ label: criaNome3(c), right: 'nv ' + c.lv + (c.humor >= 3 ? ' ♥' : ''), d: (INIM3[c.id] || {}).nome + ' · ' + (PAPEL_CRIA3[c.id] || '') })), desc: n => L[n] && L[n].d, descY: 196 }); if (i < 0) { u.ap += 3; return; } c = L[i]; }
   const b = INIM3[c.id], bat = !!c.batizado, dom = 1 + (u.dom || 10) / 200, kh = Math.min(1.1, 0.4 + c.lv * 0.04), ka = Math.min(0.95, 0.35 + c.lv * 0.03);
   const inv = novaUnidade(Object.assign({}, b, { id: c.id, nome: criaNome3(c), lv: Math.max(1, c.lv) + 20, mhp: Math.round(b.mhp * kh * (bat ? 1.4 : 1)), atkF: Math.round(b.atkF * ka * dom * (bat ? 1.3 : 1)), atkM: Math.round((b.atkM || 30) * ka * dom * (bat ? 1.3 : 1)), chefe: false,
-    spr: (t) => (b.manso ? b.manso(Math.floor(t / 10)) : caoMansoArt(Math.floor(t / 10))), invocada: true, cria: c, ia: null }), 'p', x, y);
+    spr: (t, st) => (b.manso ? b.manso(Math.floor(t / 10)) : b.spr ? esqCopia43(b.spr(t, st || '')) : caoMansoArt(Math.floor(t / 10))), invocada: true, cria: c, ia: null }), 'p', x, y);   // v43: arte própria
   if (u.fx && u.fx.domador) { inv.mhp = Math.round(inv.mhp * 1.2); inv.atkF = Math.round(inv.atkF * 1.2); inv.atkM = Math.round(inv.atkM * 1.2); inv.psMax = inv.ps = (inv.psMax || 3) + 1; }
   AR.criaHP = AR.criaHP || new Map(); inv.hp = Math.max(1, Math.round(inv.mhp * Math.min(1, AR.criaHP.has(c) ? AR.criaHP.get(c) : 1)));
   AR.soltas = AR.soltas || new Set(); AR.soltas.add(c);
@@ -23717,7 +23722,7 @@ async function retomar35() {
   if (!RET35) { RET35 = true; try { await retomar35(); } catch (e) { console.error(e); } }
   return _sd35.apply(this, arguments); }; }
 // versão na tela de título (para saber se o aparelho já pegou a atualização)
-const VERSAO3 = 'v42';
+const VERSAO3 = 'v43';
 { const _dt36 = drawTitle3; drawTitle3 = function () { const r = _dt36.apply(this, arguments); try { txt(VERSAO3, W - 4, H - 11, { align: 'right', col: 'rgba(200,190,255,0.55)' }); } catch (e) { } return r; }; }
 
 // ================= T3 v38: A TAMPINHA ANDA PELO VALE E PELA CASA =================

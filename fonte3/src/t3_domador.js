@@ -28,7 +28,7 @@ soltar = async function (u, x, y, cEsc) {
   if (!cEsc && L.length > 1) { const i = await list({ x: mx3(u), y: 46, w: 150, title: 'Inventário vivo (' + emCampo3().length + '/' + controle3() + ' em campo)', items: L.map(c => ({ label: criaNome3(c), right: 'nv ' + c.lv + (c.humor >= 3 ? ' ♥' : ''), d: (INIM3[c.id] || {}).nome + ' · ' + (PAPEL_CRIA3[c.id] || '') })), desc: n => L[n] && L[n].d, descY: 196 }); if (i < 0) { u.ap += 3; return; } c = L[i]; }
   const b = INIM3[c.id], bat = !!c.batizado, dom = 1 + (u.dom || 10) / 200, kh = Math.min(1.1, 0.4 + c.lv * 0.04), ka = Math.min(0.95, 0.35 + c.lv * 0.03);
   const inv = novaUnidade(Object.assign({}, b, { id: c.id, nome: criaNome3(c), lv: Math.max(1, c.lv) + 20, mhp: Math.round(b.mhp * kh * (bat ? 1.4 : 1)), atkF: Math.round(b.atkF * ka * dom * (bat ? 1.3 : 1)), atkM: Math.round((b.atkM || 30) * ka * dom * (bat ? 1.3 : 1)), chefe: false,
-    spr: (t) => (b.manso ? b.manso(Math.floor(t / 10)) : caoMansoArt(Math.floor(t / 10))), invocada: true, cria: c, ia: null }), 'p', x, y);
+    spr: (t, st) => (b.manso ? b.manso(Math.floor(t / 10)) : b.spr ? esqCopia43(b.spr(t, st || '')) : caoMansoArt(Math.floor(t / 10))), invocada: true, cria: c, ia: null }), 'p', x, y);   // v43: arte própria
   if (u.fx && u.fx.domador) { inv.mhp = Math.round(inv.mhp * 1.2); inv.atkF = Math.round(inv.atkF * 1.2); inv.atkM = Math.round(inv.atkM * 1.2); inv.psMax = inv.ps = (inv.psMax || 3) + 1; }
   AR.criaHP = AR.criaHP || new Map(); inv.hp = Math.max(1, Math.round(inv.mhp * Math.min(1, AR.criaHP.has(c) ? AR.criaHP.get(c) : 1)));
   AR.soltas = AR.soltas || new Set(); AR.soltas.add(c);

@@ -419,11 +419,15 @@ async function engolir(u, o) {
   await wait(28);
   if (!G.flags.tutEngolir3) { G.flags.tutEngolir3 = true; await say('[Registrado. ' + o.nome + ' agora mora aqui dentro. Ele está bravo. Ele vai se acostumar. Todo mundo se acostuma com você.]', 'sis'); }
 }
+// v43: bicho sem arte 'mansa' própria (ex.: Sentinela de Bronze, Carroça-Mímica) sai da tampa com a PRÓPRIA arte (antes virava
+// um cachorro genérico). A arte de inimigo olha para a esquerda: a cópia leva _esq para o lado do baú virar certo.
+const ESQ43 = new WeakMap();
+function esqCopia43(c) { if (!c) return c; let g = ESQ43.get(c); if (!g) { g = mk(c.width, c.height); g.getContext('2d').drawImage(c, 0, 0); g._esq = true; ESQ43.set(c, g); } return g; }
 async function soltar(u, x, y) {
   let c = G.criaturas[0];
   if (G.criaturas.length > 1) { const i = await list({ x: mx3(u), y: 46, w: 120, title: 'Inventário vivo', items: G.criaturas.map(c => ({ label: c.nome, right: 'nv ' + c.lv })) }); if (i < 0) return; c = G.criaturas[i]; }
   const b = INIM3[c.id], k = 1 + c.lv * 0.1;
-  const inv = novaUnidade(Object.assign({}, b, { id: c.id, nome: c.nome, mhp: Math.round(b.mhp * k), atkF: Math.round(b.atkF * (1 + c.lv * 0.08) * (1 + (u.dom || 10) / 100)), spr: (t) => (b.manso ? b.manso(Math.floor(t / 10)) : caoMansoArt(Math.floor(t / 10))), invocada: true, cria: c, ia: null }), 'p', x, y);
+  const inv = novaUnidade(Object.assign({}, b, { id: c.id, nome: c.nome, mhp: Math.round(b.mhp * k), atkF: Math.round(b.atkF * (1 + c.lv * 0.08) * (1 + (u.dom || 10) / 100)), spr: (t, st) => (b.manso ? b.manso(Math.floor(t / 10)) : b.spr ? esqCopia43(b.spr(t, st || '')) : caoMansoArt(Math.floor(t / 10))), invocada: true, cria: c, ia: null }), 'p', x, y);
   AR.u.push(inv); AR.fila.unshift(inv);
   u.st.atk = 24; sfx('door'); AR.fx.push({ k: 'solta', x, y, t: 0 }); poeira3(cx3(x), pyc(x, y) - 6, 14, '#ffd890', { v: 1.2 });
   falaArena('A tampa abre: ' + c.nome + ' pula para a luta!'); await wait(22);
