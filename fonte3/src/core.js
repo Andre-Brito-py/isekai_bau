@@ -238,7 +238,7 @@ function setupTouch() {
 // ---------- tempo / fade ----------
 const WAITS = [];
 const wait = n => new Promise(r => WAITS.push({ n, r }));
-function fadeTo(v, n) { return new Promise(r => { V.tw = { from: V.fade, to: v, n: Math.max(1, n), t: 0, r }; }); }
+function fadeTo(v, n) { return new Promise(r => { const o = V.tw; V.tw = { from: V.fade, to: v, n: Math.max(1, n), t: 0, r }; if (o) try { o.r(); } catch (e) { } }); }   /* v34: a transição trocada no meio resolve, ninguém trava esperando */
 const fadeIn = (n = 20) => fadeTo(0, n), fadeOut = (n = 20) => fadeTo(1, n);
 function shake(n) { V.shake = n; }
 

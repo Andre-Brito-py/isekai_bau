@@ -297,7 +297,7 @@ async function cidade12(grupo, ops) {
   cena3(draw, []); if (V.fade > 0.5) await fadeIn(10);
   if (!G.flags.tutCidade12 && d.tema !== 'casa') { G.flags.tutCidade12 = true; ocupado = true; await say('[A cidade inteira é andável agora. Cada porta e cada barraca é uma escolha. O que não tem lugar — formação, equipamento, salvar — fica no menu (X).]', 'sis'); ocupado = false; }
   for (;;) {
-    while (!acao) { if (V.fade > 0.5 && !V.tw && !UI.top()) await fadeIn(12); else await wait(1); }   /* v33: nunca esperar o jogador andar com a tela preta */
+    { let n33 = 0; while (!acao) { if (CENA3.bg === draw && V.scene === 'cena' && V.fade > 0.5 && !V.tw && !UI.top()) { if (++n33 > 60) { n33 = 0; await fadeIn(12); continue; } } else n33 = 0; await wait(1); } }   /* v34: resgate da tela preta só no próprio mapa, depois de 1 s */
     const A = acao; ocupado = true;
     if (A.saida) { const r = await saida(A.saida); if (r != null) { ret = r; break; } }
     else if (A.bolso) {

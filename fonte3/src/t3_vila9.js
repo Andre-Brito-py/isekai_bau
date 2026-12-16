@@ -203,7 +203,7 @@ async function interior9(tipo, o) {
   };
   cena3(draw, []); await fadeIn(10);
   for (;;) {
-    while (!acao) { if (V.fade > 0.5 && !V.tw && !UI.top()) await fadeIn(12); else await wait(1); }   /* v33 */
+    { let n33 = 0; while (!acao) { if (CENA3.bg === draw && V.scene === 'cena' && V.fade > 0.5 && !V.tw && !UI.top()) { if (++n33 > 60) { n33 = 0; await fadeIn(12); continue; } } else n33 = 0; await wait(1); } }   /* v34: resgate da tela preta só no próprio mapa, depois de 1 s */
     const a = acao;
     if (a.sair) break;
     if (a.n) { const n = a.n; n.dir = [Math.sign(P.x - n.x), 0]; if (!n.dir[0]) n.dir = [0, Math.sign(P.y - n.y) || 1]; await vmFalar(Object.assign(n, { x: n.x, y: n.y }));

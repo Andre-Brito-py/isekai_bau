@@ -118,6 +118,7 @@ function tick() {
   JP = { ...JPQ }; for (const k in JPQ) delete JPQ[k];
   for (let i = WAITS.length - 1; i >= 0; i--) if (--WAITS[i].n <= 0) { const w = WAITS.splice(i, 1)[0]; w.r(); }
   if (V.tw) { const t = V.tw; t.t++; V.fade = t.from + (t.to - t.from) * Math.min(1, t.t / t.n); if (t.t >= t.n) { V.tw = null; t.r(); } }
+  if (V.fade > 0.9 && !V.tw && V.scene === 'cena' && !UI.top()) { if (++V.preto34 > 240) { V.preto34 = 0; V.tw = { from: V.fade, to: 0, n: 16, t: 0, r: () => { } }; } } else V.preto34 = 0;   // v34: nada fica preto parado por mais de 4 s
   if (V.scene === 'arena' || V.scene === 'cena') G.time = (G.time || 0) + 1 / 60;
   const top = UI.top();
   if (top) { top.update(); if (V.scene === 'arena') updateArena3(); } else if (V.scene === 'arena') updateArena3(); else if (V.scene === 'title') updateTitle3();   // v19: com menu aberto a luta continua animando
@@ -137,12 +138,22 @@ function tick() {
   flushText();
 }
 let FT3 = 0, AC3 = 0, TKC3 = 0;
+// v34: se o jogo quebrar desenhando (erro em todo quadro), em vez de congelar em silêncio ele mostra o erro na tela
+// (dá para mandar um print) e tenta voltar para a vila.
+const ERR34 = { n: 0, msg: '', mostrado: 0 };
+function erroNaTela34() {
+  try { ctx.fillStyle = '#100818'; ctx.fillRect(0, 0, cvs.width, cvs.height); ctx.fillStyle = '#ffd8a0'; const fs = Math.max(12, Math.round(cvs.height / 28)); ctx.font = fs + 'px monospace';
+    const L = ['Algo quebrou no desenho do jogo.', 'Mande um print desta tela para o Claude.', 'Depois, feche e abra o jogo de novo.', ''];
+    const m = ERR34.msg, per = Math.max(20, Math.floor(cvs.width / (fs * 0.62)) - 2); for (let i = 0; i < m.length && L.length < 14; i += per) L.push(m.slice(i, i + per));
+    L.forEach((l, i) => ctx.fillText(l, fs, fs * 2 + i * fs * 1.4)); } catch (e) { }
+  ERR34.mostrado++;
+}
 function frame(ts) {
   if (!FT3) FT3 = ts; AC3 += Math.min(100, ts - FT3); FT3 = ts;
   // v19 (travamentos): se o aparelho está lento (tick caro), faz NO MÁXIMO uma atualização por quadro e joga fora o atraso,
   // em vez de empilhar 4 por quadro (isso virava uma espiral: quadro mais pesado, mais atraso, mais travado)
   let n = 0; const lim = TKC3 > 9 ? 1 : 2;
-  while (AC3 >= 1000 / 60 - 1 && n < lim) { AC3 -= 1000 / 60; const a = performance.now(); try { tick(); } catch (e) { console.error('tick', e); } TKC3 = TKC3 * 0.9 + (performance.now() - a) * 0.1; n++; }
+  while (AC3 >= 1000 / 60 - 1 && n < lim) { AC3 -= 1000 / 60; const a = performance.now(); try { tick(); ERR34.n = 0; } catch (e) { console.error('tick', e); ERR34.n++; ERR34.msg = String(e && (e.stack || e.message) || e).split('\n').slice(0, 3).join(' | '); if (ERR34.n > 20) erroNaTela34(); } TKC3 = TKC3 * 0.9 + (performance.now() - a) * 0.1; n++; }
   if (AC3 < 0 || n >= lim) AC3 = 0;
   requestAnimationFrame(frame);
 }

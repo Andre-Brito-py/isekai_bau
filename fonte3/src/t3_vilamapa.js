@@ -442,6 +442,7 @@ function vmAtualiza() {
 }
 
 // ---------- a sede vira o mapa ----------
+const vmDraw34 = t => { vmAtualiza(); vmDesenha(t); };
 async function vilaMapa3() {
   if (VMG.sig !== vmAssinatura() || !VMG.t.length) { vmConstruir(); VM.npcs = null; }
   if (!VM.npcs) vmMontarNPCs();
@@ -451,9 +452,9 @@ async function vilaMapa3() {
     G.humano3 = fase3() !== 'noite' && fase3() !== 'madrugada';
     if (VMG.sig !== vmAssinatura()) { vmConstruir(); vmMontarNPCs(); }
     VM.acao = null; VM.ocup = false;
-    cena3(t => { vmAtualiza(); vmDesenha(t); }, []); if (V.fade > 0.5) await fadeIn(16);
+    cena3(vmDraw34, []); if (V.fade > 0.5) await fadeIn(16);
     if (!G.flags.avisoDom3 && (G.criaturas || []).length) { G.flags.avisoDom3 = true; await say('[Uma coisa mudou no inventário vivo. Agora você segura até ' + controle3(G.grupo3.find(m => m.id === 'bau')) + ' criaturas em campo ao mesmo tempo, escolhe qual sai e onde (até 2 casas), e cada uma tem GOLPES PRÓPRIOS. Enquanto elas lutam, você ganha técnicas de SINCRONIA: Ordem, Troca, Lamber a Ferida, Instigar, Recolher, Golpe Combinado e Sacrifício.]', 'sis'); await say('[E elas sentem: criatura que cai fica FERIDA até vocês descansarem; três quedas seguidas e ela vai embora. Vejam tudo no NINHO ou em Formação e criaturas > Inventário vivo.]', 'sis'); }
-    while (!VM.acao) { if (V.fade > 0.5 && !V.tw && !UI.top()) await fadeIn(12); else await wait(1); }   /* v33: a vila nunca fica preta esperando o jogador */
+    { let n33 = 0; while (!VM.acao) { if (CENA3.bg === vmDraw34 && V.scene === 'cena' && V.fade > 0.5 && !V.tw && !UI.top()) { if (++n33 > 60) { n33 = 0; await fadeIn(12); continue; } } else n33 = 0; await wait(1); } }   /* v34: resgate da tela preta só no próprio mapa, depois de 1 s */
     const a = VM.acao; VM.ocup = true; VM.andando = false;
     let r;
     if (a.tipo === 'menu') r = await vmMenu();
