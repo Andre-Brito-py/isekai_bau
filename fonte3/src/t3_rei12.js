@@ -5,12 +5,15 @@
 // Custa mais: só com 20% da vida ou menos (os comuns: 40%). Vira uma criatura REI no inventário vivo: nome próprio,
 // já entra no nível 4, e +50% de vida e +25% de ataque quando solta (soma com o Batizar). Bandeira c.rei12.
 const REI12 = { pv: 1.5, atk: 1.25, limite: 0.2 };
+// v41 (pedido do usuário, com print da Sentinela Rachada): máquina e mímico também cabem (Sentinela Rachada, Carroça-Mímica). Gente continua fora.
+const REI_MAQ12 = ['sentinela', 'imitador'];
 { const _en = engolir; engolir = async function (u, o) {
   if (!o || !o.mini7) return _en.apply(this, arguments);
-  if (!(INIM3[o.id] && INIM3[o.id].cap)) return _en.apply(this, arguments);   // gente/máquina: "grande demais"
+  if (!(INIM3[o.id] && (INIM3[o.id].cap || REI_MAQ12.includes(o.id)))) return _en.apply(this, arguments);   // gente: "grande demais" (v41: máquina e mímico agora cabem)
   if (o.hp > o.mhp * REI12.limite) { u.dir = [Math.sign(o.x - u.x), Math.sign(o.y - u.y)]; falaArena(o.nome + ' é um CHEFE: só cabe com 20% da vida ou menos.'); sfx('cancel'); u.st.atk = 12; await wait(20); return; }
   const n0 = G.criaturas.length; o.cap = true; await _en.apply(this, arguments);
   if (G.criaturas.length > n0) { const c = G.criaturas[G.criaturas.length - 1]; c.rei12 = true; c.nome = o.nome; c.lv = Math.max(c.lv || 1, 4);
+    if (REI_MAQ12.includes(o.id) && !G.flags.tutMaq41) { G.flags.tutMaq41 = true; await say(o.id === 'imitador' ? '[...Um mímico engoliu um mímico. Ele está lá dentro olhando para as paredes como quem reconhece a casa. — Eu acho que ele está com inveja da decoração.]' : '[Uma máquina inteira no inventário vivo. Ela continua fazendo tique-taque lá dentro. — Eu vou ter que me acostumar com isso na hora de dormir.]', 'sis'); }
     if (!G.flags.tutRei12) { G.flags.tutRei12 = true; await say('[Um REI no inventário vivo. Ele não vai obedecer de graça. — Mas quando sair da tampa, sai maior que os outros: mais vida, mais dente.]', 'sis'); } }
   else o.cap = false;
 }; }
