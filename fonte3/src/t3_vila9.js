@@ -203,7 +203,7 @@ async function interior9(tipo, o) {
   };
   cena3(draw, []); await fadeIn(10);
   for (;;) {
-    while (!acao) await wait(1);
+    while (!acao) { if (V.fade > 0.5 && !V.tw && !UI.top()) await fadeIn(12); else await wait(1); }   /* v33 */
     const a = acao;
     if (a.sair) break;
     if (a.n) { const n = a.n; n.dir = [Math.sign(P.x - n.x), 0]; if (!n.dir[0]) n.dir = [0, Math.sign(P.y - n.y) || 1]; await vmFalar(Object.assign(n, { x: n.x, y: n.y }));

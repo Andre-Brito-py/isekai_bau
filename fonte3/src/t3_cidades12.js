@@ -297,7 +297,7 @@ async function cidade12(grupo, ops) {
   cena3(draw, []); if (V.fade > 0.5) await fadeIn(10);
   if (!G.flags.tutCidade12 && d.tema !== 'casa') { G.flags.tutCidade12 = true; ocupado = true; await say('[A cidade inteira é andável agora. Cada porta e cada barraca é uma escolha. O que não tem lugar — formação, equipamento, salvar — fica no menu (X).]', 'sis'); ocupado = false; }
   for (;;) {
-    while (!acao) await wait(1);
+    while (!acao) { if (V.fade > 0.5 && !V.tw && !UI.top()) await fadeIn(12); else await wait(1); }   /* v33: nunca esperar o jogador andar com a tela preta */
     const A = acao; ocupado = true;
     if (A.saida) { const r = await saida(A.saida); if (r != null) { ret = r; break; } }
     else if (A.bolso) {

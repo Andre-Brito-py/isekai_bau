@@ -453,7 +453,7 @@ async function vilaMapa3() {
     VM.acao = null; VM.ocup = false;
     cena3(t => { vmAtualiza(); vmDesenha(t); }, []); if (V.fade > 0.5) await fadeIn(16);
     if (!G.flags.avisoDom3 && (G.criaturas || []).length) { G.flags.avisoDom3 = true; await say('[Uma coisa mudou no inventário vivo. Agora você segura até ' + controle3(G.grupo3.find(m => m.id === 'bau')) + ' criaturas em campo ao mesmo tempo, escolhe qual sai e onde (até 2 casas), e cada uma tem GOLPES PRÓPRIOS. Enquanto elas lutam, você ganha técnicas de SINCRONIA: Ordem, Troca, Lamber a Ferida, Instigar, Recolher, Golpe Combinado e Sacrifício.]', 'sis'); await say('[E elas sentem: criatura que cai fica FERIDA até vocês descansarem; três quedas seguidas e ela vai embora. Vejam tudo no NINHO ou em Formação e criaturas > Inventário vivo.]', 'sis'); }
-    while (!VM.acao) await wait(1);
+    while (!VM.acao) { if (V.fade > 0.5 && !V.tw && !UI.top()) await fadeIn(12); else await wait(1); }   /* v33: a vila nunca fica preta esperando o jogador */
     const a = VM.acao; VM.ocup = true; VM.andando = false;
     let r;
     if (a.tipo === 'menu') r = await vmMenu();

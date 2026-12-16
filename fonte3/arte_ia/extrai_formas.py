@@ -22,14 +22,9 @@ def contorno_p(img):
     o=np.array(img); m=o[...,3]>0; borda=m&~ndimage.binary_erosion(m)
     o[borda,:3]=np.array([58,36,82],np.uint8); return Image.fromarray(o,'RGBA')
 def roda(nome, pref):
-    im=Image.open(nome).convert('RGB'); a=np.array(im); M=mascara(a, 9)
-    if pref=='d_':
-        # dragão: fundo preto puro (lim 9), sem comer o contorno e as escamas escuras; mais brilho e saturação
-        M=ndimage.binary_fill_holes(ndimage.binary_closing(M,iterations=2))
-        f=a.astype(np.float32)/255; L=f.mean(-1,keepdims=True); f=np.clip(L+(f-L)*1.25,0,1); f=np.clip(f**0.8*1.12+0.02,0,1)
-        a=(f*255).astype(np.uint8)
+    im=Image.open(nome).convert('RGB'); a=np.array(im); M=mascara(a, 9 if pref=='p_' else 26)
     if pref=='p_':
-        a=np.stack([ndimage.median_filter(a[...,i],size=5) for i in range(3)],-1)
+        a=np.stack([ndimage.median_filter(a[...,i],size=3) for i in range(3)],-1)   # v33: 3 (era 5; o 5 apagava os olhos)
         a=np.clip((a.astype(np.float32)/255)**0.8*255*1.3+8,0,255).astype(np.uint8)
         M=ndimage.binary_fill_holes(ndimage.binary_closing(ndimage.binary_opening(M,iterations=1),iterations=2))
     A=np.zeros(a.shape[:2]+(4,),np.uint8); A[...,:3]=a
@@ -54,8 +49,16 @@ def roda(nome, pref):
                 for q in range(nn):
                     if q+1 in keep: continue
                     ys,xs=bb[q]; h=ys.stop-ys.start; w=xs.stop-xs.start
-                    if ss[q]>40 and not (h<24 and w>18 and ys.start>(y1-y0)*0.55): keep.append(q+1)
+                    if ss[q]>(140 if pref=='p_' else 40) and not (h<24 and w>18 and ys.start>(y1-y0)*0.55): keep.append(q+1)
                 c[...,3]=np.where(np.isin(lab,keep),c[...,3],0)
+            if pref=='p_':   # v33: a boca aberta é tão preta quanto o fundo -> preenche os vãos VERTICAIS no miolo da caixa
+                al=c[...,3]>0; hh,ww=al.shape; x0c,x1c=int(ww*0.08),int(ww*0.92)
+                for xx in range(x0c,x1c):
+                    col=al[:,xx].astype(np.int8); d=np.diff(np.concatenate([[0],col,[0]])); st=np.where(d==1)[0]; en=np.where(d==-1)[0]   # trechos cheios [st,en)
+                    for q in range(len(st)-1):
+                        g=st[q+1]-en[q]; cima=en[q]-st[q]; baixo=en[q+1]-st[q+1]
+                        if 0<g<=46 and cima>=8 and baixo>=8:   # só entre a TAMPA (grossa) e o CORPO (grosso): corrente fina não conta
+                            c[en[q]:st[q+1],xx,3]=255; c[en[q]:st[q+1],xx,:3]=np.array([30,18,42],np.uint8)
             if k.endswith('_andar'):
                 hh=c.shape[0]; z=np.zeros(c.shape[:2],bool); sub=c[hh-26:]; z[hh-26:]=(sub[...,3]>0)&(sub[...,:3].max(-1)<(150 if pref=='p_' else 100))
                 lb,nn=ndimage.label(z)
@@ -81,3 +84,5 @@ def roda(nome, pref):
     print(pref,{k:len(v) for k,v in out.items()}); return out
 D=roda('dragao_sheet.png','d_'); P=roda('pandora_sheet.png','p_')
 json.dump({**D,**P},open('formas.json','w'))
+if '--js' in sys.argv:
+    open('../src/t3_arte_formas6.js','w').write('// gerado por arte_ia/extrai_formas.py a partir das folhas das FORMAS DA T3 feitas pelo usuário na IA de imagens (não editar à mão)\nconst ARTE_FORMAS6 = '+json.dumps({**D,**P},separators=(',',':'))+';\nObject.assign(ARTE_IA3, ARTE_FORMAS6);\n')
