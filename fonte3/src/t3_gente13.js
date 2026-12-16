@@ -165,7 +165,7 @@ function depois12(cx, cy, t, npcs) {
     if (n.some) continue; const sx = n.px - cx, sy = n.py - cy, vis = sx > 0 && sx < W && sy > 20 && sy < H;
     if (vis && (!n.bal || n.bal.t <= 0) && Math.random() < 0.0016) { const L = FALA_BAL13[n.id === 'pasteleira' ? 'pasteleira' : n.p]; if (L) bal13(n, L[Math.floor(Math.random() * L.length)]); }
     if (!n.bal || n.bal.t <= 0 || !vis || ativos >= 3) continue;
-    const s = cabe7(n.bal.s, 90), w = lineW(rich(s)) + 8, by = Math.max(22, Math.round((n.balY != null ? n.balY : n.py - 34) - cy - 15)), bxp = Math.max(2, Math.min(W - w - 2, Math.round(sx - w / 2)));
+    const s = cabe7(n.bal.s, 150), w = lineW(rich(s)) + 8, by = Math.max(22, Math.round((n.balY != null ? n.balY : n.py - 34) - cy - 15)), bxp = Math.max(2, Math.min(W - w - 2, Math.round(sx - w / 2)));
     if (feitos.some(([a, b, c]) => bxp < a + c + 3 && bxp + w + 3 > a && Math.abs(by - b) < 15)) { n.bal.t = 0; continue; } feitos.push([bxp, by, w]); ativos++;
     bx.fillStyle = 'rgba(250,246,236,0.94)'; bx.fillRect(bxp, by, w, 12); bx.fillStyle = '#3a3040'; bx.fillRect(bxp, by + 12, w, 1); bx.fillStyle = 'rgba(250,246,236,0.94)'; bx.fillRect(Math.round(sx) - 1, by + 12, 3, 2);
     txt(s, bxp + 4, by + 1, { col: '#2a2030' });
