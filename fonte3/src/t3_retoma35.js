@@ -34,5 +34,5 @@ async function retomar35() {
   if (!RET35) { RET35 = true; try { await retomar35(); } catch (e) { console.error(e); } }
   return _sd35.apply(this, arguments); }; }
 // versão na tela de título (para saber se o aparelho já pegou a atualização)
-const VERSAO3 = 'v43';
+const VERSAO3 = 'v44';
 { const _dt36 = drawTitle3; drawTitle3 = function () { const r = _dt36.apply(this, arguments); try { txt(VERSAO3, W - 4, H - 11, { align: 'right', col: 'rgba(200,190,255,0.55)' }); } catch (e) { } return r; }; }
