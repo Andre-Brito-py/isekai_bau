@@ -283,7 +283,7 @@ async function cidade12(grupo, ops) {
       for (const p of d.pr) { furo((p.x + p.w / 2) * 16, (p.y + p.h) * 16 - 10, p.e === 'forjaMae' ? 90 : p.e === 'palacio' ? 80 : 30, p.e === 'forjaMae' ? 1 : 0.7); if (p.e === 'farol') furo((p.x + p.w / 2) * 16, p.y * 16 - 8, 80 + Math.sin(t / 20) * 10, 0.9); }
       if (subterr) for (let ty = Math.floor(cy / 16); ty <= Math.floor((cy + H) / 16); ty += 1) for (let tx = Math.floor(cx / 16); tx <= Math.floor((cx + W) / 16); tx += 2) if (tile12(d, tx, ty) === 'L') furo(tx * 16 + 8, ty * 16 + 8, 34, 0.7);
       if (d.tema === 'ninho') furo(19 * 16, 3 * 16, 90, 0.6);
-      furo(P.x, P.y - 8, 34, 0.6); partyPadrao3().filter(m => m.id !== 'bau').forEach((m, i) => { const at = 16 * (i + 1); if (trilha.length > at) { const [lx, ly] = trilha[trilha.length - at]; furo(lx, ly - 12, m.id === 'lume' ? 56 : 26, m.id === 'lume' ? 0.95 : 0.5); } });
+      furo(P.x, P.y - 8, 34, 0.6); if (typeof furosExtra12 === 'function') try { furosExtra12(furo, npcs); } catch (e) { } partyPadrao3().filter(m => m.id !== 'bau').forEach((m, i) => { const at = 16 * (i + 1); if (trilha.length > at) { const [lx, ly] = trilha[trilha.length - at]; furo(lx, ly - 12, m.id === 'lume' ? 56 : 26, m.id === 'lume' ? 0.95 : 0.5); } });
       x.globalCompositeOperation = 'source-over'; bx.drawImage(E, 0, 0);
     }
     if (typeof depois12 === 'function') depois12(cx, cy, t, npcs);

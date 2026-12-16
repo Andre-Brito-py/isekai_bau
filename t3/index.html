@@ -1255,6 +1255,7 @@ v33 — CORREÇÕES: (1) TELA PRETA NA VILA: os três laços de andar (vilaMapa3
 v34 — TRAVAMENTO/TELA PRETA DEPOIS DA PANDORA (relato do usuário; não reproduzido no teste): (a) core.fadeTo: a transição substituída no meio agora RESOLVE a promessa antiga (antes, quem esperava um fadeOut trocado por outro fade ficava preso para sempre: cena congelada); (b) o resgate da v33 nos laços de andar só age se a cena na tela for o próprio mapa (CENA3.bg === vmDraw34 / draw) e o preto durar 1 s — não briga mais com cenas que rodam em paralelo; (c) tick: preto parado (fade>0.9, sem transição, sem janela, cena 'cena') por mais de 4 s clareia sozinho; (d) se o desenho quebrar em todo quadro (>20 seguidos), a tela mostra o erro em texto (ERR34) para o usuário mandar o print.
 v35 (t3_retoma35.js) — VOLTA DE ONDE PAROU: vmHistoria marca G.flags.missao35 e correRota6 marca G.flags.rota35 enquanto rodam (limpam no fim). Na primeira entrada na vila da sessão (wrapper de sede3), se havia missão aberta: cartão 'Continuando de onde parou · <nome>' e a missão continua (história -> proximaHistoria3(); rotas soltas costa/forja/vidro -> c6Salgema/c6Forja/rota do vidro). Os pontos já eram salvos (cNPt, rota6_<key>). CAUSA DA TELA PRETA/CONGELAMENTO (print do usuário, via ERR34): vmArt da feira8 sem 'v' -> cores[NaN] -> erro em todo quadro ao chegar perto do bairro novo; corrigido com (o.v || 0) em cap8 e vilamapa.
 v37 — O VALE CRESCEU: VMW 56 -> 78. O bairro novo do Cap. 8 (escola8, correio8, feira8, marco8, casaN8) saiu de cima da Rua do 31 (ônibus, estufa, oficina, pastelaria/escola/velas/cartório em x 43-53) e foi para x 57-72, com rua própria (x 64-65) e a estrada do rio estendida até x 72. VERSAO3 na tela de título.
+v38 (t3_tampa38.js) — A TAMPINHA NO MAPA: no vale (NPC 'tampa38') das 9h às 16h, aos pulinhos atrás do dragão (sem dragão, atrás do baú); fora disso, em casa. Na Casa do Baú (npcs12 de casaBau, p 'tampa38'): rotina porta-joias/lareira/cama-tampa (dorme)/estante/fogão, com um brilho próprio no escuro (furosExtra12, gancho novo em cidade12). Falar: FALA38 (o tesouro de sempre, o eco na voz do baú, a fuligem do dragão, dorme virada para a porta desde a carta da lanterna).
 -->
 <style>
 :root{
@@ -15957,7 +15958,7 @@ async function cidade12(grupo, ops) {
       for (const p of d.pr) { furo((p.x + p.w / 2) * 16, (p.y + p.h) * 16 - 10, p.e === 'forjaMae' ? 90 : p.e === 'palacio' ? 80 : 30, p.e === 'forjaMae' ? 1 : 0.7); if (p.e === 'farol') furo((p.x + p.w / 2) * 16, p.y * 16 - 8, 80 + Math.sin(t / 20) * 10, 0.9); }
       if (subterr) for (let ty = Math.floor(cy / 16); ty <= Math.floor((cy + H) / 16); ty += 1) for (let tx = Math.floor(cx / 16); tx <= Math.floor((cx + W) / 16); tx += 2) if (tile12(d, tx, ty) === 'L') furo(tx * 16 + 8, ty * 16 + 8, 34, 0.7);
       if (d.tema === 'ninho') furo(19 * 16, 3 * 16, 90, 0.6);
-      furo(P.x, P.y - 8, 34, 0.6); partyPadrao3().filter(m => m.id !== 'bau').forEach((m, i) => { const at = 16 * (i + 1); if (trilha.length > at) { const [lx, ly] = trilha[trilha.length - at]; furo(lx, ly - 12, m.id === 'lume' ? 56 : 26, m.id === 'lume' ? 0.95 : 0.5); } });
+      furo(P.x, P.y - 8, 34, 0.6); if (typeof furosExtra12 === 'function') try { furosExtra12(furo, npcs); } catch (e) { } partyPadrao3().filter(m => m.id !== 'bau').forEach((m, i) => { const at = 16 * (i + 1); if (trilha.length > at) { const [lx, ly] = trilha[trilha.length - at]; furo(lx, ly - 12, m.id === 'lume' ? 56 : 26, m.id === 'lume' ? 0.95 : 0.5); } });
       x.globalCompositeOperation = 'source-over'; bx.drawImage(E, 0, 0);
     }
     if (typeof depois12 === 'function') depois12(cx, cy, t, npcs);
@@ -23698,8 +23699,67 @@ async function retomar35() {
   if (!RET35) { RET35 = true; try { await retomar35(); } catch (e) { console.error(e); } }
   return _sd35.apply(this, arguments); }; }
 // versão na tela de título (para saber se o aparelho já pegou a atualização)
-const VERSAO3 = 'v37';
+const VERSAO3 = 'v38';
 { const _dt36 = drawTitle3; drawTitle3 = function () { const r = _dt36.apply(this, arguments); try { txt(VERSAO3, W - 4, H - 11, { align: 'right', col: 'rgba(200,190,255,0.55)' }); } catch (e) { } return r; }; }
+
+// ================= T3 v38: A TAMPINHA ANDA PELO VALE E PELA CASA =================
+// Pedido do usuário: "não vejo ela pelo mapa, pode adicionar? principalmente dentro da casa".
+// - NA CASA DO BAÚ (cidade12 'casaBau'): sempre lá, menos no meio do dia (9h–16h, quando sai atrás do dragão). Rotina:
+//   o porta-joias no quarto da Lume, a lareira, a cama-tampa (dorme encostada), a estante das lembranças.
+// - NO VALE (vilaMapa3): de 9h a 16h, anda atrás do dragão (a "irmã" do Gaia); sem dragão, atrás do baú. De noite, em casa.
+// - Falar com ela: falas curtas que mudam com a hora, o dragão, a Lume, o capítulo; ela responde com eco (repete a última
+//   palavra de quem falou com ela antes: o jeito de mímico).
+const temTampa38 = () => !!(G.flags && G.flags.tampa29);
+const foraDeDia38 = () => { const h = typeof H5 === 'function' ? H5() : hora3() / 60; return h >= 9 && h < 16; };
+function sprTampa38(n, t) {
+  const c = (typeof tampaIA29 === 'function' && tampaIA29(t, n.dorme ? 'dorme' : '', { dir: n.dir, andando: n.anda || n.mov })) || (typeof tampinhaArt29 === 'function' ? tampinhaArt29(Math.floor(t / 14), '') : null);
+  if (!c) return null; const m = meia(c); if (m && c._esq !== undefined) m._esq = c._esq; return m;
+}
+const FALA38 = () => {
+  const F = G.flags, nf = (filhote3() || {}).nome || 'o dragão', h = typeof H5 === 'function' ? H5() : 12, L = [];
+  if (h >= 21 || h < 6) L.push('* ' + nmTampa29() + ' está meio dormindo, com a tampa entreaberta. Quando você chega perto, ela fecha bem devagar, para não fazer barulho, e abre só um olho.');
+  L.push('* ' + nmTampa29() + ' dá três pulinhos no lugar e abre a tampa: lá dentro, uma pedrinha brilhante, um botão e uma pena. — Ela está mostrando o tesouro. Todo dia é o mesmo tesouro. Todo dia ela mostra como se fosse novo.');
+  L.push('* Você diz o nome dela. ' + nmTampa29() + ' repete a última sílaba, na SUA voz, só que mais fina. Depois fica muito orgulhosa disso.');
+  if (filhote3()) L.push('* ' + nmTampa29() + ' olha para os lados, procurando ' + nf + '. Quando acha, sai pulando, e a tampa bate "tec, tec, tec" no chão inteiro do caminho.');
+  if (filhote3()) L.push('* Ela tem uma marquinha de fuligem na tampa. ' + nf + ' espirrou perto. Ela não deixa ninguém limpar.');
+  if (typeof lumeEmCasa6 === 'function' && lumeEmCasa6()) L.push('* Ela olha para a escada, para o quarto da Lume, e depois para você, como quem pergunta se pode subir. Ela sempre pode. Ela pergunta sempre mesmo assim.');
+  L.push('* ' + nmTampa29() + ' encosta na sua madeira e fica. Não quer nada. Só fica. — Mímico pequeno esquenta igual tijolo no sol.');
+  if (G.flags.c9Pt && !G.flags.c9Fim) L.push('* Desde a carta da lanterna, ela dorme virada para a porta. Ninguém ensinou.');
+  return L;
+};
+async function falarTampa38() {
+  const L = FALA38(), F = G.flags; F.tf38 = ((F.tf38 || 0) + 1);
+  await say(L[(F.tf38 - 1) % L.length]);
+  if (F.tf38 % 3 === 0) await say('...' + (G.name || 'baú').slice(-2) + '! ' + (G.name || 'baú').slice(-2) + '!', 'tampa29');
+}
+// ---------- no vale ----------
+{ const _mn38 = vmMontarNPCs; vmMontarNPCs = function () { const r = _mn38.apply(this, arguments);
+  try { if (temTampa38() && VM.npcs) { const P = { k: 'tampa38', nome: nmTampa29(), x: VM.px + 10, y: VM.py + 6, dir: [0, 1], cam: [], espera: 60, sumiu: !foraDeDia38(), f: 0, lug: 'segue2' }; VM.npcs.push(P); } } catch (e) { }
+  return r; }; }
+{ const _an38 = vmAtualizaNPC; vmAtualizaNPC = function (n) {
+  if (n.k !== 'tampa38') return _an38.apply(this, arguments);
+  n.sumiu = !foraDeDia38(); if (n.sumiu) return;
+  const d0 = VM.npcs.find(q => q.k === 'filhote'), alvo = d0 && !d0.sumiu ? d0 : { x: VM.px, y: VM.py };
+  const dx = alvo.x - n.x, dy = alvo.y - n.y, d = Math.hypot(dx, dy);
+  if (d > 200) { n.x = alvo.x + 12; n.y = alvo.y + 4; }   // ficou longe demais: aparece pulando do lado
+  if (d > 18) { const v = Math.min(1.3, 0.35 + d / 70) * ((n.f % 16) < 10 ? 1 : 0.3); n.x += dx / d * v; n.y += dy / d * v; n.anda = true; n.dir = Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)]; }   // pulinhos
+  else { n.anda = false; if (--n.espera <= 0) { n.espera = ri5(50, 160); n.dir = [[1, 0], [-1, 0], [0, 1]][ri5(0, 2)]; } }
+  n.f++; }; }
+{ const _sn38 = vmSprNPC; vmSprNPC = function (n, t) { if (n.k === 'tampa38') return sprTampa38(n, t); return _sn38.apply(this, arguments); }; }
+{ const _vf38 = vmFalar; vmFalar = async function (n) { if (n && n.k === 'tampa38') return falarTampa38(); return _vf38.apply(this, arguments); }; }
+// ---------- na casa ----------
+{ const _np38 = npcs12; npcs12 = function (d) {
+  const L = _np38.apply(this, arguments);
+  try { if (temTampa38() && typeof CIDADES12 !== 'undefined' && d === CIDADES12.casaBau && !foraDeDia38()) {
+    const n = { id: 'tampaC38', p: 'tampa38', x: 7, y: 4, falas: 'tampaC38',
+      rot: [[7, 4, 'olhar', 420, 'down'], [14, 12, 'olhar', 300, 'up'], [22, 15, 'dormir', 500, 'down'], [10, 12, 'olhar', 260, 'up'], [5, 12, 'olhar', 240, 'up']] };
+    const one = _np38.call(this, { npcs: [n] })[0]; if (one) L.push(one); } } catch (e) { }
+  return L; }; }
+{ const _sg38 = sprGente12; sprGente12 = function (n, t) { if (n && n.p === 'tampa38') { n.dorme = n.acao === 'dormir' || (n.rot && n.rot[n.ri] && n.rot[n.ri][2] === 'dormir' && !n.mov); return sprTampa38(n, t); } return _sg38.apply(this, arguments); }; }
+FALA_ESP12.tampaC38 = async () => { await falarTampa38(); return true; };
+Object.defineProperty(NOME12, 'tampa38', { get: () => 'Falar com ' + nmTampa29(), configurable: true });
+// no escuro da casa, a pedrinha do tesouro dela brilha um pouco (dá para achar ela à noite)
+function furosExtra12(furo, npcs) { for (const n of npcs || []) if (n.p === 'tampa38' && !n.some) furo(n.px, n.py - 6, 30, 0.85); }
 
 boot3();
 </script>
