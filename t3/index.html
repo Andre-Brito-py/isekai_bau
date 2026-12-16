@@ -1254,6 +1254,7 @@ v32 (t3_dobra32.js) — O TESTE DO DOBRADOR É DO BAÚ (Cap. 8, conselho8): a lu
 v33 — CORREÇÕES: (1) TELA PRETA NA VILA: os três laços de andar (vilaMapa3, cidade12, interior9) agora, enquanto esperam o jogador, fazem fadeIn se a tela estiver preta sem transição em curso (V.fade>0.5, !V.tw, sem janela) — nenhuma cena que termine em fadeOut deixa mais o jogador andando no escuro. (2) SPRITES DA CAIXA DE PANDORA: arte_ia/extrai_formas.py refeito para p_: a boca aberta (tão preta quanto o fundo da folha) era recortada como vão e a tampa parecia solta; agora os vãos verticais entre tampa e corpo (trechos ≥8 px em cima e embaixo, miolo 8–92% da largura) são preenchidos de roxo-escuro, mediana 3 (era 5), e pedaços soltos <140 px saem. `python3 extrai_formas.py --js` regrava src/t3_arte_formas6.js.
 v34 — TRAVAMENTO/TELA PRETA DEPOIS DA PANDORA (relato do usuário; não reproduzido no teste): (a) core.fadeTo: a transição substituída no meio agora RESOLVE a promessa antiga (antes, quem esperava um fadeOut trocado por outro fade ficava preso para sempre: cena congelada); (b) o resgate da v33 nos laços de andar só age se a cena na tela for o próprio mapa (CENA3.bg === vmDraw34 / draw) e o preto durar 1 s — não briga mais com cenas que rodam em paralelo; (c) tick: preto parado (fade>0.9, sem transição, sem janela, cena 'cena') por mais de 4 s clareia sozinho; (d) se o desenho quebrar em todo quadro (>20 seguidos), a tela mostra o erro em texto (ERR34) para o usuário mandar o print.
 v35 (t3_retoma35.js) — VOLTA DE ONDE PAROU: vmHistoria marca G.flags.missao35 e correRota6 marca G.flags.rota35 enquanto rodam (limpam no fim). Na primeira entrada na vila da sessão (wrapper de sede3), se havia missão aberta: cartão 'Continuando de onde parou · <nome>' e a missão continua (história -> proximaHistoria3(); rotas soltas costa/forja/vidro -> c6Salgema/c6Forja/rota do vidro). Os pontos já eram salvos (cNPt, rota6_<key>). CAUSA DA TELA PRETA/CONGELAMENTO (print do usuário, via ERR34): vmArt da feira8 sem 'v' -> cores[NaN] -> erro em todo quadro ao chegar perto do bairro novo; corrigido com (o.v || 0) em cap8 e vilamapa.
+v37 — O VALE CRESCEU: VMW 56 -> 78. O bairro novo do Cap. 8 (escola8, correio8, feira8, marco8, casaN8) saiu de cima da Rua do 31 (ônibus, estufa, oficina, pastelaria/escola/velas/cartório em x 43-53) e foi para x 57-72, com rua própria (x 64-65) e a estrada do rio estendida até x 72. VERSAO3 na tela de título.
 -->
 <style>
 :root{
@@ -8445,7 +8446,7 @@ const ri5 = (a, b) => Math.floor(a + Math.random() * (b - a + 1));
 // MESA DE OBRAS = construir; PORTÃO = expedição; BARRACÃO = descansar/salvar/equipamento; NINHO = ovo/filhote;
 // TENDA DO OTÁVIO = batizar; FORJA = equipamento. X abre o menu do vale (tudo o que a sede tinha).
 const VM = { px: 22 * 16 + 8, py: 21 * 16, dir: [0, 1], andando: false, passo: 0, npcs: null, sig: '', cam: [0, 0], part: [], tk: 0, ocup: false, aviso: null, msg: null };
-const VMW = 56, VMH = 30;
+const VMW = 78, VMH = 30;   // v37: o vale cresceu para o leste (o bairro novo do Cap. 8 ganhou terreno próprio, longe da Rua do 31)
 const vmTile = (x, y) => (VMG.t[y] && VMG.t[y][x]) || 'arv';
 let VMG = { t: [], solido: [], chao: null, objs: [], spots: [], casas: [] };
 
@@ -20118,14 +20119,16 @@ function mareSobe8() { if (!AR || !AR.mare8) return; AR.mare8.a = 40; const ys =
 
 // ---------- A CIDADE: o bairro novo do outro lado do rio ----------
 { const _vx8 = vmExtraObjs; vmExtraObjs = function (obj, set, T) { _vx8.apply(this, arguments); if (!G.flags.cidade8) return;
-  for (let y = 5; y <= 24; y++) { set(49, y, 'terra'); set(50, y, 'terra'); } for (let x = 44; x <= 50; x++) set(x, 15, 'terra');
-  for (let y = 12; y <= 18; y++) for (let x = 45; x <= 53; x++) if (!(x >= 49 && x <= 50) && (x + y) % 1 === 0 && T[y] && T[y][x] === 'grama') set(x, y, 'praca');
-  obj('escola8', 44, 3, 5, 3, { porta: [46, 6], nome: 'Escola da Neide' });
-  obj('correio8', 51, 3, 3, 3, { porta: [52, 6], nome: 'Correio' });
-  obj('feira8', 44, 9, 4, 2, { nome: 'Feira' }); obj('feira8', 51, 9, 3, 2, { nome: 'Feira', v: 1 });
-  obj('marco8', 52, 14, 1, 1, { nome: 'Pedra do Cerco' });
-  obj('casaN8', 44, 19, 4, 3, { porta: [45, 22], nome: 'Casa nova', v: 0 }); obj('casaN8', 51, 19, 3, 3, { porta: [52, 22], nome: 'Casa nova', v: 1 });
-  obj('lampiao', 48, 13, 1, 1, { nome: 'Lampião' }); obj('lampiao', 51, 17, 1, 1, { nome: 'Lampião' });
+  // v37: o BAIRRO NOVO mudou para o leste (x 57-72), depois da Rua do 31, com rua própria — nada mais se amontoa
+  for (let x = 50; x <= 72; x++) set(x, 15, 'terra');
+  for (let y = 4; y <= 25; y++) { set(64, y, 'terra'); set(65, y, 'terra'); }
+  for (let y = 12; y <= 18; y++) for (let x = 58; x <= 71; x++) if (!(x >= 64 && x <= 65) && T[y] && T[y][x] === 'grama') set(x, y, 'praca');
+  obj('escola8', 57, 4, 5, 3, { porta: [59, 7], nome: 'Escola da Neide' });
+  obj('correio8', 68, 4, 3, 3, { porta: [69, 7], nome: 'Correio' });
+  obj('feira8', 58, 10, 4, 2, { nome: 'Feira', v: 0 }); obj('feira8', 68, 10, 3, 2, { nome: 'Feira', v: 1 });
+  obj('marco8', 70, 15, 1, 1, { nome: 'Pedra do Cerco' });
+  obj('casaN8', 57, 20, 4, 3, { porta: [58, 23], nome: 'Casa nova', v: 0 }); obj('casaN8', 68, 20, 3, 3, { porta: [69, 23], nome: 'Casa nova', v: 1 });
+  obj('lampiao', 62, 13, 1, 1, { nome: 'Lampião' }); obj('lampiao', 67, 17, 1, 1, { nome: 'Lampião' });
 }; }
 { const _vaC8 = vmArt; vmArt = function (o, noite) {
   if (!['escola8', 'correio8', 'feira8', 'marco8', 'casaN8'].includes(o.k)) return _vaC8.apply(this, arguments);
@@ -23695,7 +23698,7 @@ async function retomar35() {
   if (!RET35) { RET35 = true; try { await retomar35(); } catch (e) { console.error(e); } }
   return _sd35.apply(this, arguments); }; }
 // versão na tela de título (para saber se o aparelho já pegou a atualização)
-const VERSAO3 = 'v36';
+const VERSAO3 = 'v37';
 { const _dt36 = drawTitle3; drawTitle3 = function () { const r = _dt36.apply(this, arguments); try { txt(VERSAO3, W - 4, H - 11, { align: 'right', col: 'rgba(200,190,255,0.55)' }); } catch (e) { } return r; }; }
 
 boot3();

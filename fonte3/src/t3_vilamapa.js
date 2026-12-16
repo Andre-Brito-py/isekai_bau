@@ -8,7 +8,7 @@ const ri5 = (a, b) => Math.floor(a + Math.random() * (b - a + 1));
 // MESA DE OBRAS = construir; PORTÃO = expedição; BARRACÃO = descansar/salvar/equipamento; NINHO = ovo/filhote;
 // TENDA DO OTÁVIO = batizar; FORJA = equipamento. X abre o menu do vale (tudo o que a sede tinha).
 const VM = { px: 22 * 16 + 8, py: 21 * 16, dir: [0, 1], andando: false, passo: 0, npcs: null, sig: '', cam: [0, 0], part: [], tk: 0, ocup: false, aviso: null, msg: null };
-const VMW = 56, VMH = 30;
+const VMW = 78, VMH = 30;   // v37: o vale cresceu para o leste (o bairro novo do Cap. 8 ganhou terreno próprio, longe da Rua do 31)
 const vmTile = (x, y) => (VMG.t[y] && VMG.t[y][x]) || 'arv';
 let VMG = { t: [], solido: [], chao: null, objs: [], spots: [], casas: [] };
 

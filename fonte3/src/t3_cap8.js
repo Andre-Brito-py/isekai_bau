@@ -224,14 +224,16 @@ function mareSobe8() { if (!AR || !AR.mare8) return; AR.mare8.a = 40; const ys =
 
 // ---------- A CIDADE: o bairro novo do outro lado do rio ----------
 { const _vx8 = vmExtraObjs; vmExtraObjs = function (obj, set, T) { _vx8.apply(this, arguments); if (!G.flags.cidade8) return;
-  for (let y = 5; y <= 24; y++) { set(49, y, 'terra'); set(50, y, 'terra'); } for (let x = 44; x <= 50; x++) set(x, 15, 'terra');
-  for (let y = 12; y <= 18; y++) for (let x = 45; x <= 53; x++) if (!(x >= 49 && x <= 50) && (x + y) % 1 === 0 && T[y] && T[y][x] === 'grama') set(x, y, 'praca');
-  obj('escola8', 44, 3, 5, 3, { porta: [46, 6], nome: 'Escola da Neide' });
-  obj('correio8', 51, 3, 3, 3, { porta: [52, 6], nome: 'Correio' });
-  obj('feira8', 44, 9, 4, 2, { nome: 'Feira' }); obj('feira8', 51, 9, 3, 2, { nome: 'Feira', v: 1 });
-  obj('marco8', 52, 14, 1, 1, { nome: 'Pedra do Cerco' });
-  obj('casaN8', 44, 19, 4, 3, { porta: [45, 22], nome: 'Casa nova', v: 0 }); obj('casaN8', 51, 19, 3, 3, { porta: [52, 22], nome: 'Casa nova', v: 1 });
-  obj('lampiao', 48, 13, 1, 1, { nome: 'Lampião' }); obj('lampiao', 51, 17, 1, 1, { nome: 'Lampião' });
+  // v37: o BAIRRO NOVO mudou para o leste (x 57-72), depois da Rua do 31, com rua própria — nada mais se amontoa
+  for (let x = 50; x <= 72; x++) set(x, 15, 'terra');
+  for (let y = 4; y <= 25; y++) { set(64, y, 'terra'); set(65, y, 'terra'); }
+  for (let y = 12; y <= 18; y++) for (let x = 58; x <= 71; x++) if (!(x >= 64 && x <= 65) && T[y] && T[y][x] === 'grama') set(x, y, 'praca');
+  obj('escola8', 57, 4, 5, 3, { porta: [59, 7], nome: 'Escola da Neide' });
+  obj('correio8', 68, 4, 3, 3, { porta: [69, 7], nome: 'Correio' });
+  obj('feira8', 58, 10, 4, 2, { nome: 'Feira', v: 0 }); obj('feira8', 68, 10, 3, 2, { nome: 'Feira', v: 1 });
+  obj('marco8', 70, 15, 1, 1, { nome: 'Pedra do Cerco' });
+  obj('casaN8', 57, 20, 4, 3, { porta: [58, 23], nome: 'Casa nova', v: 0 }); obj('casaN8', 68, 20, 3, 3, { porta: [69, 23], nome: 'Casa nova', v: 1 });
+  obj('lampiao', 62, 13, 1, 1, { nome: 'Lampião' }); obj('lampiao', 67, 17, 1, 1, { nome: 'Lampião' });
 }; }
 { const _vaC8 = vmArt; vmArt = function (o, noite) {
   if (!['escola8', 'correio8', 'feira8', 'marco8', 'casaN8'].includes(o.k)) return _vaC8.apply(this, arguments);
