@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <style>:root{box-sizing:border-box;height:100%;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*,*::before,*::after{box-sizing:inherit}html,body{margin:0}body{height:100%}[hidden]{display:none!important}</style>
+<link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0b0912">
 </head><body>
 <title>Renasci como Baú 3</title>
 <meta name="description" content="Renasci como Baú, Temporada 3: o Baú do Vão.">
@@ -23693,7 +23694,11 @@ async function retomar35() {
 { const _sd35 = sede3; sede3 = async function () {
   if (!RET35) { RET35 = true; try { await retomar35(); } catch (e) { console.error(e); } }
   return _sd35.apply(this, arguments); }; }
+// versão na tela de título (para saber se o aparelho já pegou a atualização)
+const VERSAO3 = 'v36';
+{ const _dt36 = drawTitle3; drawTitle3 = function () { const r = _dt36.apply(this, arguments); try { txt(VERSAO3, W - 4, H - 11, { align: 'right', col: 'rgba(200,190,255,0.55)' }); } catch (e) { } return r; }; }
 
 boot3();
 </script>
+<script>if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});</script>
 </body></html>
