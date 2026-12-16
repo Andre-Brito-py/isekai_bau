@@ -1252,6 +1252,7 @@ v31 (t3_reacao31.js) — OS INVASORES E OS MONSTROS DO VALE: cena outroLado31 (a
 v32 (t3_dobra32.js) — O TESTE DO DOBRADOR É DO BAÚ (Cap. 8, conselho8): a luta seed 8801 agora é DUELO: party = baú + dragão (filhote, se houver; 'é seu, como o meu eco é meu'). Cena antesDobra32: o Dobrador dobra o passo do grupo ('cadeira não se senta em grupo'), a Lume protesta e cede, o Brann cita a regra velha (todo Pilar subiu sozinho). Na luta: falas da arquibancada por rodada (ARQ32: Lume, Brann, Kaarvo, Santa, Dobrador). Ajuste do duelo: rende 0.88 (sangrar 12%) e ATQ do Dobrador/eco ×0.8. Depois: depoisDobra32 (a Lume atravessa o Salão 'de pressa, que é pior que dobra'). Bot: 3/3 vitórias, baú termina com 1–26% de PV.
 v33 — CORREÇÕES: (1) TELA PRETA NA VILA: os três laços de andar (vilaMapa3, cidade12, interior9) agora, enquanto esperam o jogador, fazem fadeIn se a tela estiver preta sem transição em curso (V.fade>0.5, !V.tw, sem janela) — nenhuma cena que termine em fadeOut deixa mais o jogador andando no escuro. (2) SPRITES DA CAIXA DE PANDORA: arte_ia/extrai_formas.py refeito para p_: a boca aberta (tão preta quanto o fundo da folha) era recortada como vão e a tampa parecia solta; agora os vãos verticais entre tampa e corpo (trechos ≥8 px em cima e embaixo, miolo 8–92% da largura) são preenchidos de roxo-escuro, mediana 3 (era 5), e pedaços soltos <140 px saem. `python3 extrai_formas.py --js` regrava src/t3_arte_formas6.js.
 v34 — TRAVAMENTO/TELA PRETA DEPOIS DA PANDORA (relato do usuário; não reproduzido no teste): (a) core.fadeTo: a transição substituída no meio agora RESOLVE a promessa antiga (antes, quem esperava um fadeOut trocado por outro fade ficava preso para sempre: cena congelada); (b) o resgate da v33 nos laços de andar só age se a cena na tela for o próprio mapa (CENA3.bg === vmDraw34 / draw) e o preto durar 1 s — não briga mais com cenas que rodam em paralelo; (c) tick: preto parado (fade>0.9, sem transição, sem janela, cena 'cena') por mais de 4 s clareia sozinho; (d) se o desenho quebrar em todo quadro (>20 seguidos), a tela mostra o erro em texto (ERR34) para o usuário mandar o print.
+v35 (t3_retoma35.js) — VOLTA DE ONDE PAROU: vmHistoria marca G.flags.missao35 e correRota6 marca G.flags.rota35 enquanto rodam (limpam no fim). Na primeira entrada na vila da sessão (wrapper de sede3), se havia missão aberta: cartão 'Continuando de onde parou · <nome>' e a missão continua (história -> proximaHistoria3(); rotas soltas costa/forja/vidro -> c6Salgema/c6Forja/rota do vidro). Os pontos já eram salvos (cNPt, rota6_<key>). CAUSA DA TELA PRETA/CONGELAMENTO (print do usuário, via ERR34): vmArt da feira8 sem 'v' -> cores[NaN] -> erro em todo quadro ao chegar perto do bairro novo; corrigido com (o.v || 0) em cap8 e vilamapa.
 -->
 <style>
 :root{
@@ -8551,8 +8552,8 @@ function vmArt(o, noite) {
   else if (o.k === 'forja') { parede('#8a4a3a', 22, h); for (let yy = 22; yy < h; yy += 4) for (let xx = (yy / 4 % 2) * 4; xx < w; xx += 8) { x.fillStyle = 'rgba(0,0,0,0.2)'; x.fillRect(xx, yy, 1, 4); } telhado('#4a3a3a', 0, 26); x.fillStyle = '#5a3a2a'; x.fillRect(6, 0, 10, 24); x.fillStyle = '#1a1010'; x.fillRect(w / 2 - 8, h - 20, 22, 20); x.fillStyle = '#ff7a30'; x.fillRect(w / 2 - 5, h - 10, 16, 6); }
   else if (o.k === 'torre') { x.fillStyle = '#6a4a2a'; x.fillRect(4, 16, 4, h - 16); x.fillRect(w - 8, 16, 4, h - 16); for (let yy = 22; yy < h; yy += 12) { x.strokeStyle = '#5a3a1a'; x.beginPath(); x.moveTo(6, yy); x.lineTo(w - 6, yy + 10); x.moveTo(w - 6, yy); x.lineTo(6, yy + 10); x.stroke(); } x.fillStyle = '#8a6a3a'; x.fillRect(0, 12, w, 8); telhado('#7a3a2a', 0, 14); x.fillStyle = noite ? '#ffd070' : '#c8a060'; x.fillRect(w / 2 - 2, 14, 4, 4); }
   else if (o.k === 'relogio') { x.fillStyle = '#8a7a6a'; x.fillRect(6, 16, w - 12, h - 16); for (let yy = 20; yy < h; yy += 5) { x.fillStyle = 'rgba(0,0,0,0.15)'; x.fillRect(6, yy, w - 12, 1); } x.fillStyle = '#5a3a2a'; x.beginPath(); x.moveTo(2, 18); x.lineTo(w / 2, 0); x.lineTo(w - 2, 18); x.fill(); x.fillStyle = '#f0e8d0'; x.beginPath(); x.arc(w / 2, 28, 7, 0, 7); x.fill(); x.strokeStyle = '#3a2a1a'; x.beginPath(); x.arc(w / 2, 28, 7, 0, 7); x.stroke(); }
-  else if (o.k === 'casa') { const cores = ['#c8a070', '#b88a6a', '#d0b890', '#a88a70', '#c09878', '#b8a080']; parede(cores[o.v % 6], 18, h); telhado(['#8a3a2a', '#6a4a3a', '#7a2a2a', '#5a5a3a', '#8a4a2a', '#6a3a3a'][o.v % 6], 0, 22); janela(w - 16, base + 8); porta(6, h - 14); if (o.v % 2) { x.fillStyle = '#e870a0'; x.fillRect(w - 18, base + 16, 10, 2); } }
-  else if (o.k === 'barraca') { const cor = ['#b8a070', '#a8b080', '#b89878'][o.v % 3]; x.fillStyle = cor; x.beginPath(); x.moveTo(0, h); x.lineTo(w / 2, 2); x.lineTo(w, h); x.fill(); x.fillStyle = 'rgba(0,0,0,0.25)'; x.beginPath(); x.moveTo(w / 2, 2); x.lineTo(w, h); x.lineTo(w / 2 + 4, h); x.fill(); x.fillStyle = '#2a1a10'; x.fillRect(w / 2 - 4, h - 10, 8, 10); }
+  else if (o.k === 'casa') { const cores = ['#c8a070', '#b88a6a', '#d0b890', '#a88a70', '#c09878', '#b8a080']; parede(cores[(o.v || 0) % 6], 18, h); telhado(['#8a3a2a', '#6a4a3a', '#7a2a2a', '#5a5a3a', '#8a4a2a', '#6a3a3a'][o.v % 6], 0, 22); janela(w - 16, base + 8); porta(6, h - 14); if (o.v % 2) { x.fillStyle = '#e870a0'; x.fillRect(w - 18, base + 16, 10, 2); } }
+  else if (o.k === 'barraca') { const cor = ['#b8a070', '#a8b080', '#b89878'][(o.v || 0) % 3]; x.fillStyle = cor; x.beginPath(); x.moveTo(0, h); x.lineTo(w / 2, 2); x.lineTo(w, h); x.fill(); x.fillStyle = 'rgba(0,0,0,0.25)'; x.beginPath(); x.moveTo(w / 2, 2); x.lineTo(w, h); x.lineTo(w / 2 + 4, h); x.fill(); x.fillStyle = '#2a1a10'; x.fillRect(w / 2 - 4, h - 10, 8, 10); }
   else if (o.k === 'ninho') { x.fillStyle = '#6a6a76'; x.beginPath(); x.ellipse(w / 2, h / 2 + 4, w / 2, h / 2 - 2, 0, 0, 7); x.fill(); x.fillStyle = '#d8b860'; x.beginPath(); x.ellipse(w / 2, h / 2 + 3, w / 2 - 6, h / 2 - 7, 0, 0, 7); x.fill(); for (let i = 0; i < 8; i++) { x.fillStyle = '#8a8a96'; x.fillRect(4 + i * 5, h / 2 - 4 + (i % 2) * 14, 5, 4); } }
   else if (o.k === 'ninhoP') { x.fillStyle = '#a8804a'; x.beginPath(); x.ellipse(w / 2, h / 2 + 2, w / 2 - 2, h / 2 - 2, 0, 0, 7); x.fill(); x.fillStyle = '#e8d090'; x.fillRect(6, 4, w - 12, 4); }
   else if (o.k === 'mesa') { x.fillStyle = '#7a5a3a'; x.fillRect(0, 4, w, 8); x.fillStyle = '#5a3a1a'; x.fillRect(2, 12, 2, 4); x.fillRect(w - 4, 12, 2, 4); for (let i = 0; i < 4; i++) { x.fillStyle = '#e8e0d0'; x.fillRect(6 + i * 18, 5, 5, 3); } }
@@ -20135,10 +20136,10 @@ function mareSobe8() { if (!AR || !AR.mare8) return; AR.mare8.a = 40; const ys =
   const porta = (px) => { x.fillStyle = '#3a2210'; x.fillRect(px, h - 14, 10, 14); x.fillStyle = '#5a3a1a'; x.fillRect(px + 1, h - 13, 8, 13); };
   if (o.k === 'escola8') { pedra(22); tel('#3a5a8a', 26); jan(8, 32); jan(w - 16, 32); porta((o.porta[0] - o.x) * 16 + 3); x.fillStyle = '#c8a040'; x.fillRect(w / 2 - 3, 4, 6, 6); x.fillStyle = '#5a3a1a'; x.fillRect(w / 2 - 1, 10, 2, 6); x.fillStyle = '#e8e0c8'; x.fillRect(8, 24, w - 16, 5); x.fillStyle = '#3a2a1a'; for (let i = 0; i < 5; i++) x.fillRect(12 + i * 10, 26, 6, 1); }
   else if (o.k === 'correio8') { pedra(20); tel('#8a3a2a', 24); jan(6, 30); porta((o.porta[0] - o.x) * 16 + 3); x.fillStyle = '#c84a3a'; x.fillRect(w - 12, 30, 8, 12); x.fillStyle = '#2a1a10'; x.fillRect(w - 11, 33, 6, 1); x.fillStyle = '#f0e8d0'; x.fillRect(4, 22, 18, 6); x.fillStyle = '#c84a3a'; x.fillRect(6, 24, 4, 2); }
-  else if (o.k === 'feira8') { const cores = [['#c84a3a', '#f0e8d0'], ['#3a7a4a', '#f0e8d0']][o.v % 2]; for (let i = 0; i < w; i += 8) { x.fillStyle = cores[(i / 8) % 2]; x.fillRect(i, 2, 8, 8); } x.fillStyle = '#7a5a3a'; x.fillRect(2, 10, 2, h - 10); x.fillRect(w - 4, 10, 2, h - 10); x.fillStyle = '#8a6a4a'; x.fillRect(0, h - 14, w, 6);
+  else if (o.k === 'feira8') { const cores = [['#c84a3a', '#f0e8d0'], ['#3a7a4a', '#f0e8d0']][(o.v || 0) % 2]; for (let i = 0; i < w; i += 8) { x.fillStyle = cores[(i / 8) % 2]; x.fillRect(i, 2, 8, 8); } x.fillStyle = '#7a5a3a'; x.fillRect(2, 10, 2, h - 10); x.fillRect(w - 4, 10, 2, h - 10); x.fillStyle = '#8a6a4a'; x.fillRect(0, h - 14, w, 6);
     for (let i = 0; i < w / 8; i++) { x.fillStyle = ['#e8a040', '#c83a3a', '#8ac04a', '#e8d070'][i % 4]; x.beginPath(); x.arc(5 + i * 8, h - 15, 3, 0, 7); x.fill(); } }
   else if (o.k === 'marco8') { x.fillStyle = '#8a8a96'; x.fillRect(3, 6, 10, h - 6); x.fillStyle = '#6a6a76'; x.fillRect(3, 6, 10, 2); x.fillStyle = '#c8a060'; x.beginPath(); x.arc(8, 14, 5, 0, 7); x.fill(); x.fillStyle = '#8a5a2a'; x.fillRect(5, 12, 6, 4); x.fillStyle = '#3a2a1a'; x.fillRect(7, 11, 2, 1); }
-  else { pedra(20); tel(['#5a6a3a', '#7a4a6a'][o.v % 2], 24); jan(6, 30); if (w > 50) jan(w - 14, 30); porta((o.porta[0] - o.x) * 16 + 3); }
+  else { pedra(20); tel(['#5a6a3a', '#7a4a6a'][(o.v || 0) % 2], 24); jan(6, 30); if (w > 50) jan(w - 14, 30); porta((o.porta[0] - o.x) * 16 + 3); }
   return A3[k] = c; }; }
 { const _vl8 = vmLuzesExtra; vmLuzesExtra = function (furo) { _vl8.apply(this, arguments); if (!G.flags.cidade8 || !VMG.objs) return; for (const o of VMG.objs) if (o.k === 'escola8' || o.k === 'correio8' || o.k === 'casaN8') furo(o.x * 16 + o.w * 8, o.y * 16 + 20, 34, 0.7); }; }
 const FALA8 = {
@@ -23656,6 +23657,42 @@ const ARQ32 = [
 { const _nr32 = novaRodada; novaRodada = function () {
   try { const P = AR && (AR.pilar32 || PIL32); if (P && !AR.fimFeito) { const n = AR.rodada + 1, L = ARQ32.find(a => a[0] === n && !P[n]); if (L) { P[n] = 1; setTimeout(() => { if (AR && !AR.fimFeito) falaArena(L[1]); }, 600); } } } catch (e) { }
   return _nr32.apply(this, arguments); }; }
+
+// ================= T3 v35: FECHOU NO MEIO DA MISSÃO? VOLTA DE ONDE PAROU =================
+// Pedido do usuário: "se o jogo é fechado no meio de uma missão, o jogo volte de onde parou, e não para a vila".
+// - Toda história do quadro (vmHistoria) marca G.flags.missao35 enquanto roda; toda rota (correRota6) marca G.flags.rota35.
+//   Os capítulos já guardam o ponto (cNPt) e as rotas guardam o nó em que você está (rota6_<key>), então refazer a chamada
+//   continua do mesmo lugar.
+// - Ao abrir o jogo (primeira entrada na vila da sessão), se havia missão aberta: aviso curto e a missão continua sozinha.
+//   História -> proximaHistoria3().run; rotas soltas do Cap. 6 (costa/forja/vidro) -> a visita daquela cidade, que pula o que
+//   já foi visto e volta para a rota.
+// - Também corrigido (o print do usuário): vmArt da feira8 sem 'v' (cores[undefined]) quebrava o desenho da vila.
+let RET35 = false;
+{ const _vh35 = vmHistoria; vmHistoria = async function (hist) {
+  G.flags.missao35 = { nm: hist && hist.nm || '' }; salvar3();
+  try { return await _vh35.apply(this, arguments); } finally { delete G.flags.missao35; salvar3(); } }; }
+{ const _cr35 = correRota6; correRota6 = async function (R) {
+  const antes = G.flags.rota35; G.flags.rota35 = R && R.key; salvar3();
+  try { return await _cr35.apply(this, arguments); } finally { if (antes) G.flags.rota35 = antes; else delete G.flags.rota35; salvar3(); } }; }
+const ROTA_SOLTA35 = {
+  costa: () => typeof c6Salgema === 'function' && c6Salgema(),
+  forja: () => typeof c6Forja === 'function' && c6Forja(),
+  vidro: async () => { const ok = await correRota6(VIDRO17); if (ok && !G.flags.c6Vidro && typeof finalVidro17 === 'function') await finalVidro17(); }
+};
+async function retomar35() {
+  const F = G.flags || {}; const m = F.missao35, r = F.rota35;
+  if (!m && !r) return;
+  let run = null, nome = '';
+  if (m) { const h = proximaHistoria3(); if (h) { run = () => vmHistoria(h); nome = h.nm; } }
+  if (!run && r && ROTA_SOLTA35[r]) { run = ROTA_SOLTA35[r]; nome = 'a expedição'; }
+  if (!run) { delete F.missao35; delete F.rota35; salvar3(); return; }
+  V.scene = 'card3'; V.fade = 1; const p = cartao3(['Continuando de onde parou', nome], { n: 150 }); await fadeIn(16); await p; await fadeOut(12);
+  try { await run(); } catch (e) { console.error('retomar35', e); }
+  salvar3();
+}
+{ const _sd35 = sede3; sede3 = async function () {
+  if (!RET35) { RET35 = true; try { await retomar35(); } catch (e) { console.error(e); } }
+  return _sd35.apply(this, arguments); }; }
 
 boot3();
 </script>
