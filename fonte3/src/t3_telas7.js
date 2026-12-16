@@ -316,9 +316,13 @@ async function acoesCria7({ c, lugar }, noViveiro) {
   } else {
     ops.push({ k: 'levar', label: G.criaturas.length < MAX_BAU7 ? 'Levar no baú' : 'Trocar com uma do baú', d: G.criaturas.length < MAX_BAU7 ? 'Vai para dentro do baú (' + G.criaturas.length + '/' + MAX_BAU7 + ').' : 'O baú está cheio: escolha quem fica no Viveiro no lugar.' });
   }
-  ops.push({ k: 'libertar', label: 'Libertar', d: 'Soltar de vez, fora da luta. Abre uma vaga. Não tem volta.' }, { k: 'voltar', label: 'Voltar', d: '' });
+  ops.push({ k: 'libertar', label: 'Libertar', d: 'Soltar de vez, fora da luta. Abre uma vaga' + (c.batizado ? ' (e uma vaga de NOME)' : '') + '. Não tem volta.' }, { k: 'vagas42', label: 'Vagas e limites', d: 'No baú ' + G.criaturas.length + '/' + MAX_BAU7 + ' · Viveiro ' + viveiro7().length + '/' + capViveiro7() + ' · com nome ' + batizados3() + '/' + vagasNome3() + ' · soltas na luta ' + controle3(G.grupo3.find(m => m.id === 'bau')) + '.' }, { k: 'voltar', label: 'Voltar', d: '' });
   const j = await list({ x: -OXW() + Math.max(6, (W - 170) / 2), y: 96, w: 170, title: criaNome3(c), items: ops, desc: n => ops[n] && ops[n].d, descY: 196, allowDisabled: true });
   if (j < 0 || ops[j].disabled) return; const k = ops[j].k;
+  if (k === 'vagas42') { const b0 = G.grupo3.find(m => m.id === 'bau');   // v42: as quatro contas, explicadas
+    await say('[Quatro contas diferentes. — NO BAÚ: quem vai junto para as lutas (' + G.criaturas.length + '/' + MAX_BAU7 + '). NO VIVEIRO: quem mora no cercado da vila (' + viveiro7().length + '/' + capViveiro7() + '); dá para trocar quando quiser.]', 'sis');
+    await say('[COM NOME: quantas podem ser batizadas no Grimório, contando baú e Viveiro (' + batizados3() + '/' + vagasNome3() + '; 2, +1 no nível 45 do baú, +1 no 60, no máximo 4). O nome é para sempre: para abrir vaga antes, só libertando um batizado.]', 'sis');
+    await say('[SOLTAS NA LUTA: quantas podem estar fora da tampa ao mesmo tempo (' + controle3(b0) + '; 2, +1 no nível 50, +1 com o acessório de domador).]', 'sis'); return; }
   if (k === 'frente') { Lb.splice(Lb.indexOf(c), 1); Lb.unshift(c); sfx('item'); }
   if (k === 'brincar') { c.brincou = dia; c.humor = Math.min(3, (c.humor ?? 1) + 1); xpCria7(c, 1); sfx('item'); await say('* ' + criaNome3(c) + ' traz um graveto. Você engole o graveto. Ele fica ofendido, depois acha graça.'); }
   if (k === 'guardar') { Lb.splice(Lb.indexOf(c), 1); viveiro7().push(c); sfx('door'); await say('* A tampa abre de lado e ' + criaNome3(c) + ' pula no cercado. Fareja tudo. Escolhe um canto. É dele agora.'); }

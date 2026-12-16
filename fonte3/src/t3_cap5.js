@@ -267,14 +267,15 @@ TEC3.chamarAmp = { quem: 'bau', lv: 1, get nm() { return 'Chamar ' + (G.flags.no
 { const _td5 = tecsDe3; tecsDe3 = function (u) { const L = _td5.apply(this, arguments); return G.flags.c5Amp3 ? L : L.filter(k => k !== 'chamarAmp'); }; }
 
 // ================= BATIZAR (sede) =================
-const BATIZAR_VAGAS3 = 2;
-function batizados3() { return (G.criaturas || []).filter(c => c.batizado).length; }
+// v42: as vagas de NOME crescem com o baú (pedido do usuário: no máximo 4): 2; 3 no nível 45; 4 no nível 60
+function vagasNome3() { const b = (G.grupo3 || []).find(m => m.id === 'bau'), lv = (b && b.lv) || 30; return Math.min(4, 2 + (lv >= 45 ? 1 : 0) + (lv >= 60 ? 1 : 0)); }
+function batizados3() { return (G.criaturas || []).concat((typeof viveiro7 === 'function' && viveiro7()) || []).filter(c => c.batizado).length; }   // v42: conta baú E Viveiro (antes, mandar um batizado ao Viveiro liberava um nome)
 async function telaBatizar3() {
   if (!G.criaturas || !G.criaturas.length) { await say('[O inventário vivo está vazio. Para batizar, primeiro engula alguém: uma criatura com 40% da vida ou menos.]', 'sis'); return; }
   const ops = G.criaturas.map(c => ({ label: (c.batizado ? c.batizado + ' (' + INIM3[c.id].nome + ')' : c.nome), right: 'nv ' + c.lv, d: c.batizado ? 'Já tem nome. PV x1,4, ATQ x1,3. Sobe de nível lutando (' + (c.xp || 0) + '/' + (2 + c.lv) + ').' : 'Sem nome. Sobe de nível lutando (' + (c.xp || 0) + '/' + (2 + c.lv) + '). Batizar: PV x1,4, ATQ x1,3, nome próprio.', disabled: !!c.batizado }));
-  const i = await list({ x: -OXW() + Math.max(6, (W - 220) / 2), y: 60, w: 220, title: 'Batizar (' + batizados3() + '/' + BATIZAR_VAGAS3 + ' nomes)', items: ops, desc: n => ops[n] && ops[n].d, descY: 196, allowDisabled: true });
+  const i = await list({ x: -OXW() + Math.max(6, (W - 220) / 2), y: 60, w: 220, title: 'Batizar (' + batizados3() + '/' + vagasNome3() + ' nomes)', items: ops, desc: n => ops[n] && ops[n].d, descY: 196, allowDisabled: true });
   if (i < 0) return; const c = G.criaturas[i]; if (c.batizado) return;
-  if (batizados3() >= BATIZAR_VAGAS3) { await say('[Não. O Grimório só segura ' + BATIZAR_VAGAS3 + ' nomes de criatura nesta altura. Cada nome é um pedaço seu escrito fora de você.]', 'sis'); return; }
+  if (batizados3() >= vagasNome3()) { await say('[Não. O Grimório só segura ' + vagasNome3() + ' nomes de criatura agora. Cada nome é um pedaço seu escrito fora de você. (Mais um nome cabe no nível 45 e outro no 60; no máximo 4. Para abrir vaga antes, só libertando um batizado.)]', 'sis'); return; }
   const bau = G.grupo3.find(m => m.id === 'bau'), custo = Math.round((bau.mmp || 100) * 0.06);
   const r = await escolhaD20('* Batizar ' + c.nome + '? O nome fica escrito no Grimório para sempre. (PM máximo do baú -' + custo + ')', [{ curto: 'Batizar', txt: 'Escrever o nome.' }, { curto: 'Agora não', txt: 'Deixar para depois.' }], 'n');
   if (r.i !== 0) return;

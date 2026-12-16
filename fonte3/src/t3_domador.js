@@ -141,8 +141,14 @@ async function telaVivo3() {
     if (!C.length) { await say('[O inventário vivo está vazio (vagas: ' + vagasVivo3() + '). Engula uma criatura com 40% da vida ou menos.]', 'sis'); return; }
     const hum = c => ['triste', 'quieto', 'contente', 'FELIZ'][c.humor ?? 1];
     const ops = C.map(c => ({ label: criaNome3(c) + (c.ferido ? ' (ferido)' : ''), right: 'nv ' + c.lv, d: (INIM3[c.id] || {}).nome + ' · ' + (PAPEL_CRIA3[c.id] || '') + ' · humor: ' + hum(c) + (c.quedas ? ' · quedas seguidas: ' + c.quedas + '/3' : '') }));
-    const i = await list({ x: -OXW() + Math.max(6, (W - 220) / 2), y: 50, w: 220, title: 'Inventário vivo (' + C.length + '/' + vagasVivo3() + ')  controle ' + controle3(G.grupo3.find(m => m.id === 'bau')), items: ops, desc: n => ops[n] && ops[n].d, descY: 200 });
-    if (i < 0) return; const c = C[i], b = INIM3[c.id] || {};
+    ops.unshift({ label: '? Vagas e limites', right: '', d: 'Guardadas ' + C.length + '/' + vagasVivo3() + ' · com nome ' + batizados3() + '/' + vagasNome3() + ' · soltas na luta ' + controle3(G.grupo3.find(m => m.id === 'bau')) });   // v42
+    const i0 = await list({ x: -OXW() + Math.max(6, (W - 220) / 2), y: 50, w: 220, title: 'Inventário vivo (' + C.length + '/' + vagasVivo3() + ')  controle ' + controle3(G.grupo3.find(m => m.id === 'bau')), items: ops, desc: n => ops[n] && ops[n].d, descY: 200 });
+    if (i0 < 0) return;
+    if (i0 === 0) { const b0 = G.grupo3.find(m => m.id === 'bau');
+      await say('[Três contas diferentes. — GUARDADAS: quantas criaturas cabem aqui dentro (' + C.length + '/' + vagasVivo3() + '; 4, +1 no nível 45, +1 no 60).]', 'sis');
+      await say('[COM NOME: quantas podem ser batizadas no Grimório, ao todo (' + batizados3() + '/' + vagasNome3() + '; 2, +1 no nível 45, +1 no 60, máximo 4). O nome é para sempre: para abrir vaga, só libertando um batizado.]', 'sis');
+      await say('[SOLTAS NA LUTA: quantas podem estar fora da tampa ao mesmo tempo (' + controle3(b0) + '; 2, +1 no nível 50, +1 com acessório de domador).]', 'sis'); continue; }
+    const i = i0 - 1; const c = C[i], b = INIM3[c.id] || {};
     const tecs = Object.keys(TEC3).filter(k => TEC3[k].cria && TEC3[k].quem === c.id);
     await panel([criaNome3(c) + (c.batizado ? '  (' + b.nome + ')' : '') + '   nível ' + c.lv + '   (' + (c.xp || 0) + '/' + (2 + c.lv) + ' lutas)', 'Papel: ' + (PAPEL_CRIA3[c.id] || '?') + '   Humor: ' + hum(c) + (c.ferido ? '   FERIDO' : '') + (c.quedas ? '   quedas ' + c.quedas + '/3' : ''),
       ...tecs.map(k => (TEC3[k].batiz && !c.batizado ? '[nome] ' : '') + TEC3[k].nm + ': ' + TEC3[k].d)], { title: 'Ficha', x: -OXW() + 8, y: 46, w: Math.min(W - 16, 400) });

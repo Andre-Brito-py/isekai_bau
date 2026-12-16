@@ -54,11 +54,11 @@ for (const k of ['chamarAmp', 'chamarSino']) { const T = TEC3[k]; if (!T) contin
 telaBatizar3 = async function () {
   if (!G.criaturas.length) { await sis19('Resposta', 'Nenhum indivíduo no inventário vivo. Procedimento indisponível.'); return; }
   const ops = G.criaturas.map(c => ({ label: (c.batizado ? c.batizado + ' (' + INIM3[c.id].nome + ')' : c.nome), right: 'nv ' + c.lv, d: c.batizado ? 'Já tem nome. PV x1,4, ATQ x1,3. Segue você com mais vontade.' : 'Sem nome ainda.' }));
-  const i = await list({ x: -OXW() + Math.max(6, (W - 220) / 2), y: 60, w: 220, title: 'Batizar (' + batizados3() + '/' + BATIZAR_VAGAS3 + ' nomes)', items: ops, desc: n => ops[n] && ops[n].d, descY: 200 });
+  const i = await list({ x: -OXW() + Math.max(6, (W - 220) / 2), y: 60, w: 220, title: 'Batizar (' + batizados3() + '/' + vagasNome3() + ' nomes)', items: ops, desc: n => ops[n] && ops[n].d, descY: 200 });
   if (i < 0) return; const c = G.criaturas[i]; if (c.batizado) { await sis19('Resposta', c.batizado + ' já possui um Nome. Um segundo Nome não é possível.'); return; }
-  if (batizados3() >= BATIZAR_VAGAS3) { await sis19('Resposta', 'Negado. O Grimório comporta ' + BATIZAR_VAGAS3 + ' nomes de criatura nesta altura. Cada nome é um pedaço seu escrito fora de você.'); return; }
+  if (batizados3() >= vagasNome3()) { await sis19('Resposta', 'Negado. O Grimório comporta ' + vagasNome3() + ' nomes de criatura agora. Cada nome é um pedaço seu escrito fora de você. (Mais um nome cabe no nível 45 e outro no 60; no máximo 4. Para abrir vaga antes, só libertando um batizado.)'); return; }
   const bau = G.grupo3.find(m => m.id === 'bau'), custo = Math.round((bau.mmp || 100) * 0.06);
-  sfx('rune'); await sis19('Habilidade Avaliar', 'Utilizando Avaliar no indivíduo "' + c.nome + '"... Análise concluída. Espécie: ' + INIM3[c.id].nome + '. Nível ' + c.lv + '. Afinidade com o portador: alta. Vagas no Grimório: ' + batizados3() + '/' + BATIZAR_VAGAS3 + '.');
+  sfx('rune'); await sis19('Habilidade Avaliar', 'Utilizando Avaliar no indivíduo "' + c.nome + '"... Análise concluída. Espécie: ' + INIM3[c.id].nome + '. Nível ' + c.lv + '. Afinidade com o portador: alta. Vagas no Grimório: ' + batizados3() + '/' + vagasNome3() + '.');
   const r = await choose('[{y}Pergunta:{/} Deseja executar o procedimento de NOMEAÇÃO? Custo: PM máximo do baú -' + custo + '. O nome fica escrito no Grimório para sempre.]', ['Sim', 'Não'], 'sis', 1);
   if (r !== 0) { await sis19('Resposta', 'Procedimento cancelado.'); return; }
   let nm = ''; for (let k = 0; k < 3 && !nm; k++) nm = ((await textInput('O nome verdadeiro', '', 12, 'Como ' + c.nome + ' vai se chamar? (até 12 letras)')) || '').trim();
