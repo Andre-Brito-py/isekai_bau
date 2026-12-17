@@ -147,7 +147,7 @@ const diaCx45 = () => { const h = typeof H5 === 'function' ? H5() : hora3() / 60
   else { n.anda = false; if (--n.espera <= 0) { n.espera = ri5(60, 180); n.gira = 40; } }
   if (n.gira > 0) { n.gira--; n.dir = [[0, 1], [1, 0], [0, -1], [-1, 0]][Math.floor(n.gira / 5) % 4]; }   // pirueta parada
   n.f++; }; }
-{ const _sn45 = vmSprNPC; vmSprNPC = function (n, t) { if (n.k === 'caixa45') { const c = libertaArt45(t, '', n.anda || n.gira > 0 ? n.dir : null); const m = c && meia(c); if (m && c._esq) m._esq = true; return m; } return _sn45.apply(this, arguments); }; }
+{ const _sn45 = vmSprNPC; vmSprNPC = function (n, t) { if (n.k === 'caixa45') { const c = libertaArt45(t, '', n.anda || n.gira > 0 ? n.dir : null, (t % 240) > 90); const m = c && meia(c); if (m && c._esq) m._esq = true; return m; } return _sn45.apply(this, arguments); }; }
 const FALA45 = () => { const nf = (filhote3() || {}).nome || 'o dragão', L = [
   '* ' + nmCx45() + ' faz uma reverência de bailarina, a saia de tule abrindo como flor. "Bom dia, baú! Hoje eu toco só de dia. Eu prometi."',
   '* Ela mostra a chave de corda nas costas. "Gira um pouquinho? Só um pouquinho. Não precisa. Eu só gosto quando alguém gira."',
@@ -170,7 +170,44 @@ async function falarCx45() { const F = G.flags; F.cf45 = (F.cf45 || 0) + 1; cons
     const n = { id: 'caixaC45', p: 'caixa45', x: 12, y: 13, falas: 'caixaC45', rot: [[12, 13, 'olhar', 360, 'down'], [21, 15, 'dormir', 500, 'down'], [8, 12, 'olhar', 260, 'up']] };
     const one = _np45.call(this, { npcs: [n] })[0]; if (one) L.push(one); } } catch (e) { }
   return L; }; }
-{ const _sg45 = sprGente12; sprGente12 = function (n, t) { if (n && n.p === 'caixa45') { const dorme = n.rot && n.rot[n.ri] && n.rot[n.ri][2] === 'dormir' && !n.mov; const c = libertaArt45(t, dorme ? 'canta' : '', n.mov ? n.dir : null); const m = c && meia(c); if (m && c._esq) m._esq = true; return m; } return _sg45.apply(this, arguments); }; }
+{ const _sg45 = sprGente12; sprGente12 = function (n, t) { if (n && n.p === 'caixa45') { const dorme = n.rot && n.rot[n.ri] && n.rot[n.ri][2] === 'dormir' && !n.mov; const c = libertaArt45(t, dorme ? 'canta' : '', n.mov ? n.dir : null, true); const m = c && meia(c); if (m && c._esq) m._esq = true; return m; } return _sg45.apply(this, arguments); }; }
 FALA_ESP12.caixaC45 = async () => { await say(['* ' + nmCx45() + ' está sentada no tapete, cantarolando sem som: só mexe a boca, para não fazer ninguém dormir.', '* Ela mostra uma coisa: a Lume costurou uma capinha de lã para a chave de corda dela. "Para não pegar frio na corda."', '* Ela já está meio dormindo, encostada na ' + nmTampa29() + '. A chave de corda gira devagarinho sozinha, como um coração.'][ri5(0, 2)]); return true; };
 Object.defineProperty(NOME12, 'caixa45', { get: () => 'Falar com ' + nmCx45(), configurable: true });
 { const _fe45 = typeof furosExtra12 === 'function' ? furosExtra12 : null; furosExtra12 = function (furo, npcs) { if (_fe45) _fe45(furo, npcs); for (const n of npcs || []) if (n.p === 'caixa45') furo(n.px, n.py - 6, 26, 0.7); }; }
+
+// ---------- v46: NOTAS ANIMADAS POR CÓDIGO (as folhas novas vêm sem notas; pedido do usuário) ----------
+// idle: 3 notas sobem balançando e somem; ataque: anel de 6 notas girando; canta (ninar): notas lentas, largas.
+// A arte ganha uma margem (em cima e dos lados, nunca embaixo: o pé continua no mesmo lugar).
+const NOTA45 = ['.##.', '.#.#', '.#..', '##..', '##..'];   // colcheia 4x5
+const NOTA45b = ['.##', '.#.', '.#.', '##.', '##.'];       // semínima
+function notaPix45(x, X, Y, tipo, al, e = 2) {   // e = tamanho do pixel da nota (2: continua visível com a arte reduzida pela metade na luta e no vale)
+  const P = tipo ? NOTA45b : NOTA45; x.globalAlpha = al;
+  for (let j = 0; j < P.length; j++) for (let i = 0; i < P[j].length; i++) if (P[j][i] === '#') { x.fillStyle = '#4a2a7a'; x.fillRect(X + (i - 1) * e, Y + (j - 1) * e, e * 3, e * 3); }
+  for (let j = 0; j < P.length; j++) for (let i = 0; i < P[j].length; i++) if (P[j][i] === '#') { x.fillStyle = (i + j) % 3 ? '#d8b8ff' : '#f4e8ff'; x.fillRect(X + i * e, Y + j * e, e, e); }
+  x.globalAlpha = 1;
+}
+const NOTAS_CACHE45 = new WeakMap();
+function comNotas45(c, step, modo) {
+  if (!c || !modo) return c; let M = NOTAS_CACHE45.get(c); if (!M) { M = {}; NOTAS_CACHE45.set(c, M); }
+  const k = modo + step; if (M[k]) return M[k];
+  const m = 16, g = mk(c.width + m * 2, c.height + m), x = g.getContext('2d'), w = g.width, h = g.height, cx = w / 2;
+  if (modo === 'atk') {   // atrás e na frente: metade do anel antes da arte, metade depois
+    const pts = []; for (let i = 0; i < 6; i++) { const a = step / 12 * Math.PI * 2 + i * Math.PI / 3; pts.push([cx + Math.cos(a) * (w / 2 - 8) - 4, h * 0.55 + Math.sin(a) * h * 0.16 - 2, Math.sin(a), i % 2]); }
+    for (const p of pts) if (p[2] < 0) notaPix45(x, p[0], p[1], p[3], 0.7);
+    x.drawImage(c, m, m); for (const p of pts) if (p[2] >= 0) notaPix45(x, p[0], p[1], p[3], 1);
+  } else {
+    x.drawImage(c, m, m); const n = modo === 'canta' ? 4 : 3, vel = modo === 'canta' ? 2 : 3;
+    for (let i = 0; i < n; i++) { const ph = (step + i * Math.floor(12 / n)) % 12; if (ph > 10) continue;
+      const lado = i % 2 ? 1 : -1, X = cx + lado * (w * 0.3 + Math.sin(ph / 12 * Math.PI * 2 + i) * (modo === 'canta' ? 6 : 3)) - 4, Y = h * 0.6 - ph * vel * 1.5;
+      notaPix45(x, X, Y, i % 2, ph > 7 ? (10 - ph) / 3 : Math.min(1, ph / 2 + 0.3)); }
+  }
+  g._esq = c._esq; return M[k] = g;
+}
+const passo45 = t => Math.floor(t / 6) % 12;
+// a selada (inimiga e cenas): notas em pé e no ataque
+{ const _cxn = caixaArt10; caixaArt10 = function (f, est) { const c = _cxn.apply(this, arguments); if (!iaOk45('cx_frente') || est === 'hit') return c;
+  return comNotas45(c, (f * 2) % 12, est === 'atk' ? 'atk' : 'idle'); }; }
+// a liberta
+{ const _lbn = libertaArt45; libertaArt45 = function (t, est, dir, semNota) { const c = _lbn.apply(this, arguments);
+  if (semNota || est === 'hit' || !iaOk45('cl_frente')) return c;
+  return comNotas45(c, passo45(t), est === 'atk' ? 'atk' : est === 'canta' ? 'canta' : 'idle'); }; }
