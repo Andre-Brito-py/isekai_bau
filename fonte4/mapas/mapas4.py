@@ -266,6 +266,99 @@ m.npc('lobo','loboM',50,10,'lobo4',rot=[[50,10,'vigiar',900,'down']])
 m.npc('jardineiro','passante',30,28,'jardim4',rot=[[30,28,'varrer',500,'left'],[18,27,'varrer',400,'right']],casa=1)
 m.fim('embaixadas','O Distrito das Embaixadas','reino',[2,17])
 
+
+# ======================= O NORTE (T4 Cap. 2) =======================
+# Tiles: 'k' neve · ',' trilha de neve batida · 'g' gelo · 'r' rocha · '~' água · 'q' fonte quente (sólida, vapor)
+# ---- A Estrada do Norte (64x46): mapa de caminhos. Do sul (a carroça) para o norte (a Alcateia); a oeste a Fazenda dos
+# Brum (o conflito lobos x fazendeiros), a leste uma ruína com baú e o Círculo de Calmaria; no meio, a fonte quente.
+m=M(64,46,'k'); g=m.g
+R(g,0,0,64,2,'r'); R(g,0,0,2,46,'r'); R(g,62,0,2,46,'r'); R(g,0,44,64,2,'r')
+def trilha(pts,w=2):
+    for (x0,y0),(x1,y1) in zip(pts,pts[1:]):
+        x,y=x0,y0
+        while (x,y)!=(x1,y1):
+            R(g,x,y,w,w,',')
+            if x!=x1: x+= 1 if x1>x else -1
+            elif y!=y1: y+= 1 if y1>y else -1
+        R(g,x,y,w,w,',')
+trilha([(31,44),(31,34),(30,26),(31,16),(31,2)])        # o caminho principal
+trilha([(30,30),(20,30),(12,28),(8,24)])                # para a fazenda
+trilha([(32,22),(42,22),(50,18),(54,12)])               # para a ruína
+trilha([(42,22),(48,30),(52,36)])                       # para o Círculo
+trilha([(31,16),(22,12),(16,8)])                        # atalho do pinheiral (perigoso)
+for y in range(3,14):
+    for x in range(40,47):
+        if ((x-43)/3.5)**2+((y-8)/5)**2<=1: g[y][x]='g'  # lago congelado
+R(g,26,24,3,2,'q'); R(g,34,24,3,2,'q')
+m.d('vapor',26,23,3,1,solid=False); m.d('vapor',34,23,3,1,solid=False)
+m.d('marco',29,27); m.spot(29,27,'A fonte quente (descansar e salvar)',fn='fonte4')
+m.predio(3,18,9,6,'cabanaPele','A Fazenda dos Brum',7,ks=['fazenda'],placa='')
+m.predio(13,19,5,4,'celeiro','Celeiro',None)
+m.d('cerca',3,25,14,1); 
+m.predio(50,6,8,5,'ruina','Ruína do posto da Coroa',None)
+m.d('bauTesouro',53,12); m.spot(53,12,'Um baú esquecido',fn='tesouro_n1')
+m.d('circulo',50,35,5,4,solid=False); m.spot(52,37,'O Círculo de Calmaria',ks=['circulo1'])
+for (x,y) in [(5,5),(8,10),(12,4),(18,16),(24,5),(36,4),(38,14),(57,24),(58,30),(20,36),(10,38),(44,40),(56,42),(6,32),(40,32),(24,40),(14,14),(46,26)]:
+    m.d('pinheiro',x,y)
+for (x,y) in [(4,40),(16,42),(48,42),(58,4),(36,40)]: m.d('pedraNeve',x,y)
+m.saida(31,45,2,1,'Voltar para a carroça (a Capital)',ks=['volta'])
+R(g,31,0,2,2,','); m.saida(31,0,2,1,'A Alcateia',para='alcateia',chega=[25,32])
+m.npc('fazendeiro','fazendeiro',8,26,'fazendeiro4',rot=[[8,26,'olhar',600,'down'],[14,26,'carregar',400,'right']],ks=['fazenda'])
+m.npc('fazendeira','fazendeira',16,26,'fazendeiro4',rot=[[16,26,'varrer',600,'left']])
+m.npc('pl1','loboP4',31,36,'',rot=[[31,37,'vigiar',200,'down'],[30,31,'vigiar',200,'up']],luta='lobosP')
+m.npc('pl2','ursoG4',22,12,'',rot=[[22,12,'vigiar',300,'left'],[17,9,'vigiar',300,'left']],luta='urso')
+m.npc('pl3','batedor4',46,21,'',rot=[[46,21,'vigiar',300,'right'],[50,19,'vigiar',300,'up']],luta='batedores')
+m.npc('pl4','loboP4',31,10,'',rot=[[31,10,'vigiar',200,'up'],[32,6,'vigiar',200,'up']],luta='lobosP2')
+m.fim('norteEstrada','A Estrada do Norte','neve',[31,42])
+
+# ---- A Alcateia (52x36): a aldeia do povo-lobo. Cabanas de pele e madeira, a Grande Toca de Kaarvo, as fontes quentes,
+# a Pedra do Uivo (a prova), o caminho para a geleira (a pele velha do Sopro do Inverno) ao norte.
+m=M(52,36,'k'); g=m.g
+R(g,0,0,52,2,'r'); R(g,0,0,2,36,'r'); R(g,50,0,2,36,'r'); R(g,0,34,52,2,'r')
+R(g,24,2,3,32,','); R(g,4,20,44,2,',')
+m.predio(18,3,15,8,'toca','A Grande Toca de Kaarvo',25,ks=['toca'],placa='')
+m.predio(4,4,8,6,'cabanaPele','Cabana',None); m.predio(4,12,8,6,'cabanaPele','Cabana do curtidor',None)
+m.predio(38,4,9,6,'cabanaPele','Cabana',None); m.predio(38,12,9,6,'cabanaPele','Cabana do caçador',None)
+m.predio(4,24,8,6,'cabanaPele','Cabana',None); m.predio(39,24,8,6,'cabanaPele','Cabana',None)
+R(g,15,25,4,3,'q'); R(g,32,25,4,3,'q'); m.d('vapor',15,24,4,1,solid=False); m.d('vapor',32,24,4,1,solid=False)
+m.d('pedraUivo',23,13,5,3); m.spot(25,15,'A Pedra do Uivo',ks=['uivo'])
+m.d('totem',20,12); m.d('totem',30,12); m.d('fogueiraL',14,20)
+m.d('marco',27,22); m.spot(27,22,'Marco de pedra (salvar)',fn='marco4')
+for (x,y) in [(3,32),(13,3),(35,3),(48,30),(46,20),(2,22)]: m.d('pinheiro',x,y)
+R(g,24,0,3,2,','); m.saida(24,0,3,1,'A geleira (a pele velha do Sopro)',ks=['geleira'])
+R(g,24,34,3,2,','); m.saida(24,35,3,1,'A Estrada do Norte',para='norteEstrada',chega=[31,3])
+m.npc('kaarvo','kaarvoM',25,12,'kaarvo4',rot=[[25,12,'vigiar',900,'down']],ks=['toca'])
+m.npc('caio','caioL',28,22,'caio4',rot=[[28,22,'olhar',600,'down'],[22,21,'olhar',400,'left']],ks=['caio'],cond='caio4')
+m.npc('lobo1','lobo1',10,21,'alcateia4',rot=[[10,21,'carregar',400,'right'],[20,21,'olhar',300,'right']])
+m.npc('lobo2','lobo2',36,21,'alcateia4',rot=[[36,21,'vigiar',600,'left'],[44,22,'olhar',300,'right']])
+m.npc('lobo3','lobo3',16,29,'alcateia4',rot=[[16,29,'sentar',800,'up']])
+m.npc('anciao','lobo4',30,29,'anciao4',rot=[[30,29,'sentar',900,'up']])
+m.npc('filhoteL','loboF',20,23,'filhotes4',rot=[[20,23,'brincar',300,'down'],[30,23,'brincar',300,'down']])
+m.fim('alcateia','A Alcateia','neve',[25,32])
+
+# ---- A Pele Velha (a geleira por dentro), dois andares ----
+m=M(48,32,'r'); g=m.g
+def sala(x,y,w,h): R(g,x,y,w,h,'g')
+sala(20,26,8,6); sala(22,18,4,8); sala(6,14,36,5); sala(6,4,6,10); sala(36,4,8,10); sala(14,2,20,4); sala(20,6,4,8)
+R(g,12,8,2,2,'g')
+for (x,y) in [(9,15),(15,17),(33,15),(38,7),(24,3),(8,6)]: m.d('loboGelo',x,y)
+m.d('marco',24,28); m.spot(24,28,'Marco de gelo (salvar)',fn='marco4')
+m.d('bauTesouro',40,5); m.spot(40,5,'Um baú preso no gelo',fn='tesouro_g1')
+m.d('paredeRastro',12,10,2,1); m.spot(12,10,'Uma parede de gelo fina, com cheiro de lobo',w=2,fn='faro4')
+m.npc('gp1','loboP4',24,16,'',rot=[[24,16,'vigiar',200,'left'],[24,22,'vigiar',200,'down']],luta='lobosP3')
+m.npc('gp2','batedor4',30,16,'',rot=[[30,16,'vigiar',300,'right'],[38,16,'vigiar',300,'right']],luta='batedores2')
+m.npc('gp3','ursoG4',10,8,'',rot=[[10,8,'vigiar',300,'up'],[8,12,'vigiar',300,'down']],luta='urso2')
+R(g,22,0,4,2,'g'); m.saida(22,0,4,1,'Descer mais fundo',para='geleira2',chega=[22,28])
+R(g,22,31,4,1,'g'); m.saida(22,31,4,1,'Sair da pele (a Alcateia)',ks=['saiGeleira'])
+m.fim('geleira1','A Pele Velha · o ventre','gelo',[24,29])
+m=M(46,32,'r'); g=m.g
+R(g,20,24,6,8,'g'); R(g,8,16,30,8,'g'); R(g,16,4,14,12,'g')
+for (x,y) in [(10,18),(14,22),(32,18),(36,22),(18,6),(28,6),(12,20),(34,20)]: m.d('loboGelo',x,y)
+R(g,16,4,14,1,'g'); m.d('tronoGelo',21,4,4,2)
+m.spot(23,6,'O Norte Parado',w=2,ks=['chefe2'])
+m.d('marco',25,26); m.spot(25,26,'Marco de gelo (salvar)',fn='marco4')
+R(g,20,31,6,1,'g'); m.saida(20,31,6,1,'Subir (o ventre)',para='geleira1',chega=[23,2])
+m.fim('geleira2','A Pele Velha · o coração','gelo',[22,28])
 # ======================= validação =======================
 def andavel(c): return c not in SOLID and c!='X'
 ok=True
@@ -304,7 +397,7 @@ open('/home/claude/rpg4/src/t4_reino_mapas.js','w').write('// gerado por rpg4/ma
 # prévia
 try:
     from PIL import Image, ImageDraw
-    COR={',':(150,144,160),';':(90,140,72),'t':(140,106,72),'p':(196,184,160),'=':(110,100,110),'.':(154,112,72),'~':(58,100,150),'#':(120,120,130),'X':(60,50,60),'r':(80,70,70),'W':(230,200,80),'s':(224,212,176)}
+    COR={'k':(230,236,244),'g':(170,210,235),'q':(90,170,190),',':(150,144,160),';':(90,140,72),'t':(140,106,72),'p':(196,184,160),'=':(110,100,110),'.':(154,112,72),'~':(58,100,150),'#':(120,120,130),'X':(60,50,60),'r':(80,70,70),'W':(230,200,80),'s':(224,212,176)}
     for nome,d in MAPAS.items():
         im=Image.new('RGB',(d['w']*6,d['h']*6)); dr=ImageDraw.Draw(im)
         for y,row in enumerate(d['rows']):

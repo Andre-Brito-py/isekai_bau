@@ -104,6 +104,7 @@ function histT4_4() {
 async function capitulo1_4(cont) {
   const F = G.flags;
   if (!cont || !F.c4s) { if (!F.c4s) { await prologo1_4(); F.c4s = 1; G.hora3 = Math.floor(hora3() / 1440) * 1440 + 9 * 60; irPara4('capital', 8, 11); salvar3(); } }
+  if (cont && F.pos4) irPara4(F.pos4[0], F.pos4[1], F.pos4[2]);
   if (F.c4s >= 5 && !F.c4FimCard) { F.c4FimCard = true; salvar3(); }
   await reino4();
 }

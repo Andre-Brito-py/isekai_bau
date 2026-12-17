@@ -215,21 +215,24 @@ function opsReino4() {
     { k: 'salvar', label: 'Salvar', d: 'Guardar o jogo aqui.' }];
   return ops;
 }
+// o laço vale para qualquer região (o reino, o Norte...): REINO4.grupo diz em qual grupo de mapas o baú está
+const grupoDe4 = mapa => Object.keys(GRUPO12).find(g => /4$/.test(g) && GRUPO12[g].includes(mapa)) || 'reino4';
 async function reino4() {
   for (;;) {
     G.humano3 = fase3() !== 'noite' && fase3() !== 'madrugada';
-    const ops = opsReino4(); REINO4.anda = true; let i;
-    try { CID12.ativo = true; i = await cidade12('reino4', ops); } finally { CID12.ativo = false; REINO4.anda = false; }
+    const grupo = REINO4.grupo || 'reino4', ops = opsReino4().concat(typeof opsRegiao4 === 'function' ? opsRegiao4(grupo) : []); REINO4.anda = true; let i;
+    try { CID12.ativo = true; i = await cidade12(grupo, ops); } finally { CID12.ativo = false; REINO4.anda = false; }
     if (i == null || i < 0) continue;
     const k = ops[i].k; await usarReino4(k); salvar3();
     if (REINO4.sair) { REINO4.sair = false; return; }
   }
 }
-// ir para um lugar do reino (história)
-function irPara4(mapa, x, y) { CID12.ult.reino4 = mapa; CID12.pos[mapa] = [x * 16 + 8, y * 16 + 14]; }
+// ir para um lugar (história, viagem)
+function irPara4(mapa, x, y) { const g = grupoDe4(mapa); REINO4.grupo = g; G.flags.grupo4 = g; CID12.ult[g] = mapa; CID12.pos[mapa] = [x * 16 + 8, y * 16 + 14]; G.flags.pos4 = [mapa, x, y]; }
 async function usarReino4(k) {
   const H = histT4_4();
   if (H && H.ks && H.ks.includes(k)) { await H.run(); return; }
+  if (typeof usarRegiao4 === 'function' && await usarRegiao4(k)) return;
   switch (k) {
     case 'hist': if (H) { await say('* No quadro de avisos: "' + H.nm + '". ' + H.d); } else await say('* O quadro de avisos do reino: horário do bonde, a feira de quinta, um gato perdido ("atende por Tampa, não atende por nada"), e a próxima Audiência.'); return;
     case 'casa': await entrarCasaBau6(); return;
@@ -296,3 +299,5 @@ async function lojaReino4(qual) {
 
 // segurança: o menu da luta não desenha se a luta já acabou (evita a tela de erro)
 { const _dmb4 = desenhaMenuBatalha6; desenhaMenuBatalha6 = function () { if (!AR) return; return _dmb4.apply(this, arguments); }; }
+// salvar guarda onde o baú está (mapa e casa), para "Continuar" voltar ali
+{ const _sv4 = salvar3; salvar3 = function () { try { if (G.flags && G.flags.t4 && CID12.d && CID12.P) { const key = Object.keys(CIDADES12).find(k => CIDADES12[k] === CID12.d); if (key && grupoDe4(key) && GRUPO12[grupoDe4(key)].includes(key)) G.flags.pos4 = [key, Math.floor(CID12.P.x / 16), Math.floor((CID12.P.y - 2) / 16)]; } } catch (e) { } return _sv4.apply(this, arguments); }; }
