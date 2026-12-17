@@ -642,6 +642,7 @@ async function cenaPorta10() {
     await say('Isso... não é justo. Eu estava bonita. Eu estava eterna.', 'ada10');
     await say('Você estava com fome. — Aqui dentro não tem fome. Aqui dentro, o que é guardado não é digerido, e não digere ninguém. Eu vou te mostrar.', 'sis');
     await say('Eu vou comer tudo o que tem aqui. Cada lembrança dele. E quando não sobrar nada, eu sou a dona da casa.', 'ada10');
+    if (!F.mocaEvo48) await evoMoca48();
     await sis19('Aviso', 'EU ESTOU NO CONTROLE. Ada: 3 CAMADAS DE ÂMBAR (dano x0,3). FICHA ABERTA tira uma camada: o que não fecha não se digere. A cada 4 rodadas ela DIGERE uma lembrança e fecha uma camada. As lembranças dele lutam do nosso lado. Protege elas.');
     await fadeOut(10);
     for (const m of G.grupo3) m.hp = m.mhp;
@@ -669,6 +670,7 @@ async function escolhas10() {
   await fadeOut(12);
   cena3(t => bgFundo10(t, true), so7([atorEu(86, 184), atMoca10(124, 186), atAdaR10(170, 186)])); await fadeIn(12);
   await say('* O baú está aqui dentro agora, de alguma forma. De forma humana. No fundo de si mesmo.');
+  if (F.mocaEvo48) { await say('...Você mudou.', 'me'); await say('[Eu me arrumei. A casa ia receber visita. — Depois você elogia. Agora tem uma moça de gorro esperando.]', 'sis'); }
   const ops = [
     { curto: 'Guardar', txt: '"Fica aqui. Guardada. O que está guardado não é digerido, e não digere ninguém. Nem você."' },
     { curto: 'Devolver as horas', txt: '(O mordomo devolve os novecentos anos que ela tomou. De uma vez.)' }];
@@ -799,7 +801,7 @@ async function epilogo10() {
   await say('[...Eu ainda vou ler você todo dia. Só que agora, por gosto.]', 'sis');
   await fadeOut(30);
   darEquip3('tampaMundo10'); F.c10Fim = true; F.c10Pt = 9; salvar3();
-  try { localStorage.setItem('renasci_heranca3', JSON.stringify({ v: 1, nome: G.name, especie: G.species, nomeMoca: G.nomeMoca, nacao: nomeVila3(), bandeira: F.c10Band, ada: F.c10Ada, escada: F.c10Escada, lembr: F.c10Lembr, tiago: F.c10Tiago, jorge: !!F.c10Jorge, quarto: !!F.c10Quarto, caixa: !!F.c10Caixa, grupo: G.grupo3.map(m => ({ id: m.id, lv: m.lv })) })); } catch (e) { }
+  try { localStorage.setItem('renasci_heranca3', JSON.stringify({ v: 1, nome: G.name, especie: G.species, nomeMoca: G.nomeMoca, nacao: nomeVila3(), bandeira: F.c10Band, ada: F.c10Ada, escada: F.c10Escada, lembr: F.c10Lembr, tiago: F.c10Tiago, jorge: !!F.c10Jorge, quarto: !!F.c10Quarto, caixa: !!F.c10Caixa, mocaEvo: !!F.mocaEvo48, grupo: G.grupo3.map(m => ({ id: m.id, lv: m.lv })) })); } catch (e) { }
 }
 async function creditos10() {
   playMusic && TRACKS.creditos10 && playMusic('creditos10');

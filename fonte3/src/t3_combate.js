@@ -127,7 +127,7 @@ calc3 = function (a, d, pow, mag) {
   if (u.st.reflete > 0) { d = Math.round(d * 0.5); u.st.reflete--; o.tag = (o.tag ? o.tag + ' ' : '') + 'REFLETE'; AR._reflete = u; }
   if (u.st.sono) { u.st.sono = 0; num(u, 'ACORDOU', '#b0a0ff'); }
   // Pressentimento (Voz de Âmbar): 1 vez por luta, um aliado que cairia fica com 1
-  if (u.lado === 'p' && !u.invocada && u.hp - d <= 0 && mocaT3() && !AR._pressent) { AR._pressent = true; d = u.hp - 1; o.tag = 'PRESSENTIMENTO'; falaArena('[Eu vi chegando.] ' + u.nome + ' fica de pé com 1.'); }
+  if (u.lado === 'p' && !u.invocada && u.hp - d <= 0 && mocaT3() && (AR._pressent || 0) < (G.flags.mocaEvo48 ? 2 : 1)) { AR._pressent = (AR._pressent || 0) + 1; d = u.hp - 1; o.tag = 'PRESSENTIMENTO'; falaArena('[Eu vi chegando.] ' + u.nome + ' fica de pé com 1.'); }
   if (u.lado === 'p') ambar3(4); else if (AR.vez && AR.vez.id === 'bau') ambar3(6);
   return _d.call(this, u, d, cor, o);
 }; }

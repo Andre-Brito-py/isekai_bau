@@ -1261,6 +1261,13 @@ v45 (t3_caixa45.js + t3_arte_caixa.js; folhas do usuário em arte_ia/caixa) — 
 v46 — CAIXA: folhas novas do usuário SEM notas (as antigas ficaram como caixa_*_v1.png) + NOTAS ANIMADAS POR CÓDIGO (comNotas45 em t3_caixa45.js): parada = 3 notas sobem balançando e somem; ataque = anel de 6 notas girando (metade atrás, metade na frente); canta = 4 notas lentas e largas. Pixel da nota 2x (continua visível na luta e no vale, onde a arte é reduzida pela metade). Sem notas: dano; dormindo em casa; no vale, só a cada ~4 s.
 v47 (t3_guard46.js) — INVOCAR GUARDADO: Chamar Ampulheta / Sino / Caixa saem da lista de técnicas do baú e viram UMA técnica (invocarGuardado46: 4 AÇ, 20 PM, T 50) que abre a escolha; cada Guardado segue 1x por luta (u.rec[k] = 99) e com o próprio custo (diferença de PM cobrada na escolha; cancelar devolve). O dragão e a Tampinha continuam como antes. Mantido igual na T4.
 v48 — INVOCAR GUARDADO VIRA ITEM PRÓPRIO DO MENU DA VEZ do baú (entre Soltar e Guardar; menuVez3b em t3_batalha2.js), fora da lista de Técnicas (o usuário não achou lá). Mostra 'já vieram' quando os três já saíram. Na luta da Rainha (Cap. 10, fase 1) o mordomo já está em campo de propósito (cfg.c7.horacio), e lá o Invocar não oferece ele.
+v49 — A EVOLUÇÃO DA MOÇA (t3_moca48.js; pedido do usuário: "a rainha quer morar dentro do baú... oportunidade para a moça
+     de âmbar/catálogo passar por mais uma evolução"). No FUNDO DO BAÚ, antes da fase 3: Ada quer ser "a dona da casa"; as estantes
+     acendem, as páginas do Catálogo se costuram no vestido: "Catálogo" vira ARQUIVO, título A DONA DA CASA (G.flags.mocaEvo48;
+     herança renasci_heranca3.mocaEvo). Arte retocada no código (vestido dourado, 3 páginas acesas girando = coroa que não encosta).
+     Efeitos: Âmbar começa em 40; Pressentimento 2x por luta; Avaliar sem custo de ação; ARQUIVAR (Âmbar 100: cancela golpe
+     preparado, escudo 0, LENTO 2, tira 1 camada da Ada). Nas escolhas o baú nota ("Você mudou."). Quem já passou: cena curta na sede.
+     T4: o Arquivo é o ponto de partida da moça (próximas funções a partir dele).
 -->
 <style>
 :root{

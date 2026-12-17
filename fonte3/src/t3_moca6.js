@@ -24,7 +24,7 @@
   if (A) { const primeira = !G.flags.mpPrimeira6; G.flags.mpPrimeira6 = true;
     for (const u of A.u) if (u.lado === 'p' && !u.invocada) { const m = (G.grupo3 || []).find(q => q.id === u.id); if (!primeira && m && m.mp != null && m.mp < (m.mmp || 0)) u.mp = clamp(m.mp, 0, u.mmp); } }
   if (A && p && p.then) p.then(() => { for (const u of A.u) if (u.lado === 'p' && !u.invocada) { const m = (G.grupo3 || []).find(q => q.id === u.id); if (m) m.mp = Math.max(0, Math.round(u.mp)) >= (u.mmp || 0) ? m.mmp : Math.max(0, Math.round(u.mp)); } });
-  if (A) { A.ambar = mocaT3() ? Math.max(A.ambar || 0, 25) : 0; A.falaMoca = null; A._mocaCd = {}; }
+  if (A) { A.ambar = mocaT3() ? Math.max(A.ambar || 0, G.flags.mocaEvo48 ? 40 : 25) : 0; A.falaMoca = null; A._mocaCd = {}; }
   return p;
 }; }
 
@@ -92,24 +92,26 @@ function miraDe6(e) { const alvos = AR.u.filter(o => o.lado === 'p' && o.hp > 0)
 { const _ow6m = openWin; openWin = function (w) {
   if (w && w.type === 'list' && w.o && w.o.batalha6 && mocaT3()) { const it = w.o.items, u = w.o.batalha6, a = it.find(q => q.k === 'ambar');
     if (a) { const n = Math.floor(AR.ambar || 0), li = it.findIndex(q => q.k === 'ler'); if (li >= 0) it.splice(li, 1);
-      Object.assign(a, { label: G.nomeMoca, right: (n >= 100 ? 'ÂMBAR!' : 'Âmbar ' + n), disabled: false, d: 'As habilidades de ' + G.nomeMoca + ' (não gastam a vez): Avaliar' + (u.avaliou7 ? ' (já usado nesta vez)' : '') + ' e, com o Âmbar cheio, Eco de Página, Leitura Total, Ajuste Fino, Rota Calculada e Dado Corrigido. PASSIVAS: páginas -20% PM; 1 vez por luta quem cairia fica com 1; avisa golpe preparado; inimigo LIDO mostra a MIRA.' }); } }
+      Object.assign(a, { label: G.nomeMoca, right: (n >= 100 ? 'ÂMBAR!' : 'Âmbar ' + n), disabled: false, d: 'As habilidades de ' + G.nomeMoca + ' (não gastam a vez): Avaliar' + (u.avaliou7 ? ' (já usado nesta vez)' : '') + ' e, com o Âmbar cheio, Eco de Página, Leitura Total, Ajuste Fino, Rota Calculada' + (G.flags.mocaEvo48 ? ', Dado Corrigido e Arquivar' : ' e Dado Corrigido') + '. PASSIVAS: páginas -20% PM; 1 vez por luta quem cairia fica com 1; avisa golpe preparado; inimigo LIDO mostra a MIRA.' }); } }
   return _ow6m.apply(this, arguments);
 }; }
 menuAmbar3 = async function (u) {
   const pg = AR.ultPagina, cheio = (AR.ambar || 0) >= 100, n = Math.floor(AR.ambar || 0), req = cheio ? '' : '100';
   const ops = [
-    { k: 'ler', label: 'Avaliar', right: u.avaliou7 ? 'usado' : '', disabled: !!u.avaliou7, d: u.avaliou7 ? 'Já avaliou nesta vez. Na próxima vez do baú, de novo.' : '[Deixa eu ler.] Escolha alguém: vida, escudo, fraquezas, resistências, estados, a MIRA e os golpes. Inimigo lido fica LIDO de vez (a 1ª leitura de cada inimigo custa 1 de ação). 1 vez por vez do baú.' },
+    { k: 'ler', label: 'Avaliar', right: u.avaliou7 ? 'usado' : '', disabled: !!u.avaliou7, d: u.avaliou7 ? 'Já avaliou nesta vez. Na próxima vez do baú, de novo.' : '[Deixa eu ler.] Escolha alguém: vida, escudo, fraquezas, resistências, estados, a MIRA e os golpes. Inimigo lido fica LIDO de vez (' + (G.flags.mocaEvo48 ? 'de graça: ela é um Arquivo' : 'a 1ª leitura de cada inimigo custa 1 de ação') + '). 1 vez por vez do baú.' },
     { k: 'eco', label: 'Eco de Página', right: req, disabled: !cheio || !pg, d: '[Eu relanço a última página. De graça. Com gosto.] Repete o último círculo do grupo, inteiro, sem gastar ação nem PM.' + (pg ? '' : ' (Ninguém lançou página ainda.)') },
     { k: 'leitura', label: 'Leitura Total', right: req, disabled: !cheio, d: '[Eu leio todo mundo.] Todos os inimigos ficam LIDOS (mira à mostra) e QUEBRADOS (-30 em tudo) por 2.' },
     { k: 'ajuste', label: 'Ajuste Fino', right: req, disabled: !cheio, d: '[Eu corrijo vocês.] O grupo perde os estados ruins e cura 15%. E o próximo círculo ignora visão e alcança +1.' },
     { k: 'rota', label: 'Rota Calculada', right: req, disabled: !cheio, d: '[Eu faço a conta do caminho.] ' + u.nome + ' ganha +3 passos agora e anda sem TRAVAR nesta vez.' },
     { k: 'dado', label: 'Dado Corrigido', right: req, disabled: !cheio, d: '[Deixa que eu jogo.] O próximo dado de ' + u.nome + ' nesta vez rola duas vezes, fica o maior, e não sai abaixo de 15.' }];
+  if (G.flags.mocaEvo48) ops.push({ k: 'arquivar', label: 'Arquivar', right: req, disabled: !cheio, d: '[Isso eu guardo.] Um inimigo: o golpe PREPARADO dele vai para uma estante e não acontece; o ESCUDO cai e ele fica LENTO por 2. Em quem tem camada de âmbar, tira uma.' });
   const i = await list({ x: mx3(u), y: 46, w: 160, title: G.nomeMoca + ' · Âmbar ' + n + '/100', items: ops, desc: j => ops[j] && ops[j].d, descY: 196, allowDisabled: true });
   if (i < 0) return;
   if (ops[i].disabled) { sfx('cancel'); if (ops[i].k !== 'ler' && !cheio) falaMoca6('Ainda não. O âmbar está em ' + n + '. Me dá mais um pouco.', 'naocheio', 120); return menuAmbar3(u); }
   const k = ops[i].k;
   if (k === 'ler') { u.avaliou7 = true; await analisar3(u); return; }
   if (k === 'rota') { AR.ambar = 0; sfx('rune'); u.ps += 3; u.semTravar6 = true; num(u, '+3 PASSOS', '#ffd890'); falaMoca6('Por aqui. Depois por ali. Não, por ali não. Por aqui.', 'rota', 0); return; }
+  if (k === 'arquivar') return arquivar48(u);
   if (k === 'dado') { AR.ambar = 0; sfx('rune'); AR.dadoFix6 = u; num(u, 'DADO CORRIGIDO', '#ffd890'); falaMoca6('O próximo é meu.', 'dado', 0); return; }
   AR._ambarK6 = k; return ambarT2_6(u, k);
 };
@@ -128,7 +130,7 @@ const DEF_NM6 = { anel: 'anel', desvio: 'desvio', seq: 'sequência', agarrao: 'a
 analisar3 = async function (u) {
   const c = await escolherCasa(u, (x, y) => !!unidadeEm(x, y), '#ffd890'); if (!c) return;
   const o = unidadeEm(c.x, c.y);
-  if (o.lado === 'e' && !o.st.revelado) { if (u.ap < 1) { falaMoca6('Sem ação nem para eu ler. Próxima vez.', 'semac', 0); return; } u.ap -= 1; o.st.revelado = 99; AR.fx.push({ k: 'sigilo', x: cxu(o), y: cyu(o) - 14, c: '#ffd890', t: 0 }); sfx('rune'); num(o, 'LIDO', '#ffd890'); await wait(12); }
+  if (o.lado === 'e' && !o.st.revelado) { const cA = G.flags.mocaEvo48 ? 0 : 1; if (u.ap < cA) { falaMoca6('Sem ação nem para eu ler. Próxima vez.', 'semac', 0); return; } u.ap -= cA; o.st.revelado = 99; AR.fx.push({ k: 'sigilo', x: cxu(o), y: cyu(o) - 14, c: '#ffd890', t: 0 }); sfx('rune'); num(o, 'LIDO', '#ffd890'); await wait(12); }
   const lido = o.lado === 'p' || o.st.revelado;
   const fr = o.lado === 'e' ? ['mordida', 'corte', ...Object.keys(TIPOS3).filter(t => t !== 'fisico')].filter(t => eFraco3(o, t)).map(t => ({ mordida: 'Mordida', corte: 'Corte' })[t] || TIPOS3[t]) : [];
   const mira = o.lado === 'e' ? (o._mira = miraDe6(o)) : null;

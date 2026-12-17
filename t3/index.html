@@ -1266,6 +1266,13 @@ v45 (t3_caixa45.js + t3_arte_caixa.js; folhas do usuário em arte_ia/caixa) — 
 v46 — CAIXA: folhas novas do usuário SEM notas (as antigas ficaram como caixa_*_v1.png) + NOTAS ANIMADAS POR CÓDIGO (comNotas45 em t3_caixa45.js): parada = 3 notas sobem balançando e somem; ataque = anel de 6 notas girando (metade atrás, metade na frente); canta = 4 notas lentas e largas. Pixel da nota 2x (continua visível na luta e no vale, onde a arte é reduzida pela metade). Sem notas: dano; dormindo em casa; no vale, só a cada ~4 s.
 v47 (t3_guard46.js) — INVOCAR GUARDADO: Chamar Ampulheta / Sino / Caixa saem da lista de técnicas do baú e viram UMA técnica (invocarGuardado46: 4 AÇ, 20 PM, T 50) que abre a escolha; cada Guardado segue 1x por luta (u.rec[k] = 99) e com o próprio custo (diferença de PM cobrada na escolha; cancelar devolve). O dragão e a Tampinha continuam como antes. Mantido igual na T4.
 v48 — INVOCAR GUARDADO VIRA ITEM PRÓPRIO DO MENU DA VEZ do baú (entre Soltar e Guardar; menuVez3b em t3_batalha2.js), fora da lista de Técnicas (o usuário não achou lá). Mostra 'já vieram' quando os três já saíram. Na luta da Rainha (Cap. 10, fase 1) o mordomo já está em campo de propósito (cfg.c7.horacio), e lá o Invocar não oferece ele.
+v49 — A EVOLUÇÃO DA MOÇA (t3_moca48.js; pedido do usuário: "a rainha quer morar dentro do baú... oportunidade para a moça
+     de âmbar/catálogo passar por mais uma evolução"). No FUNDO DO BAÚ, antes da fase 3: Ada quer ser "a dona da casa"; as estantes
+     acendem, as páginas do Catálogo se costuram no vestido: "Catálogo" vira ARQUIVO, título A DONA DA CASA (G.flags.mocaEvo48;
+     herança renasci_heranca3.mocaEvo). Arte retocada no código (vestido dourado, 3 páginas acesas girando = coroa que não encosta).
+     Efeitos: Âmbar começa em 40; Pressentimento 2x por luta; Avaliar sem custo de ação; ARQUIVAR (Âmbar 100: cancela golpe
+     preparado, escudo 0, LENTO 2, tira 1 camada da Ada). Nas escolhas o baú nota ("Você mudou."). Quem já passou: cena curta na sede.
+     T4: o Arquivo é o ponto de partida da moça (próximas funções a partir dele).
 -->
 <style>
 :root{
@@ -3841,7 +3848,7 @@ calc3 = function (a, d, pow, mag) {
   if (u.st.reflete > 0) { d = Math.round(d * 0.5); u.st.reflete--; o.tag = (o.tag ? o.tag + ' ' : '') + 'REFLETE'; AR._reflete = u; }
   if (u.st.sono) { u.st.sono = 0; num(u, 'ACORDOU', '#b0a0ff'); }
   // Pressentimento (Voz de Âmbar): 1 vez por luta, um aliado que cairia fica com 1
-  if (u.lado === 'p' && !u.invocada && u.hp - d <= 0 && mocaT3() && !AR._pressent) { AR._pressent = true; d = u.hp - 1; o.tag = 'PRESSENTIMENTO'; falaArena('[Eu vi chegando.] ' + u.nome + ' fica de pé com 1.'); }
+  if (u.lado === 'p' && !u.invocada && u.hp - d <= 0 && mocaT3() && (AR._pressent || 0) < (G.flags.mocaEvo48 ? 2 : 1)) { AR._pressent = (AR._pressent || 0) + 1; d = u.hp - 1; o.tag = 'PRESSENTIMENTO'; falaArena('[Eu vi chegando.] ' + u.nome + ' fica de pé com 1.'); }
   if (u.lado === 'p') ambar3(4); else if (AR.vez && AR.vez.id === 'bau') ambar3(6);
   return _d.call(this, u, d, cor, o);
 }; }
@@ -11858,7 +11865,7 @@ TEC3.tesouro6 = { quem: 'bau', lv: 9, nm: 'Tesouro do Baú', ac: 4, pm: 0, t: 25
   if (A) { const primeira = !G.flags.mpPrimeira6; G.flags.mpPrimeira6 = true;
     for (const u of A.u) if (u.lado === 'p' && !u.invocada) { const m = (G.grupo3 || []).find(q => q.id === u.id); if (!primeira && m && m.mp != null && m.mp < (m.mmp || 0)) u.mp = clamp(m.mp, 0, u.mmp); } }
   if (A && p && p.then) p.then(() => { for (const u of A.u) if (u.lado === 'p' && !u.invocada) { const m = (G.grupo3 || []).find(q => q.id === u.id); if (m) m.mp = Math.max(0, Math.round(u.mp)) >= (u.mmp || 0) ? m.mmp : Math.max(0, Math.round(u.mp)); } });
-  if (A) { A.ambar = mocaT3() ? Math.max(A.ambar || 0, 25) : 0; A.falaMoca = null; A._mocaCd = {}; }
+  if (A) { A.ambar = mocaT3() ? Math.max(A.ambar || 0, G.flags.mocaEvo48 ? 40 : 25) : 0; A.falaMoca = null; A._mocaCd = {}; }
   return p;
 }; }
 
@@ -11926,24 +11933,26 @@ function miraDe6(e) { const alvos = AR.u.filter(o => o.lado === 'p' && o.hp > 0)
 { const _ow6m = openWin; openWin = function (w) {
   if (w && w.type === 'list' && w.o && w.o.batalha6 && mocaT3()) { const it = w.o.items, u = w.o.batalha6, a = it.find(q => q.k === 'ambar');
     if (a) { const n = Math.floor(AR.ambar || 0), li = it.findIndex(q => q.k === 'ler'); if (li >= 0) it.splice(li, 1);
-      Object.assign(a, { label: G.nomeMoca, right: (n >= 100 ? 'ÂMBAR!' : 'Âmbar ' + n), disabled: false, d: 'As habilidades de ' + G.nomeMoca + ' (não gastam a vez): Avaliar' + (u.avaliou7 ? ' (já usado nesta vez)' : '') + ' e, com o Âmbar cheio, Eco de Página, Leitura Total, Ajuste Fino, Rota Calculada e Dado Corrigido. PASSIVAS: páginas -20% PM; 1 vez por luta quem cairia fica com 1; avisa golpe preparado; inimigo LIDO mostra a MIRA.' }); } }
+      Object.assign(a, { label: G.nomeMoca, right: (n >= 100 ? 'ÂMBAR!' : 'Âmbar ' + n), disabled: false, d: 'As habilidades de ' + G.nomeMoca + ' (não gastam a vez): Avaliar' + (u.avaliou7 ? ' (já usado nesta vez)' : '') + ' e, com o Âmbar cheio, Eco de Página, Leitura Total, Ajuste Fino, Rota Calculada' + (G.flags.mocaEvo48 ? ', Dado Corrigido e Arquivar' : ' e Dado Corrigido') + '. PASSIVAS: páginas -20% PM; 1 vez por luta quem cairia fica com 1; avisa golpe preparado; inimigo LIDO mostra a MIRA.' }); } }
   return _ow6m.apply(this, arguments);
 }; }
 menuAmbar3 = async function (u) {
   const pg = AR.ultPagina, cheio = (AR.ambar || 0) >= 100, n = Math.floor(AR.ambar || 0), req = cheio ? '' : '100';
   const ops = [
-    { k: 'ler', label: 'Avaliar', right: u.avaliou7 ? 'usado' : '', disabled: !!u.avaliou7, d: u.avaliou7 ? 'Já avaliou nesta vez. Na próxima vez do baú, de novo.' : '[Deixa eu ler.] Escolha alguém: vida, escudo, fraquezas, resistências, estados, a MIRA e os golpes. Inimigo lido fica LIDO de vez (a 1ª leitura de cada inimigo custa 1 de ação). 1 vez por vez do baú.' },
+    { k: 'ler', label: 'Avaliar', right: u.avaliou7 ? 'usado' : '', disabled: !!u.avaliou7, d: u.avaliou7 ? 'Já avaliou nesta vez. Na próxima vez do baú, de novo.' : '[Deixa eu ler.] Escolha alguém: vida, escudo, fraquezas, resistências, estados, a MIRA e os golpes. Inimigo lido fica LIDO de vez (' + (G.flags.mocaEvo48 ? 'de graça: ela é um Arquivo' : 'a 1ª leitura de cada inimigo custa 1 de ação') + '). 1 vez por vez do baú.' },
     { k: 'eco', label: 'Eco de Página', right: req, disabled: !cheio || !pg, d: '[Eu relanço a última página. De graça. Com gosto.] Repete o último círculo do grupo, inteiro, sem gastar ação nem PM.' + (pg ? '' : ' (Ninguém lançou página ainda.)') },
     { k: 'leitura', label: 'Leitura Total', right: req, disabled: !cheio, d: '[Eu leio todo mundo.] Todos os inimigos ficam LIDOS (mira à mostra) e QUEBRADOS (-30 em tudo) por 2.' },
     { k: 'ajuste', label: 'Ajuste Fino', right: req, disabled: !cheio, d: '[Eu corrijo vocês.] O grupo perde os estados ruins e cura 15%. E o próximo círculo ignora visão e alcança +1.' },
     { k: 'rota', label: 'Rota Calculada', right: req, disabled: !cheio, d: '[Eu faço a conta do caminho.] ' + u.nome + ' ganha +3 passos agora e anda sem TRAVAR nesta vez.' },
     { k: 'dado', label: 'Dado Corrigido', right: req, disabled: !cheio, d: '[Deixa que eu jogo.] O próximo dado de ' + u.nome + ' nesta vez rola duas vezes, fica o maior, e não sai abaixo de 15.' }];
+  if (G.flags.mocaEvo48) ops.push({ k: 'arquivar', label: 'Arquivar', right: req, disabled: !cheio, d: '[Isso eu guardo.] Um inimigo: o golpe PREPARADO dele vai para uma estante e não acontece; o ESCUDO cai e ele fica LENTO por 2. Em quem tem camada de âmbar, tira uma.' });
   const i = await list({ x: mx3(u), y: 46, w: 160, title: G.nomeMoca + ' · Âmbar ' + n + '/100', items: ops, desc: j => ops[j] && ops[j].d, descY: 196, allowDisabled: true });
   if (i < 0) return;
   if (ops[i].disabled) { sfx('cancel'); if (ops[i].k !== 'ler' && !cheio) falaMoca6('Ainda não. O âmbar está em ' + n + '. Me dá mais um pouco.', 'naocheio', 120); return menuAmbar3(u); }
   const k = ops[i].k;
   if (k === 'ler') { u.avaliou7 = true; await analisar3(u); return; }
   if (k === 'rota') { AR.ambar = 0; sfx('rune'); u.ps += 3; u.semTravar6 = true; num(u, '+3 PASSOS', '#ffd890'); falaMoca6('Por aqui. Depois por ali. Não, por ali não. Por aqui.', 'rota', 0); return; }
+  if (k === 'arquivar') return arquivar48(u);
   if (k === 'dado') { AR.ambar = 0; sfx('rune'); AR.dadoFix6 = u; num(u, 'DADO CORRIGIDO', '#ffd890'); falaMoca6('O próximo é meu.', 'dado', 0); return; }
   AR._ambarK6 = k; return ambarT2_6(u, k);
 };
@@ -11962,7 +11971,7 @@ const DEF_NM6 = { anel: 'anel', desvio: 'desvio', seq: 'sequência', agarrao: 'a
 analisar3 = async function (u) {
   const c = await escolherCasa(u, (x, y) => !!unidadeEm(x, y), '#ffd890'); if (!c) return;
   const o = unidadeEm(c.x, c.y);
-  if (o.lado === 'e' && !o.st.revelado) { if (u.ap < 1) { falaMoca6('Sem ação nem para eu ler. Próxima vez.', 'semac', 0); return; } u.ap -= 1; o.st.revelado = 99; AR.fx.push({ k: 'sigilo', x: cxu(o), y: cyu(o) - 14, c: '#ffd890', t: 0 }); sfx('rune'); num(o, 'LIDO', '#ffd890'); await wait(12); }
+  if (o.lado === 'e' && !o.st.revelado) { const cA = G.flags.mocaEvo48 ? 0 : 1; if (u.ap < cA) { falaMoca6('Sem ação nem para eu ler. Próxima vez.', 'semac', 0); return; } u.ap -= cA; o.st.revelado = 99; AR.fx.push({ k: 'sigilo', x: cxu(o), y: cyu(o) - 14, c: '#ffd890', t: 0 }); sfx('rune'); num(o, 'LIDO', '#ffd890'); await wait(12); }
   const lido = o.lado === 'p' || o.st.revelado;
   const fr = o.lado === 'e' ? ['mordida', 'corte', ...Object.keys(TIPOS3).filter(t => t !== 'fisico')].filter(t => eFraco3(o, t)).map(t => ({ mordida: 'Mordida', corte: 'Corte' })[t] || TIPOS3[t]) : [];
   const mira = o.lado === 'e' ? (o._mira = miraDe6(o)) : null;
@@ -22615,6 +22624,7 @@ async function cenaPorta10() {
     await say('Isso... não é justo. Eu estava bonita. Eu estava eterna.', 'ada10');
     await say('Você estava com fome. — Aqui dentro não tem fome. Aqui dentro, o que é guardado não é digerido, e não digere ninguém. Eu vou te mostrar.', 'sis');
     await say('Eu vou comer tudo o que tem aqui. Cada lembrança dele. E quando não sobrar nada, eu sou a dona da casa.', 'ada10');
+    if (!F.mocaEvo48) await evoMoca48();
     await sis19('Aviso', 'EU ESTOU NO CONTROLE. Ada: 3 CAMADAS DE ÂMBAR (dano x0,3). FICHA ABERTA tira uma camada: o que não fecha não se digere. A cada 4 rodadas ela DIGERE uma lembrança e fecha uma camada. As lembranças dele lutam do nosso lado. Protege elas.');
     await fadeOut(10);
     for (const m of G.grupo3) m.hp = m.mhp;
@@ -22642,6 +22652,7 @@ async function escolhas10() {
   await fadeOut(12);
   cena3(t => bgFundo10(t, true), so7([atorEu(86, 184), atMoca10(124, 186), atAdaR10(170, 186)])); await fadeIn(12);
   await say('* O baú está aqui dentro agora, de alguma forma. De forma humana. No fundo de si mesmo.');
+  if (F.mocaEvo48) { await say('...Você mudou.', 'me'); await say('[Eu me arrumei. A casa ia receber visita. — Depois você elogia. Agora tem uma moça de gorro esperando.]', 'sis'); }
   const ops = [
     { curto: 'Guardar', txt: '"Fica aqui. Guardada. O que está guardado não é digerido, e não digere ninguém. Nem você."' },
     { curto: 'Devolver as horas', txt: '(O mordomo devolve os novecentos anos que ela tomou. De uma vez.)' }];
@@ -22772,7 +22783,7 @@ async function epilogo10() {
   await say('[...Eu ainda vou ler você todo dia. Só que agora, por gosto.]', 'sis');
   await fadeOut(30);
   darEquip3('tampaMundo10'); F.c10Fim = true; F.c10Pt = 9; salvar3();
-  try { localStorage.setItem('renasci_heranca3', JSON.stringify({ v: 1, nome: G.name, especie: G.species, nomeMoca: G.nomeMoca, nacao: nomeVila3(), bandeira: F.c10Band, ada: F.c10Ada, escada: F.c10Escada, lembr: F.c10Lembr, tiago: F.c10Tiago, jorge: !!F.c10Jorge, quarto: !!F.c10Quarto, caixa: !!F.c10Caixa, grupo: G.grupo3.map(m => ({ id: m.id, lv: m.lv })) })); } catch (e) { }
+  try { localStorage.setItem('renasci_heranca3', JSON.stringify({ v: 1, nome: G.name, especie: G.species, nomeMoca: G.nomeMoca, nacao: nomeVila3(), bandeira: F.c10Band, ada: F.c10Ada, escada: F.c10Escada, lembr: F.c10Lembr, tiago: F.c10Tiago, jorge: !!F.c10Jorge, quarto: !!F.c10Quarto, caixa: !!F.c10Caixa, mocaEvo: !!F.mocaEvo48, grupo: G.grupo3.map(m => ({ id: m.id, lv: m.lv })) })); } catch (e) { }
 }
 async function creditos10() {
   playMusic && TRACKS.creditos10 && playMusic('creditos10');
@@ -23730,7 +23741,7 @@ async function retomar35() {
   if (!RET35) { RET35 = true; try { await retomar35(); } catch (e) { console.error(e); } }
   return _sd35.apply(this, arguments); }; }
 // versão na tela de título (para saber se o aparelho já pegou a atualização)
-const VERSAO3 = 'v48';
+const VERSAO3 = 'v49';
 { const _dt36 = drawTitle3; drawTitle3 = function () { const r = _dt36.apply(this, arguments); try { txt(VERSAO3, W - 4, H - 11, { align: 'right', col: 'rgba(200,190,255,0.55)' }); } catch (e) { } return r; }; }
 
 // ================= T3 v38: A TAMPINHA ANDA PELO VALE E PELA CASA =================
@@ -24422,6 +24433,102 @@ TEC3.invocarGuardado46 = { quem: 'bau', lv: 1, nm: 'Invocar Guardado', ac: 4, t:
   L = L.filter(k => !GUARD46.includes(k) && k !== 'invocarGuardado46');
   if (donos.length) L = L.concat(['invocarGuardado46']);
   return L; }; }
+
+// ================= T3 v48: A EVOLUÇÃO DA MOÇA (Catálogo → ARQUIVO, "A Dona da Casa") =================
+// Pedido do usuário (na luta da Rainha): "vi que a rainha quer morar dentro do baú... essa seria uma oportunidade para a
+// moça de âmbar/catálogo passar por mais uma evolução". Acontece no FUNDO DO BAÚ, antes da fase 3 (Ada, a Remadora):
+// Ada diz que vai ser "a dona da casa"; a moça responde que a casa já tem dona, as estantes acendem e o Catálogo evolui.
+// Flag G.flags.mocaEvo48 (vai para a HERANÇA: renasci_heranca3.mocaEvo). Quem já tinha passado da fase 3 recebe a cena
+// curta na sede (pós-jogo).
+// EFEITOS: Âmbar começa em 40 (era 25) · Pressentimento 2x por luta · Avaliar não gasta ação · nova habilidade de Âmbar
+// ARQUIVAR (cancela o golpe preparado, derruba o escudo, LENTO 2; em quem tem camada de âmbar, tira uma).
+// ARTE: a mesma da T2, retocada no código: o vestido escuro vira âmbar de mel (dourado), as pontas do cabelo clareiam e
+// três páginas acesas giram em cima da cabeça (coroa que não encosta). Se o usuário mandar folha nova, troca aqui.
+
+// ---------- arte evoluída ----------
+function evoArte48(src, coroa) {
+  const w = src.width, h = src.height, pad = coroa ? 6 : 0, c = mk(w, h + pad), x = c.getContext('2d');
+  x.drawImage(src, 0, pad);
+  const d = x.getImageData(0, 0, w, h + pad), p = d.data;
+  for (let i = 0; i < p.length; i += 4) { if (!p[i + 3]) continue; const r = p[i], g = p[i + 1], b = p[i + 2], L = (r + g + b) / 3;
+    if (b > g + 4 && b >= r - 14 && r < 110) {   // o vestido escuro (azul-marinho) vira âmbar de mel
+      const t = Math.min(1, L / 95); p[i] = Math.round(112 + 140 * t); p[i + 1] = Math.round(48 + 112 * t); p[i + 2] = Math.round(14 + 44 * t);
+    } else if (r > 200 && g > 120 && g < 200) { p[i + 1] = Math.min(255, g + 26); p[i + 2] = Math.min(255, b + 30); }   // brilho do cabelo mais claro
+  }
+  x.putImageData(d, 0, 0);
+  return c;
+}
+// as três páginas (desenhadas por cima, girando)
+function paginas48(ctx, cx, cy, rx, ry, t, s = 1) {
+  for (let k = 0; k < 3; k++) { const a = t / 40 + k * 2.094, X = Math.round(cx + Math.cos(a) * rx), Y = Math.round(cy + Math.sin(a) * ry), frente = Math.sin(a) > -0.2;
+    ctx.globalAlpha = frente ? 1 : 0.75; ctx.fillStyle = '#c87a20'; ctx.fillRect(X - 2 * s, Y - 2 * s, 5 * s, 5 * s);
+    ctx.fillStyle = '#fff4c8'; ctx.fillRect(X - 1 * s, Y - 1 * s, 3 * s, 3 * s); ctx.fillStyle = '#e0a040'; ctx.fillRect(X - 1 * s, Y, 2 * s, 1 * s); }
+  ctx.globalAlpha = 1;
+}
+const EVO48 = { c: {} };
+{ const _mp = mocaPort; mocaPort = function (i) {
+  const base = _mp.apply(this, arguments); if (!G.flags || !G.flags.mocaEvo48) return base;
+  const k = 'p' + i; if (!EVO48.c[k]) EVO48.c[k] = evoArte48(base, false);
+  // o retrato é redesenhado a cada quadro com as páginas girando por cima
+  const R = EVO48.r || (EVO48.r = mk(base.width, base.height)), x = R.getContext('2d'); x.clearRect(0, 0, R.width, R.height); x.drawImage(EVO48.c[k], 0, 0);
+  paginas48(x, Math.round(R.width / 2), 7, 15, 3, FRAME); return R; }; }
+{ const _ms = mocaSp; mocaSp = function (k) {
+  const base = _ms.apply(this, arguments); if (!G.flags || !G.flags.mocaEvo48 || k === 'espia') return base;
+  if (!EVO48.c['s' + k]) EVO48.c['s' + k] = evoArte48(base, true);
+  const E = EVO48.c['s' + k], R = EVO48['r' + k] || (EVO48['r' + k] = mk(E.width, E.height)), x = R.getContext('2d'); x.clearRect(0, 0, R.width, R.height); x.drawImage(E, 0, 0);
+  paginas48(x, Math.round(R.width / 2), 5, Math.max(8, Math.round(R.width / 3)), 2, FRAME); return R; }; }
+
+// ---------- a cena (antes da fase 3, no fundo do baú) ----------
+async function evoMoca48(curta) {
+  const F = G.flags;
+  if (!curta) {
+    await say('* A moça não responde logo. Ela olha para as estantes. Para cada globo de âmbar, um por um, como quem confere uma lista de compras.');
+    await say('Dona da casa. — Você não sabe o que é isso. Eu sei. Eu tiro o pó dessas estantes desde a masmorra. Eu sei onde está cada pastel. Eu sei qual lembrança range quando abre.', 'sis');
+    await say('* E as estantes respondem. Os globos acendem de baixo para cima, como janelas de cidade à noite. As páginas soltas do Catálogo saem voando das prateleiras, vêm até ela, e se costuram no vestido, uma por uma.');
+  } else {
+    await say('* O fundo do baú. As estantes. Ada não está mais aqui, mas a casa ainda lembra do susto: os globos de âmbar continuam acesos, de baixo até em cima.');
+    await say('Desde aquela noite eu não consigo apagar elas. — Acho que a casa decidiu uma coisa sem me perguntar. Igual a você.', 'sis');
+    await say('* As páginas soltas do Catálogo saem voando das prateleiras, vêm até ela, e se costuram no vestido, uma por uma.');
+  }
+  await sis19('Aviso', 'Condições cumpridas: conduzir o corpo do hospedeiro; defender a casa por dentro; ser chamada pelo próprio nome.');
+  await sis19('Aviso', 'Iniciando a evolução da Habilidade Única "Catálogo"...');
+  sfx('rune'); F.mocaEvo48 = true;
+  await say('* A luz dela muda de cor. Do âmbar de vela para o âmbar de mel no sol. O vestido escuro fica dourado. Três páginas acesas sobem e ficam girando em cima da cabeça dela, devagar, como uma coroa que não encosta.');
+  await sis19('Registro', 'Evolução concluída. O "Catálogo" agora é o ARQUIVO. Título adquirido: A DONA DA CASA.');
+  await sis19('Registro', 'Âmbar começa em 40. Pressentimento: 2 vezes por luta. Avaliar não gasta ação. E com o Âmbar cheio: ARQUIVAR. O golpe preparado de um inimigo vai para uma estante e nunca acontece.');
+  await say('Pronto. — Catálogo é coisa de loja. Eu sou um ARQUIVO. Arquivo tem chave, tem ordem, tem dona.', 'sis');
+  await say('E eu fiquei bonita sem ele estar olhando. Hmpf. Isso não é justo.', 'sis');
+  if (!curta) {
+    await say('Nada disso é justo.', 'ada10');
+    await say('Aqui dentro nada é justo. É guardado. — É diferente. Você vai aprender.', 'sis');
+  } else await say('[Registro: o baú pode me elogiar quando quiser. De preferência agora.]', 'sis');
+  // a herança já gravada também leva a evolução
+  try { const H = JSON.parse(localStorage.getItem('renasci_heranca3') || 'null'); if (H) { H.mocaEvo = true; localStorage.setItem('renasci_heranca3', JSON.stringify(H)); } } catch (e) { }
+  salvar3();
+}
+
+// ---------- ARQUIVAR ----------
+async function arquivar48(u) {
+  const c = await escolherCasa(u, (x, y) => { const o = unidadeEm(x, y); return o && o.lado === 'e' && o.hp > 0; }, '#ffd890');
+  if (!c) return menuAmbar3(u);
+  const o = unidadeEm(c.x, c.y); AR.ambar = 0; sfx('rune');
+  const tinha = !!o.prep; o.prep = null; AR.avisos = (AR.avisos || []).filter(a => a.e !== o);
+  o.esc = 0; o.st.revelado = Math.max(o.st.revelado || 0, 99); aplicarEst3(o, 'lento', 2, 100, true);
+  AR.fx.push({ k: 'sigilo', x: cxu(o), y: cyu(o) - 14, c: '#ffd890', t: 0 }); poeira3(cxu(o), cyu(o) - 16, 22, '#ffd890', { v: 1.4 });
+  num(o, 'ARQUIVADO', '#ffd890');
+  if (o.id === 'adaC10' && AR.amb10 > 0) { AR.amb10--; num(o, 'ÂMBAR -1', '#ffd890'); }
+  falaMoca6(tinha ? 'Arquivado. Estante sete, prateleira de baixo. Esse golpe não acontece mais.' : 'Arquivado. Sem escudo e devagar. Agora bate.', 'arq48', 0);
+  await wait(24);
+}
+
+// ---------- quem já passou da fase 3: a cena curta na sede ----------
+{ const _sd48 = sede3; sede3 = async function () {
+  const F = G.flags;
+  try { if (!F.mocaEvo48 && (F.c10Fim || (F.c10F || 0) >= 3) && typeof bgFundo10 === 'function') {
+    await fadeOut(10); cena3(t => bgFundo10(t, true), so7([atorEu(96, 184), atMoca10(140, 186)])); await fadeIn(16);
+    await evoMoca48(true); await fadeOut(12);
+  } } catch (e) { console.error(e); }
+  return _sd48.apply(this, arguments); }; }
 
 boot3();
 </script>
