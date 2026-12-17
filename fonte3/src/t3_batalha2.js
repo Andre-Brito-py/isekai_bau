@@ -296,6 +296,7 @@ async function menuVez3b(u) {
     itens.push({ k: 'soltar', label: 'Soltar', right: '3 AÇ', disabled: u.ap < 3 || !podeSoltar3(), d: 'Solta uma criatura a até 2 casas (em campo ' + emCampo3().length + '/' + controle3(u) + '; prontas ' + criaturasLivres3().length + '). Ela age logo depois do baú e tem golpes próprios.' });
     if (tecs0.includes('invocarGuardado46')) { const G6 = TEC3.invocarGuardado46, dn = G6._donos || [], todos = dn.length && dn.every(q => ((u.rec || {})[q] || 0) > 0);
       itens.push({ k: 'guard46', label: 'Invocar Guardado', right: todos ? 'já vieram' : G6.ac + 'AÇ ' + G6.t + 'T', disabled: todos || u.ap < G6.ac || u.mp < G6.pm || T < G6.t, d: (T < G6.t ? 'Falta Tensão (' + G6.t + '). ' : '') + G6.d }); }
+    if (typeof itensVez4 === 'function') itensVez4(u, itens);   // T4: Soprar etc.
     itens.push({ k: 'guardar', label: 'Guardar', right: '2 AÇ', disabled: u.ap < 2, d: 'Aliado vizinho leva metade do dano até a próxima vez do baú.' });
     itens.push({ k: 'dobra', label: 'Dobra do Vão', right: '4 AÇ 8 PM', disabled: u.ap < 4 || u.mp < 8 || !!u.st.selado, d: u.st.selado ? 'SELADO: a rede de dobra não deixa dobrar.' : 'Reaparece numa casa livre a até 5, sem travar e ignorando degraus.' });
     itens.push({ k: 'forma', label: u.humano ? 'Virar baú' : 'Virar gente', right: '2 AÇ', disabled: u.ap < 2, d: u.humano ? 'Volta a ser baú: a Mordida, as técnicas de mordida/tampa e as formas Dragão/Pandora.' : 'Forma humana: Aro de Dentes (varre 3, CORTE), +1 passo, +ATQ, -DEF; Passo Ligeiro, Mão Firme, Golpe a Dois e o SUPER Vão de Dentes.' });
@@ -312,6 +313,7 @@ async function menuVez3b(u) {
   if (k === 'guarda') { await guarda3(u); return proximaVez(); }
   if (k === 'esp') { await menuEspecial3(u); return depoisAcao(u); }
   if (k === 'guard46') { await usarTec3(u, 'invocarGuardado46'); return depoisAcao(u); }
+  if (k && String(k).startsWith('x4') && typeof usarItemVez4 === 'function') { await usarItemVez4(u, k); return depoisAcao(u); }
   if (k === 'tec') {
     const L = tecs.map(t => { const T2 = TEC3[t], r = (u.rec || {})[t] || 0; const custo = T2.t ? T2.t + 'T' : T2.pm ? T2.pm + 'PM' : ''; return { t, label: T2.nm, right: r ? 'recarga ' + r : T2.ac + 'AÇ ' + custo, disabled: r > 0 || u.ap < T2.ac || u.mp < (T2.pm || 0) || (T2.t && T < T2.t), d: T2.d + (T2.alc ? ' Alcance ' + T2.alc[0] + '-' + T2.alc[1] + (T2.visao ? ', visão' : '') + '.' : '') + (T2.brk ? ' Tira +' + T2.brk + ' de escudo.' : '') + (T2.rec ? ' Recarga ' + T2.rec + '.' : '') }; });
     const j = await list({ x: Math.min(mx3(u), W - OXW() - 146), y: 40, w: 140, maxVis: 10, title: (u.id === 'lume' ? 'Técnicas/Cantigas' : 'Técnicas') + '  T ' + T, items: L, desc: n => L[n].d, descY: 196 });

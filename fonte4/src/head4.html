@@ -1,0 +1,1393 @@
+<title>Renasci como Baú 4</title>
+<meta name="description" content="Renasci como Baú, Temporada 4: o Último Sopro.">
+<!--
+=====================================================================
+ BÍBLIA DA TEMPORADA 4 — O ÚLTIMO SOPRO (consultar SEMPRE; o plano completo está no doc "Renasci como Baú 4 — planejamento")
+=====================================================================
+ MOTOR: o mesmo da T3 (todos os arquivos da T3 entram no build4), save próprio 'renasci_t4_v1'. Herança = o save INTEIRO da
+ T3 ('renasci_t3_v1') no mesmo aparelho; sem ele, renasci_heranca3; sem nada, o resumo de escolhas. Nível mínimo 100.
+ UM ANO DEPOIS DA T3. Calibração: o robô deve PERDER a maioria (chefe/duelo 1-3 vitórias em 10; comum 5-8; nunca 0).
+ ADA GUARDADA (só se c10Ada === 'guardar'; G.flags.ada4): ela NÃO deu poder ao baú (nada é digerido lá dentro; o âmbar dela
+   rachou em cacos na fase 3 da T3). É a Ada de 19 anos, dormindo na estante de baixo do Arquivo, cuidada pela moça (a metade
+   dela). Efeitos: os CACOS DE ÂMBAR fazem a barra de Âmbar começar em 50; o mundo ACHA que o baú comeu um Pilar (Confiança
+   dos Pilares começa 40; Corvalha: "o baú que come reis"; os Fiéis da Sereníssima no Mercado das Lanternas; a Regência de
+   Auren cobra prova de vida na 1ª Audiência); ela acorda às vezes de madrugada e conversa com a moça.
+ QUEM MANDA EM AUREN: a cadeira da Lanterna está vazia. A cidade é governada pela REGÊNCIA do Chanceler Ilídio Vaz (o mesmo
+   que "falava pela Lanterna" na T3); ele não é Pilar e quer a cadeira para si.
+ O REINO (t4_reino.js + mapas4.py): motor das cidades da T3. Capital 88x56 (muralha nova, rio com três pontes, Praça do
+   Coreto, Casa do Baú, Salão de Audiências, Escola de Lança, Grêmio, Botica, Forja; Bairro Novo com a Rua do 31 e o BONDE
+   de pedra-luz nos trilhos, Oficina do 31, Casa da Moeda, Correio das Conchas, Armazém do 31, Alfaiataria, Estação,
+   Observatório), Porto do Rio, Mercado das Lanternas, Distrito das Embaixadas. Faltam: as Vilas, a Fronteira Leste, o Vão
+   de Baixo (entram nos próximos capítulos).
+ POLÍTICA: G.flags.pol4 {tes, ord, pil, fama}; Audiências (pedido4) mexem nelas e deixam flags.
+ FÔLEGO (t4_folego.js): Prendidos (prendido4), SOPRAR (item no menu da vez do baú, 3 AÇ, alvo vizinho com 20% ou menos),
+   salvos4/perdidos4 contam para o final. CALMARIA (cfg.calmaria4): só o baú se mexe; o dragão congela na 3ª rodada.
+ CAP. 1 (t4_cap1.js): c4s 0 prólogo (Casa de madrugada + o trem na Terra) · 1 festa (a Tampinha engole a caixinha do anel:
+   anelTampa4) · 2 Audiência · 3 lua cheia (Dobrador) · 4 Colosso do Vau (duelo na Calmaria) · 5 fim (gancho: o Caio,
+   mensageiro-lobo, diz o nome da Terra dele).
+-->
+<!--
+=====================================================================
+ BÍBLIA DA TEMPORADA 3 — O BAÚ DO VÃO (consultar SEMPRE durante a produção)
+ A bíblia COMPLETA da trilogia (T1, T2, segredos, prioridades da T3) está em fonte2/src/head.html. Ler as seções
+ "PRIORIDADE MÁXIMA PARA A TEMPORADA 3" e as IDEIAS DO USUÁRIO PARA A T3 antes de escrever qualquer cena.
+ Esta aqui registra só o que a T3 já fez e as decisões de produção.
+=====================================================================
+ >>> DIRETRIZES DO USUÁRIO PARA O RESTO DA T3 (dez/2026 — valem para TODO capítulo novo e revisão; ler antes de escrever) <<<
+ 1. INIMIGOS MAGOS. "Não vejo inimigos magos; nem todo mundo sabe magia, mas seria bom se alguns tivessem."
+    Todo capítulo novo traz pelo menos 1 tipo de inimigo comum que LANÇA MAGIA (com círculo visível e nome de página, como
+    o baú: sigilo + sinais), e os chefes/mini-chefes humanos usam o Grimório deles. Ideias já com lugar no mundo:
+    . APRENDIZ DE ESCRIBA da Coroa (Fuligem/Sal: sela magia, "Quebranto" de tinta) — patrulhas e cerco;
+    . CANTORA DE LANTERNA (Canto/Céu: cura e dá Grito aos aliados; prioridade de alvo) — Auren e o cerco;
+    . FEITICEIRO DE GELO do Passo (Geada/Vento: onda que empurra para fendas);
+    . BRUXA DE SALGEMA (Sal/Sombra: Olhado inimigo — o baú sente na pele o que aprendeu com a Dona Zulmira);
+    . FUNDIDOR DE RUNAS anão (Brasa/Pólvora: minas no chão; Âncora de ferro);
+    . CAÇADOR-ESCRIBA (Vão: corta a dobra, puxa o baú para fora da tampa; "dobrador contra dobrador").
+    Os magos inimigos têm POUCA vida e ficam atrás; o jogador tem que decidir se mergulha neles. Ensinar com uma fala do
+    Catálogo na primeira vez ("[ele está escrevendo. Pare a mão dele antes do anel fechar.]") e mostrar o anel se fechando
+    por 1 rodada (preparado) para dar tempo de reagir. Atualizar também as expedições (um mago raro por região).
+ 2. A LUME E O BAÚ SÃO UM CASAL (adultos, implícito, carinhoso). "Não estou vendo muitas interações de casal; lembre de
+    adicionar mais." Em TODO capítulo: pelo menos 3 momentos só dos dois (não só falas de passagem), de tipos diferentes:
+    ciúme bobo, cuidado depois da luta (ela esquenta a tampa amassada), noite no acampamento (ela dorme encostada na tampa;
+    "ronca pela fechadura"), um gesto público que deixa o grupo sem graça, uma briga de verdade e a reconciliação, um plano
+    de futuro ("quando isso acabar...") com o peso da temporada da despedida. Na forma humana: mãos dadas, testa com testa;
+    na forma baú: ela senta em cima, bate na tampa para chamar, dá apelidos. Reações dos outros (Rita revirando os olhos,
+    Tiago constrangido, o Catálogo com ciúme formal). Nas lutas: DUPLA de casal mais forte, falas de proteção, e se um cai
+    o outro reage. Sem nada explícito; carinho, humor e saudade antecipada.
+ 3. CAPÍTULOS MAIS LONGOS. "Os capítulos estão meio curtos; esse é o ÚLTIMO jogo, dê uma caprichada no tamanho."
+    Meta para os capítulos seguintes: 2h a 2h30 de história cada (antes ~1h15–1h45) + 30–45 min opcionais. Como:
+    mais mapas exploráveis por capítulo (6 a 8, com cidades/interiores andáveis), 2 mini-chefes + chefe, 1 luta do baú
+    sozinho ou em dupla, 2–3 missões paralelas com escolha que pesa, cenas de acampamento entre as áreas (o casal, o
+    grupo, o Catálogo), um segredo grande por capítulo (Fragmento de Âmbar, Guardado, sala escondida) e uma reviravolta.
+    Não encher com luta repetida: alongar com HISTÓRIA, exploração e escolhas. Rever os capítulos já feitos quando der
+    (acrescentar cenas do casal e um mago inimigo onde couber).
+=====================================================================
+ ESTRUTURA: projeto próprio (rpg3/src), reaproveita o motor da T2 (core, audio, tracks2, art2, fx2) + arquivos t3_*.
+   Publicado em /t3/ no site (fonte em fonte3/). Save próprio 'renasci_t3_v1'.
+ HERANÇA (obrigatória): lê 'renasci_heranca2' do mesmo site (fim da T2) ou o código colado RCB-H2.<base64> /
+   RCB-H1.<base64> (quem pulou a T2). Sem nada: HER2_PADRAO (caminho do André, Lume e Rita, beijo, "uma noite a mais").
+   Usa: nome, espécie (sprite do baú), nomeMoca, escolhas (beijo muda a manhã do Cap. 1), grupo (níveis e atributos),
+   magia (elementos). TODO: equip, itens, base/comodos, almas31, cantigas, pilares entram nos capítulos seguintes.
+ TOM DE FINAL: é a temporada da despedida. Humor ainda existe (cada vez mais raro), mas tudo de bonito "tem cara de
+   último" (fala da Rita no Cap. 1). Nada de reset: o mundo lembra de tudo o que o baú fez.
+ POWER LEVEL (lore): o baú é FAMOSO. Crianças brincam de "baú" em Auren; bardos cantam a balada do Baú que Acendeu o
+   Farol (exagerada); fila de visitantes no vale; a Coroa "convida" o Portador do Vão; caçadores põem cartaz de
+   DOBRADOR DE ESPAÇO. VIVO.; a oitava cadeira do Salão está vazia e alguém repete o nome dele lá. Mostrar a fama por
+   REAÇÕES do mundo (medo, cobiça, fãs, imitadores, pedidos), não por números. Inimigos comuns da T3 já sabem quem ele é.
+ VOZ: a moça de âmbar (WHO 'sis', nome G.nomeMoca) é o "sistema" agora (fundida ao Catálogo no fim da T2). Fala entre
+   colchetes, em âmbar, estilo Ciel: formal, cortante, devotada. Não luta sozinha; age pelo baú (tutoriais, leitura).
+ CAPÍTULO 1 (prólogo, feito em v0.1): montagem da fama (5 cartões) -> manhã no vale (com beijo: a Lume dorme abraçada
+   na tampa com a camisa dele; "ronca pela fechadura"; a 1ª briga "quem é mais especial" com o diálogo-modelo do
+   usuário; sem beijo: tensão adulta não dita) -> o correio (convite da Coroa; cartaz DOBRADOR VIVO) -> ataque dos
+   CAÇADORES DE DOBRAS (2 cães de faro + caçador; luta-tutorial na grade) -> o OTÁVIO ("isso não devia ser possível";
+   "glifo torto"; "por que só você ouve?") e ele se junta "para estudar" -> fim do protótipo.
+   FLAGS: c1Montagem3, c1Manha3, c1Luta3, c1Otavio3, c1Fim3, tutEngolir3, tutDobraVista.
+ COMBATE EM GRADE (t3_arena.js, protótipo): 9x7 casas de 24px; AÇÃO 6 (golpe 3, círculo 4, engolir 4, soltar 3,
+   guardar 2, dobra 4+8PM, investida 4, cantiga 4+10PM) + PASSOS; travar (+1 passo por inimigo vizinho); direção
+   (costas x1.3, lado x1.12; crítico por destreza); empurrar (colisão = 10% da vida); terreno (brasa queima grama 2
+   rodadas, geada congela água em gelo andável, faísca corre pela água e molhado leva x1.5); círculo p/m/g (5/9/14 PM;
+   força 1.25/1.0/0.85); ANEL de defesa no golpe inimigo (perfeito x0.3, bom x0.5). Baú DOMADOR: engole inimigo
+   capturável com 40% da vida ou menos (G.criaturas, máx. 4), solta numa casa vizinha e ela age logo depois do baú.
+   IA: caça invocações e os mais fracos; caçador com gancho de corrente (alcance 3, puxa se a Tenacidade falhar).
+   PRÓXIMO: avaliar o ritmo com o usuário; depois Tiago jogável (proteger casa vizinha, quebrar escudo), Otávio (mago
+   de terreno), Brás; criaturas ganham nível; mais inimigos; chefes com padrões na grade.
+ v0.2 (pedidos do usuário depois do primeiro teste):
+ - TELA CHEIA: cenas e arena desenham na largura toda (W até 520 no celular deitado); janelas de texto centralizadas
+   (V.wide alarga a caixa de diálogo). Nada mais de quadro 240 no meio com moldura de runas.
+ - A MOÇA usa a arte da T2 (t3_arte_moca.js = arte_moca.js; retrato grande 44x62 com 5 expressões por texto; WHO 'sis').
+ - FORMA HUMANA MAIS VEZES: a Runa do Rosto agora segura o DIA inteiro (G.humano3). Ele fica de gente nas cenas e
+   conversas e volta a baú para dormir e para lutar (por enquanto). Arte = ARTE_ROSTO da linha herdada (padrão
+   carniceiro; t3_formas.js: atorEu, virarGente3 com coluna de luz). O usuário vai gerar SPRITES NOVOS dele com IA
+   (descrição entregue no chat); quando chegarem, trocar ARTE_ROSTO por eles (andar 4 direções, retrato falando).
+ - CÂMERA MAIS LONGE: casas de 16 px, bonecos em meia escala (meia(): moda de cada bloco 2x2, preserva o contorno),
+   grade até 24x10, 7 inimigos no Cap. 1 (cães, caçadores, besteiro).
+ - RELEVO (altura 0-2, paredão; subir +1 passo; 2 de diferença bloqueia; de cima +15% e +1 de alcance à distância;
+   empurrado de degrau leva QUEDA), BIOMA GERADO com semente (riacho, árvores, pedras, terra, morrinhos; sempre há
+   caminho), BIOMA RESPONSIVO (fogo espalha no capim/árvores e vira queimado com fumaça; geada congela água e apaga
+   fogo; brasa derrete gelo; seiva rebrota o queimado; ondas na água; folhas ao andar), AMBIENTE ANIMADO (rajadas no
+   capim, árvores balançando, sombras de nuvem, borboletas, pólen).
+ - ALCANCE (pedido: "distância de ataque, largura... range"): ARMA3 por personagem: min/max, só reto, forma (um alvo /
+   perfura a linha / varre 3 casas), linha de visão (árvore/pedra tapam; morro alto tapa). Baú Mordida 1; Rita
+   Estocada 1-2 reta perfurando; Lume Lampejo 2-4 mágico com visão; Tiago Varredura 1 larga; Besteiro 2-5. A IA de
+   longe procura casa alta e distante de onde alcance. Círculos: alcance 5 (+1 do alto).
+ - CENA DA MANHÃ mais elaborada: raios de sol, névoa, fumaça do barracão, varal com roupas e lampiões, moradores
+   carregando tábua, riacho com ponte, pássaros, borboletas, pólen, sombras de nuvem, árvores de moldura.
+ - Diálogo: a Rita, "A noite inteira? Fazendo AQUELE barulho, a noite inteira?" (implícito, nada explícito).
+ - FORMA DO USUÁRIO NA T2 (confirmado por ele): ARCA-ESCRIBA -> ESCRIBA-PALIMPSESTO (Cap. 7; preço: "O SEU NOME DA
+   TERRA"). Baú: pergaminho creme (#ddd0b2), ferragem vinho (#6a3030), olhos VERMELHOS (#ff7a6a), texto velho raspado
+   e texto novo em vermelho, pergaminhos enrolados nos lados, lacre de cera com fita, letras vermelhas orbitando.
+   FORMA HUMANA da T3 deve combinar (pedido do usuário): cabelo CREME/marfim de pergaminho, olhos vermelhos, detalhes
+   vinho e tinta vermelha; mantém da linha da T1 (Carniceiro) o cachecol vermelho e as cicatrizes de dente. Sprites
+   novos virão da IA de imagens do usuário (descrição entregue no chat). HER2_PADRAO.evo7 = 'palimpsesto'.
+ v0.3: ARTE NOVA DO USUÁRIO (feita por ele na IA de imagens a partir das descrições; arte_ia/ guarda as folhas e os
+   scripts extrai_bau.py / extrai_gente.py -> src/t3_arte_ia.js; t3_ia.js liga tudo). Baú Escriba-Palimpsesto
+   (frente/lado/costas, pulo, abrir, expressões, mordida, dano, derrota), forma humana (corpo, andar 3 direções,
+   ataque com o aro, caído, 18 retratos), Lume nova (chama na cabeça; corpo, andar, magia, reações, sentada, 6
+   retratos). Retratos grandes (bigP) com expressão escolhida pelo texto (expHumano/expLume; opt.exp força). As letras
+   vermelhas orbitando o baú (letrasPalimpsesto3) ficam no código, em cena, título e arena. Rita, Tiago, Otávio e os
+   inimigos ainda usam a arte antiga: quando o usuário mandar folhas novas, seguir o mesmo processo.
+ v0.4 COMBATE (pedido: limite de passos, magias de círculo da T2, animação de andar, inspiração Wakfu + Baldur's Gate,
+   habilidades da T2) — t3_combate.js:
+ - PASSOS FIXOS POR VEZ (Wakfu): baú 3 (gente 4), Lume 3, Rita 4, Tiago 3, cão 4, caçador 3, besteiro 3. AÇÃO 6.
+   TRAVAR: escapar pelas COSTAS do inimigo é de graça; Destreza >= 2x a Tenacidade dele também.
+ - RESISTÊNCIAS por tipo (Físico, Fogo, Frio, Raio, Vida, Luz, Sombra, Vão), em %: resiste/FRACO/imune (BG3/Wakfu).
+   Papel queima: o Palimpsesto é fraco a fogo. Molhado: raio/frio x1.5, fogo x0.5. Quebrado -30; Reescrito -50.
+ - ESTADOS com TESTE DE TENACIDADE (chance mostrada na Análise): Queimando, Molhado, Lento, Congelado (molhado+geada),
+   Tonto, Dormindo, Enfraquecido, Marcado, Caído, Enraizado, Quebrado, Reescrito, Vela, Tampa Refletora, Contragolpe,
+   Grito, Seiva, Passo Ligeiro, Lido, Selado. Ícones coloridos embaixo da barra de vida. Inimigos também aplicam
+   (cão: Enfraquecido; caçador: Quebrado e o gancho derruba; besteiro: Enraizado/rede).
+ - TÉCNICAS DA T2 na grade (TEC3, por nível/evolução, com RECARGA): Baú — Mordida Gulosa, Cuspe de Tralha (leque, tonto),
+   Tampa Refletora, Mastigar Escudo, Boca do Vão (puxa 3x3), Marca de Runa (Escriba), Reescrever (Palimpsesto), Mordida
+   de Tinta (golpe do Escriba usa a MAG e devolve 6 PM). Forma humana na luta ("Virar gente", 2 AÇ): Aro de Dentes (varre
+   3), Passo Ligeiro, Mão Firme, Golpe a Dois, SUPER Vão de Dentes. Lume — Canção, Vela-guia (LIDO), Cantiga de Acordar,
+   Faísca Tripla, Lamento, Canção de Ninar, Coro de Velas, Aurora. Rita — Investida (empurra e derruba), Escudo Erguido,
+   Lança Atravessada, Contragolpe, Grito de Guerra, Golpe do Pedágio (salto).
+ - GRIMÓRIO DE CÍRCULOS (a magia da T2): páginas = sigilo (14 elementos, fusão/dobrado se a herança tiver selos) +
+   sinais (Dardo, Onda, Véu, Corrente, Âncora, Mina = glifo/armadilha estilo Wakfu, Coro, Chave) + marca (Foco, Eco,
+   Selo, Dreno, Bandeira, Nome) + tamanho (p/m/g = força, custo, ação e ÁREA). Nome em Palavras de Poder (Vultrak,
+   Virelin...). Escrever página na luta: 1 tinta + 2 AÇ (máx. 6 páginas). Cada elemento tem estado e efeito de terreno.
+ - VOZ DE ÂMBAR (T2): barra enche com golpes/dano; comando Âmbar no turno do baú sem gastar a vez: Eco de Página,
+   Leitura Total, Ajuste Fino. Passivas: páginas -20% PM; Pressentimento (1x por luta, aliado fica com 1).
+ - ANALISAR: ficha de qualquer unidade (inimigo só mostra resistências depois de LIDO). SÓ O BAÚ tem Analisar/Avaliar
+   (é o Catálogo/moça) e o GRIMÓRIO (como na T2; correção pedida pelo usuário: Lume e Rita não usam círculos nem avaliam).
+ - ANIMAÇÃO DE ANDAR: arte nova usa os quadros de andar por direção (baú pula; gente e Lume andam); arte antiga dá
+   pulinho de passo. Espelhamento pela direção nativa do desenho (CORRIGIDO: as artes de lado do baú, Dragão e Pandora olham para a DIREITA, _esq=false; marcadas errado, o baú andava de costas na exploração, na vila e na arena).
+ - Teste (robô usando técnicas e páginas ao acaso, 7 inimigos): vitória em 7-10 rodadas, Rita termina 12-61%.
+ v0.5 REVISÃO PESADA DA BATALHA (pedido: "elementos da T2 neste novo estilo, de ponta a ponta") — t3_batalha2.js:
+ - ACERTO NO TEMPO no golpe do jogador (anel amarelo, CERTEIRO x1.5). DEFESAS VARIADAS pelo golpe inimigo: ANEL
+   (perfeito x0.12 + CONTRA-ATAQUE + 9 Tensão; bom x0.5), DESVIO (seta), SEQUÊNCIA (setas em ordem; erro = golpe inteiro,
+   acerto x0.15), AGARRÃO (A sem parar; escapar x0.25, senão preso).
+ - ESCUDO + FRAQUEZAS + QUEBRA (da T2): pontos brancos em cima da vida; golpe no que ele é FRACO tira 1 (técnicas
+   tiram mais: brk); QUEBRA = perde a vez, leva x2, cancela o golpe preparado. Fraquezas físicas: Mordida/Corte.
+ - GOLPE PREPARADO: casas vermelhas + "!" na linha do tempo; solta na vez seguinte (sair da área ou quebrar).
+ - TENSÃO (4 gomos, esquerda): técnicas da T2 custam Tensão; cantigas da Lume (Desafino, Marcha, Fonte, Serenata,
+   Lamento) custam PM; DUPLAS 50 (Canção-Escudo, Lança de Tampa, Lança Acesa); SUPER 100 com cena de corte (Engolir o
+   Mundo, Vão de Dentes, Lustre de Mil Velas, Carga da Escudeira).
+ - GUARDA (próximo dano x0.7, defesas mais fáceis, +10 Tensão). Inimigos com LISTAS DE GOLPES (cão: Mordida, Bote,
+   Rasgar; caçador: Facão, Gancho, Rede de Dobra = SELADO, Golpe do Cartaz preparado; besteiro: Virote, Incendiário,
+   Rajada), recargas e defesa própria. VITÓRIA com XP, nível (+PV/ATQ/MAG), cobres e espólio.
+ - Avaliar mostra escudo, fraquezas descobertas, golpes do inimigo. Robô: vitórias em 9-13 rodadas, grupo 23-100%.
+ v0.5 CÂMERA E VÃO (t3_vao.js; pedido: "mover a câmera pelo mapa" e "skills de movimento, só o baú no início"):
+ - Mapa maior que a tela (até 30x14), câmera segue quem age e o cursor, "Olhar o mapa" solta a câmera, MINI-MAPA.
+   Largada perto do meio (2-3 vezes de distância).
+ - MAGIA DE VÃO (só o baú, nas duas formas, PM): Dobra, Troca de Vão, Puxão do Vão, Empurrão do Vão, Portal do Vão
+   (dois portais por 3 rodadas, aliado atravessa de graça). Rede de Dobra (SELADO) bloqueia.
+ v0.5 EQUIPAMENTO E BUILDS (t3_equip.js; pedido: "itens muito importantes, diferentes builds"; "mais passos com o tempo"):
+ - 5 espaços: arma, roupa, cabeça, amuleto, RELÍQUIA (2º amuleto). TODOS os itens da T2 voltam (herança equipada;
+   atributos herdados descontam o equipamento antes de somar). Efeitos T2 viraram efeitos de grade (certeiro x1.8,
+   vampiro, espinhos, medalhinha, Tensão por golpe, PM por vez, imunidades, esquiva, quebra +1, anel maldito...).
+ - NOVOS da T3 com custo (builds): Rodinhas de Carrinho (+1 passo), Luneta do Bardo (+1 alcance), Fita da Benzedeira
+   (imune fogo/frio), Grevas de Corredora, Sapatilha de Ponta (+1 passo), Pena de Corredor (ninguém trava), Escudo de
+   Cerco (bloqueio), Mandíbula de Caçador (captura 55%), Coleira de Domador, Tranca do Palimpsesto (Vão -30%), Ampulheta
+   de Bolso (+1 AÇÃO, rara), Bandeirola do Fã-Clube (+15 Tensão). PASSO EXTRA no nv 45 e no nv 60.
+ - Presentes da FILA na manhã do Cap. 1 (fama do baú: o menino, a benzedeira, o bardo, a mensageira, o fã-clube).
+   Tela "Grupo e equipamento" no título e antes da luta do Cap. 1.
+ v0.5 HORAS NA LUTA (t3_hora.js; pedido: "mecânica de horas; arenas de noite em lutas noturnas, claras de dia"):
+ - G.hora3 (minutos) e as fases da T2 (madrugada, amanhecer, manhã, tarde, entardecer, noite). Cada rodada passa 2 min.
+ - DE NOITE: escuridão de verdade com buracos de luz (Lustre da Lume, chama da cabeça, fogo no capim, portais,
+   lanternas dos caçadores, círculos); inimigo fora da luz vira SILHUETA; golpes/círculos de longe -1 de alcance em
+   alvo no escuro; a Lume vira LUSTRE (MAG x1.3, PV x0.8, imune a fogo, fraca a frio, luz grande; arte antiga do
+   lustre); cães +10% ATQ; céu com estrelas e lua; vagalumes. Entardecer laranja/roxo; amanhecer com névoa; tarde quente.
+ - Cap. 1: a luta é de manhã (7h40). Arena de teste pergunta a hora.
+ v0.6 O D20 (t3_dados.js; pedido: "dados de RPG, sistema D20 como Baldur's Gate, em batalha, diálogos e outras
+   mecânicas, como quebrar coisas para abrir passagem, com o usuário girando o dado"):
+ - TESTE = d20 + perícia contra CD; 20 natural = crítico (+1 INSPIRAÇÃO); 1 natural = falha crítica; vantagem e
+   desvantagem (2 dados). INSPIRAÇÃO (G.inspira3, máx. 4) rola de novo um teste que falhou.
+ - PERÍCIAS: Atletismo (ATQ físico), Acrobacia/Furtividade (Destreza), Vigor (Tenacidade), Arcanismo (ATQ mágico),
+   Percepção/Intuição (Leitura; a voz de âmbar dá +2 ao baú), Persuasão/Intimidação/Enganação (PRESENÇA = FAMA do baú,
+   3-4; a fama é o power level de lore virando número). Baú com dentes: +2 Intimidação; de gente: +1 Persuasão.
+ - O JOGADOR GIRA (tela do dado: A gira, o d20 quica e para; conta e resultado; B usa Inspiração). Escolhas com teste
+   aparecem numa lista com a perícia e a CD; o jogador escolhe QUEM do grupo rola (alguns testes são só de alguém).
+ - Cap. 1: diante dos caçadores (Intimidação 16: dois cães fogem, crítico leva o besteiro; Enganação 17: +30 Tensão;
+   Percepção 13: todos LIDOS e +15 Tensão); a GAIOLA DA CARROÇA (exploração: Atletismo 15 arrebentar, Arcanismo 13
+   dobrar o cadeado, Atletismo 16 com vantagem morder; prêmio: Mandíbula de Caçador + frascos + cartazes com cera
+   cara); o OTÁVIO (Intuição 12: ele não sabia do cartaz, confia; Arcanismo 15: corrigir o glifo, vira fã).
+ - NA LUTA: ATAQUE = d20 + bônus contra CA (10 + DEF/10; Guarda e Passo Ligeiro +2). Vantagem: costas, do alto, alvo
+   caído; desvantagem: Enfraquecido, alvo no escuro. 20 = crítico x2; 1 = erro. Estados = TESTE DE RESISTÊNCIA
+   (d20 + Tenacidade contra CD). Dadinhos rolam sozinhos em cima do alvo; Opções: "eu rolo" faz o jogador rolar.
+   Balanço: grupo acerta ~85%, inimigos ~80%.
+ - PRÓXIMOS: testes em toda cena nova (portas, muros, pontes, armadilhas, lábia com nobres da Coroa), itens que dão
+   bônus de perícia, Inspiração por escolhas de personagem.
+ v0.7 O DADO MAIS BONITO (pedido do usuário): icosaedro 3D de verdade (20 faces) com luz por face, arestas douradas,
+   reflexo de gema, número dourado na face da frente, cambalhota 3D que desacelera e para na face do resultado, bandeja
+   de feltro vinho com aro de madeira, sombra que encolhe no quique, faíscas no resultado. Cores: roxo antes de rolar,
+   verde sucesso, vermelho falha, OURO com raios no 20, vinho rachado no 1. Dadinhos da luta usam o mesmo sólido.
+ v0.8 EVOLUÇÃO DA LUME HERDADA (t3_lume_evo.js; pedido do usuário). Se a herança da T2 tem evoLume: à noite o Lustre é o
+   lustre evoluído da T2 (Alvorada/Lareira; nome 'Lume-Alvorada'/'Lume-Lareira'); passivos da T2 (Alvorada: luz +20%; Lareira:
+   cura 3% a até 3 no começo da vez dela); técnicas Raio da Alvorada / Lareira Viva (AQUECIDO) e Verso Novo (se c8Verso).
+   Os números (PV, MAG...) já vinham na ficha do grupo. Sem evolução, nada muda.
+ v0.9 CAPÍTULO 2 — O VALE SEM NOME (t3_cap2.js). O prólogo agora segue direto para o Cap. 2.
+   - A SEDE (vilarejo, fase 1 acampamento): tela do vale que MUDA com os prédios (fogueira comunal com bancos, paliçada
+     com portão, torre de vigia com lampião, forja da Rita com chaminé, placa com o NOME do vale escolhido pelo jogador).
+     Menu: Seguir a história (aparece quando os requisitos estão prontos), Expedição, Construir, Conversar, Descansar,
+     Grupo e equipamento, Salvar. Materiais no alto: madeira, pedra, ferro, couro (G.vila3 {nome, mat, pred}).
+   - EXPEDIÇÕES (3 h no relógio): Bosque Velho (madeira, couro), Pedreira Abandonada (pedra, ferro), Estrada de Auren
+     (ferro, couro). Cada uma: um TESTE DE DADO com 3-4 escolhas (carvalho caído, veio de ferro sob teto rachado,
+     mercador que reconhece o cartaz) + uma luta na grade (de noite, escura). Perder = volta sem material, sem castigo.
+   - PRÉDIOS: Fogueira (descansar +1 Inspiração), Paliçada (defesa do vale com +30 Tensão e 1 inimigo a menos), Torre
+     (expedições com inimigos LIDOS, Percepção com VANTAGEM), Forja (ATQ físico +8%).
+   - INIMIGOS NOVOS: JAVALI-DE-ESPINHO (capturável; Chifrada, Estouro que derruba, Espinhos em sequência) e SABRE, a
+     Mestra-Caçadora (chefe; 2100 PV; Duas Correntes, Gancho Duplo, Rede de Chumbo que sela o Vão, Corte do Cartaz
+     preparado; resiste a Vão, fraca a faísca). Criatura solta usa a arte "mansa" de cada espécie (INIM3.manso).
+   - HISTÓRIA: o Afonso (o cozinheiro da T2) e a Dona Zélia (a lavadeira) moram no vale; NOME DO VALE (textInput);
+     O CADERNO DO OTÁVIO (1º degrau do porquê: "a sua ficha continua sendo escrita... ficha não fica aberta"; a voz só
+     diz "porque eu não deixei", sem explicar); A NOITE DA ESTRADA (2 ondas na defesa + Sabre; dado antes do portão);
+     depois: deixar a Sabre ir / ler o medo dela / oferecer lugar (G.flags.sabreFica3); a CAIXA DE CHUMBO com lacre de
+     cera dourada sem assinatura (G.flags.c2Cera3 = pista de quem paga) e o OVO DE DRAGÃO dentro: esfria, a Lume
+     percebe, o baú guarda ("é quentinho"; ele bateu por dentro). Cartões de fim do Cap. 2; o vale continua aberto.
+   - SAVE: salvar3 agora guarda também eq3, itens3, cobres3, inspira3, grim3, hora3, vila3 (antes se perdiam).
+   - FLAGS: c2Init3, c2Nome3, c2Exp3 (contagem), c2Estudo3, c2Pergunta3, c2Ataque3, c2Sabre3, c2Cera3, sabreFica3,
+     c2Ovo3, c2Fim3, c2FimCard3.
+   - APP: a T3 abre pelo menu da T1 ("Temporada 3") e da T2 ("Ir para a Temporada 3"); da T3 dá para voltar ("Outras
+     temporadas").
+   - PRÓXIMO (Cap. 3): o ovo como mecânica (calor: carregar, aquecer na fogueira/forja); Tiago jogável; a Sabre se ficou;
+     a viagem para a capital (o convite da Coroa); pista do Sino (Guardado) num campanário vazio.
+ v1.0 ESCOLHER QUAL T2 CONTINUAR (t3_base.js): no 'Começar', se houver mais de uma T2 terminada no mesmo app (uma por slot),
+   a T3 mostra a lista (slot, nome, horas, forma do baú e da Lume) e o jogador escolhe; com uma só, usa direto. 'Começar de
+   novo' com save da T3 agora pede confirmação.
+ v1.1 CAPÍTULO 3 — A CADEIRA DO MAR (t3_ovo.js + t3_cap3.js).
+   - O OVO (mecânica permanente; t3_ovo.js): G.ovo3 { calor 0-100, af {brasa, luz, geada, faisca, ambar}, cuidado, frio,
+     hoje }. Cai -12 por expedição/viagem; sobe na sede ("O ovo"): Forja +35 (brasa +2; 2 madeira), Luz da Lume à noite
+     +25 (luz +2), Pedras da fogueira +20 (brasa +1; 1 madeira), Contar história +6 (âmbar +1; 1x/dia); Descansar +12
+     (+8 com fogueira; âmbar +1). Na luta, golpe de elemento NO BAÚ = +1 na afinidade (máx. 3/luta; brasa +3 calor,
+     geada -4). Chegou a 0 = "ficou quieto": frio +1, geada +2, volta a 20 (NUNCA morre). O ELEMENTO DO FILHOTE = a maior
+     afinidade quando nascer (empate: âmbar); frio > 0 = filhote mais calado e com gelo. HUD do ovo na sede (barra).
+     Em Auren: carvão real (+40, brasa +2) e vela de cera (+25, luz +1, âmbar +1) no Mercado.
+   - TIAGO JOGÁVEL: entra no Cap. 3 com o nível médio do grupo (PV ~ Rita x1,04, DEF x1,12). Técnicas (Tensão): INTERPOR
+     (15T: golpe em aliado colado vem nele, x0,7, 2 vezes até a vez dele), GOLPE DO TRINTA (25T: x1,1 e -2 de escudo
+     fraco ou não), BANDEIRA RASGADA (35T: aliados a até 2 curam 12% e ganham Vela), INVESTIDA DO HERÓI (45T: corre em
+     linha 2-3 casas, x1,5, empurra, derruba). Equip: Espada do Número Trinta (+9 ATQ), Tampa de Panela Reforçada; usa
+     cabeça/roupa/amuleto que a Rita usa. FORMAÇÃO na sede/Auren: baú fixo + 2.
+   - SEDE EXTENSÍVEL: SEDE_EXTRA3 (opções), HIST_EXTRA3 (passos de história), SEDE_HUD3, SEDE_ATORES3, CONV_EXTRA3.
+   - HISTÓRIA: H1 O ovo e o frio (Otávio: calor sempre; "ele nasce com o que esquentou ele") · H2 O Número Trinta (Tiago
+     devolveu a farda; raspou o número da espada; treino com javalis) · H3 A estrada de Auren (exige ovo 40+; o PEDÁGIO
+     DO BAÚ: imitadores em caixotes + o "Baú do Pedágio", chefe cômico; dado: abrir a tampa toda / pagar / desmascarar a
+     fivela; a peça de teatro "o baú engole um dragão" = a voz nota que acertaram uma coisa) · AUREN (hub: Rua das
+     Lanternas = fama: bardo dos "três metros", menino do pão de baú, bonecos, "O BAÚ É NOSSO"; Mercado; Campanário à
+     noite = PISTA DO SINO GUARDADO: o bronze rachado "pigarreia", "o recipiente que anda" (c3SinoLido3); Estalagem) ·
+     A AUDIÊNCIA (Chanceler Ilídio Vaz fala "pela Lanterna"; a cortina com uma luz âmbar que NÃO TREMULA; oferta: terra
+     protegida + título de Mago do Reino em troca de ficha na Cátedra e "qualquer achado"; escolha G.flags.c3Aceitou3 =
+     titulo | nao | recusou | tempo) · O SALÃO DOS PILARES (a oitava cadeira com conchas; "BAÚ" riscado no chão por mãos
+     diferentes = "uma reza"; BRANN ESCAMA-DE-CHUMBO sente o ovo, NÃO toma, promete levar à MONTANHA DO NORTE quando
+     nascer; o ovo foi roubado de um ninho do Norte) · A FEIRA NOTURNA: BENEDITO LANCE-ALTO (chefe; vendeu a caixa de
+     chumbo; paga os capangas abaixo de 50%; "Lote Fechado" sela; "VENDIDO!" preparado; fraco a luz): o pedido vem com
+     cera dourada SEM DESENHO e CHEIRO DE ÂMBAR VERDADEIRO (monopólio da Coroa: pista, sem nome) · volta ao vale.
+   - INIMIGOS: Imitador de Baú, "Baú do Pedágio" (chefe), Capanga do Leilão, Benedito Lance-Alto (chefe). ARENA DE
+     CIDADE (cfg.cidade): calçada, caixotes no lugar de pedras, postes de lampião no lugar de árvores, telhados ao fundo.
+   - FÚRIA DE CHEFE: abaixo de 50% todo chefe age 2 vezes por vez (aviso "FÚRIA").
+   - BALANCEAMENTO (robô t3test/bot.js: só ataque básico, defesa ~60%, frascos abaixo de 30%): lutas comuns terminam
+     com o grupo em 45-100%; chefes (Sabre, Leiloeiro) com 15-60%. O jogador de verdade tem técnicas, círculos e super.
+   - PRÓXIMO (Cap. 4): o ovo perto de chocar (marcos de calor/cuidado); a MONTANHA DO NORTE com o Brann (reino dos
+     dragões; o juiz rabugento; provas); o FILHOTE nasce (nome escolhido pelo jogador; elemento = afinidade maior) e
+     vira a criatura-estrela do Baú Domador; quem pagou manda alguém "que não perde" (capa cinza).
+ v1.2 CAPÍTULO 4 — O NINHO DO NORTE (t3_filhote.js + t3_cap4.js).
+   - A CASCA RACHOU (4h da manhã); o Brann vem buscar: "filhote que nasce fora do Ninho não sabe quem é". Sair exige
+     calor >= 60.
+   - A TRAVESSIA (mecânica nova): o Passo Gelado é um MAPA DE CAMINHOS (12 nós: luta, evento de dado, fogueira, tesouro,
+     ELITE, portão). A vida NÃO enche entre as lutas; o frio tira 6 de calor por passo (10 na nevasca). Perder = o Brann
+     carrega o grupo à última fogueira (vida 50%). Fogueira: descansar 40% / aquecer o ovo +30 / remendar (+1 Insp, 20%).
+     Eventos: PONTE de gelo (Dobrar o Vão pula a fenda), AURORA (abrir a tampa: luz/faísca; ler com o Vão: "é uma PELE
+     que alguém largou no céu"), a PELE VELHA (geleira com escamas; o Brann tira o capacete — PISTA DOS SOPROS).
+     Tesouro: a CAPA CINZA de um vigia ("eles vieram antes de nós"). Elite: Wyrm de Geada → Escama de Wyrm.
+   - Arenas novas: NEVE (pinheiros nevados, rochas de gelo, água vira gelo, nevasca) e NINHO (basalto, veios de lava,
+     agulhas de obsidiana, o olho do Juiz no fundo). Golpes de inimigo agora têm ELEMENTO (M.tipo): geada no baú esfria
+     o ovo.
+   - O JUIZ: ARDÓSIA, 2300 anos, cabeça maior que o barracão. Três provas: CALOR (como o ovo chegou), PALAVRA (3 testes;
+     "o que você é?" → "ainda não sei, continuo mudando" → "eu conheci coisas assim, antes de nós" — PISTA), FORÇA
+     (SARÇA, a Guardiã: dragoa jovem de brasa, chefe, fraca a geada). G.flags.favor4 >= 5 → Dente de Ardósia.
+   - O FILHOTE nasce: nome do jogador, elemento = afinidade maior, entra na luta sempre (fora da formação). Entra
+     DENTRO da tampa — conhece a voz do Catálogo.
+   - O CINZA: capa que não reflete luz, máscara lisa; "eu não perco". Não leva dano (NADA). Luta de SOBREVIVER 6
+     rodadas protegendo o filhote; na 4ª o BRANN chega como aliado controlado. Sai com "eu não perco, eu ADIO" e,
+     perguntado quem manda: "A LUZ." (SEGREDO: nada além disso; a Lanterna ouve e tremula no cartão final.)
+   - Dragões do Norte: "não entram em briga de gente. Mas um dos nossos está no seu vale: se tocarem nele, a montanha
+     DESCE." O Brann volta a Auren: "tem uma cadeira que alguém anda riscando".
+   - CORREÇÃO: o estado do OVO não ia para o save (agora vai, junto com a travessia).
+   - BALANÇO (robô): travessia comum 50-100% por luta (mas a vida acumula); Wyrm 33-100%; Sarça: vence com 1 de pé
+     (baú e Lume caem no robô, que não usa técnicas); Cinza: filhote termina com ~12-15% sem Interpor.
+   - PRÓXIMO (Cap. 5): o filhote cresce (nv 12 = grande; Batizar evolui); volta a Auren com o Brann; a cadeira riscada
+     (Vesper se movendo nas sombras); o Guardado da AMPULHETA entra pela história; o Sino fica como superchefe opcional.
+ v1.3 CAPÍTULO 5 — A HORA GUARDADA (t3_cap5.js) + A VILA EXPLORÁVEL (t3_vilamapa.js).
+   - BATIZAR (sede; Otávio: "nome vira alguém; os magos antigos faziam com familiares"): criatura engolida ganha NOME
+     (textInput) = PV x1,4, ATQ x1,3, nome próprio na luta; custa 6% do PM máximo do baú PARA SEMPRE; 2 vagas na T3.
+     Criaturas SOBEM DE NÍVEL lutando (a cada 2+nv lutas em que foram soltas). Treino do filhote com javalis.
+   - A CADEIRA RISCADA: o Brann PROPÔS o baú para a oitava cadeira no Conselho ("cadeira de Pilar não se dá: se toma ou se
+     ganha"). À meia-noite, quem risca é o VESPER: magro, grisalho, lanterna apagada; escreve "VESPER" e risca, toda noite
+     ("a luz que me escreveu a carta prometeu esta cadeira"); desvia de todos os "BAÚ" do povo. Conta que a luz "tem medo de
+     UMA coisa: de relógio" (c5Medo3) e que o ALMIRANTE desceu na Cisterna antes de sumir. A fala muda com c10Escolha.
+   - OS PILARES SE MEXEM: Conselho com Brann, KAARVO (o Lobo do Inverno; homem-fera cinza-gelo, cicatriz no focinho,
+     "não voto em quem eu não mordi") e o Chanceler pela Lanterna (vota NÃO se o baú recusou o título; "observa" se aceitou).
+     DUELO com um Pilar até ELE sangrar metade (cfg.rende). Kaarvo vota SIM + Presa do Lobo. G.flags.votos5 = [brann, kaarvo].
+     Faltam: a Santa, a Sentinela, o Martelo, o Dobrador; e um FEITO que o mundo inteiro ouça.
+   - A CISTERNA DO RELÓGIO (debaixo do Salão): mapa de caminhos com AREIA (12; -1 por passo, -1 extra por luta; zero = A HORA
+     VIRA: +1 Ponteiro em toda luta). Nós: Banco do relojoeiro (descansar/acertar areia +4/remendar), SALA PARADA (roubar tempo
+     +3 / EMBOSCADA = inimigos lentos / ler), tesouro (Relógio Adiantado), elite SENTINELA DE BRONZE (Engrenagem-Mestra),
+     evento do ALMIRANTE (baú de marinheiro com a concha; folha: "O relógio da cidade anda para todos. Para a Luz, não. Ela
+     não envelhece. Guardei a prova onde o relógio dela não chega... — A." + Bússola do Almirante; a página seguinte
+     arrancada), evento do RELOJOEIRO DE AREIA. Inimigos: Engrenagem-Vigia, Ponteiro, Cuco de Guarda (capturáveis),
+     Sentinela de Bronze. ARENA DO RELÓGIO (piso com engaste de latão, colunas com pêndulo, engrenagens ao fundo).
+   - A AMPULHETA (Guardado nº 1): chefe; a cada 3 rodadas a AREIA VIRA (cura 10% / grupo LENTO); para a 40%. Mordomo
+     obcecado ("um recipiente VIVO"; "a ficha aberta"). Conta a GUERRA DA HORA ROUBADA (se perguntarem com sucesso). O baú
+     ENGOLE e BATIZA (padrão "Horácio"; G.flags.nomeAmp3). Técnica do baú "Chamar <nome>" (50 Tensão + 20 PM, 1x por luta,
+     3 rodadas; chega com HORA ROUBADA: inimigos lentos 2, aliados Passo Ligeiro + Seiva). Ele arruma a estante da voz de
+     âmbar sem pedir (rivalidade cômica) e monta um ARMÁRIO dentro do baú.
+   - SE O BAÚ ACEITOU O TÍTULO (c3Aceitou3 = titulo): o Chanceler cobra "qualquer achado" = a Ampulheta. Recusar (perde o
+     título) / enganar / deixar a Ampulheta responder ("o reino é que foi um achado MEU"). G.flags.c5Achado3.
+   - O VALE VIRA VILA (faseVila3 = 2): prédios novos NINHO (filhote +50% XP) e RELÓGIO DA PRAÇA (expedição 2 h; descansar +1
+     Insp.). Cartão final: alguém em Auren manda tirar todos os relógios da cidade.
+   - A VILA EXPLORÁVEL (pedido do usuário): a sede agora é um MAPA de 46x30 casas para ANDAR (humano de dia, baú à noite;
+     o relógio anda 1 min a cada meio segundo). Rio com ponte, praça de pedra com a fogueira, trilhas, hortas, bosque em
+     volta, paliçada e portão se construídos; prédios aparecem quando construídos (barracão, tenda do Otávio, cozinha do
+     Afonso, mesa comprida, poço, varal, forja, torre, relógio, ninho; barracas -> casas na fase vila). MORADORES COM ROTINA
+     (Lume no rio/horta, Rita na forja, Tiago guarda o portão de noite, Otávio na tenda, Afonso na cozinha, Zélia no rio e no
+     varal, o menino corre, aldeões passeiam; ao entardecer TODO MUNDO na fogueira; à noite vão para casa; galinhas; o FILHOTE
+     segue você). Noite de verdade: escuro com janelas acesas, fogueira, a chama da Lume, vagalumes. Z: falar (cada morador
+     tem fala própria) ou usar (QUADRO DE AVISOS = história, com "!" no HUD; MESA DE OBRAS = construir; PORTÃO/descer pela
+     saída = expedição; BARRACÃO = descansar/equipamento/formação/salvar; NINHO = ovo/filhote; TENDA = batizar; FORJA =
+     equipamento). X: o menu antigo do vale. Menu do vale encurtado (Formação, Filhote e Batizar num submenu).
+   - BALANÇO (robô): Cisterna comuns 18-100% (o filhote às vezes cai); Sentinela 60-100%; KAARVO até metade: 19-54% e 1-3
+     frascos; Ampulheta até 40%: 42-56%, 2 frascos, 12 rodadas.
+   - O BAÚ DOMADOR COMPLETO (t3_domador.js; pedido do usuário: "bem feita e jogável, como a do Osamodas"):
+     . CONTROLE = criaturas em campo ao mesmo tempo: 2 (+1 no nv 50, +1 com a Coleira de Domador). Filhote e Guardado não
+       contam. VAGAS no inventário vivo: 4 (5 no nv 45, 6 no nv 60).
+     . SOLTAR: escolhe QUAL (lista com nível e ♥) e ONDE (até 2 casas). Vida guardada na luta (recolhida volta com +30%).
+       Força: PV = base x (0,4 + 0,04 x nv, máx. 1,1); ATQ x (0,35 + 0,03 x nv, máx. 0,95); Domínio do baú; Batizada x1,4/x1,3.
+     . GOLPES PRÓPRIOS por espécie (menu Técnicas da criatura; custam ação e têm recarga) + o 3º quando BATIZADA:
+       Cão (Faro: marca+lido; Mordida que Rasga; [Matilha de Um]) · Javali (Chifrada empurra; Couro de Espinho: contragolpe
+       + guarda; [Estouro]) · Lobo-de-Geada (Mordida Fria; Uivo: Grito em área; [Nevasca de Pelo]) · Engrenagem (Atropelo
+       racha; Engrenar: guarda + seiva; [Moenda]) · Ponteiro (Minuto 2x; Adiantar: +2 passos a um aliado; [Hora Cheia]) ·
+       Cuco (Farpa de longe; Cuco! em cruz atordoa; [Despertador]) · SAPO-BÁLSAMO, novo, no Bosque (Bálsamo cura 25%; Língua
+       puxa; [Lagoa Morna]) · MARIPOSA-DO-SONO, nova, na Estrada (Pó de Sono; Asas Claras; [Lanterna Falsa]).
+     . SINCRONIA (técnicas do baú, só com criatura em campo): ORDEM (ela ataca agora, x0,9), TROCA (trocam de lugar), LAMBER A
+       FERIDA (cura 35% + 10 Tensão), INSTIGAR (Grito + 1 passo), RECOLHER (volta e cura 30%; abre controle), GOLPE COMBINADO
+       (25 T; os dois batem x1,2), SACRIFÍCIO (volta cansada; o baú ganha metade da vida dela, 30 T e Grito).
+     . CUIDAR: caiu = FERIDA até descansar; 3 quedas seguidas = FOGE. HUMOR 0-3 (vitória e brincar sobem; queda desce);
+       FELIZ entra com Grito. Tela INVENTÁRIO VIVO (ficha com golpes, humor, quedas; Brincar 1x/dia; Libertar), no Ninho e
+       em Formação e criaturas. Aviso único no vale explicando o sistema.
+     . IA: inimigos comuns preferem bater nas criaturas (isca/tanque); CHEFES preferem o grupo.
+     . BALANÇO (robô domador: solta 2, usa sincronia e golpes próprios): Kaarvo 37-74% e 1 frasco (sem domador: 19-54% e
+       1-3); Ampulheta 60-100%; comuns 36-100%. Domador é uma build boa, não trapaça.
+   - OS MORADORES DO VALE (t3_moradores.js; pedido do usuário: "o mesmo nível de cuidado de Auren"): 14 pessoas com NOME,
+     RETRATO, VOZ, CASA (número pintado pelo Juvenal; todo sete torto), OFÍCIO com ATIVIDADE ANIMADA e ROTINA por hora, FALAS
+     que mudam por capítulo (2 a 5; primeiro as novas, depois sorteio) e um PEDIDO com recompensa:
+       Seu Afonso (cozinheiro, ex-Pavio) · Dona Zélia (lavadeira, ex-Pavio) · SEU OSVALDO CANDEIA (ex-Pavio de Candeia; acende
+       os LAMPIÕES ao entardecer depois do pedido: 2 ferro) · DONA COTINHA (ex-Pavia; quituteira, fofoqueira; maçã do amor:
+       40 cobres = +2 Inspiração) · JUVENAL (ex-Pavio; pinta os números das portas) e a DONA DITA (a mulher dele; varre) ·
+       MESTRE ZACARIAS (carpinteiro; 5 madeira = bancos + Cinto do Zacarias) · DONA FIA (curandeira brava, "não pisa na
+       arruda"; mostrar um Sapo-Bálsamo engolido = 3 frascos) · JOSUÉ (pescador mentiroso; 2 couro = Anzol da Sorte) ·
+       MARIETA (padeira) e o TONICO (o menino da colher; pedido: o Tonico sumiu, procure no mapa: está na palha do Ninho com
+       o filhote) · LURDINHA (quer ser escudeira; pedir à Rita = a Rita começa as lutas com +10 Tensão) · VÔ QUIRINO
+       (contador de histórias; à noite na fogueira: "De quando o mundo era fôlego" = SOPROS/pele velha; "As sete guerras que
+       ninguém lembra" (depois da Ampulheta) = GUARDADOS, "nunca junta as sete"; "O homem que sentava na cadeira do mar"
+       (depois do Almirante) = "ele foi MANDADO"; "A balada do baú que acendeu o farol"; 1ª vez +1 Inspiração cada) ·
+       SEVERINO (pastor de cabras, depois do Cap. 3) · visitantes de Auren (fase vila). Bichos: cabras, o cachorro do Tonico,
+       passarinhos que voam quando você chega, peixes pulando no rio, borboletas. Balõezinhos de humor (♪ ! … ♥).
+   - O 31 SAI DO VÃO (t3_onibus.js; pedido do usuário: os do ônibus "vivem na vila em suas casas"; "o ônibus deve ser
+     algo bem especial, um item tecnológico em um mundo medieval"). Passo de história depois de c5Fim3 ("O 31 sai do Vão"):
+     cena AO VIVO no mapa: o baú abre a tampa além do possível, o ar rasga em âmbar, dois faróis de LUZ SEM FOGO, FOOOM, o 31
+     sai roda por roda (creme, faixa azul e laranja, letreiro de luz, musgo no para-choque), a porta abre sozinha (fsssst).
+     O vale reage (Quirino: "o DRAGÃO DE FERRO"; Zacarias: roda de "coisa que afunda"; Juvenal: "uma casa que ANDA"). Descem
+     os seis (her2.base.almas31): Ozório, a Neide faz a CHAMADA, Ofélia (a Fia oferece chá), Madame Pavio ("NÃO sou desses
+     Pavios" para os ex-Pavios), Musgo deita na grama, a Dona Cida sobe no teto. O Tiago sobe, vê o banco vazio e o boné:
+     "...Tá tudo no lugar." (SEGREDO: nada além disso.) "Agora vocês moram em CASA. Com janela que abre." A Neide chora no
+     degrau; o Tonico oferece a colher. "Três dias depois": a RUA DO 31 (mapa alargado para 56 colunas, do outro lado do
+     rio): Pastelaria do Seu Ozório, Escola da Profª Neide (sino, lousa: "BAÚ se escreve com acento"), Loja da Madame Pavio,
+     Cartório da Ofélia ("VÁLIDO EM QUALQUER MUNDO"), Estufa do Musgo; a gata dorme no teto do ônibus das 10h às 16h.
+     . ROTINAS: Neide dá AULA de manhã (Tonico, Lurdinha e uma galinha sentados na frente da escola); Ozório na pastelaria e
+       na mesa comprida (briga de cozinha com o Afonso: sal x pimenta); Musgo na horta e dorme na estufa; Ofélia no cartório
+       e, à noite, na janela do 31; Madame Pavio na loja (ela é uma vela: ilumina a noite); a gata.
+     . SERVIÇOS DIÁRIOS (1x por dia): REFEIÇÃO do Ozório (Pastel +12% ATQ/MAG, Caldo +15% PV, Café com rapadura +25 Tensão;
+       3 lutas); COLHEITA do Musgo (2 madeira / 2 pedra / maçãs que fazem o pedido da Cotinha sem cobre); SELO da Ofélia (2
+       tintas por 30c); LOJA da Madame Pavio (Frasco 45c, Tinta 30c, Vela de Âmbar 120c, única); FOFOCA da Dona Cida (a
+       expedição FARTA do dia: +50% de material); AULA da Neide (perguntas sobre a viagem: acerto = 80 XP p/ o grupo e +1 Insp).
+     . O 31 (tecnologia no mundo de vela): ENTRAR: RÁDIO ("uma voz que canta sozinha"; música original radio31; 1x/dia +1
+       Insp.; os do ônibus sabem a letra e ninguém comenta), BUZINA (o vale inteiro pula, galinhas voam, Quirino grita
+       "dragão de ferro"), o BANCO DO MOTORISTA (vazio, boné azul no painel, "ninguém precisa explicar por quê"), VIAJAR (o
+       Tiago, ex-cobrador, dirige sentado no banco do lado, nunca no do motorista: expedição em 1 h em vez de 3, 1x/dia, "o
+       motor bebe Vão"). NOITE DO RÁDIO: a cada 3 dias, depois do pôr do sol, o vale se junta em volta do 31 e o rádio toca.
+       Faróis acesos de noite, janelas amarelas, a Ofélia aparece na janela. Falas novas do vale sobre o ônibus (o Zacarias
+       aperta o pneu a tarde inteira; o Osvaldo: "luz que não precisa de ninguém"; a COROA MANDOU MEDIR O ÔNIBUS COM UMA
+       CORDA — a Cotinha; a Lurdinha: "se tivesse guerra, o ônibus podia passar por cima").
+     . PLANTADO PARA O CERCO (Cap. 7): a BUZINA é o alarme do vale; os FARÓIS cegam o ataque noturno; o 31 AVANÇA e vira
+       barricada/aríete (o Tiago dirige); os moradores se escondem dentro dele.
+     . CORREÇÃO: expedições sorteavam material QUEBRADO (rand decimal): agora inteiro; saves antigos arredondados.
+   - CASAS COM CUIDADO (t3_casas.js; pedido do usuário: "as aparências das casas estão simples demais"): 10 estilos (enxaimel,
+     tábua, pedra+reboco, ripa pintada, taipa caiada; um por casa, os 4 últimos para a Rua do 31), fundação de pedra, telhado
+     de telhas em fileiras desencontradas com cumeeira, beiral e musgo, chaminé de tijolo com FUMAÇA de manhã cedo e ao
+     entardecer (tem gente cozinhando), janela com veneziana e floreira, janelinha de sótão, porta com batente, dobradiça e
+     degrau, NÚMERO pintado pelo Juvenal (o 7 em vermelho e torto), um detalhe de vida por casa (lenha, barril, trepadeira,
+     vasos, banquinho, lampião de parede) e as placas penduradas da Rua do 31. O BARRACÃO virou galpão de toras com palha,
+     varanda, porta dupla e placa com o baú; a COZINHA do Afonso, casa de pedra com forno de barro aceso. De noite, as
+     janelas BRILHAM por cima do escuro.
+   - VIDA NO MAPA (t3_vida.js; pedido do usuário: "animais, vento, grama balançando"): VENTO (brisa que vai e volta +
+     RAJADAS que trazem folhas e pétalas atravessando a tela; as árvores inclinam, a grama deita, a fumaça e o varal vão
+     junto); TUFOS DE GRAMA e flores de haste balançando em todo o vale; FOLHAS caindo das árvores; SOMBRAS DE NUVEM
+     passando de dia; BRILHO na água; CHUVA FINA a cada 5 dias à tarde (poças, respingos). BICHOS: coelhos na beira do
+     bosque (fogem para o mato), PATOS com filhotinhos em fila no rio ("quá"), SAPOS na margem que pulam quando você chega,
+     ABELHAS nas hortas e na estufa, LIBÉLULAS sobre a água, CORVOS nas estacas da paliçada (levantam voo e voltam), um
+     BURRO amarrado perto do barracão, BANDOS de pássaros cruzando o céu com sombra no chão; de noite CORUJAS nas árvores
+     (olhos que piscam). Soma-se ao que já havia: cabras, o cachorro, passarinhos no chão, peixes, borboletas, vagalumes.
+   - DETALHES (t3_detalhes6.js): ADEREÇO DA LUME conforme a forma escolhida na T2 (her2.evoLume: 'lareira' = pente de
+     latão com lanterna de brasa; senão a tiara de prata da Alvorada) composto em TODOS os quadros IA dela (cena, mapa,
+     arena, retrato). BAÚ PARADO = TAMPA ABERTA E OLHOS À MOSTRA (pedido do usuário), piscando e respirando 1 px; andando
+     fecha. Vale no mapa, na arena e nas cenas.
+   - A CASA DO BAÚ (t3_casabau6.js; pedido: "ele é o líder do lugar, o pessoal é leal e grato, criam uma boa casa para ele,
+     e a Lume vive lá com nosso protagonista"). Passo de história depois de c5Fim3 (e do 31 fora): "Um pano sobre o
+     barracão" — o vale inteiro na praça, o barracão coberto com os lençóis da Zélia; Zacarias puxa a corda; cada morador
+     diz o que fez (32 dentes entalhados pelo Zacarias, olhos de vidro vermelho do Osvaldo que acendem à noite, o número 1
+     reto do Juvenal, flores do Musgo, o endereço da Neide, Quirino: "o líder é quem o lugar quer de volta"). SOLAR de dois
+     andares: pedra embaixo, enxaimel em cima, PORTA-BOCA com dentes, janelinhas-olho vermelhas, varanda, JANELA DE ESTRELA
+     do quarto da Lume (brilha à noite), torrinha com CATA-VENTO DE BAÚ e a BANDEIRA DO VALE (tampa dentuça em ouro no pano
+     vinho) balançando com o vento, jardim, lampiões. Ocupa o lugar do barracão (o.casaBau; o.k continua 'barracao').
+     DENTRO (em casa ele fica de baú, tampa aberta): lareira, janela redonda com o céu da hora, quadro do Juvenal, CAMA DE
+     ESTRELAS da Lume (o quarto/canto só dela), mesa com duas cadeiras, ESTANTE DAS LEMBRANÇAS (TROFEUS6, cresce com flags).
+     Opções: descansar, falar com a Lume (à noite ela está em casa), lembranças, equipamento, formação, salvar.
+     O CASAL (pedido do usuário: "eles têm relações, em forma humana; lembrar sempre que são um casal"): adulto e IMPLÍCITO,
+     nunca explícito, como no Cap. 1. Com beijo: a Zélia entrega "o quarto grande, com a cama larga, é dos dois — a gente é
+     velho, não é cego"; a Lume tem quarto próprio mas "durmo onde você dorme"; descansar em casa com ela = cortes
+     implícitos ("fica de gente hoje?", porta do quarto fecha, a casa apaga os olhos). Falas de casal (FALA_LUME_CASAL6).
+     Daqui para frente: tratar Lume e baú SEMPRE como casal em falas de moradores e da própria Lume.
+   - FORMAS DO BAÚ NA T3 (pedido do usuário: "capriche o máximo possível... depois delas só falta a mais forte, na T4"; e
+     "antes de fazer as evoluções, me peça para criar a imagem com minha IA de imagens"; descrições "bem poderosas para
+     aquele universo"; AURA própria de cada uma, no estilo das letras flutuantes). FEITO (t3_formas6.js +
+     t3_arte_formas6.js, gerado por arte_ia/extrai_formas.py das folhas dragao_sheet.png e pandora_sheet.png do usuário;
+     Pandora clareada, com mediana e contorno violeta para ler no tamanho do mapa). A arte d_*/p_* entra no lugar de b_*
+     quando G.flags.forma6 está ativa (syncForma6). Parado = quadro 1 do "abrindo" (tampa entreaberta, olhos), pisca no 0.
+     As formas ficam GUARDADAS: "Formas do baú" na Casa do Baú troca entre Escriba, Arca e Pandora.
+     . ARCA DO TESOURO DO DRAGÃO (FEITA): passo "Um recado do Norte" (depois de c5Fim3 + filhote + Casa do Baú). O Brann
+       tira o capacete; no Ninho, atrás do Juiz, o TESOURO: o tributo que os povos pagavam aos dragões, que os dragões
+       REPASSAVAM a "coisas que abriam e fechavam, parecidas com você" (a última fechou a tampa há 2000 anos — PISTA, sem
+       explicar). "O ouro vai atrás do dragão": o filhote escolheu a tampa dele. PROVA: Sarça, Guardiã do Tributo (8400 PV,
+       rende a 50%) + Wyrm do Tributo (3000). Robô: vence 3/3 com perdas pesadas. Evolução: o ouro entra em enxame, a
+       madeira racha em ESCAMA, flash; Lume: "você tá quente igual eu"; o filhote dorme no ouro. ATRIBUTOS: PV x1.18, ATQ
+       x1.16, MAG x1.12, DEF x1.22, RES x1.12, Ten +4. PASSIVAS: SANGUE DE TRIBUTO (fogo nela pela metade), NINHO (filhote
+       colado nela +15%). TÉCNICAS: Chuva de Tributo (3x3 fogo, queima), Hálito da Fechadura (linha 4, queima forte),
+       Guarda de Ouro (aliados a até 2: metade do próximo golpe; reflete 1), Ninho Morno (filhote cura 35% + grito + seiva).
+       AURA: moedas de ouro girando + letras em brasa + brasas subindo.
+     . CAIXA DE PANDORA (PRONTA, falta a cena do Cap. 8: ligar G.flags.formaPandora6 e forma6='pandora' na ascensão a
+       Pilar). ATRIBUTOS: PV x1.26, ATQ x1.2, MAG x1.3, DEF x1.16, RES x1.26, Ten +7. PASSIVA: ESPERANÇA (1x por luta,
+       levanta com 40%). TÉCNICAS: Soltar os Males (todos a até 4: dois estados ruins), Corrente do Primeiro Selo
+       (enraizado + selado), Tampa do Fim (SUPER x2.6; x3.4 com 2+ males), O Que Ficou no Fundo (grupo cura 22% e limpa).
+       AURA: letras acorrentadas que se soltam em névoa + o E dourado da Esperança que nunca some.
+     . T4: falta só a forma MAIS FORTE (pedido do usuário). Não gastar o "teto" antes.
+   - A OFICINA DO 31 (t3_oficina6.js; pedido do usuário: "o ônibus deve ser um divisor de águas para o avanço tecnológico
+     do país do baú, um legado do nosso motorista; os estudiosos, estudando o ônibus, criam coisas para o reino, sem perder
+     o tom de fantasia, como em Tempest"). Passo "O Conselho do Motor" (depois da Rua do 31 e da Casa do Baú): Zacarias,
+     Osvaldo, Neide, Tiago e o mordomo-ampulheta pedem para ESTUDAR o ônibus; o Tiago dá os nomes de lá, o vale traduz
+     ("um sol de vidro", "roda que respira", "dentes que conversam com dentes", "um raio dormindo numa caixa"). REGRA DO
+     BAÚ: o banco do motorista e o boné ficam onde estão, ninguém senta, ninguém estuda. Tiago: "Ele sempre deixava tudo
+     funcionando. A gente só vai continuar de onde ele parou." (SEGREDO: nunca explicar o motorista.) Três dias depois: a
+     OFICINA DO 31 do lado do ônibus (galpão de ardósia, portão aberto, PNEU pendurado com "31" do Juvenal; tabuleta "AQUI
+     SE APRENDE COM O DRAGÃO DE FERRO. Não sentar no banco do motorista").
+     . ESTUDOS (um por vez; material + dias, contam ao descansar; cena de apresentação na manhã em que fica pronto):
+       PEDRA-LUZ (farol; Osvaldo): lampiões brancos que não tremulam; lutas de noite = inimigos LIDOS.
+       RODA DE SEIVA (pneu; Musgo + Zacarias): carroça no mapa; expedição +1 de cada material.
+       MOINHO DE ENGRENAGENS (motor; mordomo + Zacarias; req. roda): roda d'água girando no rio; +2 madeira +2 pedra/dia.
+       TROMPA DO VALE (buzina; Osvaldo + Rita): trompa na torre; toda luta +10 Tensão (e é o ALARME do Cerco).
+       CONCHA-QUE-CANTA (rádio; Neide + Ofélia): concha no telhado da oficina; encomenda diária de Auren.
+       FORJA DE FAÍSCA (bateria; Tiago + Rita; req. lente): faíscas azuis; LÂMINA DE FAÍSCA e COTA ENGRENADA.
+       PRENSA DE LETRAS (letreiro; Neide + Juvenal; req. concha): cartilhas; +10% XP. (os setes ele entorta à mão)
+       ESTRADA DE PEDRA-BATIDA (o caminho que o ônibus lembra; o vale inteiro; req. roda + moinho): estrada de pedra no
+       mapa; expedição 2 h; +15 cobres/dia de mercadores; um homem da Coroa mede a estrada com uma corda.
+     . TODAS: o Tiago no ônibus, o banco e o boné intactos: "Tá tudo funcionando." O vale vira lugar que aprende com um
+       dragão de ferro; Auren manda aprendiz, a Coroa manda medir. PARA O CERCO (Cap. 7): trompa = alarme, pedra-luz e
+       faróis = noite clara, moinho e estrada = o que a Coroa quer tomar ("um vale sem lei que fabrica coisas").
+   - A FAMA DO DOMÍNIO E OS REINOS (t3_fama6.js; pedidos do usuário: "as invenções têm que ser vistas como impressionantes,
+     pelos moradores e pelo pessoal de fora, chamando atenção para os domínios do baú"; "preocupe-se também com os outros
+     reinos, já que o baú vai viajar para outros reinos"; "dê a opção de escolher o nome do território"; "devem haver
+     missões nesses outros reinos, pois essa é a ameaça global").
+     . FAMA = invenções prontas. FORASTEIROS no mapa (um por degrau de fama), passam o dia em volta das invenções com "!":
+       Mercador e Aprendiz da Guilda (Auren), Salineira de SALGEMA, Bardo, Vigia da FLORESTA DE VIDRO (elfo), Sábio da Torre,
+       Ferreiro de FUNDO-DE-FORJA (anão), Medidor da Coroa, Caçador do NORTE, Caravaneira do SUL, Filho de nobre de Auren.
+     . MORADORES: uma fala de ORGULHO nova por invenção (ORGULHO6). Cenas de invenção ganham a REAÇÃO DE FORA (FORA_INV6).
+     . EVENTOS (de manhã): fama 2 APRENDIZES DE AUREN (estudos -1 dia); fama 4 PROPOSTA DA GUILDA (Mestre-de-Guilda
+       Ambrósio Vidal, 400c pelo segredo): ENSINAR (+1 ferro +1 couro/dia; reinos +, Auren -) / VENDER (+400; Auren +2) /
+       RECUSAR (rendas diárias +50%; Auren -2) em G.flags.guildaEsc6; fama 6 A CARTA DA COROA ("toda invenção feita em
+       terra do reino pertence ao reino"; Ofélia carimba RECEBIDO / NÃO ACEITO; o Medidor avisa "eles vão vir ver. Muitos")
+       -> o JOGADOR DÁ NOME AO TERRITÓRIO (G.flags.nomeDom6, padrão "Domínio do Baú"; a vila continua com o nome do Cap. 2;
+       renomeável na placa do portão) + BANDEIRA do vale no portão. Ao virar NAÇÃO (Cap. 8), oferecer renomear de novo.
+     . RELAÇÃO POR REINO (G.flags.rel6, -3..+3; tela "Os reinos lá fora" na Oficina, com o que cada um diz do território):
+       AUREN (a Coroa, a Guilda, a Torre), SALGEMA (costa do sal, a Santa Irmã Celeste), FLORESTA DE VIDRO (elfos, a
+       Sentinela Ithrien; nenhuma chama entra), FUNDO-DE-FORJA (anões, o Martelo Durgo; rivais de ofício), O NORTE (dragões
+       e o Lobo), CARAVANAS DO SUL (mercadores). Invenções e escolhas mudam a relação; USAR NO CAP. 6 (preços, guardas,
+       aliados, portas que abrem ou não, dificuldade de ganhar o voto de cada Pilar).
+     . A AMEAÇA QUE ATRAVESSA OS REINOS (fama 7 + dia depois do Domínio): a concha traz cinco pedidos ao mesmo tempo:
+       SALGEMA o mar parou de cantar (a Santa sem dormir); FLORESTA árvores de cristal ficando foscas, a Sentinela errou
+       uma flecha; FUNDO-DE-FORJA as forjas fundas esfriam e os anões acordam de cabelo BRANCO (ECO do segredo: alguém não
+       envelhece às custas dos outros); NORTE a "pele velha" rachou, o Juiz calado; SUL vilas que acordam sem o próprio
+       nome. AUREN: "tudo normal, as lanternas brilham perfeitamente como sempre". Em todas: cheiro de âmbar queimado e um
+       capa cinza dois dias antes. (SEGREDO: nunca dizer quem.) "Ninguém pede ajuda para uma vila. Pede para um reino."
+     . CAP. 6 = AS MISSÕES NOS REINOS (o próximo a fazer): viajar a Salgema, Floresta de Vidro, Fundo-de-Forja e ao Norte
+       (e a rota do Sul); cada um com mapa próprio no padrão "embelezamento com vida", cultura própria, a ferida local, um
+       chefe, e o VOTO do Pilar dali. A relação do reino muda a missão. O fio comum leva ao Cerco (Cap. 7).
+   - VIAGEM RÁPIDA PELO VÃO (t3_viagem6.js; pedido do usuário: "a magia espacial de viagem rápida deve ser algo presente
+     desde o início da T3"). Menu do vale "Dobrar o Vão" e no PORTÃO (a pé x pelo Vão). Tela "O QUE O VÃO LEMBRA": mapa do
+     mundo em pergaminho (mar de Salgema a leste, montanhas do Norte e de Fundo-de-Forja, Floresta de Vidro a sudoeste,
+     desertos ao sul, Auren no meio, o vale com a bandeira); lugares visitados brilham em âmbar, os outros com "?". Ao
+     escolher: o RASGO (âmbar e escuro, espiral, clarão). Tutorial da moça de âmbar na 1ª vez ("ela dobra a ESTRADA").
+     EXPEDIÇÕES pelo Vão = 1 h (25%: o rasgo CHAMA um Caçador de Dobras para a luta). AUREN (c3Fim3): mercado com preço pela
+     relação + "ouvir a cidade". NINHO (c4Fim3): descansar no calor (cura tudo) + ouvir o Juiz (Sopros, peles, "cuidado com
+     quem gosta de buracos"). REINOS DO CAP. 6 já no mapa: liberar com G.flags.visto_salgema / visto_vidro / visto_forja /
+     visto_sul quando o baú chegar lá a primeira vez. Mais tarde: o filhote crescido VOANDO como viagem melhorada.
+   - CAPÍTULO 6 — OS REINOS PEDEM (t3_cap6.js). PARTE 1 FEITA: SALGEMA, O MAR CALADO.
+     . ABERTURA "Cap. 6 — Os reinos pedem" (c5Fim3 + Casa do Baú + Oficina): se os sinais não vieram pela fama, a concha toca
+       agora. CONSELHO na Casa do Baú (votos Brann + Kaarvo; faltam Santa, Martelo, Sentinela, Dobrador; "a Casa fica com o
+       vale"). VIAGEM NO 31 pela estrada de pedra (o Tiago no banco do lado, o banco vazio e o boné; o filhote na janela);
+       "O ÔNIBUS TÁ VENDO O MAR!" e a buzina volta sem eco.
+     . SALGEMA: cidade de tijolo de sal no morro, telhados azuis, salinas, farol listrado apagado, santuário de concha, MAR
+       LISO E MUDO. A recepção muda com rel6.salgema (gritam "o da concha" / frestinha / "aqui não"). A SANTA = IRMÃ CELESTE,
+       a freira do sininho de lata de VELHÁGUA (T2): cura a fila com os pés, que viraram sal. "Vocês vieram pelo voto?" "Pelo mar."
+     . MECÂNICA NOVA: A ROTA (rota6/correRota6: mapa de caminhos REUTILIZÁVEL para os outros reinos; vida não enche; descanso
+       = +40% e ponto de recuo) + MARÉ na arena costa (cfg.costa: areia, sal, coral, pilares de sal, mar no alto; a cada 3
+       rodadas a maré sobe: linhas 2-3 viram água, quem está na altura 0 fica MOLHADO e LENTO, bichos do mar curam 8%; desce
+       e volta a areia) + SILÊNCIO (Selado dos afogados e da âncora; a CONCHA-QUE-CANTA da Oficina bloqueia 1 por rodada).
+     . A COSTA CALADA: salinas (caranguejos + gaivota) / conchas mudas (Arcanismo 14 com o Vão: a nota presa, +1 Insp.) /
+       cais afundado (afogados) / barco virado (2 frascos, tinta, ANZOL DE OSSO DE BALEIA, carta "diga a Marta") / FAROL
+       APAGADO (Mestre Bento; "um homem de capa cinza disse que era da Coroa") / ELITE ninho das gaivotas / escadaria /
+       MINI-CHEFE O FAROLEIRO CINZA (vigia do Cinza, máscara lisa: "ordem de cima" "a Coroa?" "mais em cima"; ao perder, a
+       capa se fecha e ele SOME: alguém recolhe os seus) -> o farol acende (com pedra-luz se houver) / CHEFE O LEVIATÃ CALADO
+       (o canto do mar de Salgema, serpente verde-mar e pérola) + a ÂNCORA DE ÂMBAR cravada na garganta (cura 6%/rodada e
+       sela; quebrada = ele fica fraco; ele RENDE a 40%). FIM: o baú MORDE a âncora (gosto de vela queimada), na lasca uma
+       LANTERNA gravada (a moça: "eu vi. eu registrei."), o leviatã CANTA, a Lume canta junto (a canção da Dona Badalada),
+       ele diz obrigado. A Santa: "Deus continua ocupado, por isso manda um baú"; ela VÊ A MOÇA ("você carrega mais do que
+       diz"); VOTO DA SANTA (votos5 += 'santa', 3 de 8) + SAL DA SANTA; aviso: "os anões estão com frio no fundo da
+       montanha" -> FUNDO-DE-FORJA. Salgema no mapa do Vão (bênção do sal, mercado do porto, ouvir o mar).
+     . (FEITO na parte 2, ver abaixo) FUNDO-DE-FORJA (o Martelo cobra em ANOS DE VIDA; forjas esfriando, anões de cabelo branco:
+       ECO do segredo, nunca explicar), a CONFISSÃO DA MOÇA ("eu escolhi o seu corpo"; ela ficou mexida com a Santa ter visto
+       ela), depois a FLORESTA DE VIDRO (Sentinela) e, longe de casa, o CERCO (Cap. 7).
+   - REPAGINADA DA LUTA (t3_hud6.js; pedido do usuário jogando no celular: "hud confusa; todos começam sem mana; trava o
+     fps ao andar; melhore o menu de batalha; mensagens em cima da caixa de diálogo; deixe bonito e funcional").
+     . FPS: o chão da arena virou CACHE POR LINHA (linhaChao6: topo, paredão, sombras e capim numa imagem por linha, refeita
+       só quando o terreno muda; com água/fogo, a cada quadro da animação); vinheta em cache; morros do fundo em polígono.
+       drawArena3 caiu de ~3,3 ms para ~1,1 ms por quadro (3x).
+     . HUD: faixa do topo com RODADA e LINHA DO TEMPO (rostos; quem age maior; "!" e "Q"); TENSÃO em 4 gomos + ÂMBAR;
+       CARTÕES do grupo à esquerda (rosto, nome, PV, barra de PM, pontos de ação, estados; quem age brilha); REGISTRO DE
+       AÇÕES em pílulas no alto, no centro (nunca mais na caixa de diálogo); DICA DO CURSOR em cima da casa; mini-mapa no
+       alto à direita (longe do botão B). A câmera deixa a coluna dos cartões livre (VIEW3 x0 82).
+     . MENU DE BATALHA novo (list com batalha6): cabeçalho com rosto, PV/PM, losangos de ação; ÍCONE por ação; custos em
+       FICHAS coloridas (amarelo ação, azul PM, verde passos, laranja Tensão); descrição no RODAPÉ do próprio menu (vira
+       páginas sozinha). O menu nunca cobre os cartões (mx3).
+     . PM: toda luta começa com a mana CHEIA (garantia; não reproduzi o zero, mas agora é impossível).
+     . BUG DE SAVE corrigido: o equipamento (G.eq3) NÃO era salvo (o que se ganhava sumia ao recarregar e o desconto do
+       equipamento herdado se repetia); agora salva, e o desconto acontece uma vez só (flag eqDesc3).
+     . DADO DE AÇÃO (pedido: "um dado rodando rapidinho em cima da cabeça do personagem, com resultado que afeta
+       habilidades, magias, golpes"): toda ação do grupo (golpe, técnica, página) rola um d20 que gira em cima da cabeça.
+       Vale para ACERTAR (contra a CA; vantagem/desvantagem = +-3) e para a FORÇA: 1 FALHA (x0,6, sem estado), 2-6 FRACO
+       (x0,85, estados -20), 7-14 normal, 15-19 FORTE (x1,2, estados +15), 20 CRÍTICO (golpe x2, magia x1,25, estado
+       garantido, +10 Tensão). O modo "eu rolo" (opções) continua com o dado manual.
+     . TESOURO DO BAÚ (pedido: "ainda está como Cuspir Tralha... melhore, na T2 ficou fraquinha"): substitui o Cuspe de
+       Tralha. Abre a tampa e tira uma ARMA dos tesouros guardados; o DADO decide a raridade: COMUM Faca de Cozinha
+       Encantada (x1,3) / INCOMUM Lança do Farol Velho (atravessa 3) / RARA Machado de Pedra-Luz (varre 3, revela) / ÉPICA
+       A Espada-Ponte (varre 3, alcance 2, queima) / LENDÁRIA O Cetro do Primeiro Tributo (atravessa 4, mágico, sorte no
+       dado). Vira a arma do baú por 2 rodadas (ícone flutuando em cima dele) e já ataca na hora o inimigo mais perto. Na
+       Arca do Dragão, +3 na raridade. 25 de Tensão, recarga 2.
+   - AÇÕES À VISTA (pedido: "o número de ações não ficou claro"): no cabeçalho do menu, "AÇ" + losangos grandes; a opção
+     marcada faz PISCAR os losangos que vai gastar; os mesmos losangos no chão de quem está agindo; "-3 AÇ" sobe ao gastar;
+     o cartão do grupo mostra as ações só de quem está na vez.
+   - FORMA DE MONSTRO DA LUME = A DA T2 (pedido): a herança traz her2.evoLume; se não traz (padrão, código da T1, save
+     antigo), o jogo PERGUNTA uma vez "Na T2, o que a Lume virou?" (Alvorada / Lareira, textos da T2), no começo ou ao
+     continuar, e guarda (G.flags.evoLumePerg6). De noite: lustre evoluído na luta E andando na vila (t3_detalhes6).
+   - TELAS NOVAS (t3_telas7.js; pedidos: "equipamento igual à T2, com sprites" / "ver os monstros animados e as
+     informações" / "o baú entrar no próprio Vão para interagir com os monstros, com vantagens progressivas" / "no máximo
+     4 monstros; os outros num local da vila, com espaço máximo, como a box do Pokémon"):
+     . EQUIPAMENTO estilo T2: abas com rosto, personagem animado no pedestal, 5 encaixes com ícone, lista por cima,
+       atributos com barras e prévia +/-, descrição embaixo.
+     . CRIATURAS: cartões com o bicho animado, o escolhido grande no pedestal, ficha (nível e lutas, humor em corações,
+       papel, PV/ATQ/MAG/DEF/VEL/passos como entra na luta, golpes). Ações: pôr na frente (1ª a sair), brincar, libertar.
+     . O BAÚ LEVA 4 (fixo). VIVEIRO DO BAÚ no mapa (cercado com galpão, ao norte, perto do varal; os bichos andam lá
+       dentro): 8 vagas, +4 com a Casa do Baú, +4 no Laço 4. Engolir com o baú cheio manda o novo para o Viveiro. No
+       Viveiro: levar, trocar (escolhe quem fica), guardar.
+     . O VÃO DE DENTRO ("Formação e criaturas" > Entrar no Vão): ilha no escuro com letras subindo; as criaturas do baú
+       andam soltas; 1x por dia cada uma: brincar (humor), treinar (+1 luta, +2 feliz), cuidar (tira ferido/quedas).
+       LAÇO (G.flags.laco7) 4/10/20/35/55: 1 Conhecido +10% PV/ATQ das soltas; 2 Morada +1 passo; 3 Ninho +1 em campo;
+       4 Jardim baú -10% dano com criatura em campo e Viveiro +4; 5 Coração do Vão: entram com GRITO e o baú cura 5% a
+       cada soltura. A ilha cresce junto (grama e flores, ninho, árvore, lago com vaga-lumes, coração de âmbar).
+   - REGRA DE TEXTO (pedido: "cuidado com textos vazados"): nas telas novas todo texto passa por cabe7 (corta com …
+     na largura da caixa), txtLinhas7 (quebra em N linhas) ou txtPaginas7 (vira páginas). Testar SEMPRE em 3 larguras:
+     1280x580, 844x390 e 390x844 (W=240, celular em pé). Criaturas no celular em pé: lista cheia, A abre a ficha.
+   - MISSÕES E MAPA no menu do vale (t3_diario7.js; pedido: "faltou a tela de missões da T2 e um mapa que abre com as
+     áreas"). MISSÕES: abas Em andamento / Concluídas; principais (só etapas feitas + a atual; o resto "· · ·", sem
+     spoiler), do vale (31 sai do Vão, Casa do Baú, Conselho, Estudos do 31, Recado do Norte), Laço do Vão, pedidos dos
+     moradores (ped5_*), reinos (depois dos sinais). Ao criar capítulo novo: acrescentar em PRINC7 (e REINO_FEITO7 quando
+     um reino fechar: flags c6Vidro/c6Forja/c6Norte/c6Sul). MAPA: aba do vale (tile a tile, "!" no quadro, "?" em quem tem
+     pedido, você, gente; lista de lugares) e aba do mundo (pergaminho do Vão; só o que o baú já viu tem nome; "!" nos
+     reinos com missão aberta).
+   - EXPEDIÇÃO DE VERDADE (t3_explora7.js; pedido: "a expedição são só textos; criar um mapa de verdade para explorar; e
+     rolar o dado em certas situações, num tronco por exemplo"). Cada ida gera uma TRILHA nova (60x15, sorteada; 900
+     sorteios testados: sempre há caminho) da borda esquerda (casa) ao ACAMPAMENTO inimigo (a luta grande de sempre, que
+     dá o material). Meio: OBSTÁCULO (carvalho / desabamento / ponte quebrada) que se resolve no D20 (passou: abre o
+     atalho e às vezes dá material; falhou: barulho ACORDA a patrulha que dorme no DESVIO), sempre com desvio. PATRULHAS
+     andam; se veem, correm ("!"); encostou = luta. LUGARES com "?" (colmeia, toca, cogumelo / veio, acampamento
+     abandonado, fenda do Vão / mercador, carroça, marco), cada um com o seu teste; um BRILHO escondido fora da trilha
+     (aparece de perto ou se um teste revela). Noite = escuro de verdade (luz em volta do baú), patrulha a mais. Voltar
+     pela borda esquerda (ou X) encerra cedo com o que juntou (2 h); ida completa 3 h. Seguidores: os 2 da formação.
+ (pedido: "a letra está muito grande"): faixa baixa de 2 linhas (frase longa vira páginas) e
+     letra a 80% quando a tela tem densidade para isso (S >= 3, celulares); em monitor 1x fica no tamanho normal.
+   - BOTÃO ☰ (toque) / tecla C abrem o menu do vale fora da luta (antes só o B abria; o ☰ não fazia nada).
+   - VILA: quem você chama PARA, VIRA PARA VOCÊ (e você para ele) e só volta a andar ~1s depois da conversa (t3_detalhes6).
+   - A VOZ DE ÂMBAR NA LUTA (t3_moca6.js; pedido: "a moça tinha mecânica e habilidades boas na T2, mantenha, no estilo novo; e o
+     avaliar, que agora é ela quem faz"). Ela FALA na luta (rosto + frase no alto, não para a luta): pressentimento, golpe
+     preparado, dado 20, dado 1, âmbar cheio, baú abaixo de 30%. PASSIVAS: Cálculo (páginas -20% PM), Pressentimento (1x/luta
+     fica com 1), aviso de golpe preparado (quem prepara fica LIDO), A MIRA (inimigo LIDO mostra olho âmbar, linha tracejada e
+     seta no alvo, e BATE MESMO nesse alvo se algum golpe alcança: podeMove3 recusa outros alvos durante o iaTurno dele).
+     Barra de Âmbar começa em 25; +10 no dado 20, +8 por inimigo derrubado. ÂMBAR só no menu do BAÚ (pedido: "só o baú deveria poder"): Eco de Página,
+     Leitura Total, Ajuste Fino (da T2) + Rota Calculada (+3 passos e sem TRAVAR nesta vez) + Dado Corrigido (próximo dado rola
+     2x, fica o maior, mínimo 15). AVALIAR = "Avaliar (nome dela)", só no menu do baú: lê qualquer um; inimigo lido fica LIDO de vez (a 1ª
+     leitura custa 1 AÇ); ficha com PV, escudo, passos, CA, fraquezas, resistências, MIRA, golpes com tipo de defesa, estados e
+     chance, mais um comentário dela. PM ENTRE LUTAS: só a primeira luta da T3 começa cheia (G.flags.mpPrimeira6); as outras
+     herdam a mana de antes (guardada em G.grupo3 ao fim da luta); descansar enche.
+   - O ATAQUE AO VALE (pedido do usuário: "um ataque à vila/cidade/país, como aconteceu em Tempest"). FEITO NO CAP. 7 (v20; detalhes na nota do Cap. 7 mais abaixo):
+     é o "FALMUTH" do baú já previsto na curva de poder (T3 = de potência regional a PILAR) e o FEITO que falta para a oitava
+     cadeira. Por isso os moradores ganharam nome e rosto AGORA: para o jogador conhecê-los antes.
+     . QUANDO: Cap. 7 ("O Cerco do Vale"), depois de o baú sair atrás dos votos (a Sentinela, longe). O vale já é vila.
+     . QUEM: a Coroa, com o pretexto de "um Guardado e um dragão roubado escondidos num vale sem lei" (o Chanceler assina;
+       a "luz" manda, sem nome), + os caçadores de dobras + o CINZA e os vigias. De noite, com os lampiões do Osvaldo acesos.
+     . JOGO: a defesa na PRÓPRIA VILA EXPLORÁVEL virando arena em ondas: a paliçada, a torre, a forja e o relógio mudam a luta;
+       os moradores fogem para o barracão/ninho e é preciso PROTEGÊ-LOS (o Zacarias segura o portão, a Lurdinha com a espada
+       de pau, a Fia cura, o Josué rema gente pelo rio); a Ampulheta e o filhote seguram até o baú chegar pelo Vão no meio.
+     . CUSTO REAL (tom de despedida): moradores com nome caem (candidatos: o VÔ QUIRINO, "a história acabou bem. Por
+       enquanto."; o Juvenal). O GUARDADO DO TEMPO pode voltar alguns minutos para quem caiu, a um preço que o jogador escolhe
+       (paralelo com a ressurreição de Tempest, sem copiar): Horácio perde anos de areia (fica mais fraco para sempre) OU o
+       baú paga com uma LEMBRANÇA guardada (ligação com o segredo da ficha aberta). Escolha registrada em flag.
+     . A RESPOSTA (o feito): o baú vai ao acampamento do exército e ENGOLE O EXÉRCITO INTEIRO VIVO no Vão (não digere: "o que
+       está guardado não é digerido") e devolve todos desarmados na porta do Palácio. O mundo inteiro ouve. Os Pilares votam;
+       ele senta na OITAVA CADEIRA (Cap. 8), com título escolhido (O Que Guarda / O Baú Sem Fundo / A Tampa do Mundo) e
+       evolui para a forma de PILAR. A vila vira CIDADE na reconstrução; depois da cadeira, PAÍS.
+   - PRÓXIMO (Cap. 6): as outras cadeiras (a SANTA de Salgema como aliada natural; o MARTELO pede anos de vida; a SENTINELA
+     na Floresta de Vidro; o DOBRADOR como mentor/rival); a moça mostra as LEMBRANÇAS GUARDADAS (meio da T3: a confissão,
+     "eu escolhi o seu corpo"); a ordem dos relógios em Auren; o SINO como superchefe opcional no campanário.
+
+=====================================================================
+ A SAGA VIRA QUADRILOGIA (decisão do usuário, 04/12/2026): HAVERÁ UMA TEMPORADA 4
+ - Meta do usuário: no fim da história o baú deve ser tão poderoso quanto o Rimuru no final (que chega ao nível de
+   Dragão Verdadeiro). Escala de comparação: fim da T2 ~ Rimuru depois do Orc Lord (potência regional, famoso, vigiado
+   pelos de cima, ainda NÃO é Pilar).
+ - CURVA DE PODER POR TEMPORADA:
+   T3 = potência regional -> PILAR (o "Falmuth" dele). Continua sendo o grande final da trilogia original: fecha o arco
+        do vilão e dos segredos da T1/T2, a vila vira nação. O baú termina no nível dos Oito Pilares (talvez no topo).
+        NÃO passar disso na T3: o tom de despedida e o confronto final ficam como estão.
+   T4 = a ASCENSÃO: de Pilar a topo do mundo e daí ao nível dos SOPROS (abaixo).
+ - T4, A AMEAÇA (ideia do usuário): uma ameaça NOVA, GLOBAL e PREDESTINADA, no espírito da Guerra dos Mil Anos de
+   Bleach (a profecia do rei Quincy): uma profecia que o mundo inteiro conhece e teme, um retorno anunciado, uma guerra
+   que todos sabem que vai chegar. Tudo original (nomes, raça, visual), nada copiado de Bleach.
+ OS SOPROS (equivalente nosso aos Dragões Verdadeiros de Tensura; escolhido pelo usuário)
+ - No começo o mundo foi feito por poucos fôlegos (4 ou 5). Cada um virou um dragão que é uma FORÇA DA NATUREZA COM
+   CORPO. Nomes provisórios: o Sopro do Sal (o mar), o Sopro da Brasa, o Sopro do Inverno, o Sopro do Vão (o espaço).
+ - Todos os dragões do reino da T3 DESCENDEM deles. O dragão antigo e rabugento que julga o grupo trata os Sopros como
+   lenda religiosa. Estão UM DEGRAU ACIMA dos Pilares (nem o Brann chega perto).
+ - Não morrem de verdade: quando um Sopro "cai", TROCA DE PELE. A pele velha vira montanha, mar ou geleira, e o fôlego
+   renasce em outro lugar (paralelo com a reencarnação dos Dragões Verdadeiros). Raríssimos: quase ninguém viu um.
+ - LIGAÇÃO COM O BAÚ: o baú é uma BOCA (come, guarda, reescreve). A ARCA DO TESOURO DO DRAGÃO (T3) é a primeira ponte.
+   Forma final da T4: o baú GUARDA um Sopro dentro de si ou VIRA o Sopro que faltava, um fôlego novo nascido de algo que
+   não era dragão (paralelo com Rimuru e Veldora, sem copiar).
+ - LIGAÇÃO COM A PROFECIA DA T4: a profecia pode falar de "quando o último Sopro trocar de pele..." (a definir).
+ - PISTAS A PLANTAR NA T3 (sem explicar nada): rezas e ditados dos dragões sobre "os Sopros"; uma montanha ou geleira que
+   os dragões chamam de "pele velha"; o ovo ou o filhote reagindo a um lugar desses; uma linha do juiz rabugento sobre
+   "o que veio antes de nós".
+=====================================================================
+=====================================================================
+ OS GUARDADOS (decisão do usuário, 05/12/2026): servos raríssimos e poderosos, o nosso equivalente aos Demônios
+ Primordiais de Tensura. Nada copiado (nomes, visual e regras são nossos).
+ - O QUE SÃO: sete seres antiquíssimos que foram SELADOS DENTRO DE OBJETOS (recipientes) por gente de antes da Coroa.
+   Séculos presos fizeram deles o próprio objeto. Sentem o baú de longe: um RECIPIENTE VIVO é tudo o que eles sempre quiseram.
+   Cada um é um "chefe-lenda" do nível de um Pilar fraco (na T3). Ninguém lembra direito o que eles fizeram para serem selados.
+ - COMO SE GANHA (regra das invocações: SÓ CRIATURAS ENGOLIDAS): derrotar ou convencer, depois o baú os ENGOLE (eles trocam
+   a prisão velha por uma casa) e, com BATIZAR, recebem um NOME VERDADEIRO = lealdade e evolução (paralelo com o Rimuru
+   nomeando o Diablo). Sem nome, um Guardado obedece mal e pode agir por conta própria.
+ - NA LUTA: invocação cara (muito PM/Tensão), fica poucas rodadas, tem um golpe-lenda por luta. Conversam com o grupo e
+   têm opinião sobre tudo (alívio cômico raro, mas assustador quando sério).
+ - LORE DAS GUERRAS (pedido do usuário, 07/12/2026: "lore parecida com a dos Darkin... selados por terem sido motivos de
+   guerras imensas no passado"; só a IDEIA, nada copiado): antes da Coroa, cada um dos Sete foi o MOTIVO de uma guerra
+   imensa — ou a começou, ou foi o prêmio dela. As pessoas não se matam por ouro: se matam pelo que o ouro não compra
+   (tempo, voz, rosto, nome, sono, memória, céu), e os Sete ERAM essas coisas. No fim de cada guerra não sobrava quem
+   lembrasse como tinha começado. Os sobreviventes (a "gente de antes da Coroa", uma aliança de povos já extintos) juraram
+   "nunca mais" e FECHARAM cada um num objeto, em lugares onde ninguém pudesse tê-los. Por isso o mundo os teme sem saber
+   por quê, e por isso juntá-los de novo é o pesadelo da T4 ("se alguém juntar os sete..." — a Ampulheta não termina a frase).
+   AS SETE GUERRAS (nomes de época; podem aparecer em pistas, livros, ruínas, falas dos próprios Guardados):
+   1. Ampulheta — A GUERRA DA HORA ROUBADA (31 anos): quem a tinha roubava tempo dos outros para não envelhecer (uma cidade
+      envelhecia numa noite para um rei acordar mais moço); os outros reis vieram tomá-la, e depois tomá-la de quem tomou.
+      (ECO DE SEGREDO, nunca explicar: alguém hoje também não envelhece às custas dos outros.)
+   2. Sino — A GUERRA DO CHAMADO: ele tocava e exércitos inteiros marchavam sem saber por quê. Ele tem ORGULHO disso.
+   3. Espelho — A GUERRA DOS REIS REPETIDOS: devolvia o rosto e a voz de qualquer um; três reinos coroaram o rei errado.
+   4. Tinteiro — A GUERRA DOS NOMES RISCADOS: reescrevia tratados e apagava linhagens; ninguém sabia mais quem era herdeiro.
+   5. Caixa de Música — A GUERRA DO SONO: uma canção pôs uma capital inteira para dormir, e os vizinhos a saquearam dormindo.
+   6. Urna — A GUERRA DAS CINZAS: guardava o fogo dos mortos; quem a tinha queimava sem parar e curava os seus com o resto.
+   7. Gaiola — A GUERRA DO CÉU FECHADO: segurava os ventos; sem ela nenhum navio saía, com ela nenhum inimigo chegava.
+ - OS SETE (títulos provisórios; o nome verdadeiro vem do Batizar):
+   1. A AMPULHETA: refinado, mordomo, educado demais. Mexe nas vezes (adianta aliados, atrasa inimigos). Fica OBCECADO
+      pelo baú e quer servi-lo. O mais próximo do papel do Diablo.
+   2. O SINO: guerreiro orgulhoso; ondas de som que quebram escudo e atordoam. Só segue quem o vence no braço.
+   3. O ESPELHO: vaidoso e sorridente; copia a última técnica de um inimigo e devolve.
+   4. O TINTEIRO: erudito ranzinza; borra status, apaga buffs e "risca" nomes. Rival cômico do Catálogo.
+   5. A CAIXA DE MÚSICA: parece criança e não é; canções de ninar que fazem dormir. Perigosa e carente.
+   6. A URNA: silenciosa, de luto; fogo de cinzas que queima por rodadas; cura com o que sobra.
+   7. A GAIOLA: ventos e asas; tem fome de liberdade (dilema: ser engolida = outra prisão?). Pode recusar e ir embora.
+ - QUANTOS NA T3: DOIS. A AMPULHETA vem pela história (masmorra do arco vila-nação; despertar como grande cena) e mais UM
+   opcional (super-chefe secreto; sugestão: O SINO). Os outros cinco ficam para a T4 e viram os GENERAIS mais altos da
+   Legião da Tampa na guerra predestinada. Em lugares da T3, deixar pistas dos outros (um sino rachado num campanário vazio,
+   uma caixa de música na vitrine de um antiquário que toca sozinha à noite).
+=====================================================================
+ INVOCAÇÕES — ORGANIZAÇÃO FINAL (decisão do usuário, 04/12/2026; SUBSTITUI a lista "OUTRAS INVOCAÇÕES" do Baú Domador)
+ - INVOCAÇÃO = SÓ AS CRIATURAS ENGOLIDAS (capturar, inventário vivo, soltar para lutar, cuidar/treinar: sobem de nível
+   lutando; se caírem vezes demais vão embora; coleção no Catálogo). Fora: Tralha Viva, Círculo de Invocação, luzinhas.
+ - BATIZAR: o baú escreve um NOME no Grimório para uma criatura capturada; ela evolui para uma forma nomeada (mais forte,
+   personalidade e falas). Custo alto (PM máximo menor por um tempo), poucas vagas: cada escolha pesa. Paralelo com o
+   Rimuru nomeando. Na T4 as batizadas viram GENERAIS da Legião da Tampa (cada uma com tropa).
+ - HABILIDADES EM SINCRONIA do baú com as criaturas: curar, fortalecer, trocar de lugar, ordens, golpes combinados.
+ - O FILHOTE DE DRAGÃO continua especial: não é capturado, é da família (mas segue as regras de cuidado e sincronia).
+ - TRALHA VIRA LOOT: o lado "baú de masmorra que guarda tesouro" é o ARSENAL (feito na T2, v132): conjura armas
+   TEMPORÁRIAS dos tesouros guardados, sem gastar; raros batem mais; cada tesouro tem tipo de dano. Na T3 o Arsenal
+   continua e cresce (alcance/área na grade por tipo de arma; tesouros novos da T3).
+   - CORREÇÕES DE ARTE (dez/2026): (1) sentido do baú de lado (ver acima): tudo usa _esq=false agora, igual à Lume e ao humano.
+     (2) Dragão (forma Tesouro) estava "apagado": o recorte da folha usava limiar 26 e comia o contorno e as escamas escuras.
+     extrai_formas.py agora usa limiar 9 + fecha buracos e dá +25% saturação / gama 0.8 no Dragão; t3_arte_formas6.js regerado.
+   - GRIMÓRIO FORA DA LUTA (t3_grimorio8.js; pedido: "não gosto de criar as magias durante as lutas... igual à T2, vendo os círculos
+     sendo criados e com nomes das combinações nos Sigilos"): menu do vale > GRIMÓRIO (depois de Mapa e Missões). Páginas (até 6) com o
+     círculo no papel; MESA DE ESCREVER da T2 (Sigilo, 2º sigilo, Sinais, Marca, Tamanho; círculo ao vivo) e TRAÇAR O ANEL girando o
+     direcional (A = devagar, sem bônus; traço firme = p.q, +8% no lancarPagina3). Tinta: 1 +1 fusão/dobro +1 marca +1 grande; usa a
+     tinta do Grimório e depois os frascos de Tinta de Superfície. Reescrever igual não gasta; Apagar não devolve.
+     FUSÕES COM NOME (FUS8): as da T2 (Vapor, Orvalho, Brasa Viva, Tempestade, Vidro, Granizo, Estrela Negra, Bolso do Tempo...) e novas
+     da T3: Relâmpago Rubro (brasa+faísca), Pulso Verde (faísca+seiva), Sol Engolido (brasa+vão), Inverno Oco (geada+vão), Raiz do Fundo
+     (seiva+vão), Relâmpago Mudo (faísca+vão). Sem nome = "não fecha"; com nome e sem SELO = "???". Selos: herança da T2 + 4 de saída
+     (Vapor, Orvalho, Brasa Viva, Tempestade) + a Ofélia ensina 1 por dia junto com as tintas. Na LUTA o Grimório só lança (sem
+     "+ Escrever"), e o círculo da página aparece sendo traçado sobre o baú antes do efeito.
+   - AJUSTES 9 (t3_ajustes9.js + edições; pedidos no começo do Cap. 3): FORMA HUMANA mantém Soltar, Guardar e as técnicas de
+     DOMADOR (sinc) e o TESOURO DO BAÚ (humanoTb); captura humana = "Selar no Vão" (5 AÇ). Arma do Tesouro empunhada na humana:
+     +35% e 3 rodadas (A.base9 guarda a força; virar baú tira o bônus). Aro de Dentes 1.05 -> 1.15. Só o baú: Mordida, técnicas
+     de mordida/tampa, Dragão/Pandora. ALIADO CAÍDO: corpo deitado, nítido, com PENA DOURADA pulsando e "KO"; Pena de Fênix
+     alcança 2 casas e, se alguém estiver em cima, levanta na casa livre mais perto; sem caído ao alcance, avisa.
+     TEXTO VAZADO na luta: o balão da moça e o registro do topo param antes do menu da luta; na tela estreita esperam o menu fechar.
+   - O ACERVO (t3_acervo9.js; pedido: evoluir o Tesouro quando virar a Arca do Tesouro do Dragão, juntar tesouros, disparar
+     itens). ACERVO = soma da força de todo equipamento do grupo (valorItem9: atributos + 4 por efeito) + troféus (chefe/mini +8).
+     Níveis [0,120,200,290,400,530]: Bolso, Arca, Câmara, Salão, Tesouraria, Tributo de Mil Reinos (kit inicial ~142 = Arca).
+     Com G.flags.formaDragao6 o Tesouro vira ARMA DO ACERVO (dado +nível, +7%/nível, nome "... do Acervo") e nasce PORTAIS DO
+     ACERVO (5 AÇ, 50 Tensão, rec 3; 3+nível portais, +2 na Arca do Dragão; cada portal dispara um tesouro rolado no d20+nível:
+     faca .28, lança .33, machado .38, espada .45, cetro .54, moeda .22; +6%/nível; do alto, sem precisar de visão). Valem nas
+     duas formas. A moça avisa a evolução no fim da cena da Arca do Dragão. Nomes e arte originais.
+   - ARMAS DO TESOURO ANIMADAS (t3_armas9.js): arte 16 px de cada arma (faca, lança, machado, espada, cetro, moeda) com a cor da
+     raridade; INVOCAÇÃO (pilar de luz, arma sobe girando, anéis; ÉPICA com raios; LENDÁRIA escurece, clarão e chuva de moedas);
+     arma flutuando com brilho; GOLPE: a arma voa em arco até o alvo e o impacto muda por arma (faca 3 riscos, lança estocada,
+     machado lascas+tremor, espada meia-lua com brasas, cetro raio dourado); os PORTAIS usam a mesma arte e os mesmos impactos.
+   - TÉCNICAS POR NÍVEL NA T3 (t3_tecnv9.js): o grupo chega no nv ~37 e as técnicas por nível iam só até o 27. Agora nos níveis
+     40/45/50/55: LUME Vela Andarilha, Refrão, Luz que Desmente, Última Cantiga (PM; entram nos grupos do menu dela); RITA Muralha
+     do Farol, Arremesso da Lança, Ciranda de Aço, Juramento do Farol (PM); TIAGO Escolta, Grilhão Partido, Número Nenhum, Carga
+     do Trinta (Tensão). A vitória avisa "chegou ao nível N e aprendeu: ...". XP: xpProx3 = 60 + 12*nv (já existia).
+   - CAPÍTULO 6, PARTE 2 — FUNDO-DE-FORJA, AS FORJAS FRIAS (t3_cap6b.js). Pedido do usuário: mostrar o ACENDEDOR-MOR e o destino
+     dele ("um personagem bom usado de forma trágica").
+     . ABERTURA (HIST_EXTRA3 depois de c6Santa): o 31 sobe a montanha; portão "AQUI SE PAGA EM ANO"; anões de cabelo BRANCO (eco
+       do segredo, nunca explicado); a recepção muda com rel6.forja. HILDA (aprendiz, 19 anos com mãos de velha).
+     . MECÂNICA NOVA: O FRIO DO FUNDO (cfg.forja): BRASEIROS (c.bras6 'aceso'/'apagado', 5 no mapa, metade acesos); começo de
+       rodada: quem do grupo está a mais de 2 casas de um braseiro aceso perde 4% e pode ficar LENTO; BRASA/PÓLVORA acende
+       braseiro na área. Chão de basalto com brasa nas frestas; bichos do frio (frio6).
+     . ROTA "AS GALERIAS FRIAS" (FORJA6, padrão da Costa + TRECHO7.forja: escória e desabe): galeria (brasas+golem) / a Hilda
+       (d20: "um ano por noite" ou o fio de âmbar na mão) / foles / BIGORNA ESQUECIDA (Luvas da Forja, presente de 20 anos da
+       Hilda) / braseiro da Hilda (descanso) / ELITE salão das bigornas (+6 ferro) / OS CANOS DE ÂMBAR (sobem a montanha
+       até AUREN; c6Canos) / MINI O FUNDIDOR CINZA (capa cinza, martelo de âmbar; recolhido pela capa) / último braseiro /
+       CHEFE A FORJA-MÃE.
+     . INIMIGOS: Brasa Fria 640, Golem de Escória 1250, Fole Frio 560, Fundidor Cinza 6000, O ACENDEDOR-MOR 10500 (rende 35%)
+       + A LANTERNA ACESA 1900 (presa; apaga 1 braseiro/rodada e cura ele 4%; fraca a GEADA/MORDIDA, brasa e luz curam/
+       resistem; quebrada = ele -30% e fraco). Robô nv 50: Vesper vence com 1 caído e 3 frascos (13-15 rodadas).
+     . O DESTINO DO VESPER: uma NOVA carta embaixo da porta, mesma letra, a lanterna de um olho: "acenda a montanha para mim e a
+       cadeira é sua". Ele virou o PAVIO da lanterna (chama em forma de olho; fios de âmbar). Quebrar de fora mandaria os anos
+       para cima; só quem carrega abre. Ele abre e SOPRA: os anos descem para a Forja-Mãe, as forjas acendem, os cabelos dos
+       anões escurecem. A lanterna era o que segurava ele. Pede um lugar onde o nome não seja riscado: G.flags.c6Vesper =
+       'nome' (a moça registra: "Ninguém risca o que eu guardo. Nem ela.") / 'cadeira' (o nome dele ao lado do baú na oitava
+       cadeira) / 'cantiga' (a Lume canta a canção da Dona Badalada; ele sabia a letra). Fim: "Tá escuro. Mas não dá medo. Tem
+       gente." (a fala da filha) -> "...Tem gente." Morre no escuro, sem medo. Enterrado na pedra dos mestres anões (VESPER,
+       ninguém risca; uma vela que não apaga). Item A LANTERNA VAZIA. Cartão: em Auren, nenhum risco novo na oitava cadeira;
+       no alto do palácio a luz pisca uma vez "como quem perde uma conta" (SEGREDO: nada além disso).
+     . O MARTELO (Mestre Durgo): cobra UM ANO pelo voto. c6Ano = 'pago' (Tampa do Martelo) / 'feito' (Persuasão 15: de graça)
+       / 'recusou' (ele respeita e vota igual). VOTO 4 de 8. Aviso: a Sentinela errou outra flecha -> FLORESTA DE VIDRO.
+       Fundo-de-Forja no mapa do Vão (esquentar = cura, ferro, a pedra do Vesper).
+     . A CONFISSÃO DA MOÇA (c6Confissao), de noite na Forja-Mãe acesa: ela estava presa no âmbar do teto, viu o 31 cair e
+       EMPURROU o renascimento para um RECIPIENTE ("fui eu que escolhi o seu corpo"; "eu faria de novo"); escolha (obrigado /
+       por que eu / bravo); mostra as LEMBRANÇAS GUARDADAS (pela evo3/evo7: a letra / o rosto da mãe / o caminho de casa; o nome
+       da Terra) sem devolver ("devolver tem um preço: parar de subir a escada"). A Lume acorda: "fofoca de ALMA, nível
+       LENDÁRIO".
+     . PRÓXIMO: a FLORESTA DE VIDRO (a Sentinela Ithrien), depois o CERCO (Cap. 7).
+   - VILA 9 (t3_vila9.js): (1) FORMAÇÃO com cartões animados (baú FIXO + 2; A põe/tira, B pronto), no MENU do vale (logo
+     depois do Grimório), na mesa do mapa do Barracão e em "Formação e criaturas"; a moça avisa uma vez quando dá para escolher.
+     (2) A FORJA DA RITA: FORJA9, receitas por fase (0 começo; 1 depois do Cap. 3; 2 depois do Cap. 5; 3 depois de Fundo-de-Forja)
+     + Faísca (com a invenção 'bateria'); custam madeira/pedra/ferro/couro do vale + cobres; viram EQ3 'f9...'.
+     (3) INTERIORES (interior9): Barracão (camas = descansar, baú = equipamento, mesa do mapa = formação, livro = salvar,
+     lareira, Formação e criaturas), Forja (bigorna = forjar, armas = equipamento, fornalha, balde, lenha; a Rita de dia),
+     Cozinha (caldeirão = sopa 1x/dia: cura 50% e +1 Inspiração; o Afonso), Tenda (estante, mesa de nomes = Batizar; o Otávio
+     de dia), Casas (os moradores à tarde/noite). Anda com o direcional, A usa, B ou a porta sai.
+   - CHEFES COM ARTE NOVA (t3_chefes10.js): todos os chefes e mini-chefes redesenhados maiores e com mais detalhe (Sabre/Tereza,
+     Baú do Pedágio, Benedito, Wyrm e Wyrm do Tributo, Sarça e Sarça adulta, Sentinela, Kaarvo, Ampulheta, o Cinza/Faroleiro/
+     Fundidor (capa que não reflete luz), Leviatã, Âncora, Acendedor-Mor, Lanterna). canvas._nativo: na LUTA aparecem em tamanho
+     real (antes eram reduzidos pela metade e ficavam menores que os heróis); fora da luta (vila, cartões) o meia continua.
+     As funções antigas (sabreArt etc.) apontam para a arte nova, então as CENAS também mudaram; retratos recortados de novo.
+     Escudo inquebrável (99) vira um ícone de escudo, não 99 pontinhos. Pedido seguinte ("cuidado para não ficarem grandes demais"):
+     na luta os de tamanho de GENTE são reduzidos (reduz10, maioria de cor; ESC10: 0.62 humanos, 0.66 pedágio, 0.72 ampulheta, 0.8
+     sentinela/âncora, 0.85 Kaarvo) e ficam só um pouco maiores que os heróis; monstros grandes ficam em tamanho real.
+     A SABRE TEM NOME: depois do Cap. 3, conversando com ela no vale: TEREZA ("Sabre era o nome do cartaz. Quem paga caçador não
+     paga Tereza. Paga a lâmina."). G.flags.nomeSabre10; o nome aparece como "Tereza (Sabre)".
+   - GUARDADOS COM A ARTE DO USUÁRIO (v11; ele gerou as folhas a partir do doc "Os Guardados: descrições para gerar os sprites"):
+     . A AMPULHETA SELADA (t3_arte_amp11.js): o mordomo dentro do vidro. Frente/costas/lado/andar(inclinada)/parado/ataque (anéis de
+       areia)/dano/derrota e 6 retratos. A IA de imagens não acertava o BIGODE: ele é pintado por código nos retratos (bigode.py,
+       guidão encerado entre nariz e boca). Retrato grande (bigP) com expressão escolhida pelo texto (expAmp11). Luta: reduz10 0.6
+       (~48 px); cenas 0.85; vila meia; o Guardado invocado ("Chamar Horácio") usa o tamanho de luta. A FORMA DESPERTA (folha B do usuário:
+       o mordomo alto fora do vidro, ponteiros dourados como asas, ampulheta no peito) vale DEPOIS que o baú o engole (c5Amp3):
+       no vale (NPC andando), nas cenas, no retrato (6 rostos, mapeados por EXP_DESP11) e quando é CHAMADO na luta (ataque =
+       anéis de areia). O chefe da Cisterna continua sempre na forma selada.
+     . O SINO (t3_sino11.js) = o SEGUNDO GUARDADO DA T3, OPCIONAL (super-chefe). Arte: forma SELADA (sino-golem de bronze, olhos de
+       brasa, correntes) e DESPERTA (o guerreiro de dentro: armadura de bronze e brasa, crista vermelha, o BADALO virou mangual).
+       ACESSO: depois do Cap. 5, Auren pelo Vão → "O campanário". A torre já não tem o sino pendurado (bgSino11): ele está DE PÉ.
+       Horácio e o Sino se detestam (vidro x bronze; "você tocava para que ninguém pensasse"). "Eu sigo quem me DERRUBA. No braço."
+       LUTA EM DUAS FASES: Sino Selado (9400, defF 92, rende 0.5) → o bronze racha, o homem sai (Sino Desperto 8000/180, 4 passos,
+       rende 0.3); entre as fases todos recuperam 1/3 da vida. ONDA DE SOM (tiraBuff): arranca Vela, Tampa Refletora, Passo
+       Ligeiro, Contragolpe, Seiva e Grito de quem estiver a 2 casas do golpe. Golpes: Badalada, Punho de Bronze, Corrente do
+       Badalo (agarrão, puxa, quer o baú), O Chamado (preparado) / Mangual do Badalo (derruba), Rodar a Corrente, Marcha Forçada,
+       Toque de Recolher (preparado). Fraco a RAIO. A torre brilha cor de brasa: a arena fica clara (hora 12).
+       Robô nv 52 (antes do ajuste): Selado vence em 8-15 rodadas com 0-3 frascos; Desperto vence com o baú quase caído.
+       VENCEU: pergunta opcional (intuição 15) — o orgulho era "ninguém marchava sozinho"; "desta vez eu pergunto antes de tocar"
+       (F.pistaChamado11). Batizar (padrão BADARÓ): G.flags.nomeSino11, sinoFim11. Técnica "Chamar Badaró" (60 Tensão + 25 PM,
+       1x por luta): 3 rodadas; O CHAMADO: ESCUDO de todos os inimigos cai pela metade + TONTO (70); aliados com GRITO 2 rodadas.
+       Mora no vale (NPC 'sino', conversa própria: treina a Rita, briga com o mordomo, toca devagar para as crianças).
+       Perder: ele ri, cura todo mundo e espera ("Eu não vou a lugar nenhum. Literalmente. Eu sou um sino.").
+   - MINI-CHEFES QUE CABEM (t3_rei12.js; pergunta do usuário "dá pra capturar os semi-chefes, como o javali rei?"): o mini-chefe de
+     acampamento da expedição pode ser ENGOLIDO se a espécie é de bicho (Javali-Rei, Lobo Velho do Bosque); gente e máquina não.
+     Só com 20% da vida ou menos. Vira criatura REI (c.rei12): entra no nível 4, solta com +50% de vida, +25% de ataque e +6 de
+     defesa (soma com o Batizar). Coroa dourada desenhada em cima do mini-chefe inimigo e do rei solto.
+   - CONSTRUIR mostra o MOTIVO quando um prédio está trancado pela história (PRED_TRAVA3): o Ninho exige o filhote nascido; o
+     Relógio exige o mordomo no vale. Antes aparecia apagado sem explicação e, ao tentar, dizia "Falta material" (errado).
+   - CIDADES EXPLORÁVEIS (t3_cidades12.js + t3_cidades12_mapas.js, gerados/validados por cidades/mapas12.py; pedido do usuário:
+     "Auren não tem mapa explorável... faça o mesmo pelos outros reinos"). Os menus das cidades continuam por baixo (mesmas travas
+     da história), mas a lista vira MAPA ANDÁVEL: list() com título "Auren·", "Salgema", "Fundo-de-Forja" ou "O Ninho do Norte" e
+     itens com k abre cidade12(grupo, ops). Cada opção mora num lugar (porta, barraca, pessoa); o que não tem lugar (o ovo,
+     formação, equipamento, salvar) fica no menu do bolso (X). Saídas da borda = "Voltar" (ou aviso, se ainda não dá).
+     . AUREN = Bairro Baixo (planta da T2: sobrados, feira na pracinha, canal com mureta, bueiro, Marco) + Avenida do Festival
+       (planta da T2; o PALCO virou o PALÁCIO DA LANTERNA: a porta é a Audiência/Salão). Mudanças da T3: cartaz PROCURA-SE do
+       baú, a TORRE do campanário no Bairro Baixo (porta = campanário; o sino some da torre depois que ele desce), estalagem =
+       esperar/dormir, pregoeiro e quadro de avisos = Rua das Lanternas/Ouvir, Largo do Hospital fechado "para obra", pastel de
+       "saudade" (10c, +10% de vida), Iolanda (Papelaria Pena & Fuligem; a Coroa proibiu a Tinta de Superfície), o Tico crescido.
+     . SALGEMA (santuário = bênção; a Irmã na porta; mercado do porto; ponta do cais = ouvir o mar; farol do Mestre Bento).
+     . FUNDO-DE-FORJA (Forja-Mãe = esquentar; oficina de ferro; pedra do Vesper; Salão dos Mestres; Durgo, Hilda, anões).
+     . O NINHO DO NORTE (pedra quente = descansar; o Juiz = montanha com um olho que pisca; a Sarça; dragõezinhos; ninhos).
+     A Lume segue o baú (trilha); de noite escurece com furos de luz (postes, janelas, lava, a chama dela).
+   - O GRUPO INTEIRO segue o baú nas cidades (Lume, Tiago ou Rita, filhote; partyPadrao3), não só a Lume. O nome da cidade e a
+     hora ficam no canto de cima à ESQUERDA (o direito fica embaixo dos botões do celular).
+   - TIAGO E RITA ANDAM (t3_andar13.js; "o Tiago só se arrasta"): vista certa pela direção (frente/lado/costas da arte da T2) e
+     ciclo de passo de 4 quadros gerado da própria arte (pernas alternando, corpo balança 1 px). Vale na luta (walkArt), no vale
+     e nas cidades.
+     TAMANHO (pedido: "Tiago ficou baixinho demais andando"): a arte da T2 deles (48 px) saía pela metade (24 px); agora sai já no
+     tamanho final por reduz10 (_nativo): Tiago 0.62 e Rita 0.57 = ~30 px, a altura da Lume. Telas grandes (formação/equipamento)
+     e os rostinhos do HUD continuam com a arte inteira de frente.
+   - GENTE DAS CIDADES COM ROTINA (t3_gente13.js; "os moradores andam se arrastando, alguns de costas; na T2 tinham rotinas"):
+     volta o gerador de moradores da T2 (humanoFrame: frente/costas/lado, cabelo, chapéu, avental, casaco, barba) com as mesmas
+     pessoas da T2 em Auren; reduzidos para a altura dos heróis; lado espelhado para olhar à direita (antes andavam de costas).
+     ROTINAS como na T2: [x, y, ação, quadros, direção]; caminho BFS; passo de 4 quadros; ações com objeto (varrer, vender,
+     martelar, pescar, ler, varal, rezar, vigiar com lança, sentar no banquinho, brincar, pregar, carregar caixa); esperam "..."
+     se o baú está no caminho; quem tem casa some das 21h às 6h; viram para o baú quando ele chega perto; balões curtos.
+     PARADOS RESPIRAM: Lume, a forma humana e Rita/Tiago de lado (ombros sobem 1 px de tempos em tempos).
+   - MAIS BICHOS PARA ENGOLIR (t3_bichos14.js; "tem bichos bem variados para capturar?"): eram 8 espécies. +6 NOVAS nas
+     expedições, entrando com o nível da expedição: BOSQUE Ouriço-de-Musgo (nv 0, tanque de espinho) e Corvo-Ladrão (nv 1,
+     rouba brilho = +Tensão); PEDREIRA Lagartixa-de-Pedra (nv 0, derruba, troca de pele) e Morcego-de-Mina (nv 2, suga vida,
+     Eco revela); ESTRADA Raposa-Lanterna (nv 1, luz de longe, Truque) e Besouro-Carroceiro (nv 2, empurra 2 casas). Na trilha
+     comum também aparecem (ouriço, lagartixa, corvo). +5 da história que passam a caber: Gaivota-Sal, Caranguejo-de-Sal (Salgema),
+     Brasa Fria, Fole Frio, Golem de Escória (Fundo-de-Forja). Cada uma com golpe básico, 2 técnicas e 1 de batizada. Total: 19.
+   - O BAÚ SOZINHO (t3_sozinho14.js; "momentos em que o baú tem que lutar sozinho, em desvantagem"): três, com motivo e reencontro.
+     1) Cap. 3, feira noturna: a rede LOTE FECHADO arrasta o baú para um beco; Lume e Rita presas na multidão; 2 capangas + cão
+        (70% da força; obrigatória) e depois o leilão com o grupo. 2) Cap. 4, Passo Gelado (a partir do 3º trecho): a ponte de
+        neve cede, o baú cai na toca de 2 lobos-de-geada (85%); sobe pela corda do Brann (+3 couro). 3) Cap. 5, Cisterna (depois
+        da 1ª luta): o mostrador para o tempo de todos menos o do baú; aguentar 5 rodadas contra 2 ponteiros + engrenagem (90%).
+     As criaturas engolidas podem sair da tampa ("são parte de você"). Flags solo3/solo4/solo5.
+   - O SIGILO OLHADO (t3_olhado14.js; pedido: "Olhado", mau-olhado, maldições, olhos em círculos mágicos no céu em cima do
+     alvo, efeitos variados pela combinação; cap. 3 ou 4). Ensina: DONA ZULMIRA, benzedeira do Bairro Baixo de Auren (beira do
+     canal; arruda, copo d'água com três carvões): "Quem aprende a tirar, aprende a botar. Só não bote em quem não merece."
+     Se não falar com ela no Cap. 3, ela vai a pé até o portão do vale no começo do Cap. 4. Dá o sigilo e 3 selos (Quebranto,
+     Sal Grosso, Benzedura); os outros a Ofélia ensina. Pouco dano (60%), muita maldição. Visual: UM PAR DE OLHOS, cada um num
+     círculo rúnico, no céu em cima de cada alvo, olhando para baixo (abre, encara, pisca, fecha); a íris tem a cor do elemento.
+     Só = Mau-Olhado (Fraco+Marcado); dobrado = Olho Gordo; Brasa = Olho de Brasa; Geada = Olhar Gelado; Seiva = Olho Comprido
+     (praga que cura o grupo); Faísca = Olhar Fulminante; Fuligem = Quebranto; Areia = Cisco no Olho; Sal = Sal Grosso (arranca
+     proteções); Âmbar = Olho de Âmbar; Sombra = Olho do Breu; Vento = Olhar Torto; Pólvora = Olhar que Estoura; Canto =
+     Benzedura (dorme e limpa os seus); Céu = Olho do Céu; Vão = Olho do Vão. Estados novos: PRAGA (5%/vez, -15 resist.) e AZAR
+     (50% de errar o próximo golpe).
+   - A PRESENÇA DA LANTERNA (t3_rainha14.js; "a rainha de Auren é um Pilar, tem que ser bem impressionante"): na Audiência, depois de
+     "Nem uma vez.", a luz chega mais perto, as tochas se dobram, a chama da Lume encolhe, o baú ajoelha sem querer, o Catálogo
+     não consegue ler ("é um PILAR... e isso foi ela só olhando"); some de uma vez. Ela continua sem sair da cortina.
+   - O GRIMÓRIO VIRA UM LIVRO (t3_livro15.js; "não consigo selecionar combinações: o A passa para o próximo"; "letras sobrepondo;
+     faça parecer um livro mágico com páginas passando e desenhos de demonstração"): capa de couro com cantos dourados, duas páginas
+     de pergaminho, fita marcadora; ESQUERDA = o círculo ao vivo + nome + a DEMONSTRAÇÃO a tinta (o baú, bonecos-alvo, a área na
+     grade, projétil/onda/coro/véu/corrente na cor do elemento, os olhos do Olhado, o relógio do Tempo); DIREITA = escolhas.
+     Trocar de página VIRA A FOLHA. Na mesa, A ABRE A LISTA da linha e confirma (setas ainda trocam rápido). Reescrever/Apagar
+     abrem dentro da página (nada de janela por cima de texto: o texto é desenhado por último e vazava). Faíscas douradas e
+     runas flutuando; brilho atrás do círculo. Celular em pé: uma página só.
+   - VÃO + ÂMBAR = MAGIA DO TEMPO (t3_tempo15.js; "crie distorções temporais: parar o tempo numa área, voltar o tempo de um alvo"):
+     o efeito muda com os SINAIS: Dardo BOLSO DO TEMPO (PARADO NO TEMPO: perde a vez); Coro MINUTO PARADO (área âmbar, parados
+     75%); Onda CORRENTEZA DO TEMPO (fim da fila + lento); Véu VOLTAR O PONTEIRO (aliado volta a vida/lugar/estados do começo da
+     rodada); Corrente PRESSA ROUBADA (fim da fila e +2 AÇ por alvo, máx. +4); Âncora REBOBINAR (inimigo volta de lugar, perde a
+     cura e as proteções ganhas, 40% parado); Mina ARMADILHA DE AMPULHETA; Chave ADIANTAR O RELÓGIO (maus estados +2, proteções
+     acabam). Relógio de âmbar sobre o alvo (ponteiro parado / girando para trás / correndo). Fotografia de cada unidade no
+     começo da rodada (snap15).
+
+  v16 — Formação das criaturas: 'Criaturas: baú e viveiro' no menu (fora da luta) abre abas Baú/Viveiro (< >), com Guardar/Levar.
+  Animações das técnicas do dragão (Gaia): soproBrasa/soproGeada (jato em cone da boca + estouro + flash; geada deixa espinhos de gelo),
+  clarão (anel+flash), faíscaSalta (raio em cadeia), âmbarMorno (anel âmbar + corações), rugidinho (arcos de som). Sistema FX16.
+
+   - CAPÍTULO 6, PARTE 3 — A FLORESTA DE VIDRO (t3_cap6c.js, v17; "com tudo que temos conversado, continue para o próximo capítulo").
+     Feito já com as 3 DIRETRIZES (magos inimigos, casal, capítulo longo).
+     . ABERTURA (HIST_EXTRA3 depois de c6Martelo): o 31 até a ORLA. "Nenhuma chama entra" (pomar derretido há 300 anos). BRIGA DE CASAL
+       de verdade (escolha: "a gente precisa do voto" / virar as costas / silêncio) -> reconciliação no degrau do ônibus: a LUME
+       MORA NA TAMPA (G.flags.lumeTampa17; fala pela fechadura; a moça: "a minha prateleira é a da esquerda"). G.humano3=false.
+       Enquanto ela está na tampa, partyPadrao3 tira a Lume (lutam baú + Rita + Tiago; nas cidades também).
+     . A COPA DE VIDRO = CIDADE ANDÁVEL (mapa 'copa' em cidades/mapas12.py; tema 'vidro'; prédios casaVidro/salaoVidro/torreVidro;
+       deco arvoreVidro/fonteVidro/musgoLuz; elfos HUM13 com orelhas): Conselho (ORIEL, a Tecelã), SAEL (o vigia que foi ao vale, o
+       "Vigia da Floresta" dos forasteiros), Mercado de Orvalho, fonte (cura), torre vazia da Sentinela, saída norte = rota, leste = clareira.
+     . MISSÃO 1, O SAEL (Conselho): defender (Persuasão 13: 1 ano de Orla, 'livre') / convidar para o vale ('vale', rel -1) / respeitar a
+       lei ('ficou', rel +1; no fim a Sentinela o liberta). G.flags.c6Sael17.
+     . MECÂNICA NOVA, O VIDRO (cfg.vidro): árvores de cristal FOSCAS/LIMPAS; capas cinzas e o Olho são OCULTOS (metade do dano) salvo
+       quem bate ou eles estejam a até 2 de árvore LIMPA; luz/canto/âmbar/céu limpam; a LUZ DA LUME limpa as de perto toda rodada;
+       BRASA RACHA a árvore (cacos 8% em volta; G.flags.vidroRachado17 conta).
+     . MAGOS INIMIGOS (diretriz 1): ESCRIBA DA COROA (Fuligem+Sal, Quebranto de Tinta preparado = SELADO), CANTORA DE LANTERNA
+       (Canto+Céu; cura 14% e GRITO nos dela a cada 3 vezes; Hino preparado = FRACO), MESTRA-ESCRIBA CÂNDIDA VAZ (mini-chefe; Quebranto
+       Salgado, Chuva de Vírgulas, Selo da Coroa). Anel rúnico girando no pé + página flutuando enquanto preparam; nome da página no
+       registro; dica da moça na 1ª vez. Um mago raro nas expedições (estrada: escriba; bosque: cantora).
+     . BICHOS NOVOS CAPTURÁVEIS: CERVO FOSCO (Galope, Galhada Clara limpa o vidro, batizado cura) e VESPA-PRISMA (ferrão duplo, Refração,
+       batizada Enxame de Arco-Íris). Total 21.
+     . ROTA "O BOSQUE FOSCO" (VIDRO17, 13 lugares): trilha fosca / LENHADORES DE VIDRO (MISSÃO 2: entregar, soltar por 80c, ou replantar
+       com Persuasão 13 -> Semente de Vidro; pista: quem paga é uma capa cinza; as lanternas novas do Palácio são de vidro élfico) /
+       batedores cinza (1º escriba) / fonte calada (+2 frascos, a chave sem porta) / ACAMPAMENTO (Tiago entalha um chaveiro de ônibus
+       para o 31; a Lume sai escondida, senta na tampa, as árvores limpam; "uma casa com janela para o vale e você de mesa de cabeceira";
+       "promete que não é o último?"; ronco pela fechadura) / O LABIRINTO DE REFLEXOS (MINI-CHEFE EM DUPLA: o Vigia Sem Reflexo diz
+       "o baú, SOZINHO" e a Lume sai da tampa; a patrulha élfica vê que ela LIMPOU o vidro; "ninguém te deixa sozinho nele") / A CLAREIRA
+       QUE NÃO APARECE (SEGREDO, MISSÃO 3: a MOLDURA VAZIA do Guardado do ESPELHO, "aqui dormiu o rosto de três reis"; mostra o rosto
+       do baú DE ANTES; Caco da Moldura; o Horácio derruba a xícara) / coro das lanternas / CLAREIRA DAS FLECHAS (elite; sete flechas,
+       sete retalhos de capa cinza: ela não errou) / os presos no vidro / ACAMPAMENTO DA ESCRIBA (inventário: "ITEM 1: O BAÚ DO VÃO.
+       STATUS: LONGE DE CASA"; "a luz que nunca apaga no alto do Palácio"; escolha c6Candida17) / pé da Árvore-Mãe / A SENTINELA.
+     . CHEFE: ITHRIEN (14500) + O OLHO DE ÂMBAR (3200, oculto, preso): toda rodada olha um (MARCADO+AZAR, apaga 1 árvore limpa) e a Flecha
+       Que Não Erra vai nesse; olho quebrado = ela -30% e fraca; rende 35%. FIM: o baú BENZE (copo d'água, três carvões acesos pela
+       Lume: "Com dois te botaram, com três eu te tiro"), ou morde o olho se não aprendeu o Olhado. LANTERNA gravada atrás (3ª vez).
+       "Uma chama que não queima o que ama." A floresta inteira canta.
+     . A REVIRAVOLTA: ela nunca errou; as capas cinzas ESPERAVAM o baú. Os cinco pedidos no mesmo dia = espalhar o baú pelo mapa.
+       Da Árvore-Mãe ela vê QUINHENTAS LANTERNAS BRANCAS na estrada do vale, capas cinzas na frente: TRÊS NOITES. VOTO DA SENTINELA (5 de 8)
+       + A Flecha Que Errou. BEIJO PÚBLICO na frente do Conselho ("Na frente de um PILAR, Lume"). G.flags.c6Vidro, c7Aviso17.
+       Cartão: "Capítulo 7 — O Cerco do Vale — em produção. Três noites." Diário: Cap. 6 completo; Cap. 7 aparece.
+     . PRÓXIMO (CAP. 7, O CERCO): começa com a corrida para casa pelo Vão (três noites). Usar: o que o baú escolheu com a Cândida
+       (recado ao Chanceler?), o Sael no vale (se 'vale'), quantas árvores rachou, os votos 5/8. Lembrar as diretrizes.
+
+   - O DRAGÃO CRESCE (t3_dragao18.js, v18; "o Gaia vai crescendo? crie aparências à medida que amadurece... bem estiloso"). 4 FASES
+     (nível + história; G.flags.dragFase18): 1 FILHOTE / 2 DRAGONETE (nv 18 + fim do Cap. 5: pescoço em S, asas de morcego, 2 chifres,
+     ponta do rabo do elemento) / 3 DRAGÃO JOVEM (nv 30 + Salgema: "a primeira pele", crina de espinhos, 3 chifres, veios acesos no peito)
+     / 4 DRAGÃO (nv 42 + Floresta de Vidro: asas que cobrem a lua, coroa de chifres, núcleo aceso, RUNAS que nem a moça lê = pista dos
+     SOPROS para a T4; algo grande no Norte abre um olho; chamas nos espinhos se brasa/âmbar). Arte por código (dragaoArt18) nos 5
+     elementos; vale na luta (escala própria nítida: 1 / 1,2 / 1,3), no vale, nas cenas (filhoteArt3 sobrescrito; os dragões do Ninho
+     continuam filhotes) e no retrato. CENA DE CRESCER no vale andável (VM.acao 'crescer18'), uma por fase: +10% vida/ataque, +4 DEF/RES,
+     fase 3+ = 5 passos. Técnicas: RASANTE (2), ASAS DE TEMPESTADE (3, empurra), SOPRO MAIOR (4, com a animação do sopro). Painel
+     "O dragão" mostra a fase e o que falta. FUTURO: o Juiz do Ninho quer ver o dragão adulto; na T4 a forma ligada aos Sopros.
+
+   - v19 (pacote de pedidos de 10-13/12/2026):
+     . TRAVAMENTOS: (1) o laço principal não empilha mais 4 atualizações por quadro quando o aparelho está lento (TKC3: média do
+       custo do tick; acima de 9 ms faz 1 por quadro e descarta o atraso) — era uma espiral; (2) o capim animado do vale virou
+       tufos prontos (tufo19) em vez de ~6.000 fillRect por quadro; (3) o chão do vale é montado com ImageData (era ~430 mil
+       fillRect: 0,3 s travado a cada entrada no vale); (4) a tela de fundo do celular tem no máximo ~1,6 milhão de pixels (em
+       DPR 3 chegava a 3 milhões) e o CSS amplia com pixelated.
+     . MENU NA LUTA NÃO PAUSA: updateArena3 roda mesmo com janela aberta (cenário e personagens continuam animando).
+     . GAIA DE FRENTE E DE COSTAS (t3_dragaoVista19.js): 4 fases x 5 elementos, 4 quadros de passo; vale, cidades, expedições.
+     . O CORETO E O CASAL PÉ DE VALSA (t3_coreto19.js): cena no vale depois da Rua do 31 (a Neide para no banco 4 e 5: os de
+       FORA do 31; a Lume cantarola a Valsa do Coreto; o coreto sai do Vão com a Dona Marlene e o Seu Valdir — de gente se a
+       herança tem valdirHumano, senão jabuti dormindo). PRAÇA DO CORETO a leste do rio, ao norte da Rua do 31 (x35-43,y9-14),
+       dois lampiões de praça, banco riscado "V + M, 1972 + B + L". Rotinas (aula de valsa de manhã, pastelaria, fogo, baile no
+       fim da tarde, noite do rádio). BAILE 1x/dia: próximas 3 lutas com o grupo em VELA (G.valsa19). G.flags.coreto19.
+     . A CASA DO BAÚ POR DENTRO (t3_casa19.js; mapa 'casaBau' 30x20 em cidades/mapas12.py, tema 'casa'): quarto da Lume (cama
+       de estrelas, coleção de LÂMPADAS vazias de porta aberta, janela de estrela, livros), varanda (rede com almofada de tampa e
+       de chama, escada), quarto do casal (cama larga, criados-mudos, guarda-roupa = equipamento, cadeira de balanço), cozinha
+       (fogão com a sopa que alguém sempre deixa, bilhete da Dona Fia), sala (lareira, ESTANTE DAS LEMBRANÇAS, mesa = formação,
+       quadro do Juvenal), o canto do baú (cama-tampa, PRATELEIRA DA ESQUERDA "DA MOÇA. NÃO MEXER.", mesa do Grimório, bauzinho
+       que salva). A Lume é NPC dentro de casa à noite. BUG corrigido: o interior9 (vila9) abria o Barracão velho na porta.
+     . GUARDADOS (t3_guardados19.js): ficam 4 rodadas e têm KIT na vez deles (cria:true): Ampulheta = Serviço de Chá, Areia nos
+       Olhos, Adiantar o Ponteiro, A HORA CERTA (1x, todos PARADOS); Sino = Badalada, Dobre, Muralha de Bronze, TOQUE DE RECOLHER
+       (1x, sem escudo + caído). LORE: cena "O que nós somos" (noite, fogueira; o Vô Quirino lembra a Hora Roubada pela avó; o
+       Horácio explica os Sete, as sete guerras, a gente de antes da Coroa, "a primeira casa com porta"; não termina a frase dos
+       sete) + página do Catálogo "Os Guardados" (menu do vale). REAÇÕES na luta ao chamar (Sabre, Kaarvo, Sarça, Acendedor-Mor,
+       Sentinela, Cândida, capas cinzas, leiloeiro; gente comum entra em PÂNICO) e fora (Auren: a lenda do sino que fazia marchar,
+       livros queimados pela Chancelaria; Oriel; a Sentinela na torre: "nunca tenha os sete"). FUTURO: todo chefe novo que
+       conhece a história ganha uma linha em REACAO19.
+     . VOZ DE SISTEMA DA MOÇA (t3_sistema19.js), estilo "Grande Sábio": Aviso:/Resposta:/Pergunta:/Registro:/Proposta:/
+       Habilidade Avaliar: (em amarelo). Avaliar com "análise concluída" + PROPOSTA tática; análise do campo nas lutas de chefe;
+       "condições de captura cumpridas, deseja executar Engolir?"; engolir registrado; BATIZAR virou procedimento (análise do
+       indivíduo, pergunta, execução, conclusão); invocação de Guardado; o dragão cresce ("condições de evolução cumpridas");
+       nível aumentado. A personalidade dela continua (comentário depois do procedimento). DIRETRIZ: cenas novas usam esse modo
+       nos momentos de sistema (evolução, nome, aprendizado, análise), e a voz normal no resto. Fonte não tem « » (viram ?).
+
+     . v19b (travadas "logo depois de terminar uma missão, ou quando a pesquisa do ônibus é incluída"): as duas reconstroem o vale
+       (vmConstruir) e o 1º quadro depois precisava montar o chão inteiro + gerar desenhos novos de uma vez. Chão por azulejos
+       prontos (8 variações por tipo; o pico caiu de ~1,1 s para ~0,06 s com CPU 4x mais lenta) e PRÉ-AQUECIMENTO (t3_fluido19.js:
+       um desenho caro por vez em segundo plano: dragão nas 4 direções e na escala da luta, coreto, o casal).
+
+   - CAPÍTULO 7 — O CERCO DO VALE (t3_cap7.js motor + t3_cap7b.js história, v20; "crie o próximo capítulo"). O "Falmuth" do baú.
+     . PARTE A, A CORRIDA (rota ATALHO7 "O Atalho pelo Vão", 13 lugares): MECÂNICA NOVA, AS HORAS: 72 h até a 3ª noite; cada lugar
+       custa horas (4-8), dormir 12 h (40%) ou cochilar 4 h (15%), d20 falho 2-3 h, cair numa luta 6 h. O que sobra = G.flags.c7Folga
+       ('cedo' >= 16, 'justo' >= 8, 'tarde'): muda quantas rodadas o vale aguenta sozinho e quantas ondas a praça tem. O baú abre uma
+       Dobra do tamanho do 31 (voz de sistema: Aviso/Proposta/Pergunta "Deseja executar?"). O GAIA voa na frente com o HORÁCIO nas
+       costas (G.flags.c7Sep: sem filhote e sem "Chamar" na corrida). ARENA DO VÃO (cfg.vao7): chão violeta, PORTAS soltas (o baú que
+       pisa do lado de uma porta sai em outra, perto dos inimigos, 1x por rodada), pilhas do que foi guardado. Bichos novos
+       capturáveis: MASTIM DE DOBRA (pula por portas, marca; batizado Matilha de Portas) e TRAÇA DO VÃO (come página = selado, pó de
+       índice; batizada Nuvem de Traças COME golpes preparados). Total 23. MINI-CHEFE BRÁS GARROTE (mestre-caçador, Rede Grande;
+       "quem paga com âmbar cheiroso, só tem num lugar"; contrato acaba na 3ª noite) -> Rede de Dobra. SEGREDO (precisa da chave sem
+       porta da fonte da Floresta): o quarto do ALMIRANTE no Vão, onde nenhum relógio anda: a página arrancada ("não abra a gaveta
+       até os SETE relógios estarem parados ao mesmo tempo. Antes disso, ela vê. — A."; a gaveta fica trancada) + Luneta do
+       Almirante (G.flags.c7Pagina). Se o baú mandou RECADO pela Cândida: o Recruta Elias (da cozinha) traz o recado de volta "em uma
+       via só" + atalho do moinho (+3 h, c7Candida). Senão, as ordens: "Trazer o Guardado e o dragão. O resto, inventariar."
+       CASAL 1 (1ª noite, teto do ônibus no Vão): "promete que não vai fazer nada que te faça deixar de ser VOCÊ" (c7Promessa).
+       CASAL 2 (2ª noite): a VALSA no escuro (a do coreto, se coreto19); o baú dança mal; "no coreto, na frente de todo mundo".
+       ENQUANTO ISSO NO VALE (cartões + cenas): o Gaia pousa na praça; o Zacarias faz o portão de três camadas; a Neide faz a chamada;
+       o Quirino "já viu um cerco aos seis anos"; o Osvaldo acende os lampiões mesmo assim ("lampião é pra dizer: tem gente aqui");
+       o Juvenal pinta "ESTE VALE TEM DONO" no portão; a Lurdinha ganha um escudo de tampa de barril ("você é de proteger").
+     . PARTE B, O CERCO (cfg.c7 + cfg.cerco7; arena do vale de noite: casas acesas, algumas queimando, barricadas de carroça,
+       lampiões do Osvaldo, brancos se a Oficina fez a pedra-luz): o ARAUTO lê o decreto ("Guardado proibido pelo Juramento" +
+       "dragão roubado do Ninho"); o Horácio: "o dono da casa não está, deixe recado"; o CINZA volta ("vim buscar o lote. De novo");
+       alarme = Trompa do Vale (ou a panela do Quirino). MECÂNICAS: ONDAS (quando a linha cai, entra outra); MORADORES na grade que
+       agem sozinhos e é preciso proteger (Zacarias segura o portão, Lurdinha bate, Fia cura 9%, Josué joga rede = lento, Osvaldo
+       ilumina = inimigos LIDOS; caídos ficam feridos); HORÁCIO luta como gente da casa (kit dos Guardados); o SAEL com arco se
+       c6Sael17 = 'vale'; O 31: faróis cegam (azar + lido) no começo e a técnica "O 31 Avança" (1x: atravessa 3 linhas, 14% e cai).
+       B1 o vale segura sozinho (sobreviver 4-6 rodadas) -> o 31 sai de uma Dobra no meio da estrada, buzinando -> B2 a praça em ondas
+       -> B3 O CINZA: "eu não perco, eu ADIO": o dano vira DÍVIDA (contador ADIADO); o RELÓGIO DA PRAÇA bate a cada 3 rodadas e a
+       conta chega; o Horácio COBRA A HORA (+25% de juros; A Hora Certa também cobra). Ele perde pela 1ª vez: "Isso é... perder?" /
+       a Rita: "dói um pouco no começo"; a máscara racha, atrás só cinza que o vento leva; "a luz vai acender outro" -> Máscara Rachada.
+     . O CUSTO: a última Lanterna Branca cai na casa cinco. O JUVENAL tira o Tonico e a Lurdinha do fogo (a mão direita não volta:
+       ele passa a pintar com a esquerda, "o sete vai ficar mais torto"). O VÔ QUIRINO segurou a porta do quarto das crianças, sentou
+       no banco da praça e deitou; a Dona Fia cobre os pés dele com o xale. O HORÁCIO (mãos de areia, sem luvas pela 1ª vez) pode voltar
+       uns minutos: PREÇO escolhido (G.flags.c7Preco): 'areia' (o Horácio fica mais fraco para sempre: -15% de vida no Chamar e na
+       luta) ou 'lembranca' (a moça paga com uma lembrança DESTA vida: a primeira noite no vale; as da Terra ela continua guardando;
+       a Lume conta a noite de volta: "eu lembro por você, eu enfeitei um pouco"). Quirino: "Que cara é essa? — A história acabou bem.
+       Por enquanto." Pausa no vale depois do cerco (o quadro leva até as lanternas).
+     . PARTE C, A RESPOSTA (rota ACAMP7, 7 lugares; arena cfg.acamp7: tendas, postes de lanterna branca): tenda dos feridos (dar 2
+       frascos: c7Feridos, rel Auren +1), o recruta Elias e o ESTANDARTE ("o medo não chega até a mão"), a última fogueira (a Rita
+       encosta no ombro do Tiago; chaveirinho dos dois), ELITE os Acendedores. CHEFE: MARECHAL AURÉLIO BRASÃO (31 anos de farda,
+       "eu não gostei, eu assinei embaixo"; espada larga + mago Sal/Luz, Decreto de Sal) + O ESTANDARTE DA LANTERNA (enquanto brilha:
+       GRITO nos soldados e o Marechal cura 3%; apagado = Marechal fraco). Rende a 30%.
+     . O FEITO: "Engolir em massa" (Avaliar: 487 pessoas, 212 cavalos, 41 carroças, 603 lanternas; Aviso: nenhum recipiente guardou
+       tanta gente viva, "exceto, talvez, os de antes, os que fecharam os Sete"). A tampa maior que o céu. De manhã, na escadaria do
+       Palácio de Auren: 487 soldados de MEIA, sem arma e sem lanterna (as armas ficam no Vão). O Marechal dobra a capa branca e põe em
+       cima do baú: "Ninguém morreu. É a primeira vez que eu escrevo isso num relatório." Recado do baú (c7Recado). A janela onde a luz
+       nunca apaga TREMULA pela 1ª vez ("quarta vez que eu vejo a assinatura; a primeira que ela tem medo"). O mundo ouve: o Brann ri
+       e o lustre cai; o Kaarvo "eu mordi bem"; a Santa reza; o Martelo bate uma vez; a Sentinela sorri; o DOBRADOR fecha um livro: "Até
+       que enfim." Carta do Brann: "O CONSELHO SE REÚNE. A CADEIRA ESTÁ ESPERANDO. TRAGA O ÔNIBUS." votos5 + 'feito'.
+       CASAL 3/4: depois do custo (a lembrança contada ou "eu achei que ia perder tudo"); "volta sendo você"; o BAILE no coreto na frente
+       do vale inteiro, o beijo, "você voltou sendo você". Cartão: "Capítulo 8 — A Oitava Cadeira — em produção."
+     . VALE DEPOIS: fala nova (uma vez) do Zacarias, Fia, Quirino (o exército cresce a cada vez que ele conta), Juvenal, Osvaldo,
+       Lurdinha, Josué, Neide. Diário: Cap. 7 com 5 passos; Cap. 8 aparece. REACAO19: Brás, Cinza (cinza7), Marechal.
+     . HUD: os cartões do grupo na luta não mostram os moradores e cortam o nome para caber a vida (o "Horácio" encostava no número).
+     . BALANÇO (robô nv 54, só ataque básico): corrida 30-100% por luta; Brás vence com 1 frasco; o vale + praça com ondas: ~15 rodadas
+       e 1 frasco; Cinza 9-12 rodadas; o Marechal: o robô (que não mira o Estandarte) perde 2; o jogador avisado pela moça e pelo Elias
+       apaga a lanterna primeiro.
+     . PRÓXIMO (CAP. 8, A OITAVA CADEIRA): o Conselho no Salão dos Pilares; o Chanceler e a "luz" contra; o título (O Que Guarda / O Baú
+       Sem Fundo / A Tampa do Mundo); a forma de PILAR; a vila vira CIDADE na reconstrução (a casa cinco com janela para o coreto). Usar:
+       c7Preco, c7Recado, c7Pagina (a gaveta dos sete relógios), o Marechal (capa branca no baú: aliado futuro?), o Elias, o Brás.
+
+   - CAPÍTULO 8 — A OITAVA CADEIRA (t3_cap8.js motor + t3_cap8b.js história, v21; "continue o próximo capítulo").
+     . PARTE A, A CIDADE: uma semana depois do feito, fila no portão (112 pessoas novas; 12 dos soldados de meia + o Elias pedem
+       trabalho: aceitar todos / com prova de um mês / mandar para casa = c8Soldados). O vale vira CIDADE (G.flags.cidade8,
+       faseVila3 = 3): BAIRRO NOVO DE PEDRA do outro lado do rio no mapa andável (x 44-53): Escola da Neide, Correio (saco de cartas
+       para o baú; carimbo do Juvenal), Feira (2 barracas), 2 casas novas, Pedra do Cerco (sem nome de morto; "ESTE VALE TEM DONO" +
+       o escudo da Lurdinha), lampiões; falas em FALA8 ao usar. A CARTA DA CIDADE: a 1ª lei (lei8: 0 "ninguém é resto", 1 "lampião não
+       se esconde", 2 "a porta fica aberta") e o nome (manter ou renomear na placa de pedra). CASAL 1: a cortina da janela nova
+       (cortina8; "os dois, metade cada"), "quando isso acabar, a gente fica aqui?". O Brann: lua cheia; a REGRA VELHA da cadeira do
+       mar (a cadeira ACEITA ou não; em 300 anos 4 sentaram e ninguém acordou do mesmo lado).
+     . PARTE B, AUREN (menu "Em Auren", visitas opcionais): a PADARIA do pão de baú (a padeira sabe da voz; +1 frasco); o ANTIQUÁRIO
+       da Rua das Velas: a CAIXA DE MÚSICA que toca sozinha (3 notas, pausa), o 5º dos Sete, a Guerra do Sono; a música muda de tom
+       com a tampa; "terceiro dos Sete localizado, não tocar" (c8Caixa); a CASA DO MARECHAL (pinta cerca; "a Rainha sempre diz por
+       alguém"; "eu vi a janela"; botão de prata; 487 homens se precisar: c8Marechal, +1 Insp.); a CHANCELARIA: com c7Candida a
+       Cândida desce um cesto com a ÚLTIMA LINHA DA REGRA ("e quem a cadeira aceitar, nem a Coroa nem a Lanterna desfaz", c8Regra);
+       sem ela, o decreto pregado com a linha rasgada. MEIA-NOITE: a cadeira é MADEIRA DO MASTRO DO NAVIO DO ALMIRANTE, com conchas;
+       VESPER riscado no chão (c6Vesper 'cadeira' = o baú lembra). Aviso: "a cadeira tem uma ficha aberta, como a sua". O baú senta e
+       o Salão alaga sem uma gota: todos caem para dentro, segurando um no outro.
+     . PARTE C, O MAR DE ANTES (rota MAR8, 13 lugares; arena cfg.navio8: tábuas, mastros com vela, barris, mar com névoa de âmbar).
+       MECÂNICA NOVA, A MARÉ (cfg.mare8): a cada 3 rodadas (2 quando o Almirante sangra 40%) a água lava a 1ª e a última fileira: 8% e
+       LENTO; o BAÚ BOIA (nada e ganha VELA). Inimigos: MARUJO DE SAL, BRUXA DO SAL (maga Sal/Sombra: Olhado marca, Maré de Sal sela),
+       CARANGUEJO DE ÂMBAR e GAIVOTA-LANTERNA (capturáveis; batizados Maré Âmbar e Bando do Porto; total 25). As 5 PÁGINAS DO DIÁRIO
+       DE BORDO (G.flags.pag8; 1 cabine, 2 baú do imediato, 3 depois do Imediato, 4 a ilha que respira, 5 o farol apagado; as cinco =
+       c8Diario): a Rainha não envelhecia; as passagens não levam a lugar nenhum, DESCEM, é uma BOCA, o âmbar no fundo era gente; ela
+       deu a ele uma lanterna de um olho que voltava para a mesa e o VIA; a tripulação esquecia o nome; "não se senta para mandar, se
+       senta para não deixar ninguém sentar no lugar errado". A ilha que respira = "pele velha" (pista dos Sopros). MINI-CHEFES: O
+       IMEDIATO (300 anos guardando a cadeira do capitão; "ninguém senta"; rende 35%; Anzol do Imediato) e A ÁGUA-VIVA-LANTERNA
+       (lanterna de um olho dentro; DIGERE: cura 3,5% ao agir, Digerir agarra; vira marujo em âmbar; "ela foi mandada"). LUTA EM DUPLA:
+       a prancha (baú + Lume; reações do casal se um cai). CASAL 2: a noite no mastro (a Lume tem medo de mar; dorme DENTRO da tampa,
+       ronca pela fechadura, baba numa lembrança dele de 9 anos). ELITE: a frota das lanternas ("alguém escreveu por cima da lembrança").
+       CHEFE: O ECO DO ALMIRANTE (âncora prende, Rosa dos Ventos Sal/Céu; rende 40%). Pergunta "o que você quer com a cadeira de um
+       morto?" (c8Resp). Ele entrega o SEXTANTE ("mede o ângulo das estrelas e o da mentira; quando a luz tremular de novo, olhe por
+       ele"; com c7Pagina: bússola + luneta + sextante, os três instrumentos dele).
+     . PARTE D, O CONSELHO: as conchas caem; a cadeira aceitou. Votos: Brann, Kaarvo ("eu mordi, ele mordeu de volta"), a Santa ("e que
+       Deus me perdoe a risada"), Durgo ("pagou em cidade; carvalho de navio, eu medi"), Ithrien ("errei a que mirei nele, de propósito");
+       o Chanceler pela Sereníssima Aurélia: NÃO (com c8Regra o baú recita a última linha e a lanterna do Palácio pisca). O DOBRADOR
+       (manto de papel dobrado violeta, rosto = dobra lisa com uma linha; em dois lugares; "até que enfim"; "eu não voto em quem eu não
+       dobrei"). LUTA (arena cfg.salao8: mármore plano + as oito cadeiras no fundo; cfg.dobra8): O ECO SEM SOMBRA (some com 1 golpe, o
+       golpe é perdido; volta toda rodada perto do baú); o de verdade tem SOMBRA, troca de lugar depois de agir (60%); vota sim
+       quando sangrar 20% (rende 0.8 de 42000). Votos 7 a 1 (votos5 + santa, martelo, sentinela, dobrador).
+       O TÍTULO (titulo8: 'guarda' O Que Guarda / 'semfundo' O Baú Sem Fundo / 'tampa' A Tampa do Mundo). O baú senta (VESPER escrito
+       sem risco se c6Vesper 'cadeira'). VOZ DE SISTEMA: Condição satisfeita, a ficha da cadeira e a dele se tocaram, Proposta:
+       CAIXA DE PANDORA, "Deseja evoluir?" -> correntes de todos os lados que ele SEGURA, madeira preta, as letras acorrentadas, a letra
+       dourada no fundo -> formaPandora6 + forma6 'pandora'. Reações dos Pilares; o Dobrador abre o rosto (só uma boca que sorri):
+       "agora somos dois; tudo o que é guardado, um dia, alguém quer abrir". A lanterna da cadeira da Rainha DIMINUI.
+       CASAL 3: a sacada ("parece um baú de vilão, eu gosto"; a letra dourada "essa aqui sou eu, não, mas vou fingir"; beijo público;
+       a rua assobia). GANCHO: carta sem carteiro em cima da mesa do correio trancado, cera branca com a LANTERNA DE UM OLHO: "Ao novo
+       Pilar. Um chá, no Palácio. Só você. Há muito tempo que eu queria conhecer uma coisa que não envelhece como eu. — Aurélia."
+       (c8Convite). Cartões: a lanterna diminui; a caixa de música toca três notas e para; "Capítulo 9 — O Chá da Rainha".
+     . REACAO19: Imediato, Água-Viva (a lanterna olha a Ampulheta; pisca com o Sino), Almirante, Dobrador ("o mordomo me deve uma hora
+       desde a Guerra"). Diário: Cap. 8 com 5 passos; Cap. 9 aparece.
+     . PRÓXIMO (CAP. 9, O CHÁ DA RAINHA): o chá a sós com a Lanterna (ela não envelhece; ele também não; o espelho moral da evolução);
+       a gaveta dos SETE relógios parados (c7Pagina); a caixa de música; o baú Pilar tratando com a Coroa; a cidade virando PAÍS.
+
+   - O COMÉRCIO DA CIDADE (t3_comercio22.js, v22; pedido: "questões comerciais da cidade, produtos que somente a cidade do jogador
+     possa, devido ao ônibus e ao fone da Lume"). Abre sozinho quando o vale já é cidade (cidade8): O BALCÃO DO 31 (mercadores na
+     porta; o Tiago: "no meu mundo isso se chamava exportar"; a OFÉLIA escrivã do comércio, o ELIAS no armazém). A Lume EMPRESTA O
+     FONE REMENDADO da Terra ("devolve com a fita"). DOIS ESTUDOS NOVOS na Oficina (ORD6 + 'fone', 'gravador'): CONCHINHA DE OUVIDO
+     (ímã + "cabelo de cobre" + pele que treme = alto-falante; a voz da concha só para um ouvido) e CONCHA QUE LEMBRA (agulha na pele
+     do fone risca a voz na cera, a engrenagem gira: o 1º gravador). CASAL: o primeiro disco com 3 versos envergonhados da Lume, "vou
+     ouvir isso quando você ESTIVER aqui"; ela guarda o disco na tampa, do lado da estante (disco9).
+     . PRODUTOS (PROD9, um por invenção, só esta cidade faz): lampião de pedra-luz, roda de seiva, relógio de engrenagem, trompa
+       dobrada, par de conchas-que-cantam, lâmina de faísca, cartilha da prensa, conchinha de ouvido, disco de canção. Produção diária no
+       ARMAZÉM ao descansar (cap 12, 24 com investimento).
+     . MERCADOS (MERC9 = os reinos): Auren, Caravanas do Sul, Salgema, Fundo-de-Forja, o Norte, a Floresta de Vidro (abrem pela
+       história); demanda própria por produto (os elfos querem música, os anões luz para as minas, o Norte trompas), preço que flutua
+       por dia, SATURAÇÃO por venda (volta devagar), relação com o reino (+6% por ponto; vender sobe a relação). CARROÇAS levam a carga
+       e voltam em dias (a estrada e a roda encurtam).
+     . QUESTÕES: o MONOPÓLIO DA LUZ (Fiscal da Lanterna: 30% sobre luz em Auren; ou a carga PELA DOBRA, sem imposto, mas o Fiscal pode
+       confiscar metade e Auren -1; depois da Oitava Cadeira "cidade de Pilar é porto livre": 10%); bandidos (a trompa ou a escolta dos
+       soldados de meia espantam); encomendas especiais; a GUILDA DE AUREN tenta copiar a pedra-luz (a luz deles TREMULA: não têm Vão) e
+       oferece 3 mil pelo segredo: recusar (o preço sobe) ou vender LICENÇA (âmbar deles, Vão nosso: +20c/dia, Auren +1) (copia9r).
+     . INVESTIR: oficinas maiores (+1/dia, 2 níveis), armazém grande, segunda carroça (o Tiago pinta "32"), casa de câmbio (material por
+       cobre para a Oficina e a Forja), escolta da cidade. Acesso: a FEIRA do bairro novo ou o Catálogo ("Comércio da cidade").
+
+   - CAPÍTULO 9 — O CHÁ DA RAINHA (t3_cap9.js motor + t3_cap9b.js história, v23; "continue para o próximo capítulo"). FEITO.
+     . CONVITE (convite9): a carta da Rainha "só você". AVALIAR na carta (lacre de âmbar; o papel não envelhece). BRIGA do casal
+       (c9Briga: a Lume não quer que ele vá sozinho; ele vai): ela no telhado, depois o CACHECOL que ela tricotou "pra tampa não
+       esfriar". CASAL nº1 = briga + reconciliação.
+     . MECÂNICA NOVA: A LUZ QUE VÊ. No palácio cada lanterna é um olho; claro = manhattan ≤ 2. Baú no claro no começo da rodada =
+       ALARME (até 3, cada um chama um Guarda de Âmbar). No ESCURO o baú leva -30% de dano. Técnica APAGAR LANTERNA (só no palácio).
+       A mariposa-da-corte (capturável) COME LUZ. Tutorial pela moça (falaMoca6).
+     . PALACIO9 (SOLO, só o baú, solo14 0.78): a1 guarda+escrivão; a2 GALERIA DOS RETRATOS (percepção CD14: a plaqueta mais antiga
+       diz "ADA", c9Placa — SEGREDO do capítulo); b1 damas + mariposa; b2 carruagens; c1 MINI-CHEFE A CAMAREIRA-MOR (70 anos de casa,
+       112 chaves, "ela tinha a mesma cara"; rende 35%; Molho de Chaves) + mariposa; c2 JARDIM (o medo da moça, cura 45%); d1 arquivo
+       (Viagem: registros das 31 cadeiras, 0–3 achados); d2 COZINHA (c9Cozinha); e1 MINI-CHEFE O CHANCELER ("Sem Efeito" apaga buffs;
+       rende 35%; Pena do Chanceler).
+     . O CHÁ (cha9) = A REVIRAVOLTA: a Rainha é ADA. Ela chamou o ônibus 31 (a barca); "a luz é alguém"; o espelho moral da evolução
+       (ela também não envelhece); para a moça: "Olá, metade." / "Eu não sou sua." A OFERTA, com a lua cheia como prazo. O nome
+       verdadeiro → nomeAda9 (WHO.aurelia9 mostra 'Ada'). c9Resposta guarda a resposta do baú.
+     . CORACAO9 (a fornalha sob o palácio): f1 TODOS CHEGAM (Lume, Rita, filhote) + luta; f2 REENCONTRO com a moça (CASAL/família nº2;
+       c9Volta: "se você voltar, eu não existo lá"); G CHEFE O CORAÇÃO DE AUREN (fornalha das almas que acendem as lanternas; chama
+       CASCAS a cada 3 rodadas, máx. 2; casca que morre explode 5% nos vizinhos e cura o Coração 2%; abaixo de 50% o vidro racha e o
+       VÃO dobra de dano).
+     . FIM (fimCap9): o caco do Coração; AS LANTERNAS DE AUREN APAGAM; a caixa de música; a CIDADE DORME (gancho); CASAL nº3 = a Lume
+       dorme encostada na tampa. Cartão: "Capítulo 10 — A Tampa do Mundo (o final)".
+     . BALANÇO (bal.py): a1 vence 44–68%; Camareira (6000, def 36/50, Trancar selado 1t/60%, + 1 mariposa) bot vence 2/3 no limite
+       (o humano tem o escuro); Coração (17000, 205/225, def 70) vence 2/2 com 1–2 caídos. EQ: chaveMestra9, penaChanceler9,
+       cacoCoracao9. REACAO19: camareira9, chanceler9, coracao9.
+     . PRÓXIMO (CAP. 10, A TAMPA DO MUNDO, O FINAL): nomeAda9, c9Volta, c9Resposta, c9Briga; o prazo da lua cheia; a cidade dormindo;
+       a gaveta dos sete relógios (c7Pagina) e a caixa (c8Caixa); os 487 do Marechal (c8Marechal); a vila vira NAÇÃO; as almas do
+       Coração; a moça (Clara, metade de Ada) diante de Ada; o destino do Jorge; quem paga os caçadores; Vesper e a Oitava Cadeira;
+       tom de DESPEDIDA da trilogia original.
+
+   - CAPÍTULO 10 — A TAMPA DO MUNDO, O FINAL DA TRILOGIA ORIGINAL (t3_cap10.js motor + t3_cap10b.js história, v24; pedido: "crie o
+     último capítulo, faça ele ser o mais incrível e impressionante possível"). FEITO. Controlador c10Final (c10Pt 0–9).
+     . A: "o que está guardado não dorme": só o baú, o filhote e o Horácio acordados. Dobra leva o grupo ao vale (acordado). Otávio:
+       "música se desfaz com música"; Neide: as conchas vendidas em Auren. Rota SONO10 (cfg.sono10: Sonâmbulos que não morrem,
+       NOTAS DE NINAR magas; Pavios não dormem): padaria (d20), praça do relógio, o menino de fantasia de baú no telhado, o coreto (o
+       Horácio conta da Guerra do Sono), Rua das Velas (elite), a relojoaria (3h17; c7Pagina = a gaveta; Ponteiro Que Anda), MINI-CHEFE
+       A CAIXA DE MÚSICA (5º dos Sete; a CHAVE DE CORDA: Canção do Sono a cada 3 rodadas; rende 30%). Ela pede para ser guardada; a moça
+       recusa; O DOBRADOR a leva no bolso ("esta aqui não é sua. ainda") = GANCHO DA T4 (c10Caixa).
+     . B: as conchas tocam o DISCO da Lume (disco9) ou, sem disco, a moça canta com a voz guardada dela; Auren acorda. CASAL 1: a Lume
+       acorda ("você prometeu, e cumpriu").
+     . C: seis Pilares descem no vale: "a cidade de um Pilar é NAÇÃO" (nome: c10Nacao; bandeira c10Band tampa/cortina/apagada/onibus).
+       CASAL 2: o beijo público na tampa ("primeiro beijo de uma nação"). Os 487 vêm de meia (com c8Marechal, o Marechal junto). Hub
+       "Antes da lua cheia": Pilares (+Insp.), garagem (Tiago e a vó, bolo de fubá na quarta), Oficina (cem lampiões de pedra-luz,
+       "a luz que não é ninguém": c10Lampioes), a Rita na muralha (a carta de 6 páginas; c10RitaConv), o Horácio (pode DEVOLVER as
+       horas: c10Horas). A VÉSPERA: a fogueira; a moça lembra o nome: CLARA (c10Clara = como chamar); CASAL 3 (plano de futuro: a janela).
+     . D: rota GUERRA10 (cfg.lua10): a PONTE (ondas, 3 soldados de meia + Marechal, o 31 avança), a RUA DAS VELAS (persuasão: o povo
+       cobre as lanternas de pano preto, c10Apagam), o QUARTO ONDE NINGUÉM ENTRA (SEGREDO, c10Quarto: o gorro e a carta para TOMÉ, o
+       irmão de 11 anos; Viagem 1 = o barco dele; Ada arrancou a parte que chorava por ele = Clara), a ESCADARIA (luta a dois, a Lume
+       esquenta a tampa amassada), MINI-CHEFE O PAVIO-MOR = O SEU JORGE (a buzina do 31 o deixa Fraco/Tonto; o CACO DO CORAÇÃO devolve
+       as lembranças: "Linha 31. Terminal Norte, via centro. Seis e quarenta."; c10Jorge; Boné do Motorista).
+     . E: A REVIRAVOLTA: quem pagava os caçadores era ela ("vivo e rápido"): A PRÓXIMA VIAGEM É O BAÚ, um recipiente que não digere,
+       para ela morar dentro para sempre. A moça: "a casa já tem dona". FASE 1 A SERENÍSSIMA (lanternas que curam; todos podem Apagar);
+       FASE 2 A LANTERNA DE NOVECENTOS ANOS (A PORTA ABRE EM 4; quebra fecha; OS PILARES por corte com retrato, qualquer um chama, 1 vez
+       cada; os de meia jogam lanças); FASE 3 dentro do baú (o FUNDO: estantes de lembranças): a moça CONDUZ o corpo; ADA, A REMADORA
+       (19 anos, gorro, remo); 3 camadas de âmbar, FICHA ABERTA, ela digere as LEMBRANÇAS DELE (pastel, voz da mãe, ponto do 31,
+       primeira chama da Lume), que lutam do lado.
+     . ESCOLHAS: Ada (c10Ada 'guardar' = dorme na estante, cuidada pela Clara / 'horas' = o Horácio devolve 900 anos, ela vira areia
+       numa ampulheta nova / 'nevoa' (só com o quarto) = rema a barca para a neblina atrás do Tomé); a escada (c10Escada 'livre' =
+       41.200 luzes sobem pela Porta / 'guardado' = o Coração dorme numa estante dele); as lembranças dele (c10Lembr 'voltaram' = ele
+       lembra o nome da Terra / 'com ela'); o TIAGO (c10Tiago 'foi' = cobrador do último turno, "fica de crédito" / 'ficou' = carroça
+       32). A RITA FICA (escola de lança; a carta vai para a mãe, Rua das Acácias, 42). O SEU JORGE leva o 31 cheio pela Porta. O baú
+       vê o ponto de ônibus na garoa e fica (fala pela c9Volta). A Porta fecha "como uma pálpebra".
+     . EPÍLOGO: Auren sem âmbar (lampiões de pedra-luz); a cadeira da Lanterna vazia; a nação ("aqui todo mundo tem nome"); Otávio,
+       Rita/Brás, Gaia cresce (forma adulta continua SURPRESA), a vela do Vesper, o rádio que pega o cobrador. "Bom dia, baú." Registro
+       final da moça. CRÉDITOS com procissão; "FIM da trilogia original"; GANCHO T4: o Dobrador com a caixa ("seis ainda dormem") e
+       "Quando o último Sopro trocar de pele...". Equipamento final A Tampa do Mundo. HERANÇA: localStorage 'renasci_heranca3'.
+     . TRILHA NOVA: caixa10 (três notas e uma pausa), ada10 (chefe final), despedida10, creditos10.
+     . BALANÇO (bal.py + botx10.js, que usa Pilares/Apagar/Ficha/Guarda): sono 30–54%; Caixa vence 0–47%; ponte e Pavio-Mor vencem
+       (1 caído); fase 1 vence 2/2; fase 2 vence 2/2 (1 caído); fase 3 vence 3/3 (12–47%).
+
+   - v25, TRÊS AJUSTES (t3_guardados25.js): (1) as folhas de LADO da Arca do Dragão e da Pandora olham para a ESQUERDA (fechadura à
+     esquerda): marcadas _esq = true (d_/p_ lado, lado_andar, lado_abre); o baú não anda mais de costas na arena nem na vila.
+     (2) GUARDADOS NA VILA: agenda própria (Ampulheta: barracão de manhã, cozinha, praça, fogueira; Sino: forja, portão, fogueira);
+     de noite e em ~3 de cada 10 dias ficam NO BAÚ (somem); quando voltam, saem da tampa do lado do baú. A assinatura da vila agora
+     inclui sinoFim11 (antes o Sino só aparecia depois de recarregar). (3) O OTÁVIO E OS GUARDADOS: cena ao falar com ele depois da
+     Ampulheta (ota25Amp: "capítulo um de qualquer tratado"; a tapeçaria da Guerra da Hora Roubada; "uma pergunta por dia, antes do
+     chá"; "se alguém juntar os sete..." sem resposta) e depois do Sino (ota25Sino: os livros queimados da Chancelaria; o DONG que
+     racha os óculos); depois, em rodízio, falas dos mitos das Sete Guerras (MITOS25: Espelho, Tinteiro, Caixa, Urna, Gaiola, por que
+     selaram em objetos, o batismo como maior magia de vínculo).
+
+   - v26, O PESO DO BAÚ (t3_peso26.js; pedido: "quero reações no mundo: dois Guardados, a magia do Vão e a moça de âmbar tornam o
+     baú e o domínio perigosos e poderosos"). PESO 0–12 (Ampulheta 2, Sino 3, Vão 2, moça 1, filhote 1, Pandora 1, cadeira 1,
+     nação 1) e título público ("o Baú do Vão" 4+, "o Baú dos Dois" 7+ com os dois, "a Tampa do Mundo" 10+). EVENTOS DE MANHÃ:
+     (1) OS DOIS (c26Dois): refugiados de Pedra-Moura; o ÉDITO DOS SETE pregado no portão ("quem tiver dois é perigo de todos; quem
+     buscar os sete, que não encontre"; a única lei que todos os reinos assinaram, antes da Coroa); resposta c26Resp mostrar
+     (norte/forja +1, auren/vidro -1) / jurar "NUNCA OS SETE" (salgema/vidro/auren +1) / silencio (sul/salgema -1; a Ordem vem antes);
+     noite do grupo e do casal ("você está ficando grande demais pro mundo"). (2) AS EMBAIXADAS (c26Emb, 2 dias depois): Terço de Sal
+     da Santa ("nunca acorda os outros cinco"); o COFRE DE CHUMBO do Martelo (c26Cofre; Brunda mede: "não tem fundo"); o MAPA DOS
+     RUMORES de Zahra (c26Mapa, 300c: Espelho na Floresta, Tinteiro sob a Chancelaria, Caixa no antiquário, Urna nas catacumbas de
+     Salgema, Gaiola no pico do Norte = sementes da T4); Lys, observadora da Floresta, na árvore da praça. (3) A ORDEM DO SÉTIMO
+     FECHO (c26Ordem): fanáticos que querem o baú como "o Fecho" (juntar os sete = fim das guerras); tentam roubar a Ampulheta;
+     luta noturna (Devoto, Portador de Corrente, IRMÃO CÁLAMO, sobem com o nível do grupo); Cálamo foge por um CACO DE ESPELHO
+     ("seis ainda dormem, Fecho"): gancho do Espelho na T4. NA LUTA: peso 7+ com os dois = inimigos comuns podem começar FRACOS,
+     chefes começam com GRITO. Falas novas de 14 moradores e de Auren/Salgema/anões/dragão. Catálogo "O Peso do Baú" (reinos e o
+     que sentem, a resposta, os rumores).
+
+   - v27, O ARCO DA SENTINELA (t3_arco27.js; pedido do usuário): raridade nova MÍTICA (vermelha, #ff3a3a), acima da LENDÁRIA
+     (o cetro dourado), no Tesouro do Baú / Arma do Acervo. Requisito: A FLECHA QUE ERROU (flechaErrou17, da Floresta de Vidro).
+     A PRIMEIRA vez que o Tesouro é usado depois da flecha, sai o arco com 100% (arco27Primeiro); depois: d20 natural 20, ou dado
+     em 20 pelos bônus com 25%. O ARCO DA SENTINELA: alcance 2–7, pow 2,6, flecha RETA (voo próprio, não gira), NÃO ERRA (tira a
+     esquiva), deixa LIDO e MARCADO; invocação com o pilar vermelho e o espetáculo da lendária; a moça comenta na primeira vez.
+
+   - v28, O ESCRIBA-BIBLIOTECÁRIO (t3_arte_biblio.js gerado por arte_ia/biblio/extrai_biblio.py + t3_biblio28.js): folhas do
+     usuário (baú-estante e forma humana: cabelo castanho com fitas, olhos verde-água, casaco de bibliotecário, cachecol vermelho,
+     aro de dentes). Herança evo7 'bibliotecario' já começa assim; qualquer save troca no Catálogo "Aparência do baú" (só visual,
+     G.flags.apar28). bi_lado* olham para a ESQUERDA (_esq). Letras douradas/verde-água. ROSTO28 liga as 18 expressões novas às
+     emoções do Palimpsesto. bauIA3 aceita bibliotecario e apar28.
+
+   - v29, SURPRESAS (t3_surpresas29.js + T2 passagem2.js; pedido: "coisas que eu não sei... não me explique o contexto": NUNCA
+     contar no chat). (1) A TAMPINHA: depois do Cap. 5 e da Casa do Baú, na 6ª noite dormida em casa, o porta-joias da Lume
+     amanhece VIVO = um mímico recém-nascido; "Origem: VOCÊ" (o Vão do baú vazou noite após noite; mímicos são feitos por
+     masmorras, nunca por outro mímico). Nome do jogador (nomeTampa29). Técnica do baú CHAMAR <NOME> (1x/luta, 4 rodadas,
+     controlável) com ECO (imita o último golpe de um inimigo: força e estado). ARTE DO USUÁRIO (v29b: t3_arte_tampa.js, tp_*,
+     arte_ia/tampinha/extrai_tampinha.py; tampaIA29 escolhe por direção/estado; a de código fica de reserva). (2) O FIM DA CANÇÃO: a passagem do 31 (02h40, a data daquela noite) presa na mola do banco do fundo, com o fim da
+     música da Lume escrito a lápis pelo baú da Terra (sentava no banco da frente dela; ia entregar no ponto final). Achada na T2
+     pós-final de noite (flags.passagem31 na herança) ou na T3 (menu do 31, "O banco do fundo", de noite). Na noite seguinte, na
+     Casa do Baú, a Lume canta a música do título INTEIRA pela primeira vez ("Você me ouviu cantar duas vidas... covarde" / "Eu
+     virei agora."). Ganhos: cantiga O FIM DA CANÇÃO (Lume, 1x/luta: cura 40%, limpa, Grito; inimigos Tontos) e A PASSAGEM COM A
+     LETRA (baú). Se c10Lembr 'voltaram', ele lembra a nuca dela no banco de trás.
+v30 (t3_cerco30.js) — CAP. 7, O VALE NÃO ESPERA: o nome do mordomo agora vem sempre de G.flags.nomeAmp3 (nomeHor7; tirado todo 'Horácio' fixo das falas). Depois de enquanto1_7: guardaAvancada30 — mordomo + dragão sozinhos contra batedores (batedor17 x2, mastim7, cacador7); vitória = c30Guarda 'win', +8 h no Atalho (gastaHoras7(-8)) e o portão vem sem o batedor17. Depois de enquanto2_7: vau30 — sapadores e a ponte de barcos (lanceiro7, besteiro7, cacador7; Zacarias corta as cordas na narração); vitória = c30Vau 'win', +10 h, portão sem reforço e sobreviver -1 (mín. 3). Perder não trava: c30* = 'lose', sem bônus. Ajuste via wrapper de lutaVila3 (seed 7101). Bot: Guarda ganha 3/3 (~80% PV); Vau ~50% (difícil de propósito).
+v31 (t3_reacao31.js) — OS INVASORES E OS MONSTROS DO VALE: cena outroLado31 (antes de enquanto2_7, bgAcamp7 + fogueira): Sargento Teodoro (jura que é truque: 'lagarto pintado, velho com relógio'), Soldado Bento (crê: a lenda do relógio que rouba anos), Soldado Ulisses (os batedores/o mastim que não voltaram; muda com c30Guarda), Recruta Davi ('se é truque, por que quinhentas lanternas?'); o dragão respira longe e o fogo deita. Na luta (novaRodada, fora do Cap. 10): soldados da Coroa (COROA31) contra filhote/ampulhetaG sorteiam CRÊ (45%: FRACO + fala de medo) ou DUVIDA (fala de 'truque'); a cada rodada 50% de um descrente VIRAR (FRACO, 30% TONTO, 'MEDO'); mastim7 encolhe o rabo diante do dragão (60% FRACO). Falas em R31 (d/a/x). HUD: o registro da luta agora quebra frases longas em até 3 linhas e frases longas ficam mais tempo (falaArena) — vale para todas as reações.
+v32 (t3_dobra32.js) — O TESTE DO DOBRADOR É DO BAÚ (Cap. 8, conselho8): a luta seed 8801 agora é DUELO: party = baú + dragão (filhote, se houver; 'é seu, como o meu eco é meu'). Cena antesDobra32: o Dobrador dobra o passo do grupo ('cadeira não se senta em grupo'), a Lume protesta e cede, o Brann cita a regra velha (todo Pilar subiu sozinho). Na luta: falas da arquibancada por rodada (ARQ32: Lume, Brann, Kaarvo, Santa, Dobrador). Ajuste do duelo: rende 0.88 (sangrar 12%) e ATQ do Dobrador/eco ×0.8. Depois: depoisDobra32 (a Lume atravessa o Salão 'de pressa, que é pior que dobra'). Bot: 3/3 vitórias, baú termina com 1–26% de PV.
+v33 — CORREÇÕES: (1) TELA PRETA NA VILA: os três laços de andar (vilaMapa3, cidade12, interior9) agora, enquanto esperam o jogador, fazem fadeIn se a tela estiver preta sem transição em curso (V.fade>0.5, !V.tw, sem janela) — nenhuma cena que termine em fadeOut deixa mais o jogador andando no escuro. (2) SPRITES DA CAIXA DE PANDORA: arte_ia/extrai_formas.py refeito para p_: a boca aberta (tão preta quanto o fundo da folha) era recortada como vão e a tampa parecia solta; agora os vãos verticais entre tampa e corpo (trechos ≥8 px em cima e embaixo, miolo 8–92% da largura) são preenchidos de roxo-escuro, mediana 3 (era 5), e pedaços soltos <140 px saem. `python3 extrai_formas.py --js` regrava src/t3_arte_formas6.js.
+v34 — TRAVAMENTO/TELA PRETA DEPOIS DA PANDORA (relato do usuário; não reproduzido no teste): (a) core.fadeTo: a transição substituída no meio agora RESOLVE a promessa antiga (antes, quem esperava um fadeOut trocado por outro fade ficava preso para sempre: cena congelada); (b) o resgate da v33 nos laços de andar só age se a cena na tela for o próprio mapa (CENA3.bg === vmDraw34 / draw) e o preto durar 1 s — não briga mais com cenas que rodam em paralelo; (c) tick: preto parado (fade>0.9, sem transição, sem janela, cena 'cena') por mais de 4 s clareia sozinho; (d) se o desenho quebrar em todo quadro (>20 seguidos), a tela mostra o erro em texto (ERR34) para o usuário mandar o print.
+v35 (t3_retoma35.js) — VOLTA DE ONDE PAROU: vmHistoria marca G.flags.missao35 e correRota6 marca G.flags.rota35 enquanto rodam (limpam no fim). Na primeira entrada na vila da sessão (wrapper de sede3), se havia missão aberta: cartão 'Continuando de onde parou · <nome>' e a missão continua (história -> proximaHistoria3(); rotas soltas costa/forja/vidro -> c6Salgema/c6Forja/rota do vidro). Os pontos já eram salvos (cNPt, rota6_<key>). CAUSA DA TELA PRETA/CONGELAMENTO (print do usuário, via ERR34): vmArt da feira8 sem 'v' -> cores[NaN] -> erro em todo quadro ao chegar perto do bairro novo; corrigido com (o.v || 0) em cap8 e vilamapa.
+v37 — O VALE CRESCEU: VMW 56 -> 78. O bairro novo do Cap. 8 (escola8, correio8, feira8, marco8, casaN8) saiu de cima da Rua do 31 (ônibus, estufa, oficina, pastelaria/escola/velas/cartório em x 43-53) e foi para x 57-72, com rua própria (x 64-65) e a estrada do rio estendida até x 72. VERSAO3 na tela de título.
+v38 (t3_tampa38.js) — A TAMPINHA NO MAPA: no vale (NPC 'tampa38') das 9h às 16h, aos pulinhos atrás do dragão (sem dragão, atrás do baú); fora disso, em casa. Na Casa do Baú (npcs12 de casaBau, p 'tampa38'): rotina porta-joias/lareira/cama-tampa (dorme)/estante/fogão, com um brilho próprio no escuro (furosExtra12, gancho novo em cidade12). Falar: FALA38 (o tesouro de sempre, o eco na voz do baú, a fuligem do dragão, dorme virada para a porta desde a carta da lanterna).
+v39 (t3_tampa39.js) — O VALE FALA DA TAMPINHA: FALA39 (uma fala de cada morador sobre ela, uma vez, via falaMorador5) e FALA39P (Lume, Rita, Otávio, Tiago, mordomo, Sabre: uma vez cada, antes da conversa comum). EM CASA: a Tampinha segue a rotina da Lume (fica do lado dela em cada parada) e dorme na cama-tampa; balõezinhos das duas quando perto (BAL39); falar com a Lume alterna com LUME_TAMPA39; cenas 'o travesseiro' (1ª vez em casa com as duas; a Tampinha engole e ARRUMA o travesseiro) e 'a cantiga das três notas' (3ª+ visita, de noite; a pedrinha acende). Balões de cidade12 agora cabem até 150 px.
+v40 (t3_amigos40.js) — ARCOS DO OTÁVIO E DA TEREZA (missões DO VALE, depois do c7Fim; o resumo inteiro está no topo do arquivo). OTÁVIO (ot40 0..4): a tenda alaga; ele pede uma TORRE; com 30 madeira/12 pedra/5 ferro o vale ergue o OBSERVATÓRIO DO OTÁVIO (a 'tenda' do mapa vira torre com cúpula e luneta; INT9.tenda vira INT_OBS40 com luneta, estantes, mesa de mapas, cama); de noite, na luneta: a luz que se mexe dentro do Vão ('uma porta que abre por dentro') -> a FENDA: luta com o Otávio de aliado automático (papel7 'estudo': revela, marca, às vezes QUEBRA) contra 3 traca40 + guardiao40 ('O Que Abre Por Dentro', uma porta em pé) -> CADERNO DO OTÁVIO (todas as lutas começam com inimigos REVELADOS 2 rodadas) e 'você é o meu colega de pesquisa'. GANCHO: a porta do Vão ficou desenhada no mapa dele, com um ponto de interrogação (quem mora no Vão?). TEREZA (te40 0..3, se sabreFica3): o cartaz dos VIDAL no portão (PROCURA-SE o baú e a 'traidora Sabre'); escolha vou junto/eu confio (te40Esc); luta no acampamento com a Tereza aliada controlável (Lâmina de Caçadora, Laço) contra cacador40 x2, mastim40 x2, Dório Vidal; ela queima o cartaz ('a primeira vez em vinte anos que lutei sem ninguém me pagar') e dá a FACA DA TEREZA (amuleto, +20 ATQ +2 VEL, crítico 1,8x); TREINO no portão: duelo solo contra sabre40 (se rende na metade) -> técnica GOLPE DE CAÇADORA (marca; x1.9 se já marcado). Os cachorros dos Vidal ficaram no vale (o Tonico deu nome). Bot: Fenda e Vidal 2/2 vitórias.
+v41 — MÁQUINA E MÍMICO CABEM: os mini-chefes de expedição Sentinela Rachada (sentinela) e Carroça-Mímica (imitador) agora podem ser engolidos como REI (REI_MAQ12 em t3_rei12.js; mesma regra: 20% da vida). Gente (Chefe da Pedreira, Barão) continua fora. Falas do Catálogo na primeira vez (tutMaq41).
+v42 — NOMES DO GRIMÓRIO: BATIZAR_VAGAS3 (fixo 2) virou vagasNome3(): 2; 3 no nível 45 do baú; 4 no nível 60 (máximo 4, pedido do usuário). batizados3() agora conta baú E Viveiro (antes, mandar um batizado ao Viveiro liberava um nome). Inventário vivo: ação 'Vagas e limites' em cada criatura explica as quatro contas (no baú 4; Viveiro capViveiro7; com nome; soltas na luta controle3). Obs.: vagasVivo3 é sempre MAX_BAU7 = 4 (o resto vai para o Viveiro).
+v43 — ARTE DA CRIATURA SOLTA: bicho sem arte 'mansa' (b.manso) saía da tampa como cachorro genérico (caoMansoArt). Agora sai com a própria arte (esqCopia43: cópia com _esq para olhar para o lado certo) — em soltar de t3_arena.js e de t3_domador.js. Vale para a Sentinela Rachada e a Carroça-Mímica engolidas (v41).
+v44 (t3_maq44.js) — GOLPES DE CRIATURA da Sentinela (Punho de Bronze; Tique-Taque; batizada: A Hora Certa) e da Carroça-Mímica (Tampa que Morde; Fingir de Móvel; batizada: Estrada Abaixo) + PAPEL_CRIA3. Antes saíam da tampa só com Mordida/Guarda.
+v45 (t3_caixa45.js + t3_arte_caixa.js; folhas do usuário em arte_ia/caixa) — A CAIXA DE MÚSICA: arte nova (selada cx_*, liberta cl_*; caixaArt10 usa cx_; retrato da bailarina). CAPTURA: (1) JÁ NO ANTIQUÁRIO (depoisCaixa10 ganhou a escolha Guardar / Não agora — pedido do usuário: 'não quero que seja capturável só no pós-jogo'): Guardar -> o Dobrador chega, 'eu não tiro de ninguém o que alguém escolheu guardar', vai embora; Não agora -> história antiga (o Dobrador a leva). (2) Quem recusou: depois do c10Fim, ao entrar no vale de noite, A LUA CHEIA (luaCheia45): o Dobrador devolve. Em ambos: libertar45 — a caixa entra na tampa e sai a MENINA DE PORCELANA; nome do jogador (nomeCaixa45, padrão Cantiga); caixa45=true. GUARDADA: página dos Guardados (Guerra do Sono), técnica do baú CHAMAR <nome> (3 rodadas; chega com LENTO + SONO 40%/chefe 16%); kit caixaG: Pirueta, Cantiga de Ninar, Dar Corda, golpe-lenda A Canção do Sono (1x). Mapa: de dia (7–19h) anda atrás da Tampinha; de noite, em casa (dorme perto da lareira, brilho próprio). Falas (FALA45), Lume e Otávio reagem uma vez. GANCHO: o Dobrador sempre aparece 'na lua cheia, onde a cadeira chamar'.
+v46 — CAIXA: folhas novas do usuário SEM notas (as antigas ficaram como caixa_*_v1.png) + NOTAS ANIMADAS POR CÓDIGO (comNotas45 em t3_caixa45.js): parada = 3 notas sobem balançando e somem; ataque = anel de 6 notas girando (metade atrás, metade na frente); canta = 4 notas lentas e largas. Pixel da nota 2x (continua visível na luta e no vale, onde a arte é reduzida pela metade). Sem notas: dano; dormindo em casa; no vale, só a cada ~4 s.
+v47 (t3_guard46.js) — INVOCAR GUARDADO: Chamar Ampulheta / Sino / Caixa saem da lista de técnicas do baú e viram UMA técnica (invocarGuardado46: 4 AÇ, 20 PM, T 50) que abre a escolha; cada Guardado segue 1x por luta (u.rec[k] = 99) e com o próprio custo (diferença de PM cobrada na escolha; cancelar devolve). O dragão e a Tampinha continuam como antes. Mantido igual na T4.
+v48 — INVOCAR GUARDADO VIRA ITEM PRÓPRIO DO MENU DA VEZ do baú (entre Soltar e Guardar; menuVez3b em t3_batalha2.js), fora da lista de Técnicas (o usuário não achou lá). Mostra 'já vieram' quando os três já saíram. Na luta da Rainha (Cap. 10, fase 1) o mordomo já está em campo de propósito (cfg.c7.horacio), e lá o Invocar não oferece ele.
+v49 — A EVOLUÇÃO DA MOÇA (t3_moca48.js; pedido do usuário: "a rainha quer morar dentro do baú... oportunidade para a moça
+     de âmbar/catálogo passar por mais uma evolução"). No FUNDO DO BAÚ, antes da fase 3: Ada quer ser "a dona da casa"; as estantes
+     acendem, as páginas do Catálogo se costuram no vestido: "Catálogo" vira ARQUIVO, título A DONA DA CASA (G.flags.mocaEvo48;
+     herança renasci_heranca3.mocaEvo). Arte retocada no código (vestido dourado, 3 páginas acesas girando = coroa que não encosta).
+     Efeitos: Âmbar começa em 40; Pressentimento 2x por luta; Avaliar sem custo de ação; ARQUIVAR (Âmbar 100: cancela golpe
+     preparado, escudo 0, LENTO 2, tira 1 camada da Ada). Nas escolhas o baú nota ("Você mudou."). Quem já passou: cena curta na sede.
+     T4: o Arquivo é o ponto de partida da moça (próximas funções a partir dele).
+-->
+<style>
+:root{
+  /* Layout: tela de jogo centralizada + controle de portátil embaixo (retrato) ou nas laterais (paisagem) */
+  --bg:#0b0912; --shell:#15111d; --btn:#262033; --btn-edge:#0a0810; --btn-hi:#3a3150;
+  --amber:#f2b544; --rose:#e0566f; --ink:#efe6d3; --dim:#8a8099;
+  --ui:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%;background:var(--bg);color:var(--ink);overflow:hidden;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+body{font-family:var(--ui);margin:0;padding:0;box-sizing:border-box}
+/* JOGO DEITADO: a tela ocupa o celular inteiro e os controles ficam POR CIMA, nos cantos, meio transparentes */
+#app{position:fixed;inset:0}
+#stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#screen{image-rendering:pixelated;image-rendering:crisp-edges;display:block;background:#000}
+#pad{position:absolute;inset:0;pointer-events:none}
+#pad>*{pointer-events:auto}
+#dzone{position:absolute;left:calc(env(safe-area-inset-left,0px) - 6px);bottom:-6px;padding:28px;touch-action:none}
+#joy{width:150px!important;height:150px!important;opacity:.62}
+#joy.ativo{opacity:.85}
+#joy .ring{inset:30px!important}
+#joy .tu,#joy .td{left:68px!important} #joy .tl,#joy .tr{top:68px!important}
+#knob{left:42px!important;top:42px!important;width:62px!important;height:62px!important}
+#knob::after{inset:19px!important}
+#right{position:absolute;right:calc(env(safe-area-inset-right,0px) + 6px);bottom:6px;top:6px;width:150px;pointer-events:none}
+#right>*{pointer-events:auto}
+#mid{position:absolute;top:0;right:0;display:flex;gap:6px}
+#ab{position:absolute;right:0;bottom:0;width:150px;height:130px;opacity:.7}
+.pill{opacity:.7}
+#gire{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0b0912;color:var(--ink);font:600 16px/1.4 var(--ui);text-align:center;padding:24px}
+#gire .cel{width:56px;height:96px;border:4px solid var(--amber);border-radius:10px;animation:gira 2.2s ease-in-out infinite}
+@keyframes gira{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait) and (pointer:coarse){#gire{display:flex}}
+@media (hover:hover) and (pointer:fine){#pad{display:none}}
+#joy{position:relative;width:172px;height:172px;border-radius:50%;touch-action:none;
+  background:radial-gradient(circle at 50% 45%,var(--btn-hi) 0,var(--btn) 58%,#1c1726 100%);
+  border:2px solid var(--btn-edge);box-shadow:inset 0 -6px 0 rgba(0,0,0,.35),inset 0 0 0 10px rgba(0,0,0,.12),0 4px 12px rgba(0,0,0,.35)}
+#joy .ring{position:absolute;inset:34px;border-radius:50%;border:2px dashed rgba(138,128,153,.35)}
+#joy .tri{position:absolute;width:0;height:0;border:7px solid transparent;opacity:.55}
+#joy .tu{left:79px;top:8px;border-bottom:9px solid var(--dim)} #joy .td{left:79px;bottom:8px;border-top:9px solid var(--dim)}
+#joy .tl{top:79px;left:8px;border-right:9px solid var(--dim)} #joy .tr{top:79px;right:8px;border-left:9px solid var(--dim)}
+#joy.on-up .tu{border-bottom-color:var(--amber);opacity:1} #joy.on-down .td{border-top-color:var(--amber);opacity:1}
+#joy.on-left .tl{border-right-color:var(--amber);opacity:1} #joy.on-right .tr{border-left-color:var(--amber);opacity:1}
+#knob{position:absolute;left:51px;top:51px;width:70px;height:70px;border-radius:50%;pointer-events:none;will-change:transform;
+  background:radial-gradient(circle at 40% 35%,#5a4e72 0,#3a3150 55%,#241d33 100%);border:2px solid var(--btn-edge);
+  box-shadow:0 6px 10px rgba(0,0,0,.45),inset 0 3px 0 rgba(255,255,255,.12),inset 0 -4px 0 rgba(0,0,0,.3);transition:transform .12s ease-out}
+#knob::after{content:"";position:absolute;inset:22px;border-radius:50%;background:rgba(0,0,0,.18);box-shadow:inset 0 2px 2px rgba(0,0,0,.3)}
+#joy.ativo #knob{transition:none;background:radial-gradient(circle at 40% 35%,#7a6a5a 0,#5a4a3a 55%,#3a2e24 100%);border-color:var(--amber)}
+.pill{font:600 11px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:var(--btn);border:2px solid var(--btn-edge);
+  border-radius:999px;padding:8px 12px;touch-action:none}
+.pill.down{background:var(--btn-hi);color:var(--ink)}
+.rb{position:absolute;border-radius:50%;background:var(--btn);border:2px solid var(--btn-edge);box-shadow:inset 0 -5px 0 rgba(0,0,0,.35);
+  display:flex;align-items:center;justify-content:center;font:700 22px/1 var(--ui);color:var(--dim);touch-action:none}
+#ba{width:70px;height:70px;right:4px;top:6px;color:var(--amber)} #bb{width:58px;height:58px;left:8px;top:58px;color:var(--rose)}
+.rb.down,.pill.down{transform:translateY(2px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.35);background:var(--btn-hi)}
+.lbl{position:absolute;font:600 10px/1 var(--ui);letter-spacing:.1em;color:var(--dim)}
+
+/* controles "fantasma" por cima do jogo: círculos translúcidos de contorno claro e ícones em pixel */
+#joy{background:rgba(255,255,255,.05)!important;border:2px solid rgba(255,255,255,.22)!important;box-shadow:none!important;opacity:1!important}
+#joy .ring{border:1px solid rgba(255,255,255,.10)!important}
+#joy .tri{opacity:.0!important}
+#joy.on-up .tu,#joy.on-down .td,#joy.on-left .tl,#joy.on-right .tr{opacity:.9!important}
+#joy .tu{border-bottom-color:#8fe3d8!important}#joy .td{border-top-color:#8fe3d8!important}#joy .tl{border-right-color:#8fe3d8!important}#joy .tr{border-left-color:#8fe3d8!important}
+#knob{background:rgba(255,255,255,.20)!important;border:2px solid rgba(255,255,255,.38)!important;box-shadow:0 0 0 4px rgba(255,255,255,.04)!important}
+#knob::after{display:none}
+#joy.ativo #knob{background:rgba(143,227,216,.42)!important;border-color:rgba(190,255,248,.8)!important}
+.rb{background:rgba(255,255,255,.07)!important;border:2px solid rgba(255,255,255,.26)!important;box-shadow:none!important;color:transparent!important;opacity:1!important}
+.rb svg,.pill svg{display:block;image-rendering:pixelated;shape-rendering:crispEdges}
+.rb.down{background:rgba(143,227,216,.35)!important;border-color:rgba(190,255,248,.8)!important;transform:none!important}
+#ab{opacity:1!important}
+.pill{width:44px;height:40px;padding:0!important;display:flex!important;align-items:center;justify-content:center;border-radius:6px!important;
+  background:rgba(9,12,22,.45)!important;border:1px solid rgba(255,255,255,.18)!important;color:transparent!important;opacity:1!important;font-size:0!important}
+.pill.down{background:rgba(143,227,216,.35)!important}
+#ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,3,10,.72);z-index:20;padding:16px;box-sizing:border-box}
+#ovbox{width:min(360px,100%);background:#0d0a14;border:3px solid var(--ink);padding:18px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;
+  font-family:ui-monospace,"Courier New",monospace}
+#ovbox h2{margin:0;font:700 15px/1.3 ui-monospace,"Courier New",monospace;color:var(--amber);letter-spacing:.04em}
+#ovbox p{margin:0;font:13px/1.45 ui-monospace,"Courier New",monospace;color:var(--dim)}
+#ovbox input,#ovbox textarea{font:16px ui-monospace,"Courier New",monospace;background:#000;color:var(--ink);border:2px solid #4a405c;padding:10px;outline:none;width:100%;box-sizing:border-box;-webkit-user-select:text;user-select:text}
+#ovbox textarea{height:96px;resize:none;font-size:12px;word-break:break-all}
+#ovbox input:focus,#ovbox textarea:focus{border-color:var(--amber)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.ob{flex:1;font:700 14px/1 ui-monospace,"Courier New",monospace;padding:12px;background:#000;color:var(--ink);border:2px solid var(--ink);cursor:pointer;min-width:90px}
+.ob.pri{color:#000;background:var(--amber);border-color:var(--amber)}
+.ob:focus-visible,.pill:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+#msg{min-height:1em;color:var(--amber)!important}
+</style>
+<div id="app">
+  <div id="stage"><canvas id="screen" width="240" height="240" aria-label="Tela do jogo"></canvas></div>
+  <div id="pad">
+    <div id="dzone"><div id="joy" aria-label="Analógico"><div class="ring"></div><div class="tri tu"></div><div class="tri td"></div><div class="tri tl"></div><div class="tri tr"></div><div id="knob"></div></div></div>
+    <div id="right"><div id="mid"><div class="pill" data-k="menu" id="bm">Menu</div><div class="pill" data-k="mute" id="bs">Som</div></div><div id="ab"><div class="rb" id="ba" data-k="a">A</div><div class="rb" id="bb" data-k="b">B</div></div></div>
+  </div>
+</div>
+<div id="gire"><div class="cel"></div><div>Gire o celular<br><span style="color:var(--dim);font-size:13px">O Baú 3 se joga com o celular deitado.</span></div></div>
+<div id="ov" hidden><div id="ovbox"></div></div>

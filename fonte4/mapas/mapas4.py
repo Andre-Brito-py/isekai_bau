@@ -1,0 +1,316 @@
+# Mapas do REINO DO BAÚ (T4). Mesmo formato dos mapas das cidades da T3 (cidades/mapas12.py): linhas de tiles,
+# prédios (pr), enfeites (deco), lugares de usar (spots), saídas (saidas), gente com rotina (npcs).
+# Tiles: ',' calçada  ';' grama  't' terra  'p' praça  '=' trilho do bonde  '.' madeira (cais/ponte)  '~' água
+#        '#' muro  'X' prédio  'r' rocha  'W' enfeite sólido  's' areia
+# Exporta src/t4_reino_mapas.js (Object.assign(CIDADES12, ...)).
+import json, math, collections, sys
+SOLID=set('X#~TLrW')
+MAPAS={}
+def grid(w,h,ch): return [[ch]*w for _ in range(h)]
+def R(g,x,y,w,h,ch):
+    for j in range(h):
+        for i in range(w):
+            if 0<=y+j<len(g) and 0<=x+i<len(g[0]): g[y+j][x+i]=ch
+def fim(nome,g,d):
+    d['rows']=[''.join(r) for r in g]; d['w']=len(g[0]); d['h']=len(g); MAPAS[nome]=d
+class M:
+    def __init__(s,w,h,base): s.g=grid(w,h,base); s.pr=[]; s.deco=[]; s.spots=[]; s.saidas=[]; s.npcs=[]
+    def predio(s,x,y,w,h,e,nome='',porta=None,ks=None,placa='',fn=None,**kw):
+        R(s.g,x,y,w,h,'X'); p=dict(x=x,y=y,w=w,h=h,e=e,nome=nome,porta=porta,k=None,placa=placa); p.update(kw); s.pr.append(p)
+        if porta is not None:
+            sp=dict(x=porta,y=y+h-1,w=1,nome=nome)
+            if ks: sp['ks']=ks
+            if fn: sp['fn']=fn
+            if ks or fn: s.spots.append(sp)
+            # a calçada na frente da porta
+            if s.g[y+h][porta] in SOLID or s.g[y+h][porta]=='X': raise SystemExit('porta bloqueada: '+nome)
+    def d(s,k,x,y,w=1,h=1,solid=True,**kw):
+        o=dict(k=k,x=x,y=y);
+        if w!=1: o['w']=w
+        if h!=1: o['h']=h
+        o.update(kw); s.deco.append(o)
+        if solid: R(s.g,x,y,w,h,'W')
+    def spot(s,x,y,nome,w=1,ks=None,fn=None):
+        o=dict(x=x,y=y,w=w,nome=nome)
+        if ks: o['ks']=ks
+        if fn: o['fn']=fn
+        s.spots.append(o)
+    def saida(s,x,y,w,h,nome,para=None,chega=None,ks=None,fn=None):
+        o=dict(x=x,y=y,w=w,h=h,nome=nome)
+        if para: o['para']=para; o['chega']=chega
+        if ks: o['ks']=ks
+        if fn: o['fn']=fn
+        s.saidas.append(o)
+    def npc(s,id,p,x,y,falas,rot=None,casa=0,ks=None,**kw):
+        o=dict(id=id,p=p,x=x,y=y,falas=falas)
+        if rot: o['rot']=rot
+        if casa: o['casa']=1
+        if ks: o['ks']=ks
+        o.update(kw); s.npcs.append(o)
+    def fim(s,nome,nm,tema,chega,**kw):
+        d=dict(nm=nm,tema=tema,pr=s.pr,deco=s.deco,spots=s.spots,saidas=s.saidas,npcs=s.npcs,chega=chega); d.update(kw); fim(nome,s.g,d)
+
+def arvores(m,L):
+    for (x,y) in L: m.d('arvore',x,y)
+def postes(m,L,k='posteLuz'):
+    for (x,y) in L: m.d(k,x,y)
+
+# ======================= A CAPITAL (88x56) =======================
+# O antigo vale, um ano depois da T3: a oeste do rio, o Velho Vale (praça do coreto, Casa do Baú na colina, Salão de
+# Audiências, escola de lança, Grêmio); a leste, o Bairro Novo (Rua do 31 com o BONDE, Oficina, Estação, Casa da Moeda,
+# Correio, lojas, Observatório na colina). Calçada de pedra, postes de pedra-luz, trilho, chafariz, estátua.
+m=M(88,56,';')
+g=m.g
+R(g,0,0,88,2,'#'); R(g,0,54,88,2,'#'); R(g,0,0,2,56,'#'); R(g,86,0,2,56,'#')   # a muralha nova (ainda baixa)
+# o rio
+def rio(y): return 50+int(round(math.sin(y/5)*0.8))
+for y in range(2,54):
+    x=rio(y); R(g,x,y,3,1,'~')
+# ruas principais (calçada)
+R(g,2,30,84,3,',')                 # A Rua do 31 (leste-oeste), com o trilho no meio
+R(g,2,31,84,1,'=')
+R(g,22,6,3,48,',')                 # Rua do Salão (norte-sul, oeste)
+R(g,64,6,3,48,',')                 # Rua da Oficina (norte-sul, leste)
+R(g,2,44,84,2,',')                 # Rua de Baixo
+R(g,24,14,40,2,',')                # Rua da Colina
+# pontes (pedra) sobre o rio
+for y0 in (14,30,44):
+    for y in range(y0,y0+(3 if y0==30 else 2)):
+        x=rio(y); R(g,x,y,3,1,',' if y!=31 else '=')
+# a praça do coreto (oval)
+for y in range(18,30):
+    for x in range(26,46):
+        if ((x-35.5)/10.5)**2+((y-23.5)/6.2)**2<=1: g[y][x]='p'
+# terra nas hortas do sul
+R(g,4,47,16,6,'t')
+# ---- Velho Vale ----
+m.predio(4,4,8,6,'casaBau','A Casa do Baú',8,ks=['casa'],placa='')
+R(g,8,10,1,4,','); R(g,8,14,14,1,',')
+m.predio(26,3,18,8,'salao','O Salão de Audiências',35,ks=['aud'],placa='SALÃO')
+R(g,35,11,1,3,',')
+m.predio(4,17,9,6,'escola','Escola de Lança da Rita',8,ks=['escola'],placa='ESCOLA')
+R(g,8,23,1,7,',')
+m.predio(13,17,7,6,'gremio','O Grêmio das Criaturas',16,ks=['gremio'],placa='GRÊMIO')
+R(g,16,23,1,7,',')
+m.predio(4,35,7,6,'sobrado','Casa',None); m.predio(12,35,7,6,'sobradoB','Casa',None)
+m.predio(26,35,8,6,'loja','Botica da Dona Fia',30,ks=['botica'],placa='BOTICA',cor='#4a8a5a')
+m.predio(35,35,9,6,'forjaR','A Forja do Reino',39,ks=['forja'],placa='FORJA')
+m.predio(26,47,7,5,'sobrado','Casa',None); m.predio(34,47,7,5,'sobradoB','Casa',None)
+m.predio(42,47,6,5,'sobrado','Casa',None)
+for x in (30,39): R(g,x,41,1,3,',')
+# ---- Bairro Novo ----
+m.predio(56,3,8,8,'observatorio','O Observatório do Otávio',60,ks=['observ'],placa='')
+R(g,60,11,1,3,',')
+m.predio(68,4,16,8,'oficina','A Oficina do 31',75,ks=['oficina'],placa='OFICINA DO 31')
+R(g,75,12,1,2,',')
+m.predio(55,18,8,7,'banco','A Casa da Moeda',59,ks=['banco'],placa='MOEDA')
+R(g,59,25,1,5,',')
+m.predio(68,18,8,7,'correio','O Correio das Conchas',72,ks=['correio'],placa='CORREIO')
+R(g,72,25,1,5,',')
+m.predio(77,18,8,7,'sobradoB','Pensão',None)
+m.predio(55,35,8,6,'loja','O Armazém do 31',59,ks=['comercio'],placa='ARMAZÉM',cor='#c8a030')
+m.predio(68,35,8,6,'loja','Alfaiataria Agulha Torta',72,fn='alfaiate',placa='ALFAIATE',cor='#a85a8a')
+m.predio(77,35,8,6,'estacao','A Estação do Bonde',81,ks=['viagem'],placa='ESTAÇÃO')
+m.predio(55,47,7,5,'sobrado','Casa',None); m.predio(68,47,8,5,'sobradoB','Casa',None); m.predio(77,47,8,5,'sobrado','Casa',None)
+for x in (59,72,81): R(g,x,41,1,3,',')
+# ---- enfeites ----
+m.d('coreto',33,21,5,4); m.d('chafariz',28,25,2,2); m.d('estatua',42,25,2,2)
+m.d('quadro',36,27); m.spot(36,27,'Quadro de avisos',ks=['hist'])
+m.d('marco',31,27); m.spot(31,27,'O Marco (salvar)',fn='marco4')
+m.d('bandeira',35,13); m.d('bandeira',22,4); m.d('bandeira',66,4)
+postes(m,[(21,30),(27,29),(44,29),(47,33),(53,29),(63,33),(67,29),(76,33),(84,29),(10,33),(17,29),(21,44),(30,46),(40,43),(53,46),(63,43),(76,46),(21,17),(25,13),(45,13),(63,17),(67,13),(21,9),(67,9)])
+m.d('pontoBonde',14,29,2,1); m.d('pontoBonde',82,29,2,1)
+m.d('banco',30,29); m.d('banco',41,29)
+for i,(x,y) in enumerate([(46,22),(26,19)]): m.d('canteiro',x,y)
+arvores(m,[(3,13),(14,12),(18,4),(3,27),(46,4),(47,10),(2,46),(45,18),(25,26),(53,4),(54,12),(84,14),(70,15),(80,15),(54,26),(84,26),(46,40),(2,42),(85,42),(20,48),(84,52),(64,52)])
+for i,(x,y) in enumerate([(5,48),(9,48),(13,48),(5,51),(9,51),(13,51)]): pass
+m.spot(10,47,'As hortas do sul',w=4,fn='horta4')
+# barracas da festa (a praça)
+for i,(x,y) in enumerate([(27,19),(40,19),(27,28)]):
+    pass
+for i,(x,y) in enumerate([(24,24),(46,26)]):
+    m.d('barraca',x-1 if x>40 else x,y,w=3,v=i+2) if False else None
+# ---- saídas ----
+R(g,0,30,2,3,','); m.saida(0,30,1,3,'O Mercado das Lanternas',para='mercado',chega=[50,17])
+R(g,86,30,2,3,','); R(g,86,31,2,1,'=')
+m.saida(87,30,1,3,'O Distrito das Embaixadas',para='embaixadas',chega=[2,17])
+for x in range(rio(53)+3,rio(53)+6): g[54][x]=','; g[55][x]=','
+R(g,53,52,3,4,','); m.saida(53,55,3,1,'O Porto do Rio',para='porto',chega=[30,2])
+# ---- gente ----
+m.npc('lume','lume',34,26,'lume4',rot=[[34,26,'olhar',700,'down'],[38,24,'olhar',400,'up'],[29,27,'olhar',500,'left']],ks=['lume'])
+m.npc('rita','rita',8,26,'rita4',rot=[[8,26,'treinar',800,'up'],[11,27,'olhar',300,'right']])
+m.npc('otavio','otavio',60,15,'otavio4',rot=[[60,15,'ler',800,'up'],[62,15,'olhar',400,'right']])
+m.npc('tereza','sabre',17,28,'tereza4',rot=[[17,28,'olhar',600,'down'],[19,26,'olhar',400,'up']])
+m.npc('zacarias','zacarias',45,32,'zacarias4',rot=[[45,32,'martelar',700,'up'],[48,33,'olhar',300,'right']])
+m.npc('fia','fia',30,42,'fia4',rot=[[30,42,'olhar',700,'up'],[33,42,'olhar',300,'right']])
+m.npc('osvaldo','osvaldo',75,14,'osvaldo4',rot=[[75,14,'olhar',700,'up'],[72,15,'martelar',400,'left']])
+m.npc('neide','dama',59,27,'neide4',rot=[[59,27,'ler',700,'up'],[62,28,'olhar',300,'right']])
+m.npc('cotinha','cotinha',29,31,'cotinha4',rot=[[29,32,'vender',900,'down']],casa=1)
+m.npc('marieta','marieta',40,32,'marieta4',rot=[[40,32,'vender',900,'down']],casa=1)
+m.npc('tonico','tonico',36,29,'tonico4',rot=[[36,29,'brincar',300,'down'],[44,27,'brincar',300,'right'],[28,28,'brincar',300,'left']],casa=1)
+m.npc('quirino','quirino',41,27,'quirino4',rot=[[41,28,'sentar',900,'down']],casa=1)
+m.npc('guarda1','guardaR',23,52,'guarda4',rot=[[23,52,'vigiar',800,'down'],[23,46,'vigiar',400,'up']])
+m.npc('guarda2','guardaR',85,32,'guarda4',rot=[[84,32,'vigiar',800,'right']])
+m.npc('mercador','mercador',62,32,'mercador4',rot=[[62,32,'olhar',400,'down'],[70,32,'olhar',400,'down'],[78,33,'olhar',400,'right']],casa=1)
+m.npc('desp1','desperto',44,41,'despertos4',rot=[[44,41,'sentar',900,'down']],casa=1,cond='desp4')
+m.npc('crianca1','crianca',33,29,'criancas4',rot=[[33,29,'brincar',300,'down'],[38,29,'brincar',300,'down']],casa=1)
+m.npc('aprendiz','anao',73,15,'aprendiz4',rot=[[73,15,'martelar',600,'up'],[78,15,'carregar',300,'right']])
+m.npc('bonde','bonde',10,31,'bonde4',rot=[[4,31,'parar',260,'right'],[84,31,'parar',260,'left']])
+m.npc('pregoeiro','pregoeiro',25,32,'pregoeiro4',rot=[[25,32,'pregar',700,'down'],[46,32,'pregar',500,'down']],casa=1)
+m.fim('capital','A Capital','reino',[35,29])
+
+# ======================= O PORTO DO RIO (64x40) =======================
+m=M(64,40,',')
+g=m.g
+R(g,0,0,64,2,'#'); R(g,0,0,2,40,'#')
+# o rio largo a leste e ao sul
+for y in range(40):
+    x0=44+int(round(math.sin(y/4)*1.2))
+    R(g,x0,y,64-x0,1,'~')
+R(g,2,34,42,6,'~')
+for y in range(30,34):
+    R(g,2,y,42,1,'s')
+# cais (madeira) entrando no rio
+for (x,y,w,h) in [(41,6,13,3),(41,16,15,3),(41,26,13,3),(10,30,4,6),(24,30,4,6),(36,30,6,4)]: R(g,x,y,w,h,'.')
+R(g,28,0,5,2,',')
+m.predio(4,4,12,7,'armazem','Armazém Grande',10,fn='armazem4',placa='ARMAZÉM')
+m.predio(18,4,9,7,'alfandega','A Alfândega',22,ks=['alfandega'],placa='ALFÂNDEGA')
+m.predio(34,4,8,7,'taverna','Taverna da Âncora Mordida',38,ks=['taverna'],placa='TAVERNA')
+m.predio(4,15,10,6,'estaleiro','O Estaleiro',9,fn='estaleiro4',placa='ESTALEIRO')
+m.predio(16,15,8,6,'armazem','Armazém de Salgema',None)
+m.predio(26,15,8,6,'armazem','Armazém da Forja',None)
+m.predio(4,23,8,5,'sobrado','Casa de barqueiro',None); m.predio(14,23,7,5,'sobradoB','Casa de barqueiro',None)
+m.d('guindaste',46,9,2,2); m.d('guindaste',47,19,2,2)
+for (x,y) in [(36,13),(38,13),(40,13),(36,22),(40,22),(30,25),(32,25)]: m.d('caixotes',x,y)
+for (x,y) in [(50,4),(53,12),(50,22),(55,24),(18,36),(32,37)]: m.d('barco',x,y,solid=False)
+postes(m,[(16,12),(30,12),(42,12),(15,22),(42,24),(24,27),(36,27)])
+m.d('marco',30,12); m.spot(30,12,'O Marco (salvar)',fn='marco4')
+m.d('quadro',27,12); m.spot(27,12,'Quadro do porto',ks=['hist'])
+m.spot(53,17,'A ponta do cais',ks=['cais'])
+m.saida(28,0,5,1,'A Capital',para='capital',chega=[54,52])
+m.npc('barqueiro','pescador',48,17,'barqueiro4',rot=[[48,17,'pescar',900,'right'],[52,17,'olhar',300,'right']])
+m.npc('fiscal','fiscal',22,12,'fiscal4',rot=[[22,12,'ler',800,'down'],[26,13,'olhar',300,'right']],ks=['alfandega'])
+m.npc('estivador1','estivador',37,14,'estiva4',rot=[[37,14,'carregar',300,'right'],[44,10,'carregar',300,'right'],[37,23,'carregar',300,'down']])
+m.npc('estivador2','estivador2',31,24,'estiva4',rot=[[31,24,'carregar',400,'left'],[45,27,'carregar',300,'right']])
+m.npc('marujo','marujo',46,7,'marujo4',rot=[[46,7,'olhar',600,'right'],[52,7,'olhar',300,'right']])
+m.npc('contrab','contrab',12,28,'contrab4',rot=[[12,28,'olhar',900,'down']],casa=1)
+m.npc('desp2','desperto',20,13,'despertos4',rot=[[20,13,'sentar',900,'down']],casa=1,cond='desp4')
+m.npc('lavadeira','lavadeira',30,31,'porto4',rot=[[30,31,'varal',500,'down'],[20,31,'olhar',300,'down']],casa=1)
+m.fim('porto','O Porto do Rio','reinoPorto',[30,3])
+
+# ======================= O MERCADO DAS LANTERNAS (56x36) =======================
+# O bairro de quem veio de Auren: postes de pedra-luz em toda parte, barracas, a Casa da Lanterna (o conselho dos
+# refugiados), a Lanterna Apagada (monumento), a estalagem, os banhos quentes.
+m=M(56,36,',')
+g=m.g
+R(g,0,0,56,2,'#'); R(g,0,34,56,2,'#'); R(g,0,0,2,36,'#'); R(g,54,0,2,36,'#')
+R(g,54,16,2,3,',')
+R(g,20,12,16,12,'p')
+m.predio(3,3,10,7,'casaLanterna','A Casa da Lanterna',8,ks=['lanterna'],placa='CASA DA LANTERNA')
+m.predio(15,3,8,7,'estalagem','Estalagem do Pavio Novo',19,ks=['estalagem'],placa='ESTALAGEM')
+m.predio(25,3,8,7,'sobradoA','Sobrado',None); m.predio(35,3,8,7,'sobradoB','Sobrado',None)
+m.predio(45,3,8,7,'banhos','Os Banhos Quentes',49,fn='banhos4',placa='BANHOS')
+m.predio(3,26,8,6,'sobradoA','Sobrado',None); m.predio(13,26,8,6,'loja','Vidraria Sem Âmbar',17,fn='vidraria4',placa='VIDRARIA',cor='#4a7aa8')
+m.predio(35,26,8,6,'loja','Papelaria do Tico',39,fn='papelaria4',placa='PAPELARIA',cor='#2a5a5a')
+m.predio(45,26,8,6,'sobradoB','Sobrado',None)
+m.d('lanternaApagada',27,16,2,2)
+for i,(x,y) in enumerate([(5,14),(5,19),(10,14),(10,19),(40,14),(40,19),(45,14),(45,19)]): m.d('barraca',x,y,w=3,v=i)
+m.spot(5,14,'Barraca de lanternas',w=3,ks=['lojaL']); m.spot(40,14,'Barraca de lanternas',w=3,ks=['lojaL'])
+m.spot(10,19,'Pastel de Auren',w=3,fn='pastel4')
+postes(m,[(14,11),(20,11),(35,11),(41,11),(14,24),(20,24),(35,24),(41,24),(24,18),(32,18),(28,12),(28,23)])
+m.d('marco',22,13); m.spot(22,13,'O Marco (salvar)',fn='marco4')
+m.d('quadro',33,13); m.spot(33,13,'Quadro dos da Lanterna',ks=['hist'])
+m.saida(55,16,1,3,'A Capital',para='capital',chega=[2,31])
+m.npc('iolanda','iolanda',38,24,'iolanda4',rot=[[38,24,'ler',700,'up'],[34,22,'olhar',300,'left']],casa=1)
+m.npc('tico','tico',30,22,'tico4',rot=[[30,22,'contar',500,'down'],[24,14,'olhar',300,'up'],[33,21,'olhar',300,'right']])
+m.npc('conselheira','velha',8,11,'conselho4',rot=[[8,11,'olhar',800,'up'],[11,12,'olhar',300,'right']],ks=['lanterna'])
+m.npc('feira1','feira',6,13,'feiraL4',rot=[[6,13,'vender',900,'down']],casa=1)
+m.npc('feira2','feira2',41,13,'feiraL4',rot=[[41,13,'vender',900,'down']],casa=1)
+m.npc('poeta','poeta',25,20,'poetaL4',rot=[[25,20,'ler',600,'down'],[31,20,'olhar',300,'right']],casa=1)
+m.npc('fiel','fiel',28,19,'fiel4',rot=[[28,19,'rezar',900,'up']],cond='ada4')
+m.npc('acendedor','acendedor',14,12,'acendedor4',rot=[[14,12,'olhar',400,'up'],[41,12,'olhar',400,'up'],[41,25,'olhar',400,'down'],[14,25,'olhar',400,'down']])
+m.npc('crianca2','crianca',18,17,'criancas4',rot=[[18,17,'brincar',300,'down'],[36,17,'brincar',300,'down']],casa=1)
+m.fim('mercado','O Mercado das Lanternas','reinoLuz',[50,17])
+
+# ======================= O DISTRITO DAS EMBAIXADAS (60x36) =======================
+# Uma ilha no rio, com uma casa por povo. Jardins, a ponte de chegada a oeste.
+m=M(60,36,'~')
+g=m.g
+for y in range(3,33):
+    for x in range(5,57):
+        if ((x-31)/26.5)**2+((y-17.5)/15.2)**2<=1: g[y][x]=';'
+R(g,0,16,7,3,'.')
+R(g,6,16,48,3,',')
+R(g,30,5,3,26,',')
+R(g,10,9,42,2,','); R(g,10,25,42,2,',')
+def emb(x,y,nome,e,flag,ks):
+    m.predio(x,y,9,6,e,nome,x+4,ks=ks,placa='',flag=flag)
+emb(10,3,'Embaixada da Coroa','embaixada','coroa',['emb_coroa'])
+emb(20,3,'Embaixada de Salgema','embaixada','salgema',['emb_sal'])
+emb(36,3,'Embaixada do Fundo-de-Forja','embaixada','forja',['emb_forja'])
+emb(46,3,'Embaixada da Alcateia','embaixada','alcateia',['emb_norte'])
+emb(10,19,'Embaixada da Floresta de Vidro','embaixada','vidro',['emb_vidro'])
+emb(20,19,'Capela da Igreja do Fôlego','capela','igreja',['emb_igreja'])
+emb(36,19,'Embaixada de Auren (Regência)','embaixada','auren',['emb_auren'])
+emb(46,19,'Casa fechada de Corvalha','embaixada','corvalha',['emb_corv'])
+m.d('chafariz',30,13,2,2)
+arvores(m,[(8,12),(14,13),(26,13),(36,13),(46,13),(52,12),(8,22),(52,22),(26,22),(36,23),(16,29),(44,29)])
+postes(m,[(9,15),(19,15),(29,15),(35,15),(45,15),(53,15),(9,19),(53,19)])
+m.d('marco',34,13); m.spot(34,13,'O Marco (salvar)',fn='marco4')
+m.saida(0,16,1,3,'A Capital',para='capital',chega=[85,31])
+m.npc('rafaCapa','capa',41,10,'capa4',rot=[[41,10,'olhar',600,'down'],[24,10,'olhar',400,'down'],[31,24,'olhar',400,'down']],cond='capa4')
+m.npc('embC','embCoroa',14,10,'embCoroa4',rot=[[14,10,'olhar',800,'down']],casa=1)
+m.npc('embA','embAuren',40,26,'embAuren4',rot=[[40,26,'olhar',800,'up']],casa=1)
+m.npc('irma','irma',24,26,'irma4',rot=[[24,26,'rezar',800,'up'],[27,27,'olhar',300,'right']])
+m.npc('lobo','loboM',50,10,'lobo4',rot=[[50,10,'vigiar',900,'down']])
+m.npc('jardineiro','passante',30,28,'jardim4',rot=[[30,28,'varrer',500,'left'],[18,27,'varrer',400,'right']],casa=1)
+m.fim('embaixadas','O Distrito das Embaixadas','reino',[2,17])
+
+# ======================= validação =======================
+def andavel(c): return c not in SOLID and c!='X'
+ok=True
+for nome,d in MAPAS.items():
+    rows=d['rows']; W=d['w']; H=d['h']
+    assert all(len(r)==W for r in rows), nome
+    sx,sy=d['chega']; assert andavel(rows[sy][sx]), (nome,'chegada',rows[sy][sx])
+    vis={(sx,sy)}; q=collections.deque([(sx,sy)])
+    while q:
+        x,y=q.popleft()
+        for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):
+            a,b=x+dx,y+dy
+            if 0<=a<W and 0<=b<H and (a,b) not in vis and andavel(rows[b][a]): vis.add((a,b)); q.append((a,b))
+    def perto(x,y,w=1):
+        for i in range(w):
+            for dx,dy in ((0,1),(0,-1),(1,0),(-1,0),(0,0)):
+                if (x+i+dx,y+dy) in vis: return True
+        return False
+    for s in d['spots']:
+        if not perto(s['x'],s['y'],s.get('w',1)): print('ERRO',nome,'spot',s['nome']); ok=False
+    for s in d['saidas']:
+        if not any((s['x']+i,s['y']+j) in vis for i in range(s['w']) for j in range(s['h'])): print('ERRO',nome,'saida',s['nome']); ok=False
+    for n in d['npcs']:
+        if not (andavel(rows[n['y']][n['x']]) and (n['x'],n['y']) in vis): print('ERRO',nome,'npc',n['id'],rows[n['y']][n['x']]); ok=False
+        for r in n.get('rot',[]):
+            if (r[0],r[1]) not in vis: print('ERRO',nome,'rotina',n['id'],r); ok=False
+    for p in d['pr']:
+        if p['porta'] is not None and (p['porta'],p['y']+p['h']) not in vis: print('ERRO',nome,'porta',p['nome']); ok=False
+    for s in d['saidas']:
+        if s.get('para'):
+            dd=MAPAS[s['para']]; cx,cy=s['chega']
+            if not andavel(dd['rows'][cy][cx]): print('ERRO',nome,'chega em sólido',s['para'],cx,cy,dd['rows'][cy][cx]); ok=False
+    print(nome, W,'x',H, 'alcançáveis', len(vis))
+if not ok: sys.exit(1)
+open('/home/claude/rpg4/src/t4_reino_mapas.js','w').write('// gerado por rpg4/mapas/mapas4.py — NÃO editar à mão\nObject.assign(CIDADES12, '+json.dumps(MAPAS,ensure_ascii=False,separators=(',',':'))+');\n')
+# prévia
+try:
+    from PIL import Image, ImageDraw
+    COR={',':(150,144,160),';':(90,140,72),'t':(140,106,72),'p':(196,184,160),'=':(110,100,110),'.':(154,112,72),'~':(58,100,150),'#':(120,120,130),'X':(60,50,60),'r':(80,70,70),'W':(230,200,80),'s':(224,212,176)}
+    for nome,d in MAPAS.items():
+        im=Image.new('RGB',(d['w']*6,d['h']*6)); dr=ImageDraw.Draw(im)
+        for y,row in enumerate(d['rows']):
+            for x,c in enumerate(row): dr.rectangle([x*6,y*6,x*6+5,y*6+5],fill=COR.get(c,(255,0,255)))
+        for p in d['pr']: dr.rectangle([p['x']*6,p['y']*6,(p['x']+p['w'])*6-1,(p['y']+p['h'])*6-1],outline=(255,255,255))
+        for n in d['npcs']: dr.rectangle([n['x']*6+1,n['y']*6+1,n['x']*6+4,n['y']*6+4],fill=(255,60,60))
+        for s in d['saidas']: dr.rectangle([s['x']*6,s['y']*6,(s['x']+s['w'])*6-1,(s['y']+s['h'])*6-1],outline=(0,255,255))
+        im.save('/home/claude/rpg4/mapas/prev_'+nome+'.png')
+except Exception as e: print('sem prévia',e)
