@@ -282,7 +282,7 @@ async function lojaReino4(qual) {
 
 // ---------- o tempo passa andando no reino; a marca da história ("!") ----------
 { const _dp4 = depois12; depois12 = function (cx, cy, t, npcs) {
-  _dp4.apply(this, arguments); const d = CID12.d; if (!ehReino4(d)) return;
+  _dp4.apply(this, arguments); const d = CID12.d; if (!(ehReino4(d) || (typeof ehT4m === 'function' && ehT4m(d)))) return;
   if (!UI.top() && t % 30 === 0) { G.hora3 = hora3() + 1; const hum = fase3() !== 'noite' && fase3() !== 'madrugada'; if (hum !== G.humano3) G.humano3 = hum; }
   if (typeof festa4 === 'function') festa4(cx, cy, t, d);
   const Hh = histT4_4(); if (!Hh || UI.top()) return;
