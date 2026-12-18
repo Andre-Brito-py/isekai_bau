@@ -74,3 +74,21 @@ const VISTA4 = { lobos: 6, lobosP3: 6, cacador: 6 };
   for (const n of npcs || []) { if (!n.luta || !n._caca || n.some) continue; const sx = Math.round(n.px - cx), sy = Math.round(n.py - cy);
     bx.fillStyle = '#000'; bx.fillRect(sx - 4, sy - 51, 9, 13); bx.fillStyle = '#ff3a2a'; bx.fillRect(sx - 3, sy - 50, 3, 8); bx.fillRect(sx - 3, sy - 41, 3, 2); bx.fillRect(sx + 1, sy - 50, 3, 8); bx.fillRect(sx + 1, sy - 41, 3, 2); } }; }
 { const _lp4 = lutaPatrulha4; lutaPatrulha4 = async function (id) { try { return await _lp4.apply(this, arguments); } finally { CALMA4[id] = performance.now() + 6000; } }; }
+
+// 5) "os guardados estão meio fracos, ficando para trás (não têm nível para evoluir)": na T4 os GUARDADOS CRESCEM COM O
+//    BAÚ. Ao sair da tampa, cada um copia uma fatia dos números do baú naquela luta (vida, ataque, defesa, vel., tenacidade),
+//    conforme o papel: a Ampulheta (magia/apoio), o Sino (corpo/tanque), a Caixa (magia rápida). E ficam 1 rodada a mais.
+const PAPEL_G4 = {
+  ampulhetaG: { hp: 0.9, f: 0.55, m: 1.1, df: 0.9, dm: 1.0 },
+  sinoG: { hp: 1.25, f: 1.15, m: 0.4, df: 1.15, dm: 0.9 },
+  caixaG: { hp: 0.8, f: 0.45, m: 1.15, df: 0.8, dm: 1.05 }
+};
+function cresceGuardado4(g, B) {
+  const P = PAPEL_G4[g.id] || { hp: 0.9, f: 0.8, m: 0.8, df: 0.95, dm: 0.95 }, top = Math.max(B.atkF || 0, B.atkM || 0);
+  const up = (k, v) => { v = Math.round(v); if (v > (g[k] || 0)) g[k] = v; };
+  up('mhp', B.mhp * P.hp); g.hp = g.mhp; up('atkF', top * P.f); up('atkM', top * P.m); up('defF', (B.defF || 0) * P.df); up('defM', (B.defM || 0) * P.dm);
+  up('vel', B.vel || 0); up('ten', B.ten || 0); g.lv = Math.max(g.lv || 0, B.lv || 0); if (g.dura) g.dura += 1;
+}
+{ const T = TEC3.invocarGuardado46; if (T) { const _rg = T.run; T.run = async function (u) { const antes = new Set(AR.u); const r = await _rg.apply(this, arguments);
+  try { for (const g of AR.u) if (!antes.has(g) && g.lado === 'p' && (g.guardado || g.invocada) && g.id !== 'filhote') { cresceGuardado4(g, u); num(g, 'CRESCEU COM O BAÚ', '#ffd890'); } } catch (e) { }
+  return r; }; } }
