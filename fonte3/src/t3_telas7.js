@@ -25,7 +25,7 @@
 // ---------- utilidades ----------
 const MOD_ST7 = { atk: 'atkF', mag: 'atkM', def: 'defF', mdef: 'defM', mhp: 'mhp', mmp: 'mmp', spd: 'vel' };
 const ST7 = [['mhp', 'PV', '#9be58a'], ['mmp', 'PM', '#6ab8ff'], ['atkF', 'ATQ', '#ff9a50'], ['atkM', 'MAG', '#d0a8ff'], ['defF', 'DEF', '#8fb0ff'], ['defM', 'RES', '#8fe3d8'], ['vel', 'VEL', '#ffe066']];
-const dimTela7 = () => { TQ.length = 0; const O = OXW(); bx.globalAlpha = 0.86; bx.fillStyle = '#05030a'; bx.fillRect(-O - 2, -2, W + 4, 244); bx.globalAlpha = 1; };
+const dimTela7 = () => { TQ.length = 0; if (UITQ0 > 0) UITQ0 = 0;   /* v53: a tela cheia apaga o texto de trás; o texto dela não é "de trás" */ const O = OXW(); bx.globalAlpha = 0.86; bx.fillStyle = '#05030a'; bx.fillRect(-O - 2, -2, W + 4, 244); bx.globalAlpha = 1; };
 function pedestal7(cx, cy, cor, t) {
   bx.globalAlpha = 0.32; bx.fillStyle = cor; bx.beginPath(); bx.ellipse(cx, cy, 36, 9, 0, 0, Math.PI * 2); bx.fill(); bx.globalAlpha = 1;
   for (let a = 0; a < 14; a++) { const g = a / 14 * Math.PI * 2 + t * 0.012; bx.fillStyle = a % 3 ? 'rgba(143,227,216,0.6)' : cor; bx.fillRect(Math.round(cx + Math.cos(g) * 32), Math.round(cy + Math.sin(g) * 8), 2, 1); }
@@ -377,7 +377,7 @@ function vaoDentro7() {
         if (btnp('a') && C[i]) { menu = true; sfx('select'); interage7(C[i], dia).then(s => { menu = false; if (s) msg = { s, t: 200 }; }); }
         if (btnp('b') || btnp('menu')) { sfx('cancel'); closeWin(this); salvar3(); res(); } },
       draw() {
-        TQ.length = 0; const O = OXW(), X = -O, N = nivelLaco7();
+        TQ.length = 0; if (UITQ0 > 0) UITQ0 = 0; const O = OXW(), X = -O, N = nivelLaco7();
         // o escuro do Vão
         const g = bx.createLinearGradient(0, 0, 0, 240); g.addColorStop(0, '#0a0618'); g.addColorStop(1, '#1a0e30'); bx.fillStyle = g; bx.fillRect(X - 2, -2, W + 4, 244);
         for (const L of letras) if (L.y * 240 > 60 && L.y * 240 < 86) txt(L.l, X + L.x * W, L.y * 240, { col: '#ffd890', alpha: 0.18 + 0.15 * Math.sin(t * 0.03 + L.x * 9) });

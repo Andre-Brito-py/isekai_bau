@@ -44,6 +44,15 @@
    apaga e o Duda acende a nova) · BRASA DA URNA (brasa4) · gancho: o mar de Salgema parou; o Beto · 4 fim.
  CALIBRAÇÃO CAP. 3 (robô): Urna ~4/6, Leste ~4/5 (o robô não usa as muralhas), Guardião ~4/5; os Círculos das Vilas e da
    Fronteira foram aliviados (estavam 0 em todas). Comuns: vencem gastando frascos.
+ v7 (pedido: "a casa do baú está bem diferente da T3, muito simples, igual todo o reino; o ☰ não faz nada; falta o mapa da T2"):
+   - t4_predios.js: a CASA DO BAÚ da Capital é a casaBauArt6 da T3 (lote 9x6, porta na coluna 7). Os prédios do reino e das
+     Vilas ganham FACHADA (fachada4/EST4/EXTRA4): alicerce, térreo, andar(es), telhado de quatro águas (telha/ardósia/cobre),
+     águas-furtadas, chaminés, venezianas, floreiras, porta com degrau e lampiões, enfeite próprio; casas variam de cor (hash
+     da posição). Calçada de pedra em volta de cada prédio da Capital (mapas4.py).
+   - ☰ / tecla C abrem o menu do bolso nas cidades (t3_cidades12.js; vale para a T3 também).
+   - t4_mapa.js: menu > MAPA (primeira opção), como na T2: AQUI (mapa tile a tile, você, "!" da história ou a saída que leva
+     até ela, lista de lugares e saídas) e O MUNDO (pergaminho da T3; reinos visitados acesos, "!" no reino da história).
+   - Conserto T3 v53: dimTela7 zera UITQ0 (o corte de texto da v52 apagava os títulos das telas cheias: mapa, missões...).
  TIME (t4_time.js, pedido do usuário): o CAIO entra no grupo DE VEZ depois do Cap. 2 (caioTime4; membro 'caio', Formação,
    Luvas de Goleiro, Mordida/Uivo/Faro, Defesa de Goleiro no nível 108). Os outros amigos seguem aliados de capítulo.
  A NOITE DOS SEIS (pedido do usuário: "os amigos devem se reunir para falar com o baú"): abre o Cap. 6, ANTES do Conselho.

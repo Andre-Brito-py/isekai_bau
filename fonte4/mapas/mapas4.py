@@ -84,8 +84,8 @@ for y in range(18,30):
 # terra nas hortas do sul
 R(g,4,47,16,6,'t')
 # ---- Velho Vale ----
-m.predio(4,4,8,6,'casaBau','A Casa do Baú',8,ks=['casa'],placa='')
-R(g,8,10,1,4,','); R(g,8,14,14,1,',')
+m.predio(4,4,9,6,'casaBau','A Casa do Baú',7,ks=['casa'],placa='')
+R(g,7,10,1,4,','); R(g,7,14,15,1,',')
 m.predio(26,3,18,8,'salao','O Salão de Audiências',35,ks=['aud'],placa='SALÃO')
 R(g,35,11,1,3,',')
 m.predio(4,17,9,6,'escola','Escola de Lança da Rita',8,ks=['escola'],placa='ESCOLA')
@@ -159,6 +159,11 @@ m.npc('bonde','bonde',10,31,'bonde4',rot=[[4,31,'parar',260,'right'],[84,31,'par
 m.npc('pregoeiro','pregoeiro',25,32,'pregoeiro4',rot=[[25,32,'pregar',700,'down'],[46,32,'pregar',500,'down']],casa=1)
 R(g,22,0,3,6,','); m.saida(22,0,3,1,'O Portão Norte (as Vilas)',para='vilas',chega=[40,46])
 m.d('alcapao',18,13); m.spot(18,13,'Um alçapão de pedra (o Vão de Baixo)',ks=['vao'])
+# calçada de pedra em volta de cada prédio (a capital é cidade, não sítio) e canteiros dos lados das portas
+for p in m.pr:
+    for yy in range(p['y']-1,p['y']+p['h']+1):
+        for xx in range(p['x']-1,p['x']+p['w']+1):
+            if 0<=yy<len(g) and 0<=xx<len(g[0]) and g[yy][xx]==';': g[yy][xx]=','
 m.fim('capital','A Capital','reino',[35,29])
 
 # ======================= O PORTO DO RIO (64x40) =======================

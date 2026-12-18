@@ -243,7 +243,7 @@ async function cidade12(grupo, ops) {
       const tx = Math.floor(P.x / 16), ty = Math.floor((P.y - 2) / 16);
       for (const s of d.saidas) if (tx >= s.x && tx < s.x + s.w && ty >= s.y && ty < s.y + s.h) { acao = { saida: s }; break; }
       if (!acao && btnp('a')) { const a = alvo(); if (a) acao = { a }; }
-      if (!acao && btnp('b')) acao = { bolso: true };
+      if (!acao && (btnp('b') || btnp('menu'))) acao = { bolso: true };
     } else P.anda = false;
     for (const n of npcs) npcAnda12(n, npcs);
     // câmera
