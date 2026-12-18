@@ -1,6 +1,6 @@
 // ================= T4 · CAPÍTULO 2 — a história (o reencontro, a Prova do Uivo, a pele velha) =================
 // (os mapas, as patrulhas, os inimigos e o Caio aliado estão em t4_norte.js)
-const atCaio4 = (x, y) => ({ x, y, img: t => iaq('am_caio_frente', 0) || fimH13(humano13('caioL').f[0]) });
+const atCaio4 = (x, y) => ({ x, y, img: t => escAm4('caio', 'cena', iaq('am_caio_frente', 0)) || fimH13(humano13('caioL').f[0]) });
 const atKaarvo4 = (x, y) => ({ x, y, img: t => kaarvoArt(Math.floor(t / 20), '') });
 WHO.fazendeiro4 = { name: () => 'Seu Brum', portrait: () => rosto4('fazendeiro'), voice: () => sfx('blipLow', 360), col: '#f0e0c8' };
 COND4.caio4 = () => (G.flags.c2s4 || 0) >= 2;

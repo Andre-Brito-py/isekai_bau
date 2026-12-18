@@ -60,7 +60,7 @@ Object.assign(LUTA4, {
 { const _lp4f = lutaPatrulha4; lutaPatrulha4 = async function (id) { if (REINO4.grupo === 'forja4') { const _lv = lutaVila3; lutaVila3 = cfg => _lv(Object.assign({}, cfg, { forja4: true, ally4: (G.flags.c3s4 || 0) >= 3 ? ['duda'] : null })); try { return await _lp4f.apply(this, arguments); } finally { lutaVila3 = _lv; } } return _lp4f.apply(this, arguments); }; }
 
 // ---------- o DUDA (aliado que você controla): forja de campo ----------
-function dudaSpr4(t, s) { const L = IA3.am_duda_arena; if (L && L.length) return L[Math.floor(t / 30) % 2]; return fimH13(humano13('duda_t').s[0]); }
+function dudaSpr4(t, s) { const L = IA3.am_duda_arena; if (L && L.length) return escAm4('duda', 'arena', L[Math.floor(t / 30) % 2]); return fimH13(humano13('duda_t').s[0]); }
 function dudaUnid4() { const bau = (G.grupo3 || []).find(m => m.id === 'bau'), lv = (bau && bau.lv) || 100;
   return novaUnidade({ id: 'duda4', nome: 'Duda', lv, mhp: 13500 + (lv - 100) * 120, mmp: 100, atkF: 200 + (lv - 100) * 2, atkM: 60, defF: 140, defM: 90, vel: 11, ten: 40, des: 12, dom: 0, ps: 3, spr: dudaSpr4 }, 'p', 0, 0); }
 ARMA3.duda4 = { nm: 'Martelo', min: 1, max: 1, forma: 'unico', pow: 1.2 }; PASSOS3.duda4 = 3;
@@ -142,7 +142,7 @@ function bgCoracao4(t) { bx.fillStyle = '#1a0806'; bx.fillRect(0, 0, W, H); for 
   bx.fillStyle = '#4a3a2a'; bx.fillRect(0, 174, W, H - 174); vinheta3(0.5); }
 
 // ---------- a história do Cap. 3 ----------
-const atDuda4 = (x, y) => ({ x, y, img: t => iaq('am_duda_frente', 0) || fimH13(humano13('duda_t').f[0]) });
+const atDuda4 = (x, y) => ({ x, y, img: t => escAm4('duda', 'cena', iaq('am_duda_frente', 0)) || fimH13(humano13('duda_t').f[0]) });
 const atDurgo4 = (x, y) => ({ x, y, img: t => pessoa5(DURGO6, Math.floor(t / 30), 'f', '') });
 let FALA_DUDA4 = '';
 { const _sayD = say; say = function (text, who) { if (who === 'duda') FALA_DUDA4 = text; return _sayD.apply(this, arguments); }; }

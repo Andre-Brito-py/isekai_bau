@@ -82,6 +82,9 @@
    Pavio (tintas, velas, Pena de Âmbar); DROP3 dos inimigos da T4; cesta inicial da Dona Fia (kitItens4).
  v13 (t4_ajustes.js): GAIA com teto de vida = max(2x o baú, 1,15x o maior do resto) — "35k, fica invencível"; o fim do
    Cap. 1 punha o baú num caixote do Porto (30,12): irPara4 agora procura a casa andável mais perto (conserta saves travados).
+ v14 (o usuário: "o Caio ficou minúsculo; o único pequeno deve ser o anão, o maior o elfo"): ALT_AM4/escAm4 (t4_norte.js)
+   ampliam as folhas dos cinco por lugar: cena (Nando 64, Caio 58, Rafa/Beto 55, Duda 38; baú de gente ~53, Lume ~60), mapa
+   (38/35/33/33/23; gente ~32), luta (66/60/57/57/40). Usar escAm4 em qualquer ator/sprite novo dos amigos.
  TIME (t4_time.js, pedido do usuário): o CAIO entra no grupo DE VEZ depois do Cap. 2 (caioTime4; membro 'caio', Formação,
    Luvas de Goleiro, Mordida/Uivo/Faro, Defesa de Goleiro no nível 108). Os outros amigos seguem aliados de capítulo.
  A NOITE DOS SEIS (pedido do usuário: "os amigos devem se reunir para falar com o baú"): abre o Cap. 6, ANTES do Conselho.
@@ -24633,7 +24636,7 @@ async function arquivar48(u) {
 // SAVE3 para 'renasci_t4_v1'). A herança é o SAVE INTEIRO da T3 ('renasci_t3_v1'), lido do mesmo aparelho/site: nomes,
 // criaturas, Guardados, a nação, as escolhas. Sem save da T3: o resumo de escolhas (nação, Ada, lembranças, Tiago, Caixa).
 // UM ANO DEPOIS da T3. Nível mínimo 100 (um ano de treino; quem vem sem save começa no 100).
-const VERSAO4 = 'v13';
+const VERSAO4 = 'v14';
 const SAVE_T3_4 = 'renasci_t3_v1';
 const temSaveT3_4 = () => { try { return !!localStorage.getItem(SAVE_T3_4); } catch (e) { return false; } };
 function lerSaveT3_4() { try { const s = localStorage.getItem(SAVE_T3_4); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
@@ -25669,23 +25672,33 @@ let PALLY4 = null;
 // ---------- a ARTE DOS CINCO (folhas do usuário, t4_arte_amigos.js: am_<nome>_frente/costas/lado/arena/rosto) ----------
 // Andando: quadros 1..n da direção; parado: quadro 0. O lado olha para a DIREITA. Os retratos mudam com o texto.
 const AM4 = { caioL: 'caio', dudaA: 'duda', betoA: 'beto', rafaA: 'rafa', nandoA: 'nando' };
-function amSpr4(nome, dir, mov, t) {
+// ALTURAS DOS CINCO (pedido: "o Caio ficou minúsculo; o único pequeno deve ser o anão, o maior o elfo"): as folhas vieram
+// em ~36 px; cada um é ampliado para a altura certa em cada lugar (cena: o baú de gente tem ~53 e a Lume ~60; mapa: gente ~32;
+// luta: a Lume ~60). Nando (elfo) o mais alto; Caio (lobo) alto; Rafa e Beto da altura do baú; Duda (anão) baixinho.
+const ALT_AM4 = { cena: { nando: 64, caio: 58, rafa: 55, beto: 55, duda: 38 }, mapa: { nando: 38, caio: 35, rafa: 33, beto: 33, duda: 23 }, arena: { nando: 66, caio: 60, rafa: 57, beto: 57, duda: 40 } };
+function escAm4(nome, onde, c) {
+  if (!c) return c; const ref = iaq('am_' + nome + (onde === 'arena' ? '_arena' : '_frente'), 0), alvo = (ALT_AM4[onde] || {})[nome]; if (!ref || !alvo) return c;
+  const f = alvo / ref.height, k = '_esc4' + onde; if (c[k]) return c[k];
+  const r = mk(Math.max(1, Math.round(c.width * f)), Math.max(1, Math.round(c.height * f))), x = r.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(c, 0, 0, r.width, r.height); r._esq = c._esq; return c[k] = r;
+}
+function amSpr4(nome, dir, mov, t) { return escAm4(nome, 'mapa', amSpr4b(nome, dir, mov, t)); }
+function amSpr4b(nome, dir, mov, t) {
   const v = dir[1] < 0 && !dir[0] ? 'costas' : dir[1] > 0 && !dir[0] ? 'frente' : 'lado', L = IA3['am_' + nome + '_' + v]; if (!L || !L.length) return null;
   const c = mov && L.length > 1 ? L[1 + Math.floor(t / 9) % (L.length - 1)] : L[0]; return c;
 }
 { const _sg4a = sprGente12; sprGente12 = function (n, t) { const nm = AM4[n.p]; if (nm && IA3['am_' + nm + '_frente']) { const c = amSpr4(nm, n.dir, n.mov, t); if (c) return c; } return _sg4a.apply(this, arguments); }; }
-const atAm4 = (nome, x, y) => ({ x, y, img: t => (IA3['am_' + nome + '_frente'] ? iaq('am_' + nome + '_frente', Math.floor(t / 40) % 4 === 3 ? 0 : 0) : null) });
+const atAm4 = (nome, x, y) => ({ x, y, img: t => (IA3['am_' + nome + '_frente'] ? escAm4(nome, 'cena', iaq('am_' + nome + '_frente', 0)) : null) });
 function rostoAm4(nome, txt) { const L = IA3['am_' + nome + '_rosto']; if (!L || !L.length) return null; const s = String(txt || '');
   let i = 0; if (/haha|kkk|rindo|rir|piada|É TU|brincadeira/i.test(s)) i = 1; else if (/!|MANO|não, não/i.test(s)) i = 2; else if (/chor|morreu|enterro|saudade|medo/i.test(s)) i = Math.min(L.length - 1, 5); return L[Math.min(i, L.length - 1)]; }
 let FALA_AM4 = '';
 { const _sayA = say; say = function (text, who, opt) { if (who === 'caio') FALA_AM4 = text; return _sayA.apply(this, arguments); }; }
 WHO.caio.portrait = () => ((G.flags.c4s || 0) >= 5 ? (rostoAm4('caio', FALA_AM4) || rosto4('caioL')) : rosto4('caio_t'));
 // nas cenas e na luta, o Caio com a arte nova
-caioSpr4 = function (t, s) { const L = IA3.am_caio_arena; if (L && L.length) return L[Math.floor(t / 30) % 2]; const H = humano13('caioL'); const c = H.s[Math.floor(t / 30) % 2]; const r = reduz10(c, 0.82); if (r) r._esq = false; return r; };
+caioSpr4 = function (t, s) { const L = IA3.am_caio_arena; if (L && L.length) return escAm4('caio', 'arena', L[Math.floor(t / 30) % 2]); const H = humano13('caioL'); const c = H.s[Math.floor(t / 30) % 2]; const r = reduz10(c, 0.82); if (r) r._esq = false; return r; };
 
 // ================= T4 · CAPÍTULO 2 — a história (o reencontro, a Prova do Uivo, a pele velha) =================
 // (os mapas, as patrulhas, os inimigos e o Caio aliado estão em t4_norte.js)
-const atCaio4 = (x, y) => ({ x, y, img: t => iaq('am_caio_frente', 0) || fimH13(humano13('caioL').f[0]) });
+const atCaio4 = (x, y) => ({ x, y, img: t => escAm4('caio', 'cena', iaq('am_caio_frente', 0)) || fimH13(humano13('caioL').f[0]) });
 const atKaarvo4 = (x, y) => ({ x, y, img: t => kaarvoArt(Math.floor(t / 20), '') });
 WHO.fazendeiro4 = { name: () => 'Seu Brum', portrait: () => rosto4('fazendeiro'), voice: () => sfx('blipLow', 360), col: '#f0e0c8' };
 COND4.caio4 = () => (G.flags.c2s4 || 0) >= 2;
@@ -26086,7 +26099,7 @@ Object.assign(LUTA4, {
 { const _lp4f = lutaPatrulha4; lutaPatrulha4 = async function (id) { if (REINO4.grupo === 'forja4') { const _lv = lutaVila3; lutaVila3 = cfg => _lv(Object.assign({}, cfg, { forja4: true, ally4: (G.flags.c3s4 || 0) >= 3 ? ['duda'] : null })); try { return await _lp4f.apply(this, arguments); } finally { lutaVila3 = _lv; } } return _lp4f.apply(this, arguments); }; }
 
 // ---------- o DUDA (aliado que você controla): forja de campo ----------
-function dudaSpr4(t, s) { const L = IA3.am_duda_arena; if (L && L.length) return L[Math.floor(t / 30) % 2]; return fimH13(humano13('duda_t').s[0]); }
+function dudaSpr4(t, s) { const L = IA3.am_duda_arena; if (L && L.length) return escAm4('duda', 'arena', L[Math.floor(t / 30) % 2]); return fimH13(humano13('duda_t').s[0]); }
 function dudaUnid4() { const bau = (G.grupo3 || []).find(m => m.id === 'bau'), lv = (bau && bau.lv) || 100;
   return novaUnidade({ id: 'duda4', nome: 'Duda', lv, mhp: 13500 + (lv - 100) * 120, mmp: 100, atkF: 200 + (lv - 100) * 2, atkM: 60, defF: 140, defM: 90, vel: 11, ten: 40, des: 12, dom: 0, ps: 3, spr: dudaSpr4 }, 'p', 0, 0); }
 ARMA3.duda4 = { nm: 'Martelo', min: 1, max: 1, forma: 'unico', pow: 1.2 }; PASSOS3.duda4 = 3;
@@ -26168,7 +26181,7 @@ function bgCoracao4(t) { bx.fillStyle = '#1a0806'; bx.fillRect(0, 0, W, H); for 
   bx.fillStyle = '#4a3a2a'; bx.fillRect(0, 174, W, H - 174); vinheta3(0.5); }
 
 // ---------- a história do Cap. 3 ----------
-const atDuda4 = (x, y) => ({ x, y, img: t => iaq('am_duda_frente', 0) || fimH13(humano13('duda_t').f[0]) });
+const atDuda4 = (x, y) => ({ x, y, img: t => escAm4('duda', 'cena', iaq('am_duda_frente', 0)) || fimH13(humano13('duda_t').f[0]) });
 const atDurgo4 = (x, y) => ({ x, y, img: t => pessoa5(DURGO6, Math.floor(t / 30), 'f', '') });
 let FALA_DUDA4 = '';
 { const _sayD = say; say = function (text, who) { if (who === 'duda') FALA_DUDA4 = text; return _sayD.apply(this, arguments); }; }

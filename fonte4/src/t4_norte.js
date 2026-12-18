@@ -187,16 +187,26 @@ let PALLY4 = null;
 // ---------- a ARTE DOS CINCO (folhas do usuário, t4_arte_amigos.js: am_<nome>_frente/costas/lado/arena/rosto) ----------
 // Andando: quadros 1..n da direção; parado: quadro 0. O lado olha para a DIREITA. Os retratos mudam com o texto.
 const AM4 = { caioL: 'caio', dudaA: 'duda', betoA: 'beto', rafaA: 'rafa', nandoA: 'nando' };
-function amSpr4(nome, dir, mov, t) {
+// ALTURAS DOS CINCO (pedido: "o Caio ficou minúsculo; o único pequeno deve ser o anão, o maior o elfo"): as folhas vieram
+// em ~36 px; cada um é ampliado para a altura certa em cada lugar (cena: o baú de gente tem ~53 e a Lume ~60; mapa: gente ~32;
+// luta: a Lume ~60). Nando (elfo) o mais alto; Caio (lobo) alto; Rafa e Beto da altura do baú; Duda (anão) baixinho.
+const ALT_AM4 = { cena: { nando: 64, caio: 58, rafa: 55, beto: 55, duda: 38 }, mapa: { nando: 38, caio: 35, rafa: 33, beto: 33, duda: 23 }, arena: { nando: 66, caio: 60, rafa: 57, beto: 57, duda: 40 } };
+function escAm4(nome, onde, c) {
+  if (!c) return c; const ref = iaq('am_' + nome + (onde === 'arena' ? '_arena' : '_frente'), 0), alvo = (ALT_AM4[onde] || {})[nome]; if (!ref || !alvo) return c;
+  const f = alvo / ref.height, k = '_esc4' + onde; if (c[k]) return c[k];
+  const r = mk(Math.max(1, Math.round(c.width * f)), Math.max(1, Math.round(c.height * f))), x = r.getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(c, 0, 0, r.width, r.height); r._esq = c._esq; return c[k] = r;
+}
+function amSpr4(nome, dir, mov, t) { return escAm4(nome, 'mapa', amSpr4b(nome, dir, mov, t)); }
+function amSpr4b(nome, dir, mov, t) {
   const v = dir[1] < 0 && !dir[0] ? 'costas' : dir[1] > 0 && !dir[0] ? 'frente' : 'lado', L = IA3['am_' + nome + '_' + v]; if (!L || !L.length) return null;
   const c = mov && L.length > 1 ? L[1 + Math.floor(t / 9) % (L.length - 1)] : L[0]; return c;
 }
 { const _sg4a = sprGente12; sprGente12 = function (n, t) { const nm = AM4[n.p]; if (nm && IA3['am_' + nm + '_frente']) { const c = amSpr4(nm, n.dir, n.mov, t); if (c) return c; } return _sg4a.apply(this, arguments); }; }
-const atAm4 = (nome, x, y) => ({ x, y, img: t => (IA3['am_' + nome + '_frente'] ? iaq('am_' + nome + '_frente', Math.floor(t / 40) % 4 === 3 ? 0 : 0) : null) });
+const atAm4 = (nome, x, y) => ({ x, y, img: t => (IA3['am_' + nome + '_frente'] ? escAm4(nome, 'cena', iaq('am_' + nome + '_frente', 0)) : null) });
 function rostoAm4(nome, txt) { const L = IA3['am_' + nome + '_rosto']; if (!L || !L.length) return null; const s = String(txt || '');
   let i = 0; if (/haha|kkk|rindo|rir|piada|É TU|brincadeira/i.test(s)) i = 1; else if (/!|MANO|não, não/i.test(s)) i = 2; else if (/chor|morreu|enterro|saudade|medo/i.test(s)) i = Math.min(L.length - 1, 5); return L[Math.min(i, L.length - 1)]; }
 let FALA_AM4 = '';
 { const _sayA = say; say = function (text, who, opt) { if (who === 'caio') FALA_AM4 = text; return _sayA.apply(this, arguments); }; }
 WHO.caio.portrait = () => ((G.flags.c4s || 0) >= 5 ? (rostoAm4('caio', FALA_AM4) || rosto4('caioL')) : rosto4('caio_t'));
 // nas cenas e na luta, o Caio com a arte nova
-caioSpr4 = function (t, s) { const L = IA3.am_caio_arena; if (L && L.length) return L[Math.floor(t / 30) % 2]; const H = humano13('caioL'); const c = H.s[Math.floor(t / 30) % 2]; const r = reduz10(c, 0.82); if (r) r._esq = false; return r; };
+caioSpr4 = function (t, s) { const L = IA3.am_caio_arena; if (L && L.length) return escAm4('caio', 'arena', L[Math.floor(t / 30) % 2]); const H = humano13('caioL'); const c = H.s[Math.floor(t / 30) % 2]; const r = reduz10(c, 0.82); if (r) r._esq = false; return r; };
