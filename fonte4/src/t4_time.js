@@ -22,6 +22,19 @@ function entraCaio4() {
   if ((F.c2s4 || 0) >= 4 && !F.caioTime4) { F.caioTime4 = true; G.humano3 = true;
     cena3(t => bgNacao10(t, F.c10Band), so7([atorEu(110, 186), atorLume3(80, 186), atCaio4(150, 186)])); await fadeIn(14);
     await say('* Um dia depois de voltar do Norte, o Caio aparece no portão da Casa do Baú com uma mochila de couro nas costas, uma carta com pegada de lobo e cara de quem ensaiou o que ia falar.', 'n');
+    // v16 (pedido: "um amigo reconhece o baú em forma humana"): o Caio nunca tinha visto o baú DE GENTE
+    await say('* O Caio para no meio do portão. Olha para você. Olha para a Lume. Olha para você de novo, de cima a baixo, devagar, como goleiro olha batedor.', 'n');
+    await say('...Moça. Cadê ele? Cadê o baú? — E quem é esse cara de capa?', 'caio');
+    await say('É ele. De dia ele fica de gente. — De noite ele volta a ser baú. Eu gosto dos dois. Não conta para ele que eu gosto mais de um.', 'lume');
+    await say('* O Caio dá a volta em você. Fareja. Franze o nariz de lobo.', 'n');
+    await say('Não é a tua cara. Nem um pouco. Tu era mais feio. — O cheiro é teu, mas cheiro engana. Prova.', 'caio');
+    await say('* Ele tira da mochila uma bola de couro de lobo, costurada à mão, e rola no chão até o seu pé. Você não pensa. O corpo lembra antes de você: o passo curto, o pé torto, o chute.', 'n');
+    await say('* A bola sobe, passa a meio metro do portão e some no telhado do vizinho.', 'n');
+    await say('...PRA FORA. — Pra FORA, mano! Igualzinho! Tu ainda chuta com o bico! É TU!', 'caio');
+    await say('* E então ele te abraça. Um abraço de lobo, apertado demais, que tira você do chão.', 'n');
+    await say('De baú eu não conseguia te abraçar. Tu tinha dente. — Agora tu é só um cara magrelo de capa. Melhorou muito, viu.', 'caio');
+    await say('Você está me esmagando.', 'me');
+    await say('Tô. Vou continuar mais um pouco. Fica quieto.', 'caio');
     await say('Kaarvo me mandou. Ele disse: "o filhote da rua anda com a rua dele". — Eu acho que ele quis dizer que eu fico. Contigo. Na tua... nação. Se tu deixar.', 'caio');
     await say('Tu tá pedindo pra morar comigo?', 'me');
     await say('Eu tô pedindo pra ser do time. — A gente era o time da rua, mano. Eu era o goleiro. Tu era o cara que chutava pra fora. Falta goleiro nesse time aqui.', 'caio');
@@ -31,3 +44,21 @@ function entraCaio4() {
     await say('[O CAIO ENTROU NO TIME. Ele aparece na Formação (no Grêmio, ou no menu): escolha quem luta. Garras, MORDIDA DE GOLEIRO, UIVO DA RUA, FARO e, no nível 108, DEFESA DE GOLEIRO. Ele usa as roupas que a Rita usa; as LUVAS DE GOLEIRO estão na bolsa: equipe na Forja do Reino.]', 'sis');
     salvar3(); await fadeOut(14); }
   return _r4c.apply(this, arguments); }; }
+
+// v16: o DUDA e o baú DE GENTE (o Duda conheceu o baú de baú, na oficina dele; a primeira vez que vê de gente é na Capital)
+{ const _r4d = reino4; reino4 = async function () {
+  const F = G.flags;
+  if ((F.c3s4 || 0) >= 4 && !F.dudaGente4 && fase3() !== 'noite' && fase3() !== 'madrugada' && (REINO4.grupo || 'reino4') === 'reino4') { F.dudaGente4 = 1; G.humano3 = true;
+    cena3(t => bgNacao10(t, F.c10Band), so7([atorEu(110, 186), atorLume3(80, 186), atCaio4(150, 186), atDuda4(196, 188)])); await fadeIn(14);
+    await say('* O Duda chega à Capital de carroça, com uma caixa de ferramentas maior que ele. Desce, olha a cidade, assobia. E aí olha para você.', 'n');
+    await say('...Quem é o magrelo?', 'duda');
+    await say('É ele, mano. De dia ele vira gente. Eu também levei um susto. Ele chuta pra fora do mesmo jeito.', 'caio');
+    await say('* O Duda chega perto. Sobe num caixote para ficar da sua altura. Te olha como mecânico olha motor: o ombro, o joelho, o jeito de ficar de pé.', 'n');
+    await say('Ombro direito mais baixo. Tu carregava a mochila de um lado só. Eu falava. Tu não ouvia. — Joelho esquerdo estala quando tu agacha. Agacha.', 'duda');
+    await say('* Você agacha. O joelho estala.', 'n');
+    await say('...É ele. Esse joelho eu conheço. Eu ia te levar no médico. Aí tu morreu antes. — Que falta de consideração.', 'duda');
+    await say('* Ele desce do caixote, segura a sua mão com a mão de anão, que é toda calo, e aperta. Demora para soltar.', 'n');
+    await say('De baú tu tinha dobradiça torta. De gente tu tem joelho torto. Tu é um projeto, mano. Eu vou passar a vida te consertando.', 'duda');
+    await say('Eu deixo. — Ele não deixa ninguém consertar nada. Ele deixa você.', 'lume');
+    await fadeOut(14); }
+  return _r4d.apply(this, arguments); }; }
