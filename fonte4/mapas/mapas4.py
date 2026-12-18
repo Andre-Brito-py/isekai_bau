@@ -177,6 +177,19 @@ for k,(x,y) in {'ozorio':(58,52),'madamePavio':(81,52),'ofelia':(72,52),'musgo':
         if h[2]!='casa':
             for r in h[2]: assert g[r[1]][r[0]] not in SOLID and g[r[1]][r[0]]!='X', ('rotina 31 em sólido',k,r,g[r[1]][r[0]])
             for r in h[2]: m.npcs[-1].setdefault('rot',[]).append(r)
+# ---- os GUARDADOS no reino (a mesma rotina da T3, pedido do usuário) ----
+HG={
+ 'amp':[[6,10,[[6,11,'varrer',600,'down'],[10,11,'varrer',600,'down']]],[10,14,[[60,53,'carregar',700,'up'],[57,53,'olhar',300,'up']]],
+        [14,18,[[35,12,'olhar',900,'up'],[33,12,'olhar',300,'up']]],[18,22,[[39,27,'carregar',500,'left'],[33,27,'carregar',500,'right']]],[22,30,'casa']],
+ 'sino':[[6,12,[[38,42,'martelar',800,'up'],[41,42,'olhar',300,'up']]],[12,17,[[31,12,'olhar',1200,'down'],[29,12,'olhar',400,'left']]],
+         [17,22,[[37,28,'olhar',1200,'down']]],[22,30,'casa']],
+ 'caixa45':[[7,19,[[35,26,'segue',600,'down']]],[19,31,'casa']]}
+for k,(x,y) in {'amp':(8,11),'sino':(38,42),'caixa45':(35,26)}.items():
+    m.npc('g4_'+k,k,x,y,'',ks=['srv4_g_'+k],horas=HG[k],cond='g4_'+k)
+    for h in HG[k]:
+        if h[2]!='casa':
+            for r in h[2]: assert g[r[1]][r[0]] not in SOLID and g[r[1]][r[0]]!='X', ('rotina guardado em sólido',k,r,g[r[1]][r[0]])
+            for r in h[2]: m.npcs[-1].setdefault('rot',[]).append(r)
 m.npc('bonde','bonde',10,31,'bonde4',rot=[[4,31,'parar',260,'right'],[84,31,'parar',260,'left']])
 m.npc('pregoeiro','pregoeiro',25,32,'pregoeiro4',rot=[[25,32,'pregar',700,'down'],[46,32,'pregar',500,'down']],casa=1)
 R(g,22,0,3,6,','); m.saida(22,0,3,1,'O Portão Norte (as Vilas)',para='vilas',chega=[40,46])
