@@ -111,10 +111,13 @@ m.predio(77,18,8,7,'sobradoB','Pensão',None)
 m.predio(55,35,8,6,'loja','O Armazém do 31',59,ks=['comercio'],placa='ARMAZÉM',cor='#c8a030')
 m.predio(68,35,8,6,'loja','Alfaiataria Agulha Torta',72,fn='alfaiate',placa='ALFAIATE',cor='#a85a8a')
 m.predio(77,35,8,6,'estacao','A Estação do Bonde',81,ks=['viagem'],placa='ESTAÇÃO')
-m.predio(55,47,7,5,'sobrado','Casa',None); m.predio(68,47,8,5,'sobradoB','Casa',None); m.predio(77,47,8,5,'sobrado','Casa',None)
+# ---- a RUA DO 31 (pedido: "os que moravam no bairro do 31, e antes estavam dentro do Vão"): pastelaria, cartório, loja ----
+m.predio(55,47,7,5,'loja','A Pastelaria do Seu Ozório',58,ks=['pastel4'],placa='PASTEL DO 31',cor='#e8a040')
+m.predio(68,47,8,5,'sobradoB','O Cartório da Ofélia',72,ks=['cartorio4'],placa='CARTÓRIO')
+m.predio(77,47,8,5,'loja','A Loja da Madame Pavio',81,ks=['lojaPavio4'],placa='MADAME PAVIO',cor='#e86a3a')
 for x in (59,72,81): R(g,x,41,1,3,',')
 # ---- enfeites ----
-m.d('coreto',33,21,5,4); m.d('chafariz',28,25,2,2); m.d('estatua',42,25,2,2)
+m.d('coreto',33,24,5,1,solid=False); R(g,33,21,5,4,'W'); m.d('chafariz',28,25,2,2); m.d('estatua',42,25,2,2)
 m.d('quadro',36,27); m.spot(36,27,'Quadro de avisos',ks=['hist'])
 m.d('marco',31,27); m.spot(31,27,'O Marco (salvar)',fn='marco4')
 m.d('bandeira',35,13); m.d('bandeira',22,4); m.d('bandeira',66,4)
@@ -122,9 +125,12 @@ postes(m,[(21,30),(27,29),(44,29),(47,33),(53,29),(63,33),(67,29),(76,33),(84,29
 m.d('pontoBonde',14,29,2,1); m.d('pontoBonde',82,29,2,1)
 m.d('banco',30,29); m.d('banco',41,29)
 for i,(x,y) in enumerate([(46,22),(26,19)]): m.d('canteiro',x,y)
-arvores(m,[(3,13),(14,12),(18,4),(3,27),(46,4),(47,10),(2,46),(45,18),(25,26),(53,4),(54,12),(84,14),(70,15),(80,15),(54,26),(84,26),(46,40),(2,42),(85,42),(20,48),(84,52),(64,52)])
+arvores(m,[(3,13),(14,12),(18,4),(3,27),(46,4),(47,10),(2,46),(45,18),(25,26),(53,4),(54,12),(84,14),(54,26),(84,26),(46,40),(2,42),(85,42),(20,48),(84,52),(64,52)])
 for i,(x,y) in enumerate([(5,48),(9,48),(13,48),(5,51),(9,51),(13,51)]): pass
 m.spot(10,47,'As hortas do sul',w=4,fn='horta4')
+# ---- a GARAGEM DO 31: o ônibus estacionado na frente da Oficina do 31 ----
+m.d('onibus31',72,15,9,1,solid=False); R(g,72,14,9,2,'W'); m.spot(76,16,'O 31',ks=['onibus4'])
+m.d('estufa4',20,46,1,1); m.spot(20,47,'A estufa do Musgo',ks=['estufa4'])
 # barracas da festa (a praça)
 for i,(x,y) in enumerate([(27,19),(40,19),(27,28)]):
     pass
@@ -143,7 +149,7 @@ m.npc('otavio','otavio',60,15,'otavio4',rot=[[60,15,'ler',800,'up'],[62,15,'olha
 m.npc('tereza','sabre',17,28,'tereza4',rot=[[17,28,'olhar',600,'down'],[19,26,'olhar',400,'up']])
 m.npc('zacarias','zacarias',45,32,'zacarias4',rot=[[45,32,'martelar',700,'up'],[48,33,'olhar',300,'right']])
 m.npc('fia','fia',30,42,'fia4',rot=[[30,42,'olhar',700,'up'],[33,42,'olhar',300,'right']])
-m.npc('osvaldo','osvaldo',75,14,'osvaldo4',rot=[[75,14,'olhar',700,'up'],[72,15,'martelar',400,'left']])
+m.npc('osvaldo','osvaldo',75,13,'osvaldo4',rot=[[75,13,'olhar',700,'up'],[71,12,'martelar',400,'left']])
 m.npc('neide','dama',59,27,'neide4',rot=[[59,27,'ler',700,'up'],[62,28,'olhar',300,'right']])
 m.npc('cotinha','cotinha',29,31,'cotinha4',rot=[[29,32,'vender',900,'down']],casa=1)
 m.npc('marieta','marieta',40,32,'marieta4',rot=[[40,32,'vender',900,'down']],casa=1)
@@ -154,7 +160,23 @@ m.npc('guarda2','guardaR',85,32,'guarda4',rot=[[84,32,'vigiar',800,'right']])
 m.npc('mercador','mercador',62,32,'mercador4',rot=[[62,32,'olhar',400,'down'],[70,32,'olhar',400,'down'],[78,33,'olhar',400,'right']],casa=1)
 m.npc('desp1','desperto',44,41,'despertos4',rot=[[44,41,'sentar',900,'down']],casa=1,cond='desp4')
 m.npc('crianca1','crianca',33,29,'criancas4',rot=[[33,29,'brincar',300,'down'],[38,29,'brincar',300,'down']],casa=1)
-m.npc('aprendiz','anao',73,15,'aprendiz4',rot=[[73,15,'martelar',600,'up'],[78,15,'carregar',300,'right']])
+m.npc('aprendiz','anao',73,13,'aprendiz4',rot=[[73,13,'martelar',600,'up'],[79,12,'carregar',300,'right']])
+# ---- os do 31 e o casal do coreto: rotina POR HORA (horas: [h0, h1, rotina | 'casa']) ----
+H31={
+ 'ozorio':[[5,10,[[57,52,'martelar',500,'up'],[59,52,'olhar',300,'down']]],[10,17,[[58,52,'vender',900,'down'],[56,53,'olhar',200,'left']]],
+           [17,22,[[31,28,'sentar',900,'down'],[30,26,'olhar',300,'up']]],[22,29,'casa']],
+ 'madamePavio':[[7,18,[[81,52,'vender',900,'down'],[83,52,'olhar',200,'right']]],[18,22.5,[[75,17,'olhar',700,'up'],[78,17,'olhar',400,'up']]],[22.5,31,'casa']],
+ 'ofelia':[[9,17,[[72,52,'ler',900,'up'],[70,52,'olhar',200,'left']]],[17,23,[[74,16,'olhar',900,'up'],[77,17,'olhar',300,'up']]],[23,33,'casa']],
+ 'musgo':[[6,18,[[6,49,'carregar',500,'down'],[11,50,'martelar',600,'down'],[16,48,'carregar',500,'right'],[21,49,'olhar',300,'up']]],[18,30,[[21,47,'sentar',2000,'up']]]],
+ 'cidaGata':[[10,16,[[80,16,'sentar',2000,'left']]],[16,20,[[56,52,'sentar',1500,'down']]],[20,34,[[64,44,'olhar',300,'down'],[44,45,'olhar',300,'left'],[27,30,'olhar',300,'up'],[62,32,'olhar',300,'right']]]],
+ 'marlene19':[[7,11,[[36,26,'brincar',500,'down'],[38,26,'brincar',500,'down'],[37,27,'olhar',300,'up']]],[11,14,[[57,53,'sentar',900,'up']]],[14,17.5,[[35,25,'sentar',900,'down']]],[17.5,22,[[35,26,'dancar',700,'right'],[37,26,'dancar',700,'left']]],[22,31,'casa']],
+ 'valdir19':[[7,11,[[39,25,'sentar',900,'down']]],[11,15,[[42,28,'olhar',900,'left']]],[15,17.5,[[39,25,'ler',900,'down']]],[17.5,22,[[36,26,'dancar',700,'left'],[38,26,'dancar',700,'right']]],[22,31,'casa']]}
+for k,(x,y) in {'ozorio':(58,52),'madamePavio':(81,52),'ofelia':(72,52),'musgo':(11,50),'cidaGata':(80,16),'marlene19':(36,26),'valdir19':(39,25)}.items():
+    m.npc('r31_'+k,k,x,y,'',ks=['srv4_'+k],horas=H31[k],cond='h31_'+k)
+    for h in H31[k]:
+        if h[2]!='casa':
+            for r in h[2]: assert g[r[1]][r[0]] not in SOLID and g[r[1]][r[0]]!='X', ('rotina 31 em sólido',k,r,g[r[1]][r[0]])
+            for r in h[2]: m.npcs[-1].setdefault('rot',[]).append(r)
 m.npc('bonde','bonde',10,31,'bonde4',rot=[[4,31,'parar',260,'right'],[84,31,'parar',260,'left']])
 m.npc('pregoeiro','pregoeiro',25,32,'pregoeiro4',rot=[[25,32,'pregar',700,'down'],[46,32,'pregar',500,'down']],casa=1)
 R(g,22,0,3,6,','); m.saida(22,0,3,1,'O Portão Norte (as Vilas)',para='vilas',chega=[40,46])
