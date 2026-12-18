@@ -47,3 +47,30 @@ const GENTE4 = [
 ];
 function adaptaGente4(t) { if (typeof t !== 'string' || !G.humano3) return t; let s = t; for (const [re, by] of GENTE4) s = s.replace(re, by); return s; }
 { const _sayG = say; say = function (text, who, opt) { if (G && G.humano3 && typeof text === 'string') text = adaptaGente4(text); return _sayG.call(this, text, who, opt); }; }
+
+// 4) "a IA dos inimigos está ruim: andando no mapa, não tentam me atacar, ficam só com o '!' vermelho": as PATRULHAS
+//    (npc.luta) agora te VEEM (5 casas; lobo e caçador 6) e CORREM ATRÁS de você; desistem se você abrir 9 casas. Andam um
+//    pouco mais devagar que você (dá para fugir). Correndo, o "!" fica aceso e maior. Depois de uma luta (ganha ou perdida),
+//    a patrulha te vê, toma meio segundo de susto, e corre; depois de uma luta fica 6 s quieta, para você não cair na mesma luta de novo na hora.
+const CALMA4 = {};
+const VISTA4 = { lobos: 6, lobosP3: 6, cacador: 6 };
+{ const _naP = npcAnda12; npcAnda12 = function (n, todos) {
+  if (!n.luta || n.some || !CID12.P || !CID12.d || G.flags['venc4_' + n.id]) return _naP.apply(this, arguments);
+  const P = CID12.P, d = CID12.d, dx = P.x - n.px, dy = P.y - n.py, dist = Math.hypot(dx, dy) / 16, agora = performance.now();
+  if (CALMA4[n.id] && agora < CALMA4[n.id]) { n._caca = false; return _naP.apply(this, arguments); }
+  const vista = VISTA4[n.luta] || 5;
+  if (!n._caca && dist <= vista) { n._caca = true; n._susto = 28; n.cam = null; n.alvoPx = null; n.acao = null; try { sfx('blipLow'); } catch (e) { } }
+  if (n._caca && dist > 9) { n._caca = false; n.cam = null; n.alvoPx = null; n.pausa = 40; }
+  if (!n._caca) return _naP.apply(this, arguments);
+  if (n._susto > 0) { n._susto--; n.mov = false; n.dir = Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy) || 1]; return; }   // meio segundo de susto antes de correr
+  const livre = (x, y) => { const tx = Math.floor(x / 16), ty = Math.floor((y - 2) / 16), ch = (d.rows[ty] || '')[tx]; return ch !== undefined && !SOLIDO12.has(ch); };
+  const v = /lobo/i.test(n.luta) ? 1.05 : 0.95, L = Math.hypot(dx, dy) || 1, mx = dx / L * v, my = dy / L * v;
+  let moveu = false; if (livre(n.px + mx, n.py)) { n.px += mx; moveu = true; } if (livre(n.px, n.py + my)) { n.py += my; moveu = true; }
+  if (!moveu) { if (livre(n.px + Math.sign(dx) * v, n.py)) n.px += Math.sign(dx) * v; else if (livre(n.px, n.py + Math.sign(dy) * v)) n.py += Math.sign(dy) * v; }
+  n.dir = Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy) || 1]; n.mov = true; n.acao = null;
+}; }
+{ const _dpC = depois12; depois12 = function (cx, cy, t, npcs) { _dpC.apply(this, arguments);
+  const ag = performance.now(); for (const n of npcs || []) if (n.luta && n._sd && CALMA4[n.id] && ag < CALMA4[n.id]) n._sd.x = -99;
+  for (const n of npcs || []) { if (!n.luta || !n._caca || n.some) continue; const sx = Math.round(n.px - cx), sy = Math.round(n.py - cy);
+    bx.fillStyle = '#000'; bx.fillRect(sx - 4, sy - 51, 9, 13); bx.fillStyle = '#ff3a2a'; bx.fillRect(sx - 3, sy - 50, 3, 8); bx.fillRect(sx - 3, sy - 41, 3, 2); bx.fillRect(sx + 1, sy - 50, 3, 8); bx.fillRect(sx + 1, sy - 41, 3, 2); } }; }
+{ const _lp4 = lutaPatrulha4; lutaPatrulha4 = async function (id) { try { return await _lp4.apply(this, arguments); } finally { CALMA4[id] = performance.now() + 6000; } }; }
