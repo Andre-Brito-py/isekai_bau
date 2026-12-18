@@ -119,7 +119,11 @@ function bondeArt4(t, mov) {
 const COND4 = { desp4: () => !!G.flags.desp4, ada4: () => ada4(), capa4: () => (G.flags.c4s || 0) >= 2 };
 { const _np4 = npcs12; npcs12 = function (d) { const L = _np4.apply(this, arguments); return ehReino4(d) ? L.filter(n => !n.cond || (COND4[n.cond] && COND4[n.cond]())) : L; }; }
 // os do grupo não andam atrás de você no reino (cada um tem a sua vida)
-{ const _pp4 = partyPadrao3; partyPadrao3 = function () { const L = _pp4.apply(this, arguments); return REINO4.anda ? L.filter(m => m.id === 'bau') : L; }; }
+// v17 (o usuário: "os parceiros só aparecem atrás quando encosto em um inimigo"): o grupo ANDA ATRÁS de você em todo
+// mapa; só fica fora da fila quem já está naquele mapa vivendo a própria vida (ex.: a Lume na Capital, como NPC).
+{ const _pp4 = partyPadrao3; partyPadrao3 = function () { const L = _pp4.apply(this, arguments); if (!REINO4.anda) return L;
+  const d = CID12.d, ja = new Set(((d && d.npcs) || []).map(n => n.p)); return L.filter(m => m.id === 'bau' || !ja.has(m.id)); }; }
+{ const _vs4 = vmSprNPC; vmSprNPC = function (o, t) { if (o && o.k === 'caio' && typeof amSpr4 === 'function') { try { const c = amSpr4('caio', o.dir || [0, 1], !!o.anda, t); if (c) return c; } catch (e) { } } return _vs4.apply(this, arguments); }; }
 
 // ---------- falas ----------
 const nomeAmp4 = () => G.flags.nomeAmp3 || 'o mordomo', nomeTampa4 = () => G.flags.nomeTampa29 || 'a Tampinha', nomeFil4 = () => (filhote3() || {}).nome || 'o dragão';
