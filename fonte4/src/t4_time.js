@@ -1,0 +1,33 @@
+// ================= T4: o CAIO entra no time de vez =================
+// Pedido do usuário: "pense em pelo menos um personagem para entrar no time". O Caio (Cap. 2) passa a ser membro do grupo
+// depois da pele velha: Kaarvo manda o "filhote da rua andar com a rua dele". Ele fica escolhível na Formação, sobe de
+// nível com o grupo, usa equipamento (o que a Rita veste, menos arma; arma própria: as Luvas de Goleiro) e tem técnicas
+// próprias. O FARO DO LOBO passa a valer sempre (ele está junto).
+// (Os outros amigos continuam aliados de capítulo; os cinco se reúnem com o baú na NOITE DOS SEIS, no começo do Cap. 6.)
+const SPR_EXTRA3 = { caio: (t, s) => caioSpr4(t, s) };
+PAPEL3.caio = { nome: () => 'Caio', ten: 14, des: 16, dom: 2, ps: 5, papel: 'Ex-goleiro, homem-lobo: derruba, fareja e anima o grupo.' };
+ARMA3.caio = { nm: 'Garras', min: 1, max: 1, forma: 'unico', pow: 1.1 }; PASSOS3.caio = 5;
+TEC3.caioMordP = Object.assign({}, TEC3.caioMord4, { quem: 'caio' }); TEC3.caioUivoP = Object.assign({}, TEC3.caioUivo4, { quem: 'caio' }); TEC3.caioFaroP = Object.assign({}, TEC3.caioFaro4, { quem: 'caio' });
+TEC3.caioDefesaP = { quem: 'caio', nm: 'Defesa de Goleiro', ac: 2, pm: 0, rec: 3, alvo: 'ali', alc: [1, 1], lv: 108, d: 'Pula na frente de um aliado colado: por 1 rodada, o próximo golpe nele acerta o Caio (que leva metade). (Nível 108)', run: async (u, o) => { aplicarEst3(o, 'vela', 1, 100, true); aplicarEst3(u, 'contra', 1, 100, true); falaArena('Caio: "DEIXA QUE EU PEGO!" ...ele pega.'); } };
+for (const e of Object.values(EQ3)) if (e.who && e.who.includes('rita') && e.slot !== 'arma' && !e.who.includes('caio')) e.who.push('caio');
+Object.assign(EQ3, { luvasGoleiro4: { nm: 'Luvas de Goleiro', slot: 'arma', who: ['caio'], mod: { atk: 12, des: 3 }, fx: [], d: 'As luvas que ele usava na rua, remendadas com couro de lobo. Seguram qualquer coisa. Menos pênalti. +12 ATQ.' } });
+function entraCaio4() {
+  const G3 = G.grupo3; if (G3.some(m => m.id === 'caio')) return;
+  const b = G3.find(m => m.id === 'bau'), R = G3.find(m => m.id === 'rita') || G3[0], lv = Math.max(100, (b && b.lv) || 100);
+  const m = membroT3({ id: 'caio', lv, mhp: Math.round((R.mhp || 9000) * 0.98), mmp: 90, atk: Math.round((R.atkF || 200) * 1.02), mag: 60, def: Math.round((R.defF || 100) * 0.92), mdef: Math.round((R.defM || 70) * 0.9), spd: 18 });
+  m.hp = m.mhp; m.mp = m.mmp; G3.push(m); try { darEquip3('luvasGoleiro4'); } catch (e) { }
+}
+{ const _r4c = reino4; reino4 = async function () {
+  const F = G.flags;
+  if ((F.c2s4 || 0) >= 4 && !F.caioTime4) { F.caioTime4 = true; G.humano3 = true;
+    cena3(t => bgNacao10(t, F.c10Band), so7([atorEu(110, 186), atorLume3(80, 186), atCaio4(150, 186)])); await fadeIn(14);
+    await say('* Um dia depois de voltar do Norte, o Caio aparece no portão da Casa do Baú com uma mochila de couro nas costas, uma carta com pegada de lobo e cara de quem ensaiou o que ia falar.', 'n');
+    await say('Kaarvo me mandou. Ele disse: "o filhote da rua anda com a rua dele". — Eu acho que ele quis dizer que eu fico. Contigo. Na tua... nação. Se tu deixar.', 'caio');
+    await say('Tu tá pedindo pra morar comigo?', 'me');
+    await say('Eu tô pedindo pra ser do time. — A gente era o time da rua, mano. Eu era o goleiro. Tu era o cara que chutava pra fora. Falta goleiro nesse time aqui.', 'caio');
+    await say('Ele pode dormir no quarto de hóspedes. O ' + nomeFil4() + ' dorme lá às vezes, mas ele divide.', 'lume');
+    await say('[Registro: o primeiro amigo que fica. — Eu já fiz uma prateleira com o nome dele. Ele vai bagunçar. Eu vou arrumar. Eu estou animada com isso.]', 'sis');
+    entraCaio4(); sfx('item');
+    await say('[O CAIO ENTROU NO TIME. Ele aparece na Formação (no Grêmio, ou no menu): escolha quem luta. Garras, MORDIDA DE GOLEIRO, UIVO DA RUA, FARO e, no nível 108, DEFESA DE GOLEIRO. Ele usa as roupas que a Rita usa; as LUVAS DE GOLEIRO estão na bolsa: equipe na Forja do Reino.]', 'sis');
+    salvar3(); await fadeOut(14); }
+  return _r4c.apply(this, arguments); }; }

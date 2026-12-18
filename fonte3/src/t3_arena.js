@@ -187,7 +187,7 @@ function arena3(cfg) {
     gerarBioma3(cfg.bioma || 'clareira', cfg.seed || 7);
     const ps = cfg.party || partyPadrao3(), mid = Math.floor(ROWS / 2);
     const posP = [[2, mid], [1, mid - 2], [1, mid + 2], [2, mid + 3]];
-    ps.forEach((m, i) => { const sp = m.id === 'bau' ? sprBau3 : m.id === 'lume' ? sprLume3 : m.id === 'tiago' ? sprTiago3 : m.id === 'filhote' ? sprFilhote3 : m.id === 'brann' ? sprBrann3 : sprRita3; const [x, y] = livrePerto3(posP[i][0], posP[i][1]); AR.u.push(novaUnidade(Object.assign({}, m, { spr: sp }), 'p', x, y)); });
+    ps.forEach((m, i) => { const sp = (typeof SPR_EXTRA3 !== 'undefined' && SPR_EXTRA3[m.id]) ? SPR_EXTRA3[m.id] : m.id === 'bau' ? sprBau3 : m.id === 'lume' ? sprLume3 : m.id === 'tiago' ? sprTiago3 : m.id === 'filhote' ? sprFilhote3 : m.id === 'brann' ? sprBrann3 : sprRita3; const [x, y] = livrePerto3(posP[i][0], posP[i][1]); AR.u.push(novaUnidade(Object.assign({}, m, { spr: sp }), 'p', x, y)); });
     // inimigos: espalhados no lado direito, em leque
     cfg.inimigos.forEach((id, i) => { const b = INIM3[id]; const col = COLS - 3 - (i % 3) - (id === 'cacador' ? 1 : 0), row = clamp(mid + Math.round((i - (cfg.inimigos.length - 1) / 2) * 1.6), 0, ROWS - 1); const [x, y] = livrePerto3(col, row); AR.u.push(novaUnidade(Object.assign({ id }, b), 'e', x, y)); });
     V.scene = 'arena'; novaRodada();
