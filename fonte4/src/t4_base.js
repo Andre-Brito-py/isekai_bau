@@ -4,7 +4,7 @@
 // SAVE3 para 'renasci_t4_v1'). A herança é o SAVE INTEIRO da T3 ('renasci_t3_v1'), lido do mesmo aparelho/site: nomes,
 // criaturas, Guardados, a nação, as escolhas. Sem save da T3: o resumo de escolhas (nação, Ada, lembranças, Tiago, Caixa).
 // UM ANO DEPOIS da T3. Nível mínimo 100 (um ano de treino; quem vem sem save começa no 100).
-const VERSAO4 = 'v3';
+const VERSAO4 = 'v4';
 const SAVE_T3_4 = 'renasci_t3_v1';
 const temSaveT3_4 = () => { try { return !!localStorage.getItem(SAVE_T3_4); } catch (e) { return false; } };
 function lerSaveT3_4() { try { const s = localStorage.getItem(SAVE_T3_4); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
@@ -97,12 +97,12 @@ async function titleFlow4() {
     const tem = temSave3(), t3 = temSaveT3_4();
     const ops = [{ label: tem ? 'Continuar' : 'Começar', d: tem ? 'Volta de onde parou.' : (t3 ? 'Começa a T4 com o seu save da T3 (nomes, criaturas, escolhas).' : 'Começa a T4. Sem save da T3 aqui: algumas perguntas antes.') },
       { label: 'Começar de novo', d: 'Lê a herança da T3 de novo e começa do início.' }];
-    if (location.hostname === 'andre-brito-py.github.io' || location.hostname === 'localhost') ops.push({ label: 'Outras temporadas', d: 'Volta para a T1, a T2 ou a T3, no mesmo app.' });
+    if (location.hostname === 'andre-brito-py.github.io' || location.hostname === 'localhost') ops.push({ label: 'Escolher temporada', d: 'Volta para a tela das quatro temporadas.' });
     const i = await list({ x: 54, y: 100, w: 132, title: t3 ? 'Save da T3 encontrado' : 'Sem save da T3 aqui', items: ops, desc: n => ops[n] && ops[n].d, descY: 196 });
     if (i === 0 && tem) { carregar3(); return continuar4(); }
     if (i === 1 && tem) { const q = await choose('* Começar de novo apaga o seu progresso na T4. Tem certeza?', ['Não', 'Sim, começar de novo'], 'n'); if (q !== 1) continue; }
     if (i === 0 || i === 1) { await comecarT4_4(); return capitulo1_4(); }
-    if (i === 2) { const q = await choose('* Ir para qual temporada?', ['Temporada 1', 'Temporada 2', 'Temporada 3'], 'n'); if (q < 0) continue; await fadeOut(24); playMusic(null); location.href = ['../', '../t2/', '../t3/'][q]; return; }
+    if (i === 2) { await fadeOut(24); playMusic(null); try { sessionStorage.setItem('rcb_hub', '1'); } catch (e) { } location.href = '../'; return; }
   }
 }
 async function continuar4() {

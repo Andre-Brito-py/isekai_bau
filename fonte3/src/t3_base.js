@@ -189,7 +189,7 @@ async function titleFlow3() {
   for (;;) {
     const tem = temSave3(), local = lerHer2Local();
     const ops = [{ label: tem ? 'Continuar' : 'Começar', d: tem ? 'Volta de onde parou.' : 'Começa a última temporada.' }, { label: 'Começar de novo', d: 'Lê a herança e começa do início.' }, { label: 'Colar código de herança', d: 'RCB-H2 (fim da T2) ou RCB-H1 (fim da T1). No site, a herança da T2 já é lida sozinha.' }, { label: 'Arena de teste', d: 'Uma luta de treino na grade, com o grupo herdado.' }, { label: 'Grupo e equipamento', d: 'Monte as builds: arma, roupa, cabeça, amuleto e relíquia de cada um. Os itens da T2 e os novos da T3.' }, { label: 'Opções', d: 'Dados na luta: rolam sozinhos (rápido) ou você rola os ataques do grupo.' }];
-    if (location.hostname === 'andre-brito-py.github.io' || location.hostname === 'localhost') ops.push({ label: 'Outras temporadas', d: 'A Temporada 1, a 2 ou a 4, no mesmo app.' });
+    if (location.hostname === 'andre-brito-py.github.io' || location.hostname === 'localhost') ops.push({ label: 'Escolher temporada', d: 'Volta para a tela das quatro temporadas.' });
     const i = await list({ x: 54, y: ops.length > 6 ? 86 : 96, w: 132, title: local ? (lerHer2Todas().length > 1 ? lerHer2Todas().length + ' T2 terminadas aqui' : 'Herança da T2 achada') : 'Sem herança da T2 aqui', items: ops, desc: n => ops[n] && ops[n].d, descY: 196 });
     if (i === 0 && tem) { carregar3(); return continuar3(); }
     if (i === 1 && tem) { const q = await choose('* Começar de novo apaga o seu progresso na T3. Tem certeza?', ['Não', 'Sim, começar de novo'], 'n'); if (q !== 1) continue; }
@@ -197,7 +197,7 @@ async function titleFlow3() {
     if (i === 2) { const code = await textInput('Código de herança', '', 4000, 'Cole aqui o código RCB-H2 (fim da Temporada 2) ou RCB-H1 (fim da Temporada 1).'); const H = her2DeCodigo(code); if (!H) { await say('* Esse código não abriu. Confira se copiou inteiro, começando por RCB-H2 ou RCB-H1.'); continue; } try { localStorage.setItem('renasci_heranca2', JSON.stringify(H)); } catch (e) { } aplicarHer2(H); G.cap3 = 1; await resumoHeranca3(); return capitulo1_3(); }
     if (i === 3) { if (!G.grupo3) aplicarHer2(lerHer2Local() || HER2_PADRAO); await arenaTeste3(); continue; }
     if (i === 5) { G.op3 = G.op3 || {}; const q = await choose('* Dados na luta? (agora: ' + (G.op3.dadoLuta === 'manual' ? 'eu rolo' : 'automático') + ')', ['Automático (rápido)', 'Eu rolo os ataques do grupo'], 'n'); if (q >= 0) G.op3.dadoLuta = q ? 'manual' : 'auto'; try { localStorage.setItem('renasci_t3_op', JSON.stringify(G.op3)); } catch (e) { } continue; }
-    if (i === 6) { const q = await choose('* Ir para qual temporada?', ['Temporada 1', 'Temporada 2', 'Temporada 4'], 'n'); if (q < 0) continue; await fadeOut(24); playMusic(null); location.href = ['../', '../t2/', '../t4/'][q]; return; }
+    if (i === 6) { await fadeOut(24); playMusic(null); try { sessionStorage.setItem('rcb_hub', '1'); } catch (e) { } location.href = '../'; return; }
     if (i === 4) { if (!G.grupo3) { if (tem) carregar3(); else aplicarHer2(lerHer2Local() || HER2_PADRAO); } await telaEquip3(); continue; }
   }
 }

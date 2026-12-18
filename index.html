@@ -3428,36 +3428,49 @@ function drawTitle() {
   const hop = Math.max(0, Math.sin(FRAME * 0.06)) * 6 | 0;
   bx.fillStyle = 'rgba(0,0,0,0.5)'; bx.fillRect(98, 180, 44, 4);
   const fr = SP.mimic[(FRAME % 180) < 10 ? 1 : (FRAME % 300) > 280 ? 2 : 0];
-  bx.drawImage(fr, 88, 116 - hop, 64, 64);
+  if (!V.hub) bx.drawImage(fr, 88, 116 - hop, 64, 64);
   // com a lista de saves ou uma pergunta aberta, o título some para não passar por cima
   if (UI.stack.some(w => (w.type === 'list' && w.o.title) || w.type === 'dialog')) return;
   txt('RENASCI', 120, 28, { align: 'center', sz: 2, col: '#ffe066', shadow: true });
   txt('COMO BAÚ', 120, 54, { align: 'center', sz: 2, col: '#ffe066', shadow: true });
-  txt('e a masmorra quer me abrir', 120, 84, { align: 'center', col: '#b8aecb' });
+  txt(V.hub ? 'escolha a temporada' : 'e a masmorra quer me abrir', 120, 80, { align: 'center', col: V.hub ? '#8fe3d8' : '#b8aecb' });
   if (V.titleWait && FRAME % 60 < 40) txt('Toque na tela ou aperte A', 120, 200, { align: 'center', col: '#ffffff' });
   if (AU.muted) txt('Som desligado (botão Mudo)', 120, 214, { align: 'center', col: '#ff6b6b' });
-  txt('Capítulos 1–8', 6, 226, { col: '#5a5070' }); txt('v2.21', 234, 226, { align: 'right', col: '#5a5070' });
+  txt('Capítulos 1–8', 6, 226, { col: '#5a5070' }); txt('v2.22', 234, 226, { align: 'right', col: '#5a5070' });
+}
+// a tela das quatro temporadas: cada uma com o nome, a cor e um aviso de "tem save"
+const TEMPS = [{ n: 'Temporada 1', s: 'e a masmorra quer me abrir', d: 'A masmorra. Um baú que acorda com fome e uma moça de âmbar. Capítulos 1 a 8.', col: '#ffe066' },
+  { n: 'Temporada 2', s: 'a superfície', d: 'A superfície: o 31, as cidades, a Coroa, o Fundo-de-Forja.', col: '#ff8fa8' },
+  { n: 'Temporada 3', s: 'o Baú do Vão', d: 'A nação do baú, os Pilares e a Oitava Cadeira.', col: '#ffd060' },
+  { n: 'Temporada 4', s: 'O Último Sopro', d: 'Um ano depois. Os amigos da Terra e o Primeiro Fôlego. (em produção)', col: '#a8c8ff' }];
+function temSaveT(i, has) { try { if (i === 0) return has; if (i === 1) return !!(localStorage.getItem('renasci_t2_v1') || Object.keys(localStorage).some(k => /^renasci_t2_(s\d|v)/.test(k))); if (i === 2) return !!localStorage.getItem('renasci_t3_v1'); return !!localStorage.getItem('renasci_t4_v1'); } catch (e) { return false; } }
+async function temporadas(has) {
+  V.hub = true; let ult = 0; try { ult = +(localStorage.getItem('rcb_ultima') || 0); } catch (e) { }
+  const items = TEMPS.map((t, i) => ({ label: t.n, col: t.col, right: temSaveT(i, has) ? 'save' : '' }));
+  const q = await list({ x: 24, y: 96, w: 192, items, idx: ult, cancel: false, desc: i => TEMPS[i].s.toUpperCase() + '. ' + TEMPS[i].d, descY: 160 });
+  try { localStorage.setItem('rcb_ultima', String(q)); } catch (e) { }
+  V.hub = false; return q;
 }
 async function titleFlow() {
   UI.stack.length = 0; V.busy = 0; BT.on = false; V.evo = null;
   V.scene = 'title'; V.fade = 1; fadeIn(30); playMusic('title');
-  V.titleWait = true;
-  const tok = V.titleTok = {}; await new Promise(r => { const f = () => { if (V.titleTok !== tok || V.scene !== 'title') return; if (btnp('a')) { r(); return; } requestAnimationFrame(f); }; f(); });
+  V.titleWait = true; let pula = false; try { pula = sessionStorage.getItem('rcb_hub') === '1'; sessionStorage.removeItem('rcb_hub'); } catch (e) { }
+  const tok = V.titleTok = {}; if (pula) JPQ.a = 1; await new Promise(r => { const f = () => { if (V.titleTok !== tok || V.scene !== 'title') return; if (btnp('a')) { r(); return; } requestAnimationFrame(f); }; f(); });
   if (V.titleTok !== tok || V.scene !== 'title') return;
   V.titleWait = false; unlockAudio(); sfx('select'); playMusic('title'); AU.curName === 'title' || playMusic('title');
   if (!readSave(SLOT)) { const k = SAVE_KEYS.findIndex((_, i) => readSave(i)); if (k >= 0) setSlot(k); }
   const has = anySave();
-  const items = has ? [{ label: 'Continuar' }, { label: 'Carregar' }, { label: 'Novo jogo' }] : [{ label: 'Novo jogo' }];
-  // v2.19: escolher a temporada (pedido do usuário). A T2 mora em /t2/, dentro do mesmo app instalado.
-  const T2OK = location.hostname === 'andre-brito-py.github.io' || location.hostname === 'localhost';
-  if (T2OK) items.push({ label: 'Temporada 2', col: '#ff8fa8' });
-  if (T2OK) items.push({ label: 'Temporada 3', col: '#ffd060' });   // v2.20: a T3 mora em /t3/ (pedido do usuário: testar pelo app)
-  let r, slot = SLOT;
+  // v2.22: a PRIMEIRA tela escolhe a temporada (pedido do usuário: "o menu inicial está bagunçado"); a T1 tem o menu dela.
+  const NOSITE = location.hostname === 'andre-brito-py.github.io' || location.hostname === 'localhost';
+  let r, slot = SLOT, items;
   while (true) {
-    r = await list({ x: 70, y: items.length > 4 ? 156 : items.length > 3 ? 166 : 176, w: 100, items, cancel: false });
+    if (NOSITE) { const q = await temporadas(has); if (q < 0) continue; if (q > 0) { await fadeOut(24); playMusic(null); location.href = ['', 't2/', 't3/', 't4/'][q]; return; } }
+    items = has ? [{ label: 'Continuar' }, { label: 'Carregar' }, { label: 'Novo jogo' }] : [{ label: 'Novo jogo' }];
+    if (NOSITE) items.push({ label: 'Voltar', col: '#b8aecb' });
+    V.hub = false;
+    r = await list({ x: 70, y: items.length > 3 ? 160 : 170, w: 100, items, cancel: NOSITE });
+    if (r < 0 || items[r].label === 'Voltar') { if (NOSITE) continue; r = 0; }
     const lb = items[r].label;
-    if (lb === 'Temporada 2') { await fadeOut(24); playMusic(null); location.href = 't2/'; return; }
-    if (lb === 'Temporada 3') { await fadeOut(24); playMusic(null); location.href = 't3/'; return; }
     if (lb === 'Carregar') { const k = await pickSlot('Carregar qual save?', 'load'); if (k < 0) continue; slot = k; break; }
     if (lb === 'Novo jogo' && has) { const k = await pickSlot('Novo jogo em qual espaço?', 'new'); if (k < 0) continue; slot = k; break; }
     break;
