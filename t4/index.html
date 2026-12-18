@@ -80,6 +80,8 @@
    CONSUMÍVEIS (t4_itens.js; pedido: "na T3 tinham bem poucos"): 16 itens (cura, PM/levantar, apoio, ARREMESSO), custo de ação 1
    ou 2, alcance; menu de Itens só lista o que tem; lojas: Botica (cura/apoio), Barraca de Lanternas (arremessos), Madame
    Pavio (tintas, velas, Pena de Âmbar); DROP3 dos inimigos da T4; cesta inicial da Dona Fia (kitItens4).
+ v13 (t4_ajustes.js): GAIA com teto de vida = max(2x o baú, 1,15x o maior do resto) — "35k, fica invencível"; o fim do
+   Cap. 1 punha o baú num caixote do Porto (30,12): irPara4 agora procura a casa andável mais perto (conserta saves travados).
  TIME (t4_time.js, pedido do usuário): o CAIO entra no grupo DE VEZ depois do Cap. 2 (caioTime4; membro 'caio', Formação,
    Luvas de Goleiro, Mordida/Uivo/Faro, Defesa de Goleiro no nível 108). Os outros amigos seguem aliados de capítulo.
  A NOITE DOS SEIS (pedido do usuário: "os amigos devem se reunir para falar com o baú"): abre o Cap. 6, ANTES do Conselho.
@@ -24631,7 +24633,7 @@ async function arquivar48(u) {
 // SAVE3 para 'renasci_t4_v1'). A herança é o SAVE INTEIRO da T3 ('renasci_t3_v1'), lido do mesmo aparelho/site: nomes,
 // criaturas, Guardados, a nação, as escolhas. Sem save da T3: o resumo de escolhas (nação, Ada, lembranças, Tiago, Caixa).
 // UM ANO DEPOIS da T3. Nível mínimo 100 (um ano de treino; quem vem sem save começa no 100).
-const VERSAO4 = 'v12';
+const VERSAO4 = 'v13';
 const SAVE_T3_4 = 'renasci_t3_v1';
 const temSaveT3_4 = () => { try { return !!localStorage.getItem(SAVE_T3_4); } catch (e) { return false; } };
 function lerSaveT3_4() { try { const s = localStorage.getItem(SAVE_T3_4); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
@@ -25475,7 +25477,7 @@ async function colosso1_4() {
   await fadeOut(30);
   F.c4s = 5; salvar3();
   V.scene = 'card3'; await cartao3(['Fim do Capítulo 1', '', 'Próximo:', 'O Lobo Que Chama pelo Nome'], { n: 220 });
-  irPara4('porto', 30, 12); G.humano3 = true;
+  irPara4('porto', 30, 13); G.humano3 = true;
 }
 
 // ================= T4 · CAPÍTULO 2 — O LOBO QUE CHAMA PELO NOME (o Norte) =================
@@ -26895,6 +26897,27 @@ if (typeof SERV5 !== 'undefined') SERV5.madamePavio = async () => lojaReino4('pa
   if (G.flags && G.flags.t4 && !G.flags.kitItens4 && (G.flags.c4s || 0) >= 1) { G.flags.kitItens4 = 1; const I = itens3(); for (const [k, n] of [['gole4', 3], ['cha4', 2], ['pimenta4', 1], ['bombaP4', 2], ['velaB4', 1]]) I[k] = (I[k] || 0) + n;
     try { await say('* Na porta da Casa do Baú, uma cesta com um bilhete torto: "Coisa nova na Botica. Prova. Se não prestar, devolve. Não devolve. — Fia." [3 Goles de Âmbar, 2 Chás de Arruda, 1 Pimenta do Afonso, 2 Bombas de Pimenta, 1 Vela de Bolso]'); } catch (e) { } }
   return _r4k.apply(this, arguments); }; }
+
+// ================= T4 v13: AJUSTES (relatos do usuário) =================
+// 1) "a Gaia está com 35k de vida; ela tem que ser a de mais vida, mas assim fica invencível": a vida da Gaia passa a ter
+//    TETO: o maior entre 2x a vida do baú e 1,15x a maior vida do resto do grupo (ela continua a de mais vida). Aplicado no começo de cada luta e a cada volta no reino (pega subida
+//    de nível também). A vida atual cai na mesma proporção.
+// 2) "depois da luta contra o gigante no cais, fiquei travado": o fim do Cap. 1 punha o baú em (30,12) do Porto, que é um
+//    caixote (sólido). irPara4 agora procura a casa andável mais perto sempre que o destino for sólido (conserta também quem
+//    salvou travado: o "Continuar" passa por irPara4).
+function ajusteGaia4() {
+  try { const P = G.grupo3 || [], g = P.find(m => m.id === 'filhote'); if (!g) return; const outros = P.filter(m => m !== g && m.mhp > 0); if (!outros.length) return;
+    const bau = P.find(m => m.id === 'bau'), teto = Math.round(Math.max(Math.max(...outros.map(m => m.mhp)) * 1.15, (bau ? bau.mhp : 0) * 2)); if (g.mhp <= teto) return; const f = g.hp / g.mhp; g.mhp = teto; g.hp = Math.max(1, Math.round(teto * f)); } catch (e) { }
+}
+{ const _a3g = arena3; arena3 = function (cfg) { ajusteGaia4(); const r = _a3g.apply(this, arguments);
+  try { if (AR) for (const u of AR.u) if (u.id === 'filhote' && u.lado === 'p') { const m = (G.grupo3 || []).find(q => q.id === 'filhote'); if (m && u.mhp > m.mhp) { u.mhp = m.mhp; u.hp = Math.min(u.hp, u.mhp); } } } catch (e) { }
+  return r; }; }
+{ const _r4g = reino4; reino4 = async function () { ajusteGaia4(); return _r4g.apply(this, arguments); }; }
+{ const _ip4 = irPara4; irPara4 = function (mapa, x, y) {
+  try { const d = CIDADES12[mapa]; if (d) { const sol = (a, b) => a < 0 || b < 0 || a >= d.w || b >= d.h || SOLIDO12.has((d.rows[b] || '')[a]);
+    if (sol(x, y)) { const vis = new Set([x + ',' + y]), q = [[x, y]]; while (q.length) { const [a, b] = q.shift(); if (!sol(a, b)) { x = a; y = b; break; }
+      for (const [dx, dy] of [[0, 1], [1, 0], [-1, 0], [0, -1]]) { const k = (a + dx) + ',' + (b + dy); if (!vis.has(k) && a + dx >= 0 && b + dy >= 0 && a + dx < d.w && b + dy < d.h) { vis.add(k); q.push([a + dx, b + dy]); } } } } } } catch (e) { }
+  return _ip4.call(this, mapa, x, y); }; }
 
 // ================= T4: o CAIO entra no time de vez =================
 // Pedido do usuário: "pense em pelo menos um personagem para entrar no time". O Caio (Cap. 2) passa a ser membro do grupo

@@ -307,5 +307,5 @@ async function colosso1_4() {
   await fadeOut(30);
   F.c4s = 5; salvar3();
   V.scene = 'card3'; await cartao3(['Fim do Capítulo 1', '', 'Próximo:', 'O Lobo Que Chama pelo Nome'], { n: 220 });
-  irPara4('porto', 30, 12); G.humano3 = true;
+  irPara4('porto', 30, 13); G.humano3 = true;
 }
