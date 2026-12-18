@@ -58,6 +58,9 @@
    - t4_mapa.js: menu > MAPA (primeira opção), como na T2: AQUI (mapa tile a tile, você, "!" da história ou a saída que leva
      até ela, lista de lugares e saídas) e O MUNDO (pergaminho da T3; reinos visitados acesos, "!" no reino da história).
    - Conserto T3 v53: dimTela7 zera UITQ0 (o corte de texto da v52 apagava os títulos das telas cheias: mapa, missões...).
+ v8 (pedido: "o menu está confuso, tem vários locais, aparecem personagens do nada"): o MENU (X/☰) mostra só O que fazer
+   agora, Mapa, O Reino, Grupo e equipamento, Formação, Salvar (MENU4; ops com menu:true, t3_cidades12 filtra). Lugares, lutas
+   e pessoas só andando até eles (antes o bolso listava os lugares de todos os mapas e rodava as cenas fora de lugar).
  TIME (t4_time.js, pedido do usuário): o CAIO entra no grupo DE VEZ depois do Cap. 2 (caioTime4; membro 'caio', Formação,
    Luvas de Goleiro, Mordida/Uivo/Faro, Defesa de Goleiro no nível 108). Os outros amigos seguem aliados de capítulo.
  A NOITE DOS SEIS (pedido do usuário: "os amigos devem se reunir para falar com o baú"): abre o Cap. 6, ANTES do Conselho.
@@ -16089,7 +16092,7 @@ async function cidade12(grupo, ops) {
     const A = acao; ocupado = true;
     if (A.saida) { const r = await saida(A.saida); if (r != null) { ret = r; break; } }
     else if (A.bolso) {
-      const L = ligadas(), lst = ops.map((o, i) => ({ o, i })).filter(q => !L.has(q.o.k));
+      const L = ligadas(), soMenu = ops.some(o => o.menu), lst = ops.map((o, i) => ({ o, i })).filter(q => soMenu ? q.o.menu : !L.has(q.o.k));   /* v54: com 'menu' marcado, o bolso só mostra o menu de verdade (lugares só andando até eles) */
       const items = lst.map(q => ({ label: q.o.label.replace(/^> /, ''), d: q.o.d, disabled: q.o.disabled })).concat([{ label: 'Continuar andando', d: '' }]);
       const j = await list({ x: -OXW() + Math.max(6, W - 170), y: 40, w: 160, title: 'Menu · ' + (d.nm.split(' · ')[0]), items, desc: n => items[n] && items[n].d, descY: 200, allowDisabled: true });
       if (j >= 0 && j < lst.length) { if (lst[j].o.disabled) { sfx('cancel'); await say('* ' + (lst[j].o.d || 'Agora não.')); } else { ret = lst[j].i; break; } }
@@ -23814,7 +23817,7 @@ async function retomar35() {
   if (!RET35) { RET35 = true; try { await retomar35(); } catch (e) { console.error(e); } }
   return _sd35.apply(this, arguments); }; }
 // versão na tela de título (para saber se o aparelho já pegou a atualização)
-const VERSAO3 = 'v53';
+const VERSAO3 = 'v54';
 { const _dt36 = drawTitle3; drawTitle3 = function () { const r = _dt36.apply(this, arguments); try { txt(VERSAO3, W - 4, H - 11, { align: 'right', col: 'rgba(200,190,255,0.55)' }); } catch (e) { } return r; }; }
 
 // ================= T3 v38: A TAMPINHA ANDA PELO VALE E PELA CASA =================
@@ -24609,7 +24612,7 @@ async function arquivar48(u) {
 // SAVE3 para 'renasci_t4_v1'). A herança é o SAVE INTEIRO da T3 ('renasci_t3_v1'), lido do mesmo aparelho/site: nomes,
 // criaturas, Guardados, a nação, as escolhas. Sem save da T3: o resumo de escolhas (nação, Ada, lembranças, Tiago, Caixa).
 // UM ANO DEPOIS da T3. Nível mínimo 100 (um ano de treino; quem vem sem save começa no 100).
-const VERSAO4 = 'v7';
+const VERSAO4 = 'v8';
 const SAVE_T3_4 = 'renasci_t3_v1';
 const temSaveT3_4 = () => { try { return !!localStorage.getItem(SAVE_T3_4); } catch (e) { return false; } };
 function lerSaveT3_4() { try { const s = localStorage.getItem(SAVE_T3_4); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
@@ -26567,8 +26570,17 @@ function telaMapa4() {
   });
 }
 // no menu (X / ☰): "Mapa" é a primeira opção
-{ const _ops4m = opsReino4; opsReino4 = function () { const L = _ops4m.apply(this, arguments); L.splice(1, 0, { k: 'mapa4', label: 'Mapa', d: 'O mapa daqui e o mundo. "!" onde a história continua; esquerda/direita troca a aba.' }); return L; }; }
-{ const _us4m = usarReino4; usarReino4 = async function (k) { if (k === 'mapa4') return telaMapa4(); return _us4m.apply(this, arguments); }; }
+// O MENU (X / ☰) é só o menu: o que fazer agora, mapa, reino, grupo, formação, salvar. Os LUGARES (lojas, prédios, lutas,
+// pessoas) só andando até eles — antes o bolso listava os lugares de todos os mapas e abria cenas fora de lugar.
+const MENU4 = ['obj4', 'mapa4', 'reino', 'equip', 'formacao', 'salvar'];
+{ const _ops4m = opsReino4; opsReino4 = function () { const L = _ops4m.apply(this, arguments), H = histT4_4();
+  L.splice(1, 0, { k: 'obj4', label: 'O que fazer agora', d: H ? H.nm + (H.onde ? ' — ' + H.onde : '') : 'Nada urgente: explore o reino.' },
+    { k: 'mapa4', label: 'Mapa', d: 'O mapa daqui e o mundo. "!" onde a história continua; esquerda/direita troca a aba.' });
+  for (const o of L) if (MENU4.includes(o.k)) o.menu = true;
+  return L; }; }
+{ const _us4m = usarReino4; usarReino4 = async function (k) { if (k === 'mapa4') return telaMapa4();
+  if (k === 'obj4') { const H = histT4_4(); return say(H ? '[' + H.nm + '. ' + H.d + (H.onde ? ' Onde: ' + H.onde + '.' : '') + ' No mapa, é o "!" dourado.]' : '[Nada urgente agora. Ande pelo reino, fale com o povo, ajude nas Vilas.]', 'sis'); }
+  return _us4m.apply(this, arguments); }; }
 
 // ================= T4: o CAIO entra no time de vez =================
 // Pedido do usuário: "pense em pelo menos um personagem para entrar no time". O Caio (Cap. 2) passa a ser membro do grupo

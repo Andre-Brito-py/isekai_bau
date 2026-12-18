@@ -110,5 +110,14 @@ function telaMapa4() {
   });
 }
 // no menu (X / ☰): "Mapa" é a primeira opção
-{ const _ops4m = opsReino4; opsReino4 = function () { const L = _ops4m.apply(this, arguments); L.splice(1, 0, { k: 'mapa4', label: 'Mapa', d: 'O mapa daqui e o mundo. "!" onde a história continua; esquerda/direita troca a aba.' }); return L; }; }
-{ const _us4m = usarReino4; usarReino4 = async function (k) { if (k === 'mapa4') return telaMapa4(); return _us4m.apply(this, arguments); }; }
+// O MENU (X / ☰) é só o menu: o que fazer agora, mapa, reino, grupo, formação, salvar. Os LUGARES (lojas, prédios, lutas,
+// pessoas) só andando até eles — antes o bolso listava os lugares de todos os mapas e abria cenas fora de lugar.
+const MENU4 = ['obj4', 'mapa4', 'reino', 'equip', 'formacao', 'salvar'];
+{ const _ops4m = opsReino4; opsReino4 = function () { const L = _ops4m.apply(this, arguments), H = histT4_4();
+  L.splice(1, 0, { k: 'obj4', label: 'O que fazer agora', d: H ? H.nm + (H.onde ? ' — ' + H.onde : '') : 'Nada urgente: explore o reino.' },
+    { k: 'mapa4', label: 'Mapa', d: 'O mapa daqui e o mundo. "!" onde a história continua; esquerda/direita troca a aba.' });
+  for (const o of L) if (MENU4.includes(o.k)) o.menu = true;
+  return L; }; }
+{ const _us4m = usarReino4; usarReino4 = async function (k) { if (k === 'mapa4') return telaMapa4();
+  if (k === 'obj4') { const H = histT4_4(); return say(H ? '[' + H.nm + '. ' + H.d + (H.onde ? ' Onde: ' + H.onde + '.' : '') + ' No mapa, é o "!" dourado.]' : '[Nada urgente agora. Ande pelo reino, fale com o povo, ajude nas Vilas.]', 'sis'); }
+  return _us4m.apply(this, arguments); }; }

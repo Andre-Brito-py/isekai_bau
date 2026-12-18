@@ -301,7 +301,7 @@ async function cidade12(grupo, ops) {
     const A = acao; ocupado = true;
     if (A.saida) { const r = await saida(A.saida); if (r != null) { ret = r; break; } }
     else if (A.bolso) {
-      const L = ligadas(), lst = ops.map((o, i) => ({ o, i })).filter(q => !L.has(q.o.k));
+      const L = ligadas(), soMenu = ops.some(o => o.menu), lst = ops.map((o, i) => ({ o, i })).filter(q => soMenu ? q.o.menu : !L.has(q.o.k));   /* v54: com 'menu' marcado, o bolso só mostra o menu de verdade (lugares só andando até eles) */
       const items = lst.map(q => ({ label: q.o.label.replace(/^> /, ''), d: q.o.d, disabled: q.o.disabled })).concat([{ label: 'Continuar andando', d: '' }]);
       const j = await list({ x: -OXW() + Math.max(6, W - 170), y: 40, w: 160, title: 'Menu · ' + (d.nm.split(' · ')[0]), items, desc: n => items[n] && items[n].d, descY: 200, allowDisabled: true });
       if (j >= 0 && j < lst.length) { if (lst[j].o.disabled) { sfx('cancel'); await say('* ' + (lst[j].o.d || 'Agora não.')); } else { ret = lst[j].i; break; } }
