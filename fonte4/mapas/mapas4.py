@@ -129,7 +129,7 @@ arvores(m,[(3,13),(14,12),(18,4),(3,27),(46,4),(47,10),(2,46),(45,18),(25,26),(5
 for i,(x,y) in enumerate([(5,48),(9,48),(13,48),(5,51),(9,51),(13,51)]): pass
 m.spot(10,47,'As hortas do sul',w=4,fn='horta4')
 # ---- a GARAGEM DO 31: o ônibus estacionado na frente da Oficina do 31 ----
-m.d('onibus31',72,15,9,1,solid=False); R(g,72,14,9,2,'W'); m.spot(76,16,'O 31',ks=['onibus4'])
+m.d('onibus31',72,15,9,1,solid=False); R(g,72,14,9,2,'W'); m.spot(76,16,'A Garagem do 31',ks=['onibus4'])
 m.d('estufa4',20,46,1,1); m.spot(20,47,'A estufa do Musgo',ks=['estufa4'])
 # barracas da festa (a praça)
 for i,(x,y) in enumerate([(27,19),(40,19),(27,28)]):
