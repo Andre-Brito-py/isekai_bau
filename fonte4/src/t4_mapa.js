@@ -112,12 +112,40 @@ function telaMapa4() {
 // no menu (X / ☰): "Mapa" é a primeira opção
 // O MENU (X / ☰) é só o menu: o que fazer agora, mapa, reino, grupo, formação, salvar. Os LUGARES (lojas, prédios, lutas,
 // pessoas) só andando até eles — antes o bolso listava os lugares de todos os mapas e abria cenas fora de lugar.
-const MENU4 = ['obj4', 'mapa4', 'reino', 'equip', 'formacao', 'salvar'];
+const MENU4 = ['obj4', 'mapa4', 'vao4', 'reino', 'equip', 'formacao', 'salvar'];
 { const _ops4m = opsReino4; opsReino4 = function () { const L = _ops4m.apply(this, arguments), H = histT4_4();
   L.splice(1, 0, { k: 'obj4', label: 'O que fazer agora', d: H ? H.nm + (H.onde ? ' — ' + H.onde : '') : 'Nada urgente: explore o reino.' },
-    { k: 'mapa4', label: 'Mapa', d: 'O mapa daqui e o mundo. "!" onde a história continua; esquerda/direita troca a aba.' });
+    { k: 'mapa4', label: 'Mapa', d: 'O mapa daqui e o mundo. "!" onde a história continua; esquerda/direita troca a aba.' },
+    { k: 'vao4', label: 'Dobrar o Vão (viagem rápida)', d: 'O baú abre a tampa por dentro e sai em outro lugar que já conhece.' });
+  marcaVisto4();
   for (const o of L) if (MENU4.includes(o.k)) o.menu = true;
   return L; }; }
 { const _us4m = usarReino4; usarReino4 = async function (k) { if (k === 'mapa4') return telaMapa4();
   if (k === 'obj4') { const H = histT4_4(); return say(H ? '[' + H.nm + '. ' + H.d + (H.onde ? ' Onde: ' + H.onde + '.' : '') + ' No mapa, é o "!" dourado.]' : '[Nada urgente agora. Ande pelo reino, fale com o povo, ajude nas Vilas.]', 'sis'); }
   return _us4m.apply(this, arguments); }; }
+
+// ================= DOBRAR O VÃO: viagem rápida (pedido do usuário; v9) =================
+// O baú carrega o Vão dentro dele: abre a tampa por dentro e sai em outro lugar que já conhece. O Reino do Baú inteiro vale
+// desde o começo (menos o Vão de Baixo até ser visitado); o Norte e Fundo-de-Forja, os mapas já pisados (G.flags.vist4).
+const VAO_ORDEM4 = ['capital', 'porto', 'mercado', 'embaixadas', 'vilas', 'fronteira', 'vaoBaixo', 'norteEstrada', 'alcateia', 'forjaBoca', 'forjaCidade', 'forjaCoracao'];
+function marcaVisto4() { const F = G.flags; if (!F) return; F.vist4 = F.vist4 || {}; const g = REINO4.grupo || 'reino4', m = CID12.ult[g]; if (m) F.vist4[m] = 1;
+  if (F.norteVisto4) F.vist4.norteEstrada = 1; if (F.forjaVista4) F.vist4.forjaBoca = 1; }
+function destinosVao4() {
+  const F = G.flags, V = F.vist4 || {}, aqui = CID12.ult[REINO4.grupo || 'reino4'];
+  return VAO_ORDEM4.filter(m => CIDADES12[m] && (V[m] || (grupoDe4(m) === 'reino4' && m !== 'vaoBaixo'))).map(m => ({ m, label: CIDADES12[m].nm + (m === aqui ? '  (aqui)' : ''), disabled: m === aqui,
+    d: grupoDe4(m) === 'norte4' ? 'O Norte, na neve.' : grupoDe4(m) === 'forja4' ? 'Debaixo da montanha dos anões.' : 'O Reino do Baú.' }));
+}
+async function dobrarVao4() {
+  marcaVisto4(); const ops = destinosVao4().concat([{ m: null, label: 'Ficar', d: '' }]);
+  const i = await list({ x: -OXW() + Math.max(6, (W - 230) / 2), y: 30, w: 230, title: 'Dobrar o Vão', items: ops, desc: n => ops[n] && ops[n].d, descY: 196, allowDisabled: true, maxVis: 9 });
+  if (i == null || i < 0 || !ops[i].m || ops[i].disabled) return;
+  const m = ops[i].m, d = CIDADES12[m], F = G.flags; sfx('select');
+  await fadeOut(12);
+  if (!F.vaoUsado4) { F.vaoUsado4 = 1; cena3(t => { bx.fillStyle = '#07050c'; bx.fillRect(-OXW() - 2, -2, W + 4, 244); for (let k = 0; k < 40; k++) { const a = k * 2.4 + t * 0.01, r = (k * 13 + t * 0.6) % 120; bx.fillStyle = k % 3 ? '#8fe3d8' : '#ffb040'; bx.fillRect(Math.round(W / 2 - OXW() + Math.cos(a) * r), Math.round(110 + Math.sin(a) * r * 0.5), 1, 1); } }, so7([atorEu(110, 150), atorLume3(80, 150)])); await fadeIn(12);
+    await say('* Por dentro, o baú é maior que por fora. Sempre foi. Desde o Vão, ele é maior que o caminho também.');
+    await say('* Você abre a tampa por dentro, dobra a distância como quem dobra um mapa, e sai do outro lado.');
+    await say('* A Lume segura o seu braço o tempo todo. "Eu sei que você sabe o caminho. Eu só gosto de segurar."');
+    await fadeOut(12); }
+  const c = d.chega || [Math.floor(d.w / 2), Math.floor(d.h / 2)]; irPara4(m, c[0], c[1]); F.vist4[m] = 1; G.hora3 = (G.hora3 || 0) + 10;
+}
+{ const _us4v = usarReino4; usarReino4 = async function (k) { if (k === 'vao4') return dobrarVao4(); return _us4v.apply(this, arguments); }; }
