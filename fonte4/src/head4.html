@@ -80,6 +80,10 @@
  v14 (o usuário: "o Caio ficou minúsculo; o único pequeno deve ser o anão, o maior o elfo"): ALT_AM4/escAm4 (t4_norte.js)
    ampliam as folhas dos cinco por lugar: cena (Nando 64, Caio 58, Rafa/Beto 55, Duda 38; baú de gente ~53, Lume ~60), mapa
    (38/35/33/33/23; gente ~32), luta (66/60/57/57/40). Usar escAm4 em qualquer ator/sprite novo dos amigos.
+ v15 (o usuário: "de gente, as falas tratam o baú como baú: dente, alça, beijo na tampa"): adaptaGente4 (t4_ajustes.js)
+   reescreve o corpo de baú para corpo de gente quando G.humano3 (tampa -> rosto/peito/ombro/mão, alça -> mão, fechadura ->
+   orelha). Os reencontros do Caio (tampa, dentes) e do Duda (dobradiça) acontecem com o baú de BAÚ. REGRA daqui em diante:
+   cena com G.humano3 = true não fala de tampa/alça/fechadura/dentes; se a cena precisa do corpo de baú, G.humano3 = false.
  TIME (t4_time.js, pedido do usuário): o CAIO entra no grupo DE VEZ depois do Cap. 2 (caioTime4; membro 'caio', Formação,
    Luvas de Goleiro, Mordida/Uivo/Faro, Defesa de Goleiro no nível 108). Os outros amigos seguem aliados de capítulo.
  A NOITE DOS SEIS (pedido do usuário: "os amigos devem se reunir para falar com o baú"): abre o Cap. 6, ANTES do Conselho.

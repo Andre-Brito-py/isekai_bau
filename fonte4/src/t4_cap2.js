@@ -67,7 +67,7 @@ async function viagem4() {
   return null; }; }
 
 async function reencontroCaio4() {
-  const F = G.flags; G.humano3 = true;
+  const F = G.flags; G.humano3 = false;   // v15: o reconhecimento é pela tampa e pelos dentes: o baú aparece de BAÚ
   cena3(t => bgPorto4(t, false), so7([atorEu(96, 186), atorLume3(62, 186), atCaio4(150, 186)])); await fadeIn(14);
   await say('...' + nomeTerra4() + '?', 'caio');
   await say('* O baú não responde. A tampa bate sozinha, duas vezes rápido, uma devagar. A Lume olha de um para o outro.', 'n');

@@ -156,7 +156,7 @@ WHO.duda.portrait = () => ((G.flags.c3s4 || 0) >= 1 ? (rostoAm4('duda', FALA_DUD
   if (s === 3) return { nm: 'O Coração da forja', d: 'A Urna acordou lá embaixo, e o Leste Parado está vindo buscá-la.', onde: REINO4.grupo === 'forja4' ? 'O elevador grande → a Forja-Mãe' : 'Fundo-de-Forja', ks: ['urna', 'elevCoracao'], run: async () => { if (CID12.d === CIDADES12.forjaCoracao) return coracao4(); return usarRegiao4('elevCoracao'); } };
   return null; }; }
 async function reencontroDuda4() {
-  const F = G.flags; G.humano3 = true;
+  const F = G.flags; G.humano3 = false;   // v15: o Duda reconhece pela dobradiça: o baú aparece de BAÚ
   cena3(t => bgCoracao4(t), so7([atorEu(96, 186), atorLume3(64, 186), atCaio4(126, 186), atDuda4(196, 188)])); await fadeIn(14);
   await say('* A Oficina do herdeiro: ferramenta pendurada em ordem de tamanho, um quadro com tarefas riscadas, e um anão de barba ruiva trançada gritando com três aprendizes ao mesmo tempo.', 'n');
   await say('NÃO é assim que segura a tenaz! — Quem botou a lima no lugar do formão? Eu vou descobrir. Eu SEMPRE descubro.', 'duda');
