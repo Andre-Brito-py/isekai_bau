@@ -102,14 +102,19 @@ function txt(s, x, y, o = {}) {
   });
   return lines.length;
 }
+// v52: o texto é desenhado por último, por cima de tudo (fica nítido). O texto do CENÁRIO (placas, nomes no fundo) não
+// pode passar por cima das janelas (o quadro de fala, os menus): as caixas desenhadas pelas janelas ficam marcadas e o
+// texto de antes delas é cortado ali. (Pedido do usuário: letras em cima do rosto no quadro de fala.)
+const UIBOX = []; let UITQ0 = -1, UIMARK = false;
 function flushText() {
   const fa = 1 - V.fade;
-  for (const t of TQ) {
+  for (let ti = 0; ti < TQ.length; ti++) { const t = TQ[ti], fundo = UITQ0 >= 0 && ti < UITQ0 && UIBOX.length;
     ctx.globalAlpha = clamp((t.alpha ?? 1) * fa, 0, 1); if (ctx.globalAlpha <= 0) continue;
     let cx = t.x, cnt = 0;
     for (const ch of t.chars) {
       if (cnt >= t.n) break; cnt++;
       if (ch.c === '|') continue;
+      if (fundo) { const px = cx + 3 * t.sz, py = t.y + 5 * t.sz; if (UIBOX.some(r => px >= r[0] && px <= r[0] + r[2] && py >= r[1] && py <= r[1] + r[3])) { cx += 6 * t.sz * cw(ch.c); continue; } }
       let ox = 0, oy = 0;
       if (t.fx === 'shake') { ox = Math.round(rand(-1, 1) * 0.75 * 10) / 10; oy = Math.round(rand(-1, 1) * 0.75 * 10) / 10; }
       else if (t.fx === 'wave') oy = Math.sin(FRAME * 0.12 + cnt * 0.6) * 1.5;
@@ -120,7 +125,7 @@ function flushText() {
       cx += 6 * t.sz * cw(ch.c);
     }
   }
-  ctx.globalAlpha = 1; TQ.length = 0;
+  ctx.globalAlpha = 1; TQ.length = 0; UITQ0 = -1; UIBOX.length = 0;
 }
 // máquina de escrever
 class TW {
@@ -250,6 +255,7 @@ function closeWin(w, v) { const i = UI.stack.indexOf(w); if (i >= 0) UI.stack.sp
 const UIC = { fill: 'rgba(9,12,22,0.86)', line: '#8fe3d8', accent: '#ff7aa8', dark: '#120c1c', sel: 'rgba(143,227,216,0.16)' };
 function box(x, y, w, h, o = {}) {
   x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h);
+  if (UIMARK) UIBOX.push([(x + TXO.x) / TXZ, (y + TXO.y) / TXZ, w / TXZ, h / TXZ]);
   const ed = o.edge && o.edge !== '#ffffff' ? o.edge : UIC.line;
   bx.fillStyle = o.fill || UIC.fill;
   bx.fillRect(x + 2, y, w - 4, 1); bx.fillRect(x + 1, y + 1, w - 2, 1); bx.fillRect(x, y + 2, w, h - 4); bx.fillRect(x + 1, y + h - 2, w - 2, 1); bx.fillRect(x + 2, y + h - 1, w - 4, 1);
@@ -342,8 +348,8 @@ function say(text, who = 'n', opt = {}) {
       let tx = DX + 16;
       if (hasP) {
         const p = wd.portrait(!this.tw.done);
-        if (wd.bigP) { box(DX + 9, y + 5, 48, 68, { bw: 1, edge: wd.edge, fill: 'rgba(30,24,44,0.9)' }); bx.drawImage(p, DX + 11, y + 7 + (wd.bob ? wd.bob(!this.tw.done) : 0)); tx = DX + 62; }
-        else if (p.width >= 32) { box(DX + 10, y + 9, 36, 36, { bw: 1, edge: wd.edge, fill: 'rgba(30,24,44,0.9)' }); bx.drawImage(p, DX + 12, y + 11); }
+        if (wd.bigP) { box(DX + 9, y + 5, 48, 68, { bw: 1, edge: wd.edge, fill: '#1e182c' }); bx.drawImage(p, DX + 11, y + 7 + (wd.bob ? wd.bob(!this.tw.done) : 0)); tx = DX + 62; }
+        else if (p.width >= 32) { box(DX + 10, y + 9, 36, 36, { bw: 1, edge: wd.edge, fill: '#1e182c' }); bx.drawImage(p, DX + 12, y + 11); }
         else { const sc = 32 / Math.max(p.width, p.height); bx.drawImage(p, DX + 12, y + 14, p.width * sc, p.height * sc); }
         if (!wd.bigP) tx = DX + 52;
       }

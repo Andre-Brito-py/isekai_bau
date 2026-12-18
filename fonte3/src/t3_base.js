@@ -128,8 +128,9 @@ function tick() {
   else if (V.scene === 'title') drawTitle3();
   else { bx.fillStyle = '#000'; bx.fillRect(0, 0, W, H); }
   const OX = OXW(); bx.save(); bx.translate(OX, 0); TXO.x = OX;
+  UITQ0 = TQ.length; UIBOX.length = 0; UIMARK = true;
   for (const w of UI.stack) w.draw();
-  bx.restore(); TXO.x = 0;
+  UIMARK = false; bx.restore(); TXO.x = 0;
   if (V.fade > 0) { bx.fillStyle = `rgba(0,0,0,${V.fade})`; bx.fillRect(0, 0, W, H); }
   let sx = 0, sy = 0; if (V.shake > 0) { V.shake--; sx = Math.round(rand(-2, 2)); sy = Math.round(rand(-2, 2)); }
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cvs.width, cvs.height);
