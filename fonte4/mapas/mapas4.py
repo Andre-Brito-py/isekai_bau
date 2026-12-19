@@ -145,7 +145,14 @@ R(g,53,52,3,4,','); m.saida(53,55,3,1,'O Porto do Rio',para='porto',chega=[30,2]
 # ---- gente ----
 m.npc('lume','lume',34,26,'lume4',rot=[[34,26,'olhar',700,'down'],[38,24,'olhar',400,'up'],[29,27,'olhar',500,'left']],ks=['lume'])
 m.npc('rita','rita',8,26,'rita4',rot=[[8,26,'treinar',800,'up'],[11,27,'olhar',300,'right']])
-m.npc('otavio','otavio',60,15,'otavio4',rot=[[60,15,'ler',800,'up'],[62,15,'olhar',400,'right']])
+# v23 (o usuário não achou o Otávio): rotina por hora e ficha própria (Aula, Batizar, Ler o céu)
+HOT=[[7,12,[[60,12,'ler',900,'down'],[62,12,'olhar',300,'up']]],[12,14,[[57,53,'sentar',900,'up']]],[14,17,[[9,24,'ler',900,'up'],[12,24,'olhar',400,'up']]],
+     [17,24,[[60,12,'olhar',1200,'up'],[58,12,'ler',400,'down']]],[24,31,'casa']]
+m.npc('otavio','otavio',60,12,'otavio4',ks=['srv4_otavio'],horas=HOT)
+for h in HOT:
+    if h[2]!='casa':
+        for r in h[2]: assert g[r[1]][r[0]] not in SOLID and g[r[1]][r[0]]!='X', ('rotina otavio',r,g[r[1]][r[0]])
+        for r in h[2]: m.npcs[-1].setdefault('rot',[]).append(r)
 m.npc('tereza','sabre',17,28,'tereza4',rot=[[17,28,'olhar',600,'down'],[19,26,'olhar',400,'up']])
 m.npc('zacarias','zacarias',45,32,'zacarias4',rot=[[45,32,'martelar',700,'up'],[48,33,'olhar',300,'right']])
 m.npc('fia','fia',30,42,'fia4',rot=[[30,42,'olhar',700,'up'],[33,42,'olhar',300,'right']])
