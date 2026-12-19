@@ -20,6 +20,7 @@ const dentroBau4 = p => { try { if (p === 'caixa45') return !diaCx45(); return n
   if (dentroBau4(n.p)) { n.some = true; n.mov = false; return; }
   const R = rotHora4(n); if (R.r === 'casa') { n.some = true; n.mov = false; return; }
   if (n.some) { n.some = false; if (CID12.P) { n.px = CID12.P.x + 12; n.py = CID12.P.y + 2; } n._poof = 30; }   // volta saindo da tampa, do seu lado
+  if (n.p === 'caixa45') n.fantasma = true;   // v24: ela anda colada em você: não pode te prender
   if (n.p === 'caixa45' && R.r[0][2] === 'segue' && CID12.P) {   // anda atrás de você, dançando
     const P = CID12.P, dx = P.x - 14 - n.px, dy = P.y + 6 - n.py, d = Math.hypot(dx, dy);
     if (d > 260) { n.px = P.x - 14; n.py = P.y + 6; }

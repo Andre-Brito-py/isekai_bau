@@ -92,3 +92,10 @@ function cresceGuardado4(g, B) {
 { const T = TEC3.invocarGuardado46; if (T) { const _rg = T.run; T.run = async function (u) { const antes = new Set(AR.u); const r = await _rg.apply(this, arguments);
   try { for (const g of AR.u) if (!antes.has(g) && g.lado === 'p' && (g.guardado || g.invocada) && g.id !== 'filhote') { cresceGuardado4(g, u); num(g, 'CRESCEU COM O BAÚ', '#ffd890'); } } catch (e) { }
   return r; }; } }
+
+// 6) "a ampulheta não estava disponível em Invocar Guardado": a técnica só aparece com G.flags.c5Amp3, e o Cap. 7 da T3
+//    escondia a Ampulheta com G.flags.c7Sep (a separação). Na T4 a separação acabou e quem tem a Ampulheta (c5Fim3, ou já deu
+//    nome a ela) sempre pode chamá-la. Arruma saves que vieram da T3 com essas marcas tortas.
+function arrumaAmp4() { const F = G.flags; if (!F) return; if (F.t4) F.c7Sep = false; if (F.c5Fim3 || F.nomeAmp3) F.c5Amp3 = true; }
+{ const _a3a = arena3; arena3 = function () { arrumaAmp4(); return _a3a.apply(this, arguments); }; }
+{ const _r4a = reino4; reino4 = async function () { arrumaAmp4(); return _r4a.apply(this, arguments); }; }

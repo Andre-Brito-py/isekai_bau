@@ -213,7 +213,7 @@ async function cidade12(grupo, ops) {
   const P = { x: 0, y: 0, dir: [1, 0], anda: false, passo: 0 }; CID12.P = P; CID12.d = d;
   const posiciona = (tx, ty) => { P.x = tx * 16 + 8; P.y = ty * 16 + 14; trilha = []; };
   const pos0 = CID12.pos[mk_]; if (pos0) { P.x = pos0[0]; P.y = pos0[1]; } else posiciona(d.chega[0], d.chega[1]);
-  const solido = (tx, ty) => { const ch = tile12(d, tx, ty); if (tx < 0 || ty < 0 || tx >= d.w || ty >= d.h) return true; if (SOLIDO12.has(ch)) return true; for (const n of npcs) if (!n.some && Math.floor(n.px / 16) === tx && Math.floor((n.py - 4) / 16) === ty) return true; return false; };
+  const solido = (tx, ty) => { const ch = tile12(d, tx, ty); if (tx < 0 || ty < 0 || tx >= d.w || ty >= d.h) return true; if (SOLIDO12.has(ch)) return true; for (const n of npcs) if (!n.some && !n.fantasma && Math.floor(n.px / 16) === tx && Math.floor((n.py - 4) / 16) === ty && !(Math.abs(n.px - P.x) < 16 && Math.abs(n.py - P.y) < 16)) return true; return false; };   /* v55: quem está colado em você não te prende (você sempre consegue se afastar); fantasma não bloqueia */
   const livre = (px, py) => { for (const [ax, ay] of [[-5, -4], [5, -4], [-5, 0], [5, 0]]) if (solido(Math.floor((px + ax) / 16), Math.floor((py + ay) / 16))) return false; return true; };
   const opDe = ks => { for (const k of ks || []) { const i = ops.findIndex(o => o.k === k); if (i >= 0) return i; } return -1; };
   const alvo = () => {

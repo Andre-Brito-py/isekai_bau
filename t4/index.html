@@ -114,6 +114,9 @@
    fecha e ainda não foi descoberto), BATIZAR, LER O CÉU (MAPA DAS ESTRELAS PARADAS: Vau/Norte/Leste; cada Parado vencido volta
    a piscar — usar nos próximos capítulos: mar, sul...). Mapa > AQUI lista as PESSOAS com rotina onde estão naquela hora.
    O usuário pediu para NÃO aumentar os personagens no mapa.
+ v24: (1) "fico preso perto de personagens": em t3_cidades12 (T3 v55) quem está colado em você (menos de 1 casa) não
+   bloqueia, e npc.fantasma nunca bloqueia (a Caixa, que dança atrás de você). (2) "a Ampulheta não aparecia em Invocar
+   Guardado": arrumaAmp4 (c7Sep = false na T4; c5Amp3 = true se c5Fim3 ou nomeAmp3).
  TIME (t4_time.js, pedido do usuário): o CAIO entra no grupo DE VEZ depois do Cap. 2 (caioTime4; membro 'caio', Formação,
    Luvas de Goleiro, Mordida/Uivo/Faro, Defesa de Goleiro no nível 108). Os outros amigos seguem aliados de capítulo.
  A NOITE DOS SEIS (pedido do usuário: "os amigos devem se reunir para falar com o baú"): abre o Cap. 6, ANTES do Conselho.
@@ -16057,7 +16060,7 @@ async function cidade12(grupo, ops) {
   const P = { x: 0, y: 0, dir: [1, 0], anda: false, passo: 0 }; CID12.P = P; CID12.d = d;
   const posiciona = (tx, ty) => { P.x = tx * 16 + 8; P.y = ty * 16 + 14; trilha = []; };
   const pos0 = CID12.pos[mk_]; if (pos0) { P.x = pos0[0]; P.y = pos0[1]; } else posiciona(d.chega[0], d.chega[1]);
-  const solido = (tx, ty) => { const ch = tile12(d, tx, ty); if (tx < 0 || ty < 0 || tx >= d.w || ty >= d.h) return true; if (SOLIDO12.has(ch)) return true; for (const n of npcs) if (!n.some && Math.floor(n.px / 16) === tx && Math.floor((n.py - 4) / 16) === ty) return true; return false; };
+  const solido = (tx, ty) => { const ch = tile12(d, tx, ty); if (tx < 0 || ty < 0 || tx >= d.w || ty >= d.h) return true; if (SOLIDO12.has(ch)) return true; for (const n of npcs) if (!n.some && !n.fantasma && Math.floor(n.px / 16) === tx && Math.floor((n.py - 4) / 16) === ty && !(Math.abs(n.px - P.x) < 16 && Math.abs(n.py - P.y) < 16)) return true; return false; };   /* v55: quem está colado em você não te prende (você sempre consegue se afastar); fantasma não bloqueia */
   const livre = (px, py) => { for (const [ax, ay] of [[-5, -4], [5, -4], [-5, 0], [5, 0]]) if (solido(Math.floor((px + ax) / 16), Math.floor((py + ay) / 16))) return false; return true; };
   const opDe = ks => { for (const k of ks || []) { const i = ops.findIndex(o => o.k === k); if (i >= 0) return i; } return -1; };
   const alvo = () => {
@@ -23870,7 +23873,7 @@ async function retomar35() {
   if (!RET35) { RET35 = true; try { await retomar35(); } catch (e) { console.error(e); } }
   return _sd35.apply(this, arguments); }; }
 // versão na tela de título (para saber se o aparelho já pegou a atualização)
-const VERSAO3 = 'v54';
+const VERSAO3 = 'v55';
 { const _dt36 = drawTitle3; drawTitle3 = function () { const r = _dt36.apply(this, arguments); try { txt(VERSAO3, W - 4, H - 11, { align: 'right', col: 'rgba(200,190,255,0.55)' }); } catch (e) { } return r; }; }
 
 // ================= T3 v38: A TAMPINHA ANDA PELO VALE E PELA CASA =================
@@ -24665,7 +24668,7 @@ async function arquivar48(u) {
 // SAVE3 para 'renasci_t4_v1'). A herança é o SAVE INTEIRO da T3 ('renasci_t3_v1'), lido do mesmo aparelho/site: nomes,
 // criaturas, Guardados, a nação, as escolhas. Sem save da T3: o resumo de escolhas (nação, Ada, lembranças, Tiago, Caixa).
 // UM ANO DEPOIS da T3. Nível mínimo 100 (um ano de treino; quem vem sem save começa no 100).
-const VERSAO4 = 'v23';
+const VERSAO4 = 'v24';
 const SAVE_T3_4 = 'renasci_t3_v1';
 const temSaveT3_4 = () => { try { return !!localStorage.getItem(SAVE_T3_4); } catch (e) { return false; } };
 function lerSaveT3_4() { try { const s = localStorage.getItem(SAVE_T3_4); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
@@ -26969,6 +26972,7 @@ const dentroBau4 = p => { try { if (p === 'caixa45') return !diaCx45(); return n
   if (dentroBau4(n.p)) { n.some = true; n.mov = false; return; }
   const R = rotHora4(n); if (R.r === 'casa') { n.some = true; n.mov = false; return; }
   if (n.some) { n.some = false; if (CID12.P) { n.px = CID12.P.x + 12; n.py = CID12.P.y + 2; } n._poof = 30; }   // volta saindo da tampa, do seu lado
+  if (n.p === 'caixa45') n.fantasma = true;   // v24: ela anda colada em você: não pode te prender
   if (n.p === 'caixa45' && R.r[0][2] === 'segue' && CID12.P) {   // anda atrás de você, dançando
     const P = CID12.P, dx = P.x - 14 - n.px, dy = P.y + 6 - n.py, d = Math.hypot(dx, dy);
     if (d > 260) { n.px = P.x - 14; n.py = P.y + 6; }
@@ -27215,6 +27219,13 @@ function cresceGuardado4(g, B) {
 { const T = TEC3.invocarGuardado46; if (T) { const _rg = T.run; T.run = async function (u) { const antes = new Set(AR.u); const r = await _rg.apply(this, arguments);
   try { for (const g of AR.u) if (!antes.has(g) && g.lado === 'p' && (g.guardado || g.invocada) && g.id !== 'filhote') { cresceGuardado4(g, u); num(g, 'CRESCEU COM O BAÚ', '#ffd890'); } } catch (e) { }
   return r; }; } }
+
+// 6) "a ampulheta não estava disponível em Invocar Guardado": a técnica só aparece com G.flags.c5Amp3, e o Cap. 7 da T3
+//    escondia a Ampulheta com G.flags.c7Sep (a separação). Na T4 a separação acabou e quem tem a Ampulheta (c5Fim3, ou já deu
+//    nome a ela) sempre pode chamá-la. Arruma saves que vieram da T3 com essas marcas tortas.
+function arrumaAmp4() { const F = G.flags; if (!F) return; if (F.t4) F.c7Sep = false; if (F.c5Fim3 || F.nomeAmp3) F.c5Amp3 = true; }
+{ const _a3a = arena3; arena3 = function () { arrumaAmp4(); return _a3a.apply(this, arguments); }; }
+{ const _r4a = reino4; reino4 = async function () { arrumaAmp4(); return _r4a.apply(this, arguments); }; }
 
 // ================= T4: o CAIO entra no time de vez =================
 // Pedido do usuário: "pense em pelo menos um personagem para entrar no time". O Caio (Cap. 2) passa a ser membro do grupo
