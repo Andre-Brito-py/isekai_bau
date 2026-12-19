@@ -191,7 +191,9 @@ HG={
  'sino':[[6,12,[[38,42,'martelar',800,'up'],[41,42,'olhar',300,'up']]],[12,17,[[31,12,'olhar',1200,'down'],[29,12,'olhar',400,'left']]],
          [17,22,[[37,28,'olhar',1200,'down']]],[22,30,'casa']],
  'caixa45':[[7,19,[[35,26,'segue',600,'down']]],[19,31,'casa']]}
-for k,(x,y) in {'amp':(8,11),'sino':(38,42),'caixa45':(35,26)}.items():
+HG['urnaL']=[[6,10,[[14,50,'olhar',700,'down'],[9,49,'olhar',500,'down']]],[10,14,[[30,27,'sentar',900,'down'],[40,27,'olhar',500,'down']]],
+              [14,18,[[37,25,'sentar',1200,'down']]],[18,22,[[9,11,'olhar',900,'up'],[11,11,'olhar',400,'up']]],[22,30,'casa']]
+for k,(x,y) in {'amp':(8,11),'sino':(38,42),'caixa45':(35,26),'urnaL':(30,27)}.items():
     m.npc('g4_'+k,k,x,y,'',ks=['srv4_g_'+k],horas=HG[k],cond='g4_'+k)
     for h in HG[k]:
         if h[2]!='casa':

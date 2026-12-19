@@ -11,7 +11,7 @@
 GRUPO12.forja4 = ['forjaBoca', 'forjaCidade', 'forjaCoracao'];
 Object.assign(TEMA12.forja.cor, { ',': '#7a6a5a', 'v': '#5a4a42' });
 COND4.duda4 = () => (G.flags.c3s4 || 0) >= 2;
-const nomeUrna4 = () => 'a Urna';
+const nomeUrna4 = () => (G.flags && G.flags.urnaNome4) || 'a Urna';
 // ---------- arte ----------
 function urnaArt4(f, s) { const k = 'urna4' + (f % 3) + (s || ''); if (A3[k]) return A3[k]; const P = new Pix(44, 56), b = f % 3, B = ramp('#a8783a');
   P.ball(22, 38, 16, 16, B, { amb: 0.45 }); P.rect(12, 18, 20, 6, B[2]); P.rect(10, 16, 24, 3, B[3]); P.rect(14, 52, 16, 4, B[1]);
