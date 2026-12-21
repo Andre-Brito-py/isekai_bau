@@ -147,7 +147,7 @@ async function onibus4() {
     return SERV5[q](); }
   if (k === 'onibus4') return onibus4();
   if (k === 'estufa4') return say(hora4h() >= 18 || hora4h() < 6 ? '* Dentro da estufa é verão o ano inteiro. O Musgo dorme encostado na parede de vidro, com um passarinho no ombro.' : '* Dentro da estufa é verão o ano inteiro: tomate, ervas, e a flor azul que ninguém do reino conhece.');
-  if (k.startsWith('srv4_')) { const q = k.slice(5);
+  if (k.startsWith('srv4_') && FALA31_4[k.slice(5)]) { const q = k.slice(5);
     if (q === 'marlene19' || q === 'valdir19') return casal4(q);
     if (q === 'cidaGata') { await fala31_4(q); return fofocaCida4(); }
     if (q === 'musgo') { await fala31_4(q); return colheitaMusgo4(); }

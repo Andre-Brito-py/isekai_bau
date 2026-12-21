@@ -163,6 +163,8 @@
    (foto5); Loja de Cacos, Pousada, Mascareiro (Máscara da Corte), 4 baús. Estados que NÃO existem: 'cego', 'sangrando'.
    Calibração (robô): comuns vencem custando caro; Sentinela ~2/3; a Cópia perdeu 3/3 com 9000 de vida (20–36% restando) →
    baixada para 7800.
+ v31: BUG da Cinza no mapa (travava o jogo): os wrappers de usarReino4 da Rua do 31 ('srv4_*') e dos guardados ('srv4_g_*')
+   engoliam a chave 'srv4_g_urnaL' e quebravam. Agora cada um só pega as chaves que conhece; o laço do reino4 tem try/catch.
  TIME (t4_time.js, pedido do usuário): o CAIO entra no grupo DE VEZ depois do Cap. 2 (caioTime4; membro 'caio', Formação,
    Luvas de Goleiro, Mordida/Uivo/Faro, Defesa de Goleiro no nível 108). Os outros amigos seguem aliados de capítulo.
  A NOITE DOS SEIS (pedido do usuário: "os amigos devem se reunir para falar com o baú"): abre o Cap. 6, ANTES do Conselho.

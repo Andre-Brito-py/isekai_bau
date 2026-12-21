@@ -234,7 +234,7 @@ async function reino4() {
     const grupo = REINO4.grupo || 'reino4', ops = opsReino4().concat(typeof opsRegiao4 === 'function' ? opsRegiao4(grupo) : []); REINO4.anda = true; let i;
     try { CID12.ativo = true; i = await cidade12(grupo, ops); } finally { CID12.ativo = false; REINO4.anda = false; }
     if (i == null || i < 0) continue;
-    const k = ops[i].k; await usarReino4(k); salvar3();
+    const k = ops[i].k; try { await usarReino4(k); } catch (e) { console.error('usarReino4', k, e); UI.stack.length = 0; } salvar3();
     if (REINO4.sair) { REINO4.sair = false; return; }
   }
 }

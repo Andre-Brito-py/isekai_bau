@@ -80,5 +80,5 @@ async function grimorio4() {
 }
 { const _usG = usarReino4; usarReino4 = async function (k) {
   if (k === 'grim4') return grimorio4();
-  if (k.startsWith('srv4_g_')) return falaGuardado4(k.slice(7));
+  if (k.startsWith('srv4_g_') && FALA_G4[k.slice(7)]) return falaGuardado4(k.slice(7));
   return _usG.apply(this, arguments); }; }

@@ -168,6 +168,8 @@
    (foto5); Loja de Cacos, Pousada, Mascareiro (Máscara da Corte), 4 baús. Estados que NÃO existem: 'cego', 'sangrando'.
    Calibração (robô): comuns vencem custando caro; Sentinela ~2/3; a Cópia perdeu 3/3 com 9000 de vida (20–36% restando) →
    baixada para 7800.
+ v31: BUG da Cinza no mapa (travava o jogo): os wrappers de usarReino4 da Rua do 31 ('srv4_*') e dos guardados ('srv4_g_*')
+   engoliam a chave 'srv4_g_urnaL' e quebravam. Agora cada um só pega as chaves que conhece; o laço do reino4 tem try/catch.
  TIME (t4_time.js, pedido do usuário): o CAIO entra no grupo DE VEZ depois do Cap. 2 (caioTime4; membro 'caio', Formação,
    Luvas de Goleiro, Mordida/Uivo/Faro, Defesa de Goleiro no nível 108). Os outros amigos seguem aliados de capítulo.
  A NOITE DOS SEIS (pedido do usuário: "os amigos devem se reunir para falar com o baú"): abre o Cap. 6, ANTES do Conselho.
@@ -24719,7 +24721,7 @@ async function arquivar48(u) {
 // SAVE3 para 'renasci_t4_v1'). A herança é o SAVE INTEIRO da T3 ('renasci_t3_v1'), lido do mesmo aparelho/site: nomes,
 // criaturas, Guardados, a nação, as escolhas. Sem save da T3: o resumo de escolhas (nação, Ada, lembranças, Tiago, Caixa).
 // UM ANO DEPOIS da T3. Nível mínimo 100 (um ano de treino; quem vem sem save começa no 100).
-const VERSAO4 = 'v30';
+const VERSAO4 = 'v31';
 const SAVE_T3_4 = 'renasci_t3_v1';
 const temSaveT3_4 = () => { try { return !!localStorage.getItem(SAVE_T3_4); } catch (e) { return false; } };
 function lerSaveT3_4() { try { const s = localStorage.getItem(SAVE_T3_4); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
@@ -25104,7 +25106,7 @@ async function reino4() {
     const grupo = REINO4.grupo || 'reino4', ops = opsReino4().concat(typeof opsRegiao4 === 'function' ? opsRegiao4(grupo) : []); REINO4.anda = true; let i;
     try { CID12.ativo = true; i = await cidade12(grupo, ops); } finally { CID12.ativo = false; REINO4.anda = false; }
     if (i == null || i < 0) continue;
-    const k = ops[i].k; await usarReino4(k); salvar3();
+    const k = ops[i].k; try { await usarReino4(k); } catch (e) { console.error('usarReino4', k, e); UI.stack.length = 0; } salvar3();
     if (REINO4.sair) { REINO4.sair = false; return; }
   }
 }
@@ -26974,7 +26976,7 @@ async function onibus4() {
     return SERV5[q](); }
   if (k === 'onibus4') return onibus4();
   if (k === 'estufa4') return say(hora4h() >= 18 || hora4h() < 6 ? '* Dentro da estufa é verão o ano inteiro. O Musgo dorme encostado na parede de vidro, com um passarinho no ombro.' : '* Dentro da estufa é verão o ano inteiro: tomate, ervas, e a flor azul que ninguém do reino conhece.');
-  if (k.startsWith('srv4_')) { const q = k.slice(5);
+  if (k.startsWith('srv4_') && FALA31_4[k.slice(5)]) { const q = k.slice(5);
     if (q === 'marlene19' || q === 'valdir19') return casal4(q);
     if (q === 'cidaGata') { await fala31_4(q); return fofocaCida4(); }
     if (q === 'musgo') { await fala31_4(q); return colheitaMusgo4(); }
@@ -27174,7 +27176,7 @@ async function grimorio4() {
 }
 { const _usG = usarReino4; usarReino4 = async function (k) {
   if (k === 'grim4') return grimorio4();
-  if (k.startsWith('srv4_g_')) return falaGuardado4(k.slice(7));
+  if (k.startsWith('srv4_g_') && FALA_G4[k.slice(7)]) return falaGuardado4(k.slice(7));
   return _usG.apply(this, arguments); }; }
 
 // ================= T4 v22: AS CRIATURAS NA T4 (pergunta do usuário: "as criaturas continuam capturáveis nessa T4?") =================
