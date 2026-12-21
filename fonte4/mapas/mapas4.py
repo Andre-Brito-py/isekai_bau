@@ -557,6 +557,87 @@ m.d('bauTesouro',38,28); m.spot(38,28,'Um baú de mestre',fn='tesouro_fc1')
 m.npc('fh1','salamandra4',16,25,'',rot=[[16,25,'vigiar',200,'left'],[22,25,'vigiar',200,'right']],luta='salamandras2')
 m.npc('fh2','prendidoA4',30,25,'',rot=[[30,25,'vigiar',200,'right'],[36,25,'vigiar',200,'right']],luta='mineirosP2')
 m.fim('forjaCoracao','Fundo-de-Forja · o Coração','forja',[9,27])
+# ======================= SALGEMA (T4 Cap. 4): o mar que parou de cantar =======================
+# Tiles: 's' areia/sal · ',' pedra de sal · 'p' salinas · '.' madeira (cais) · '~' mar parado · 'r' rocha · 'B' chão de gruta
+# A MARÉ (t4_cap4.js, MARE4): retângulos que viram ÁGUA na maré alta e AREIA na baixa. Os mapas aqui são desenhados na
+# maré BAIXA (para a validação); o jogo põe a maré alta por cima até o Beto ensinar a baixar.
+m=M(60,40,'s'); g=m.g
+R(g,0,0,60,2,'r'); R(g,0,38,60,2,'r'); R(g,0,0,2,40,'r'); R(g,50,2,10,36,'~')
+R(g,0,29,2,4,'s')
+R(g,2,18,48,2,','); R(g,24,2,2,36,','); R(g,44,26,12,3,'.'); R(g,46,10,10,2,'.'); R(g,26,26,18,2,',')
+m.predio(4,3,7,8,'casaLanterna','O Farol do Mestre Bento',7,ks=['farol4'],placa='FAROL')
+m.predio(13,3,10,8,'capela','O Santuário de Concha',18,ks=['santa4'],placa='')
+m.predio(28,3,9,6,'taverna','A Rede Vazia',32,ks=['tavernaS'],placa='TAVERNA')
+m.predio(39,3,8,6,'sobradoA','Casa',None)
+m.predio(28,21,10,5,'armazem','O Mercado do Sal',33,ks=['mercadoS'],placa='SAL')
+m.predio(39,30,9,6,'alfandega','A Capitania',43,ks=['capitania4'],placa='CAPITANIA')
+m.predio(4,22,8,6,'sobradoA','Casa',None); m.predio(14,22,8,6,'sobrado','Casa',None); m.predio(4,31,8,6,'sobradoB','Casa',None)
+R(g,14,30,9,6,'p'); m.spot(18,29,'As salinas',w=3,ks=['salinas4'])
+m.d('marco',27,20); m.spot(27,20,'Marco (salvar)',fn='marco4')
+m.d('barcoEncalhado',51,14,3,2,solid=False); m.d('barcoEncalhado',53,33,3,2,solid=False)
+m.spot(54,28,'O navio do reino',ks=['navio4'])
+m.saida(0,29,2,4,'A Praia do Caderno',para='praiaC',chega=[50,16])
+m.npc('celeste','santa',18,12,'celeste4',rot=[[18,12,'ler',900,'down'],[21,13,'olhar',300,'down']],ks=['santa4'])
+m.npc('bento','bento',7,12,'bento4',rot=[[7,12,'olhar',900,'up'],[9,13,'olhar',300,'right']],ks=['farol4'])
+m.npc('salineira','lavadeira',18,32,'salineira4',rot=[[16,32,'varrer',500,'down'],[21,33,'varrer',500,'down']])
+m.npc('pescS1','pescador',48,27,'pescadorS4',rot=[[48,27,'olhar',900,'right'],[45,27,'sentar',600,'right']])
+m.npc('pescS2','pescador',50,11,'pescadorS4',rot=[[50,11,'sentar',900,'right']])
+m.npc('velhaS','velha',30,19,'velhaS4',rot=[[30,19,'olhar',700,'down'],[20,19,'olhar',500,'left']])
+m.npc('criancaS','crianca',36,27,'criancaS4',rot=[[36,27,'brincar',400,'down'],[30,27,'brincar',400,'down']])
+m.fim('salgemaP','Salgema · o porto','salgema',[47,27])
+
+m=M(54,32,'s'); g=m.g
+R(g,0,0,54,4,'r'); R(g,52,0,2,32,'r'); R(g,0,0,2,20,'r'); R(g,0,27,54,5,'~')
+R(g,52,14,2,4,','); R(g,0,22,2,3,'s')
+for x in range(2,52):
+    if (x*7)%11<3: g[4][x]='r'
+m.predio(8,6,7,5,'estaleiro','A cabana de madeira de barco',11,ks=['cabanaBeto'],placa='')
+R(g,10,11,3,1,'s')
+m.d('pedraMare',24,17); m.spot(24,18,'A pedra da maré',ks=['mare4'])
+for i,(x,y) in enumerate([(30,9),(40,12),(18,14)]): m.d('desenhoAreia',x,y,solid=False); m.spot(x,y,'Um desenho na areia',fn='desenho4_'+str(i+1))
+m.d('bauTesouro',20,24); m.spot(20,24,'Um baú meio enterrado',fn='tesouro_pc1')
+m.d('poca',12,24,solid=False); m.d('poca',34,23,solid=False); m.d('poca',44,25,solid=False)
+m.saida(52,14,2,4,'Salgema',para='salgemaP',chega=[3,31])
+m.saida(0,22,2,3,'As Grutas do Sal',para='grutasS',chega=[50,17])
+m.npc('pc1','caranguejoS4',32,15,'',rot=[[32,15,'vigiar',200,'right'],[40,16,'vigiar',200,'left']],luta='caranguejos4')
+m.npc('pc2','gaivotaS4',42,8,'',rot=[[42,8,'vigiar',200,'right'],[48,9,'vigiar',200,'left']],luta='gaivotas4')
+m.fim('praiaC','Salgema · a Praia do Caderno','salgema',[48,16])
+
+m=M(54,36,'B'); g=m.g
+R(g,0,0,54,36,'r')
+R(g,40,14,12,6,'B'); R(g,52,15,2,4,'B')            # a entrada (da praia)
+R(g,26,12,14,10,'B')                                # o salão da pedra da maré
+R(g,8,4,18,7,'B'); R(g,0,5,8,3,'B')                 # ao norte-oeste: a saída para o Recife
+R(g,16,11,4,6,'B'); R(g,19,14,8,3,'B')               # ligação norte
+R(g,6,22,20,10,'B')                                 # o Coração do Sopro (sudoeste)
+R(g,20,17,8,6,'B')                                  # ligação sul
+for (x,y) in [(29,14),(35,19),(12,7),(22,6),(10,26),(20,29)]: g[y][x]='r'
+m.d('pedraMare',33,13); m.spot(33,14,'A pedra da maré',ks=['mare4'])
+m.predio(10,23,8,4,'coracaoSopro','O Coração do Sopro',14,ks=['sopro4'],placa='')
+m.d('bauTesouro',44,15); m.spot(44,15,'Um baú de naufrágio',fn='tesouro_gs1')
+m.d('bauTesouro',24,30); m.spot(24,30,'Um baú de naufrágio',fn='tesouro_gs2')
+m.d('marco',38,20); m.spot(38,20,'Marco (salvar)',fn='marco4')
+m.saida(52,15,2,4,'A Praia do Caderno',para='praiaC',chega=[3,23])
+m.saida(0,5,2,3,'O Recife dos Piratas',para='recife',chega=[36,14])
+m.npc('gs1','afogadoP4',30,16,'',rot=[[30,16,'vigiar',200,'right'],[37,16,'vigiar',200,'left']],luta='afogados4')
+m.npc('gs2','enguiaP4',14,6,'',rot=[[14,6,'vigiar',200,'right'],[22,8,'vigiar',200,'left']],luta='enguias4')
+m.npc('gs3','afogadoP4',18,28,'',rot=[[18,28,'vigiar',200,'right'],[23,26,'vigiar',200,'left']],luta='afogados4b')
+m.fim('grutasS','Salgema · as Grutas do Sal','grutaSal',[48,17])
+
+m=M(40,30,'s'); g=m.g
+R(g,0,0,40,2,'r'); R(g,0,28,40,2,'~'); R(g,0,0,2,30,'~'); R(g,2,22,36,6,'~')
+for (x,y,w,h) in [(4,4,4,3),(30,4,5,3),(12,18,3,2),(26,18,4,3)]: R(g,x,y,w,h,'r')
+R(g,38,13,2,3,'s')
+m.d('naufragio',14,6,8,4); m.spot(18,10,'O navio virado (o acampamento)',ks=['marola4'])
+m.d('fogueiraP',20,14,solid=False)
+m.d('bauTesouro',6,10); m.spot(6,10,'O baú dos piratas',fn='tesouro_rc1')
+m.saida(38,13,2,3,'As Grutas do Sal',para='grutasS',chega=[2,6])
+m.npc('marola','marola',19,12,'marola4',rot=[[19,12,'olhar',900,'down'],[22,13,'olhar',400,'left']],ks=['marola4'])
+m.npc('pirata1','pirata',16,15,'piratas4',rot=[[16,15,'sentar',800,'right'],[12,14,'olhar',400,'left']])
+m.npc('pirata2','pirata2',25,14,'piratas4',rot=[[25,14,'olhar',800,'left'],[28,12,'olhar',400,'up']])
+m.npc('pirata3','pirata',10,16,'piratas4',rot=[[10,16,'carregar',500,'right'],[24,17,'carregar',500,'right']])
+m.fim('recife','Salgema · o Recife dos Piratas','salgema',[35,14])
+
 # ======================= validação =======================
 def andavel(c): return c not in SOLID and c!='X'
 ok=True

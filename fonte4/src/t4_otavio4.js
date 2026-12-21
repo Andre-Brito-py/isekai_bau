@@ -17,7 +17,8 @@ const FALA_OT4 = ['Um ano de Capital e eu ainda não me acostumo com teto. Teto 
 function estrelas4() { const F = G.flags; return [
   { nm: 'A estrela do Vau', ok: (F.c4s || 0) >= 5, d: 'parou quando o Colosso subiu o rio; voltou a piscar quando ele caiu.' },
   { nm: 'A estrela do Norte', ok: (F.c2s4 || 0) >= 4, d: 'a que não piscava na lua cheia. A Pele Velha.' },
-  { nm: 'A estrela do Leste', ok: (F.c3s4 || 0) >= 4, d: 'em cima da montanha dos anões. A duna parada.' }]; }
+  { nm: 'A estrela do Leste', ok: (F.c3s4 || 0) >= 4, d: 'em cima da montanha dos anões. A duna parada.' },
+  { nm: 'A estrela do Oeste', ok: (F.c4m4 || 0) >= 6, d: 'em cima do mar de Salgema. Voltou a piscar no mesmo instante em que o mar voltou a cantar.' }]; }
 async function lerCeu4() {
   const E = estrelas4(), H = histT4_4(), n = E.filter(e => e.ok).length;
   await say('Olha pela luneta. — Não, não para a lua. Para as que NÃO piscam. Eu chamo de estrelas paradas. Cada uma em cima de um lugar onde alguma coisa parou de respirar.', 'otavio');
