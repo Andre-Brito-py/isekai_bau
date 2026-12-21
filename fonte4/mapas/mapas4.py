@@ -124,6 +124,8 @@ for x in (59,72,81): R(g,x,41,1,3,',')
 # ---- enfeites ----
 m.d('coreto',33,24,5,1,solid=False); R(g,33,21,5,4,'W'); m.d('chafariz',28,25,2,2); m.d('estatua',42,25,2,2)
 m.d('quadro',36,27); m.spot(36,27,'Quadro de avisos',ks=['hist'])
+m.spot(35,25,'A praça do coreto (a fogueira)',ks=['fogueira6'])
+m.spot(84,44,'A saída do leste (o Campo dos Refugiados)',ks=['campo6'])
 m.d('marco',31,27); m.spot(31,27,'O Marco (salvar)',fn='marco4')
 m.d('bandeira',35,13); m.d('bandeira',22,4); m.d('bandeira',66,4)
 postes(m,[(21,30),(27,29),(44,29),(47,33),(53,29),(63,33),(67,29),(76,33),(84,29),(10,33),(17,29),(21,44),(30,46),(40,43),(53,46),(63,43),(76,46),(21,17),(25,13),(45,13),(63,17),(67,13),(21,9),(67,9)])
@@ -739,6 +741,100 @@ for (x,y) in [(5,4),(30,4),(5,12),(30,12),(5,18),(30,18)]: m.d('espelhoParede',x
 for (x,y) in [(9,12),(26,12),(9,17),(26,17)]: m.d('estatuaV',x,y)
 m.saida(16,23,4,1,'O Salão dos Espelhos',para='vidroD',chega=[27,2])
 m.fim('vidroE','Floresta de Vidro · o Trono dos Rostos','vidroEsc',[18,20])
+
+
+# ======================= CAP. 6 — O CONSELHO DAS OITO CADEIRAS =======================
+# A FOGUEIRA DOS SEIS (a praça da Capital, noite de São João): os cinco amigos em volta do fogo; falar com cada um.
+m=M(40,26,';'); g=m.g
+R(g,0,0,40,2,'X'); R(g,0,0,1,26,'X'); R(g,39,0,1,26,'X'); R(g,0,24,40,2,'X'); R(g,18,24,4,2,',')
+R(g,10,7,20,13,','); R(g,18,20,4,4,',')
+m.d('fogueiraSJ',19,12,2,2); m.d('bandeirasSJ',4,3,32,1,solid=False)
+for (x,y) in [(4,6),(34,6),(4,18),(34,18)]: m.d('barracaSJ',x,y,3,2)
+for (x,y) in [(2,10),(37,10),(2,21),(37,21),(8,3),(31,3)]: m.d('arvore',x,y)
+m.d('marco',22,21); m.spot(22,21,'O Marco (salvar)',fn='marco4')
+m.saida(18,25,4,1,'A Capital (a praça)',ks=['volta6'])
+for k,p,x,y in [('caio','caioL',15,11),('duda','dudaA',24,11),('beto','betoA',15,15),('nando','nandoA',24,15),('rafa','rafaA',19,17)]:
+    m.npc('am6_'+k,p,x,y,'',rot=[[x,y,'olhar',900,'down']],ks=['amigo6_'+k],cond='am6_'+k)
+for i,(x,y) in enumerate([(6,9),(9,20),(30,20),(33,9)]):
+    m.npc('quad6_'+str(i),['dancarina','camponesa','passante','velho'][i],x,y,'quadrilha6',rot=[[x,y,'olhar',300,'right'],[x+2,y,'olhar',300,'left']])
+m.fim('fogueira6','A praça · a fogueira de São João','reino',[20,22])
+
+# AUREN viva (a avenida das Coroas) — o Salão das Oito Cadeiras no alto
+def auren(m,viva):
+    g=m.g
+    R(g,0,0,64,2,'X'); R(g,0,0,1,40,'X'); R(g,63,0,1,40,'X'); R(g,0,38,64,2,'X'); R(g,30,38,4,2,',')
+    R(g,30,14,4,24,','); R(g,4,24,56,3,','); R(g,4,33,56,2,',')
+    m.predio(22,2,20,11,'salaoPilares','O Salão das Oito Cadeiras',32,ks=['salao6'],placa='')
+    R(g,30,13,4,1,',')
+    m.predio(6,16,9,6,'sobradoB','A Estalagem da Coroa Torta',10,ks=['estalagem6'],placa='ESTALAGEM'); R(g,10,22,1,2,',')
+    m.predio(48,16,9,6,'loja','O Empório Real',52,ks=['emporio6'],placa='EMPÓRIO',cor='#c8a030'); R(g,52,22,1,2,',')
+    m.predio(6,27,9,6,'banco','O Grande Arquivo',10,ks=['arquivo6'],placa='ARQUIVO'); R(g,10,33,1,0,',')
+    m.predio(48,27,9,6,'correio','A Casa dos Lobos',52,ks=['lobos6'],placa='')
+    m.predio(18,27,8,6,'sobradoB','Casa',None); m.predio(38,27,8,6,'sobradoB','Casa',None)
+    m.predio(18,16,8,6,'sobradoB','Casa',None); m.predio(38,16,8,6,'sobradoB','Casa',None)
+    m.d('chafariz',26,23,2,2) if False else None
+    for (x,y) in [(4,4),(10,4),(50,4),(58,4),(4,13),(59,13),(16,36),(46,36),(4,36),(59,36)]: m.d('arvore',x,y)
+    m.d('estatua',27,14,2,2); m.d('estatua',35,14,2,2)
+    m.d('marco',34,35); m.spot(34,35,'O Marco (salvar)',fn='marco4')
+auren_m=m=M(64,40,';'); auren(m,True)
+m.saida(30,39,4,1,'A estrada (voltar ao reino)',ks=['voltaAuren6'])
+for i,(p,x,y,f) in enumerate([('passante',20,25,'auren6'),('dama',44,25,'auren6'),('velho',36,34,'auren6'),('crianca',26,34,'auren6'),('loboM',50,25,'lobos6'),('anaoG',14,25,'anoes6'),('elfoG',40,34,'elfos6'),('pescador',8,34,'salgema6')]):
+    m.npc('au6_'+str(i),p,x,y,f,rot=[[x,y,'olhar',600,'down'],[x+3,y,'olhar',400,'left']])
+m.npc('guardaSalao1','guarda',29,13,'guardaSalao6',rot=[[29,13,'vigiar',900,'down']])
+m.npc('guardaSalao2','guarda',34,13,'guardaSalao6',rot=[[34,13,'vigiar',900,'down']])
+m.fim('aurenR','Auren · a Avenida das Coroas','reino',[32,36])
+
+# O SALÃO DAS OITO CADEIRAS (dentro): as cadeiras em meia-lua, os Pilares perto das suas
+m=M(40,26,'X'); g=m.g
+R(g,2,2,36,22,','); R(g,18,24,4,2,',')
+cad=[(8,12),(10,8),(15,5),(20,4),(25,5),(30,8),(32,12),(20,14)]
+for i,(x,y) in enumerate(cad): m.d('cadeiraP',x,y,solid=True,i=i)
+m.d('mesaC',17,9,6,3); m.d('estandartes6',4,2,32,1,solid=False)
+m.spot(20,15,'A cadeira do baú',ks=['conselho6'])
+for k,p,x,y in [('brann','brannP',9,13),('kaarvo','kaarvoP',11,10),('santa','santaP',15,7),('durgo','durgoP',25,7),('ithrien','ithrienP',30,10),('dobrador','dobradorP',32,14)]:
+    m.npc('pil6_'+k,p,x,y,'',rot=[[x,y,'olhar',900,'down']],ks=['pilar6_'+k],cond='pil6')
+m.saida(18,25,4,1,'A Avenida das Coroas',para='aurenR',chega=[32,14])
+m.fim('salaoC','Auren · o Salão das Oito Cadeiras','salao6',[20,22])
+
+# AUREN PARADA (depois da Calmaria): a mesma cidade, sem fôlego; gente parada no meio do gesto (SOPRAR devolve)
+m=M(64,40,';'); auren(m,False)
+for i,(x,y) in enumerate([(20,25),(44,25),(36,34),(26,34),(14,25),(40,34),(8,34),(50,34)]):
+    m.npc('par6_'+str(i),'parado'+str(i%4),x,y,'',rot=[[x,y,'olhar',9999,'down']],ks=['soprar6_'+str(i)])
+m.npc('pp6_1','prendidoC',22,25,'',rot=[[22,25,'vigiar',200,'right'],[28,25,'vigiar',200,'left']],luta='prendidos6')
+m.npc('pp6_2','prendidoC',46,22,'',rot=[[46,22,'vigiar',200,'right'],[54,25,'vigiar',200,'left']],luta='prendidos6b')
+m.npc('pp6_3','sulP6',16,34,'',rot=[[16,34,'vigiar',200,'right'],[24,34,'vigiar',200,'left']],luta='ventoSul6')
+m.npc('pp6_4','prendidoC',36,20,'',rot=[[36,20,'vigiar',200,'right'],[40,22,'vigiar',200,'left']],luta='prendidos6')
+m.saida(30,39,4,1,'O Portão do Sul',para='portaoA',chega=[20,4])
+m.fim('aurenP','Auren · parada','parado6',[32,14])
+
+# O PORTÃO DO SUL (a fuga): o Arauto espera no arco
+m=M(40,28,';'); g=m.g
+R(g,0,0,40,2,'X'); R(g,0,0,1,28,'X'); R(g,39,0,1,28,'X'); R(g,0,26,40,2,'X'); R(g,18,0,4,2,',')
+R(g,18,2,4,24,','); R(g,6,12,28,3,',')
+m.d('arcoPortao6',14,20,12,4); R(g,14,20,5,4,'X'); R(g,21,20,5,4,'X')
+for (x,y) in [(4,4),(35,4),(4,22),(35,22),(8,8),(31,8)]: m.d('arvore',x,y)
+m.d('marco',24,5); m.spot(24,5,'O Marco (salvar)',fn='marco4')
+m.spot(20,19,'O arco do portão',ks=['arauto6'])
+m.d('bauTesouro',6,13); m.spot(6,13,'Um baú esquecido na fuga',fn='tesouro_pa1')
+m.saida(18,0,4,1,'Auren, parada',para='aurenP',chega=[32,36])
+m.npc('pa6_1','prendidoC',10,13,'',rot=[[10,13,'vigiar',200,'right'],[16,13,'vigiar',200,'left']],luta='prendidos6b')
+m.fim('portaoA','Auren · o Portão do Sul','parado6',[20,4])
+
+# O CAMPO DOS REFUGIADOS (fora do muro leste da Capital)
+m=M(56,36,';'); g=m.g
+R(g,0,0,56,1,'X'); R(g,55,0,1,36,'X'); R(g,0,35,56,1,'X'); R(g,0,0,1,36,'X'); R(g,0,16,1,4,',')
+R(g,1,16,50,3,','); R(g,26,3,3,30,',')
+for i,(x,y) in enumerate([(6,5),(14,5),(34,5),(42,5),(6,24),(14,24),(34,24),(42,24),(6,29),(42,29)]): m.d('tenda6',x,y,4,3)
+m.predio(18,4,6,5,'tendaG6','A Enfermaria',21,ks=['enfermaria6'],placa='')
+m.predio(32,12,7,4,'tendaG6','A Cozinha do Campo',35,ks=['cozinha6'],placa='')
+m.d('fogueiraP',30,21,solid=False); m.d('fogueiraP',12,21,solid=False)
+m.d('marco',24,20); m.spot(24,20,'O Marco (salvar)',fn='marco4')
+m.spot(50,30,'Atrás das tendas',fn='gato6')
+m.saida(0,16,1,4,'A Capital (a Estação)',ks=['voltaCampo6'])
+for i,(p,x,y,f,ks) in enumerate([('velho',22,18,'lider6',['campo6']),('lavadeira',10,19,'refug6',['menina6']),('crianca',12,19,'menina6f',['menina6']),('ferreiro',40,18,'refug6',['ferreiro6']),('dama',30,24,'refug6',None),('passante',18,26,'refug6',None),('camponesa',36,9,'refug6',None)]):
+    m.npc('rf6_'+str(i),p,x,y,f,rot=[[x,y,'olhar',700,'down']],ks=ks,cond='campo6')
+m.npc('betoE6','betoA',24,10,'',rot=[[24,10,'olhar',900,'down']],ks=['beto6e'],cond='campo6')
+m.fim('campoR','O Campo dos Refugiados','reino',[2,17])
 
 # ======================= validação =======================
 def andavel(c): return c not in SOLID and c!='X'
