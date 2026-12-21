@@ -72,3 +72,18 @@ Object.assign(TEC3, {
   u_cinza4: { quem: 'urnaG', cria: true, nm: 'Cinza que Lembra', ac: 3, pm: 0, rec: 1, alc: [1, 4], alvo: 'ali', d: 'Cura 22% de um aliado e tira os estados ruins.', run: async (u, o) => { const h = Math.round(o.mhp * 0.22); o.hp = Math.min(o.mhp, o.hp + h); limparEst3(o); num(o, '+' + h, '#8aff9a'); sfx('heal'); } },
   u_vigilia4: { quem: 'urnaG', cria: true, nm: 'Vigília', ac: 2, pm: 0, rec: 2, alvo: 'si', d: 'Todo aliado a até 2 casas ganha VELA (o próximo golpe sai pela metade).', run: async u => { for (const o of vivosU4('p').filter(o => ad(o, u) <= 2)) aplicarEst3(o, 'vela', 1, 100, true); sfx('guard'); falaArena('As brasas com rosto ficam de pé em volta de vocês.'); } }
 });
+// ---------- o GOLPE-LENDA da Urna (v32): só depois de NOMEADA (liberta), 1 por luta, como os outros guardados ----------
+// O ÚLTIMO ADEUS: os mortos dela devolvem os seus. Todo aliado CAÍDO levanta com 35% e VELA; todo inimigo leva x1,0 (mágico)
+// e fica FRACO por 2 (60%). Uma vez por LUTA, mesmo se ela for chamada de novo (AR.lendaUn4).
+TEC3.u_adeus4 = { quem: 'urnaG', cria: true, nm: 'O Último Adeus', ac: 5, pm: 0, rec: 99, alvo: 'si',
+  get lv() { return urnaLiberta4() ? 0 : 9999; },
+  get d() { return 'GOLPE-LENDA (1 por luta): os mortos de ' + (G.flags.urnaNome4 || 'a Urna') + ' devolvem os seus. Todo aliado CAÍDO levanta com 35% e VELA; todo inimigo leva x1,0 (mágico) e fica FRACO por 2 (60%).'; },
+  run: async (u) => {
+    if (AR.lendaUn4) { falaArena(u.nome + ': "...Eu já me despedi hoje. Uma vez por noite basta."'); sfx('cancel'); return; }
+    AR.lendaUn4 = true; shake(8); sfx('crit'); if (typeof corteSuper3 === 'function') await corteSuper3(u, 'O ÚLTIMO ADEUS');
+    for (const a of AR.u.filter(o => o.hp <= 0 && o.lado === 'p' && !o.capturado && !o.invocada)) {
+      if (AR.u.some(q => q !== a && q.hp > 0 && q.x === a.x && q.y === a.y)) { const [x, y] = livrePerto3(a.x, a.y); a.x = x; a.y = y; }
+      a.hp = Math.round(a.mhp * 0.35); a.st = {}; aplicarEst3(a, 'vela', 1, 100, true); num(a, 'DE PÉ!', '#ffd890'); if (!AR.fila.includes(a)) AR.fila.push(a); }
+    for (const o of vivosU4('e')) { await golpe(u, o, 1.0, true, true); if (o.hp > 0) aplicarEst3(o, 'fraco', 2, 60); }
+    poeira3(cxu(u), cyu(u) - 10, 40, '#ffb070', { v: 1.6 });
+    falaArena(u.nome + ': "Vão. Eu digo adeus por vocês. Eu sei dizer adeus. É a única coisa que eu sei."'); } };
