@@ -107,3 +107,11 @@ Object.assign(ARMA3, {
   urnaG: { nm: 'Brasa com Rosto', min: 1, max: 3, forma: 'unico', pow: 1.0, mag: true },
   sinoG: { nm: 'Badalo', min: 1, max: 1, forma: 'unico', pow: 1.0 }
 });
+// v33: RESISTÊNCIA A ESTADOS na T4. A T3 decide com um d20 (CD = 4 + chance/7; bônus do alvo = (TEN−8)/2, +5 se chefe), feito
+// para inimigos de TEN 8–20. Os inimigos da T4 têm TEN 20–90: um Caranguejo de TEN 40 ganhava +16 e resistia SEMPRE (o SONO da
+// Caixa nunca pegava). Agora, SÓ para inimigos, o bônus de TEN cai para (TEN−8)/10 (o chefe mantém o +5). Aliados: igual.
+// Exemplo, Cantiga de Ninar (45%): TEN 12 → ~45%; TEN 40 → ~30%. SONO em CHEFE: vale a chance escrita (Ninar 18%, Canção 28%).
+{ const _ae4 = aplicarEst3; aplicarEst3 = function (u, k, dur, base, quiet) {
+  if (!u || u.lado !== 'e' || base == null || base >= 100 || !AR) return _ae4.apply(this, arguments);
+  if (k === 'sono' && u.chefe) { if (Math.random() * 100 < base) return _ae4.call(this, u, k, dur, 100, quiet); if (!quiet) num(u, 'RESISTIU', '#c8c0d8'); return false; }   // chefe: a chance escrita na técnica, sem dado
+  const t0 = u.ten; u.ten = 8 + Math.max(0, (t0 || 8) - 8) / 5; try { return _ae4.apply(this, arguments); } finally { u.ten = t0; } }; }
