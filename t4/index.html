@@ -172,6 +172,10 @@
    engoliam a chave 'srv4_g_urnaL' e quebravam. Agora cada um só pega as chaves que conhece; o laço do reino4 tem try/catch.
  v32: a Urna NOMEADA ganha o GOLPE-LENDA 'O Último Adeus' (TEC3.u_adeus4; só liberta; 1 por luta via AR.lendaUn4): aliados
    caídos levantam com 35% + VELA; inimigos x1,0 mágico + FRACO 2 (60%).
+ v33: AUDITORIA dos guardados (atributo de cada golpe): Ampulheta MÁGICA (básico Ponteiro de Areia mag, Areia nos Olhos mag) ok;
+   Sino FÍSICO (Badalada, Dobre) ok; Caixa MÁGICA (Pirueta mag) ok; Urna MÁGICA (Fogo dos Mortos, Último Adeus mag) ok. ERRO achado:
+   Caixa/Urna/Sino não tinham ARMA3 e o básico virava a Mordida FÍSICA do baú. Agora: caixaG 'Nota Aguda' mag, urnaG 'Brasa com
+   Rosto' mag (alcance 1-3), sinoG 'Badalo' físico.
  TIME (t4_time.js, pedido do usuário): o CAIO entra no grupo DE VEZ depois do Cap. 2 (caioTime4; membro 'caio', Formação,
    Luvas de Goleiro, Mordida/Uivo/Faro, Defesa de Goleiro no nível 108). Os outros amigos seguem aliados de capítulo.
  A NOITE DOS SEIS (pedido do usuário: "os amigos devem se reunir para falar com o baú"): abre o Cap. 6, ANTES do Conselho.
@@ -24723,7 +24727,7 @@ async function arquivar48(u) {
 // SAVE3 para 'renasci_t4_v1'). A herança é o SAVE INTEIRO da T3 ('renasci_t3_v1'), lido do mesmo aparelho/site: nomes,
 // criaturas, Guardados, a nação, as escolhas. Sem save da T3: o resumo de escolhas (nação, Ada, lembranças, Tiago, Caixa).
 // UM ANO DEPOIS da T3. Nível mínimo 100 (um ano de treino; quem vem sem save começa no 100).
-const VERSAO4 = 'v32';
+const VERSAO4 = 'v33';
 const SAVE_T3_4 = 'renasci_t3_v1';
 const temSaveT3_4 = () => { try { return !!localStorage.getItem(SAVE_T3_4); } catch (e) { return false; } };
 function lerSaveT3_4() { try { const s = localStorage.getItem(SAVE_T3_4); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
@@ -28325,6 +28329,13 @@ function cresceGuardado4(g, B) {
 function arrumaAmp4() { const F = G.flags; if (!F) return; if (F.t4) F.c7Sep = false; if (F.c5Fim3 || F.nomeAmp3) F.c5Amp3 = true; }
 { const _a3a = arena3; arena3 = function () { arrumaAmp4(); return _a3a.apply(this, arguments); }; }
 EVT4.push(async function () {  /* _r4a */ arrumaAmp4(); });
+// v33: ATAQUE BÁSICO de cada guardado no atributo certo. Sem ARMA3 própria, a Caixa, o Sino e a Urna usavam a "Mordida" do baú
+// (FÍSICA). A Caixa e a Urna são MÁGICAS (atkM alto, atkF baixo): o básico delas batia fraco. O Sino é físico (só ganha nome).
+Object.assign(ARMA3, {
+  caixaG: { nm: 'Nota Aguda', min: 1, max: 3, forma: 'unico', pow: 1.0, mag: true },
+  urnaG: { nm: 'Brasa com Rosto', min: 1, max: 3, forma: 'unico', pow: 1.0, mag: true },
+  sinoG: { nm: 'Badalo', min: 1, max: 1, forma: 'unico', pow: 1.0 }
+});
 
 // ================= T4: o CAIO entra no time de vez =================
 // Pedido do usuário: "pense em pelo menos um personagem para entrar no time". O Caio (Cap. 2) passa a ser membro do grupo

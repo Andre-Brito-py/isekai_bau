@@ -100,3 +100,10 @@ function cresceGuardado4(g, B) {
 function arrumaAmp4() { const F = G.flags; if (!F) return; if (F.t4) F.c7Sep = false; if (F.c5Fim3 || F.nomeAmp3) F.c5Amp3 = true; }
 { const _a3a = arena3; arena3 = function () { arrumaAmp4(); return _a3a.apply(this, arguments); }; }
 EVT4.push(async function () {  /* _r4a */ arrumaAmp4(); });
+// v33: ATAQUE BÁSICO de cada guardado no atributo certo. Sem ARMA3 própria, a Caixa, o Sino e a Urna usavam a "Mordida" do baú
+// (FÍSICA). A Caixa e a Urna são MÁGICAS (atkM alto, atkF baixo): o básico delas batia fraco. O Sino é físico (só ganha nome).
+Object.assign(ARMA3, {
+  caixaG: { nm: 'Nota Aguda', min: 1, max: 3, forma: 'unico', pow: 1.0, mag: true },
+  urnaG: { nm: 'Brasa com Rosto', min: 1, max: 3, forma: 'unico', pow: 1.0, mag: true },
+  sinoG: { nm: 'Badalo', min: 1, max: 1, forma: 'unico', pow: 1.0 }
+});
