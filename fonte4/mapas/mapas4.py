@@ -837,6 +837,7 @@ m.saida(0,16,1,4,'A Capital (a Estação)',ks=['voltaCampo6'])
 for i,(p,x,y,f,ks) in enumerate([('velho',22,18,'lider6',['campo6']),('lavadeira',10,19,'refug6',['menina6']),('crianca',12,19,'menina6f',['menina6']),('ferreiro',40,18,'refug6',['ferreiro6']),('dama',30,24,'refug6',None),('passante',18,26,'refug6',None),('camponesa',36,9,'refug6',None)]):
     m.npc('rf6_'+str(i),p,x,y,f,rot=[[x,y,'olhar',700,'down']],ks=ks,cond='campo6')
 m.npc('betoE6','betoA',24,10,'',rot=[[24,10,'olhar',900,'down']],ks=['beto6e'],cond='campo6')
+m.npc('rafa7','rafaA',30,30,'',rot=[[30,30,'olhar',900,'down']],ks=['rafa7'],cond='rafa7')
 m.fim('campoR','O Campo dos Refugiados','reino',[2,17])
 
 
@@ -858,6 +859,85 @@ m.npc('fv4','tatuE4',33,29,'',rot=[[33,29,'vigiar',200,'right'],[43,29,'vigiar',
 m.npc('fv5','caldeira4',28,17,'',rot=[[28,17,'vigiar',200,'left'],[18,18,'vigiar',200,'right']],luta='caldeiras4')
 m.npc('fv6','sentinelaS4',46,18,'',rot=[[46,18,'vigiar',200,'down'],[46,26,'vigiar',200,'up']],luta='mista4')
 m.fim('ferroVelho','O Ferro-Velho do 31','reino',[24,30])
+
+
+# ======================= CAP. 7 — O ARQUIVO DOS NOMES RISCADOS (debaixo de Auren parada) =======================
+# FURTIVIDADE: patrulhas de Prendidos; o NINAR (bolso) faz dormir quem estiver a até 6 casas (30 s): passa sem lutar.
+m=M(44,30,'X'); g=m.g
+R(g,2,2,40,26,','); R(g,20,28,4,2,','); R(g,20,0,4,2,','); R(g,0,13,2,4,',')
+for (x,y) in [(5,5),(12,5),(28,5),(35,5),(5,20),(12,20),(28,20),(35,20)]: m.d('estante7',x,y,5,2)
+for (x,y) in [(16,12),(24,12),(16,17),(24,17)]: m.d('mesaLeitura7',x,y,4,2)
+m.d('balcao7',19,3,6,2); m.spot(21,6,'O balcão de empréstimo',ks=['balcao7'])
+m.d('marco',38,26); m.spot(38,26,'O Marco (salvar)',fn='marco4')
+m.saida(20,29,4,1,'Auren, parada',ks=['voltaArq7'])
+m.saida(20,0,4,1,'As Estantes Infinitas',para='arquivoB',chega=[28,36])
+m.saida(0,13,1,4,'A escada dos Porões',para='poroes7',chega=[46,17])
+m.npc('aA1','bibliotecarioP',10,15,'',rot=[[10,15,'vigiar',200,'down'],[10,24,'vigiar',200,'up']],luta='leitores7')
+m.npc('aA2','bibliotecarioP',33,10,'',rot=[[33,10,'vigiar',200,'right'],[38,16,'vigiar',200,'left']],luta='leitores7')
+m.fim('arquivoA','O Grande Arquivo · o Salão de Leitura','arquivo7',[22,26])
+
+m=M(56,40,'X'); g=m.g
+R(g,2,2,52,36,','); R(g,26,38,4,2,','); R(g,26,0,4,2,',')
+for y in [6,12,18,24,30]:
+    for x0 in range(4,52,8):
+        if (x0+y)%24!=4: R(g,x0,y,6,2,'X')
+for (x,y) in [(4,6),(20,12),(36,18),(12,24),(44,30)]: m.d('estante7',x,y,6,2,solid=False)
+for i,(x,y) in enumerate([(5,4),(50,15),(22,33)]): m.d('fichaV7',x,y,solid=False); m.spot(x,y,'Uma ficha caída',fn='ficha7_'+str(i+1))
+m.d('bauTesouro',52,4); m.spot(52,4,'Um baú de arquivo',fn='tesouro_ab1')
+m.d('marco',30,35); m.spot(30,35,'O Marco (salvar)',fn='marco4')
+m.saida(26,39,4,1,'O Salão de Leitura',para='arquivoA',chega=[26,3])
+m.spot(27,2,'A porta do Cartório',ks=['portaCart7'])
+m.npc('aB1','bibliotecarioP',8,9,'',rot=[[8,9,'vigiar',200,'right'],[22,9,'vigiar',200,'left']],luta='leitores7')
+m.npc('aB2','carimbo7',40,15,'',rot=[[40,15,'vigiar',200,'right'],[50,15,'vigiar',200,'left']],luta='carimbos7')
+m.npc('aB3','bibliotecarioP',30,21,'',rot=[[30,21,'vigiar',200,'right'],[46,21,'vigiar',200,'left']],luta='leitores7b')
+m.npc('aB4','carimbo7',14,27,'',rot=[[14,27,'vigiar',200,'right'],[26,27,'vigiar',200,'left']],luta='carimbos7')
+m.npc('aB5','bibliotecarioP',40,33,'',rot=[[40,33,'vigiar',200,'right'],[50,33,'vigiar',200,'left']],luta='leitores7')
+m.fim('arquivoB','O Grande Arquivo · as Estantes Infinitas','arquivo7',[28,36])
+
+m=M(40,28,'X'); g=m.g
+R(g,2,2,36,24,','); R(g,18,26,4,2,','); R(g,18,0,4,2,','); R(g,38,12,2,4,',')
+for (x,y) in [(4,5),(4,11),(4,17),(30,5),(30,17)]: m.d('carteira7',x,y,4,2)
+m.d('balcao7',14,8,12,2); m.d('marco',34,23); m.spot(34,23,'O Marco (salvar)',fn='marco4')
+m.saida(18,27,4,1,'As Estantes Infinitas',para='arquivoB',chega=[28,4])
+m.spot(19,2,'A porta da Escrivaninha',ks=['portaEsc7']); m.spot(37,13,'A porta da Sala dos Nomes',ks=['portaNomes7'])
+m.npc('escChefe','escriba',20,11,'escriba7',rot=[[20,11,'ler',900,'down']],ks=['cartorio7'])
+m.npc('escLoja','escriba',8,14,'escriba7',rot=[[8,14,'ler',900,'right']],ks=['certidoes7'])
+for i,(x,y) in enumerate([(6,8),(6,20),(32,8),(32,20)]): m.npc('esc7_'+str(i),'escriba',x,y,'escriba7',rot=[[x,y,'ler',600,'right'],[x+3,y+1,'ler',400,'left']])
+m.fim('arquivoC','O Grande Arquivo · o Cartório Sem Nome','arquivo7',[20,24])
+
+m=M(48,34,'X'); g=m.g
+R(g,2,2,44,30,','); R(g,0,14,2,4,',')
+for y in [6,14,22]:
+    for x0 in [8,20,32]: m.d('gavetas7',x0,y,8,3)
+m.d('bauTesouro',44,4); m.spot(44,4,'Uma gaveta trancada',fn='tesouro_ad1')
+m.spot(24,29,'A gaveta do fundo',ks=['nomes7'])
+m.d('marco',4,28); m.spot(4,28,'O Marco (salvar)',fn='marco4')
+m.saida(0,14,1,4,'O Cartório',para='arquivoC',chega=[36,13])
+m.npc('aD1','escrivao7',14,11,'',rot=[[14,11,'vigiar',200,'right'],[30,11,'vigiar',200,'left']],luta='escrivaos7')
+m.npc('aD2','bibliotecarioP',40,19,'',rot=[[40,19,'vigiar',200,'down'],[40,28,'vigiar',200,'up']],luta='leitores7b')
+m.npc('aD3','escrivao7',14,27,'',rot=[[14,27,'vigiar',200,'right'],[22,27,'vigiar',200,'left']],luta='escrivaos7')
+m.fim('arquivoD','O Grande Arquivo · a Sala dos Nomes','arquivo7',[3,16])
+
+m=M(34,24,'X'); g=m.g
+R(g,2,2,30,20,','); R(g,15,22,4,2,',')
+m.predio(11,2,12,6,'escrivaninha7','A Escrivaninha do Tinteiro',17,ks=['tinteiro7'],placa='')
+for (x,y) in [(4,4),(27,4),(4,15),(27,15)]: m.d('estante7',x,y,3,2)
+m.saida(15,23,4,1,'O Cartório',para='arquivoC',chega=[20,4])
+m.fim('arquivoE','O Grande Arquivo · a Escrivaninha do Tinteiro','arquivo7',[17,19])
+
+m=M(50,34,'X'); g=m.g
+R(g,2,2,46,30,','); R(g,48,15,2,4,',')
+for (x,y,w,h) in [(10,6,4,8),(24,4,3,10),(36,8,5,4),(8,20,8,3),(22,18,4,10),(34,22,6,3),(40,14,2,6)]: R(g,x,y,w,h,'X')
+R(g,14,26,8,4,'~'); R(g,28,6,5,3,'~')
+for (x,y) in [(5,4),(44,28),(30,30)]: m.d('pilhaPapel7',x,y,2,2)
+m.d('bauTesouro',4,30); m.spot(4,30,'Um cofre afogado',fn='tesouro_po1')
+m.d('bauTesouro',44,4); m.spot(44,4,'Um baú de contrabando',fn='tesouro_po2')
+m.saida(49,15,1,4,'A escada (o Salão de Leitura)',para='arquivoA',chega=[3,15])
+m.npc('pr1','tracaG7',20,8,'',rot=[[20,8,'vigiar',200,'right'],[20,15,'vigiar',200,'up']],luta='tracas7')
+m.npc('pr2','livroM7',32,16,'',rot=[[32,16,'vigiar',200,'right'],[38,18,'vigiar',200,'left']],luta='livros7')
+m.npc('pr3','tracaG7',12,28,'',rot=[[12,28,'vigiar',200,'right'],[6,25,'vigiar',200,'up']],luta='porao7')
+m.npc('pr4','livroM7',42,26,'',rot=[[42,26,'vigiar',200,'left'],[36,28,'vigiar',200,'right']],luta='livros7')
+m.fim('poroes7','Os Porões de Auren','arquivo7',[46,17])
 
 # ======================= validação =======================
 def andavel(c): return c not in SOLID and c!='X'
