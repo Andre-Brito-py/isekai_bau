@@ -195,6 +195,16 @@
    "Sopro da Tampa"; renomeado a pedido do usuário em 21/12: "usamos muito o termo tampa". Cap. 11, uma forma por linha:
    Pandora, Bibliotecário, Dragão). QUANDO for acontecer, mandar o PROMPT de cada forma (todas as
    opções) ANTES de escrever o capítulo.
+   ADIANTADA (pedido do usuário, 21/12: "para que o jogador ainda tenha alguns capítulos para jogar com ela"): O VÃO DESPERTO
+   acontece no FIM DO CAP. 8 (a defesa da Capital), não no 11. Caps. 9–11 jogam com ela; no Cap. 11 o final continua o mesmo
+   (dar fôlego a Ermo). CORREÇÃO do usuário (21/12): NÃO é uma forma por linha da T3; é uma ESCOLHA de 1 entre 3 no momento
+   da evolução, como na T1 e na T2 (tela de escolha com descrição, atributos e técnicas). As três (formaFinal4):
+   'bastiao' O BASTIÃO DO VÃO (físico/tanque: muralha que guarda todo mundo atrás da tampa), 'ambar' O ÂMBAR DO VÃO
+   (mágico, em SINTONIA COM A MOÇA DE ÂMBAR: feitiços em área e mais ajuda dela; o usuário gostou dos PODERES do caminho mágico
+   e recusou só a APARÊNCIA de livro/grimório e depois a de céu estrelado. Visual: baú de âmbar translúcido com lembranças
+   presas dentro, filigrana dourada, a lanterna da barca no topo), 'ninho' O NINHO DO VÃO (invocador/
+   suporte: criaturas e Guardados mais fortes, fôlego para o grupo). A forma humana depois disso ganha traços da escolhida.
+   Prompts das 3 enviados em 21/12 (layout das folhas da T3, SEM partículas: a AURA é efeito animado em código). Barra nova de FÔLEGO (enche devolvendo fôlego a Prendidos; gasta em golpes de escala de mundo).
  v35: REVISÃO DAS CRIATURAS (t4_criaturas4.js): todos os estados dos kits existem; atributo forte = MÁGICO se MAG base > ATQ
    ou MAGICA_CRIA4 (sapoG4, salamandra4, sombraV4, vultoAreia4, foleFrio, enguiaP4). Corrigido: Fole Frio (kit mágico, conta
    física) → mágico; Refração da Vespa-Prisma → física; básicos mágicos para Sapo-Gigante/Salamandra/Sombra/Vulto; kits novos
@@ -218,6 +228,18 @@
    v37b: a folha do LIBERTO foi refeita SEM partículas: letras orbitando e pingos de tinta são EFEITO animado (tinteiroAnim7).
    Calibração (robô): Arquivista 23000 vence caro (3/3, sobra 0–57%); Sul Parado 33000 = 0/3 (31–72%), 29500 = 0/3 (6–37%) →
    27500 + Escrivão + Carimbo.
+ v38: O VÃO DESPERTO — ARTE E SISTEMA (t4_arte_final.js + t4_formafinal.js). Folhas do usuário (Âmbar, Ninho, Bastião;
+   rpg4/arte/final/extrai_final.py) → IA3 fa_*/fn_*/fb_* (frente, lado, costas, *_andar, *_abre, expr, ataque, dano, derrota,
+   busto). G.flags.formaFinal4 'bastiao'|'ambar'|'ninho' e forma6 'bastiao4'|'ambar4'|'ninho4' (motor das formas da T3:
+   FORMAS6, syncForma6 com prefixos novos, multiplicadores; "Formas do baú" na Casa do Baú). AURAS em código (lascas de pedra
+   e anel azul / pedaços de âmbar com lembranças + anel de filigrana / folhas, pétalas, vagalumes e um passarinho).
+   Técnicas (TEC3.formaF4, só no baú): BASTIÃO Muralha do Vão, Pé de Torre, Investida de Ameia, SUPER Portão Fechado
+   (AR.portao4: 2 rodadas, golpe em aliado a até 2 vai para ele pela metade); passiva GUARDA (vizinhos -15%). ÂMBAR
+   Lembrança Presa, Chuva de Resina, Lanterna da Barca, SUPER Coro de Âmbar (gasta a barra: +10% por 10); passiva SINTONIA
+   (+25 no começo, barra x1,5). NINHO Chamado do Ninho, Abrigo de Galhos, Revoada (+1 bicada por chamado de pé), SUPER
+   Primavera do Vão (levanta criaturas/Guardados caídos); passiva NINHO (+25% em tudo nos chamados). Tela de escolha
+   telaEscolhaFinal4 (< > forma, ^ v sobre/técnicas, A + confirmação) e cena vaoDesperto4() — CHAMAR NO FIM DO CAP. 8
+   (as falas de antes/depois específicas do capítulo vão no t4_cap8). Falta: traços da forma na forma humana.
  TIME (t4_time.js, pedido do usuário): o CAIO entra no grupo DE VEZ depois do Cap. 2 (caioTime4; membro 'caio', Formação,
    Luvas de Goleiro, Mordida/Uivo/Faro, Defesa de Goleiro no nível 108). Os outros amigos seguem aliados de capítulo.
  A NOITE DOS SEIS (pedido do usuário: "os amigos devem se reunir para falar com o baú"): abre o Cap. 6, ANTES do Conselho.
