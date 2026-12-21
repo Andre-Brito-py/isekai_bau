@@ -137,6 +137,7 @@ for i,(x,y) in enumerate([(5,48),(9,48),(13,48),(5,51),(9,51),(13,51)]): pass
 m.spot(10,47,'As hortas do sul',w=4,fn='horta4')
 # ---- a GARAGEM DO 31: o ônibus estacionado na frente da Oficina do 31 ----
 m.d('onibus31',72,15,9,1,solid=False); R(g,72,14,9,2,'W'); m.spot(76,16,'A Garagem do 31',ks=['onibus4'])
+m.spot(80,16,'O portão do Ferro-Velho',ks=['ferroVelho'])
 m.d('estufa4',20,46,1,1); m.spot(20,47,'A estufa do Musgo',ks=['estufa4'])
 # barracas da festa (a praça)
 for i,(x,y) in enumerate([(27,19),(40,19),(27,28)]):
@@ -527,6 +528,7 @@ m.npc('guardaF','anao2',14,18,'guardaF4',rot=[[14,18,'vigiar',700,'right']],ks=[
 m.npc('cambista','anao',38,11,'cambista4',rot=[[38,11,'ler',700,'down']],ks=['cambio'])
 m.npc('mineiro','anao3',8,12,'mineiro4',rot=[[8,12,'carregar',400,'right'],[12,13,'carregar',300,'right']])
 m.npc('fb1','salamandra4',30,28,'',rot=[[30,28,'vigiar',200,'right'],[36,28,'vigiar',200,'right']],luta='salamandras')
+m.npc('fb2','caldeira4',22,26,'',rot=[[22,26,'vigiar',200,'right'],[26,24,'vigiar',200,'left']],luta='caldeiras4')
 m.fim('forjaBoca','Fundo-de-Forja · a Boca','forja',[26,30])
 
 m=M(56,38,'B'); g=m.g
@@ -551,6 +553,7 @@ m.npc('hilda','hilda',44,29,'hilda4',rot=[[44,29,'olhar',700,'up']])
 m.npc('anaoC1','anao',20,19,'anoes4',rot=[[20,19,'carregar',400,'right'],[34,19,'carregar',400,'right']])
 m.npc('anaoC2','anao3',38,33,'anoes4',rot=[[38,33,'varrer',500,'left'],[22,33,'varrer',400,'left']])
 m.npc('fc1','prendidoA4',36,18,'',rot=[[36,18,'vigiar',200,'right'],[48,18,'vigiar',200,'right']],luta='mineirosP')
+m.npc('fc2','golemSuc4',24,33,'',rot=[[24,33,'vigiar',200,'right'],[32,33,'vigiar',200,'left']],luta='golens4')
 m.fim('forjaCidade','Fundo-de-Forja · a Cidade','forja',[47,28])
 
 m=M(50,34,'B'); g=m.g
@@ -835,6 +838,26 @@ for i,(p,x,y,f,ks) in enumerate([('velho',22,18,'lider6',['campo6']),('lavadeira
     m.npc('rf6_'+str(i),p,x,y,f,rot=[[x,y,'olhar',700,'down']],ks=ks,cond='campo6')
 m.npc('betoE6','betoA',24,10,'',rot=[[24,10,'olhar',900,'down']],ks=['beto6e'],cond='campo6')
 m.fim('campoR','O Campo dos Refugiados','reino',[2,17])
+
+
+# O FERRO-VELHO DO 31 (atrás da Garagem): sucata das plantas do 31 que GANHOU VIDA. Criaturas mecânicas capturáveis.
+m=M(50,34,','); g=m.g
+R(g,0,0,50,2,'X'); R(g,0,0,1,34,'X'); R(g,49,0,1,34,'X'); R(g,0,32,50,2,'X'); R(g,22,32,4,2,',')
+for (x,y,w,h) in [(5,5,6,3),(16,4,5,4),(30,5,7,3),(41,6,4,5),(6,14,4,6),(19,13,6,3),(36,14,5,4),(10,24,6,3),(30,23,5,4),(41,24,4,4)]: m.d('sucata6',x,y,w,h)
+m.d('carcaca6',23,19,8,3); m.d('guindaste6',44,2,3,4)
+m.predio(2,27,7,4,'sobradoB','O barraco do Zé Parafuso',5,ks=['zeParafuso'],placa='')
+m.d('marco',27,29); m.spot(27,29,'O Marco (salvar)',fn='marco4')
+m.d('bauTesouro',46,30); m.spot(46,30,'Uma caixa de ferramentas',fn='tesouro_fv1')
+m.d('bauTesouro',3,3); m.spot(3,3,'Um cofre de ônibus',fn='tesouro_fv2')
+m.saida(22,33,4,1,'A Capital (a Garagem)',ks=['voltaFerro'])
+m.npc('zeP','velho',10,30,'zeParafuso6',rot=[[10,30,'martelar',800,'left']],ks=['zeParafuso'])
+m.npc('fv1','golemSuc4',14,10,'',rot=[[14,10,'vigiar',200,'right'],[26,10,'vigiar',200,'left']],luta='golens4')
+m.npc('fv2','aranhaC4',38,11,'',rot=[[38,11,'vigiar',200,'down'],[38,20,'vigiar',200,'up']],luta='aranhas4')
+m.npc('fv3','coruja4',8,22,'',rot=[[8,22,'vigiar',200,'right'],[16,20,'vigiar',200,'left']],luta='corujas4')
+m.npc('fv4','tatuE4',33,29,'',rot=[[33,29,'vigiar',200,'right'],[43,29,'vigiar',200,'left']],luta='tatus4')
+m.npc('fv5','caldeira4',28,17,'',rot=[[28,17,'vigiar',200,'left'],[18,18,'vigiar',200,'right']],luta='caldeiras4')
+m.npc('fv6','sentinelaS4',46,18,'',rot=[[46,18,'vigiar',200,'down'],[46,26,'vigiar',200,'up']],luta='mista4')
+m.fim('ferroVelho','O Ferro-Velho do 31','reino',[24,30])
 
 # ======================= validação =======================
 def andavel(c): return c not in SOLID and c!='X'
