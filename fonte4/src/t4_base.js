@@ -4,7 +4,7 @@
 // SAVE3 para 'renasci_t4_v1'). A herança é o SAVE INTEIRO da T3 ('renasci_t3_v1'), lido do mesmo aparelho/site: nomes,
 // criaturas, Guardados, a nação, as escolhas. Sem save da T3: o resumo de escolhas (nação, Ada, lembranças, Tiago, Caixa).
 // UM ANO DEPOIS da T3. Nível mínimo 100 (um ano de treino; quem vem sem save começa no 100).
-const VERSAO4 = 'v27';
+const VERSAO4 = 'v28';
 const SAVE_T3_4 = 'renasci_t3_v1';
 const temSaveT3_4 = () => { try { return !!localStorage.getItem(SAVE_T3_4); } catch (e) { return false; } };
 function lerSaveT3_4() { try { const s = localStorage.getItem(SAVE_T3_4); return s ? JSON.parse(s) : null; } catch (e) { return null; } }

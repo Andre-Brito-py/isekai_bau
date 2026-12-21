@@ -116,6 +116,8 @@
    o PROMPT para o usuário (formato da folha dos amigos: fundo cinza claro; linhas frente/costas/lado com 4 quadros; poses de
    luta; expressões; 11 rostos embaixo; busto grande no canto superior direito) e esperar a folha; recortar com
    arte/amigos/extrai_amigos.py. Prompt da URNA já enviado (v24); o Sino pode ganhar folha se o usuário pedir.
+   REFORÇO (20/12): SEMPRE que um guardado ENTRAR NA HISTÓRIA, mandar os prompts da forma SELADA e da LIBERTA, sem esperar pedido.
+   Enviados na v28: o ESPELHO (selado e liberto) e o NANDO ARAUTO. Até as folhas chegarem: espelhoArt5 (código).
  v25 (folhas da URNA do usuário: selada e liberta; arte/urna/extrai_urna.py -> t4_arte_urna.js, chaves un_s_*/un_l_*;
    t4_urna4.js): a Urna SELADA substitui o desenho procedural (chefe, cenas, cut-in). Se GUARDADA: na primeira noite na Capital
    a tampa abre e ela sai de gente; o baú dá o NOME (urnaNome4, padrão "Cinza"; WHO.urnaL com os 11 rostos); "Chamar <nome>"
@@ -139,7 +141,25 @@
    passagem) e grutasS (abre o caminho sul até o Coração e tesouro_gs2). Extras: farol do Mestre Bento (3 Óleos de Enguia →
    600 cobres, velas, pena), salinas (caranguejos da praia), 4 desenhos (1 dado na cena + 3 na areia) → técnica dupla
    O DESENHO (desenho4), Mercado do Sal (LOJAS4.sal), Rede Vazia (descanso), baús pc1/gs1/gs2/rc1 (rc1 só após a escolha).
-   Próximo: Cap. 5 OS REIS REPETIDOS (Floresta de Vidro, Nando, o Espelho). Lembrar: pedir o prompt do sprite do Nando Arauto.
+   Próximo era o Cap. 5 (feito na v28).
+ CAP. 5 (v28, t4_cap5.js) — OS REIS REPETIDOS. G.flags.c5m4: 0 o embaixador repetido (emb_vidro; dois Elarins, só o de verdade
+   tem REFLEXO) · 1 os espiões (Distrito: susp5_1 copeiro da Coroa [a Ada dorme], susp5_2 guarda lobo [não conhece o Caio; sem
+   cheiro], susp5_3 irmã INOCENTE, susp5_4 escrivão de Salgema [o mar voltou]); escolha espioes5 'expor' (ord+5 fama+3 pil-3) |
+   'contra' (tes+4 ord-2; a cópia do chefe começa FRACA e TONTA) · 2 a Floresta (Estação; a "Sentinela" fria = cópia) · 3 o NANDO
+   nas Clareiras (abraça sem prova; padrinho do casamento; REFLEXO = reflexo4: espelhos ESP5 'esp5_<id>' via ks) · 4 a
+   SENTINELA REPETIDA (2 cópias da Ithrien, mini-chefe) · 5 a FEIRA DOS ROSTOS (Madame Sem-Rosto: 1500 cobres ou briga →
+   convite4) · 6 o TRONO: o Espelho (vaidoso; voz de qualquer um) prende todos nos reflexos: O BAÚ SOZINHO CONTRA A PRÓPRIA CÓPIA
+   (cfg.copia4, party só o baú; a cada 4 rodadas a Lume grita de dentro do vidro: GRITO + cura 8%). O Espelho fecha negócio com o
+   SUL PARADO (cliente sem rosto) e some pelo espelho. O NANDO fica mais tempo no reflexo: ERMO mostra a Terra (a capela do
+   velório, a mãe na janela, o prato que ela tira da mesa) e diz "Eu posso desfazer... você é o mais velho". Ele diz que é
+   cansaço. · 7 fim (o Conselho é o Cap. 6).
+   Mapas vidroA (Vidraça) vidroB (Clareiras; parede de vidro: o norte só pelo espelho) vidroC (Feira) vidroD (Salão) vidroE
+   (Trono). Arena da Floresta: cfg.vidro4 = a cada 3 rodadas um REFLEXO (inimigo reflexo4) do mais forte do grupo (máx. 2); a
+   flecha do Nando dá dobro em reflexo. Nando aliado (ally4 'nando'): Flecha de Vidro, Chuva de Cacos, O Mais Velho. Extras:
+   3 elfos sem rosto (rostos: baú vb2, baú vd2, Mascareiro 400) → Lágrima da Sentinela; 5 cacos de memória → A FOTO DE TURMA
+   (foto5); Loja de Cacos, Pousada, Mascareiro (Máscara da Corte), 4 baús. Estados que NÃO existem: 'cego', 'sangrando'.
+   Calibração (robô): comuns vencem custando caro; Sentinela ~2/3; a Cópia perdeu 3/3 com 9000 de vida (20–36% restando) →
+   baixada para 7800.
  TIME (t4_time.js, pedido do usuário): o CAIO entra no grupo DE VEZ depois do Cap. 2 (caioTime4; membro 'caio', Formação,
    Luvas de Goleiro, Mordida/Uivo/Faro, Defesa de Goleiro no nível 108). Os outros amigos seguem aliados de capítulo.
  A NOITE DOS SEIS (pedido do usuário: "os amigos devem se reunir para falar com o baú"): abre o Cap. 6, ANTES do Conselho.

@@ -47,7 +47,12 @@ class M:
         if casa: o['casa']=1
         if ks: o['ks']=ks
         o.update(kw); s.npcs.append(o)
+    def espelho(s,id,x,y,para,tx,ty,nome='Um espelho',req=None):
+        s.d('espelhoV',x,y); o=dict(id=id,x=x,y=y+1,para=para,tx=tx,ty=ty)
+        if req: o['req']=req
+        s.__dict__.setdefault('esp',[]).append(o); s.spot(x,y+1,nome,ks=['esp5_'+id])
     def fim(s,nome,nm,tema,chega,**kw):
+        if getattr(s,'esp',None): kw['espelhos']=s.esp
         d=dict(nm=nm,tema=tema,pr=s.pr,deco=s.deco,spots=s.spots,saidas=s.saidas,npcs=s.npcs,chega=chega); d.update(kw); fim(nome,s.g,d)
 
 def arvores(m,L):
@@ -315,6 +320,10 @@ m.npc('embA','embAuren',40,26,'embAuren4',rot=[[40,26,'olhar',800,'up']],casa=1)
 m.npc('irma','irma',24,26,'irma4',rot=[[24,26,'rezar',800,'up'],[27,27,'olhar',300,'right']])
 m.npc('lobo','loboM',50,10,'lobo4',rot=[[50,10,'vigiar',900,'down']])
 m.npc('jardineiro','passante',30,28,'jardim4',rot=[[30,28,'varrer',500,'left'],[18,27,'varrer',400,'right']],casa=1)
+m.npc('susp1','passante',15,11,'susp5',rot=[[15,11,'olhar',900,'down']],ks=['susp5_1'],cond='susp5')
+m.npc('susp2','loboM',49,12,'susp5',rot=[[49,12,'vigiar',900,'down']],ks=['susp5_2'],cond='susp5')
+m.npc('susp3','fiel',21,26,'susp5',rot=[[21,26,'rezar',900,'up']],ks=['susp5_3'],cond='susp5')
+m.npc('susp4','pescador',22,10,'susp5',rot=[[22,10,'olhar',900,'up']],ks=['susp5_4'],cond='susp5')
 m.fim('embaixadas','O Distrito das Embaixadas','reino',[2,17])
 
 
@@ -638,6 +647,99 @@ m.npc('pirata2','pirata2',25,14,'piratas4',rot=[[25,14,'olhar',800,'left'],[28,1
 m.npc('pirata3','pirata',10,16,'piratas4',rot=[[10,16,'carregar',500,'right'],[24,17,'carregar',500,'right']])
 m.fim('recife','Salgema · o Recife dos Piratas','salgema',[35,14])
 
+
+# ======================= A FLORESTA DE VIDRO (T4 Cap. 5) =======================
+# Tiles: ';' musgo de vidro · ',' caminho de cristal polido · 'r' parede/rocha de VIDRO (sólida) · '~' água espelhada
+# REFLEXO (o poder do Nando): os ESPELHOS (m.espelho) levam para o outro lado das paredes de vidro (FN12 esp5_<id>).
+m=M(60,42,';'); g=m.g
+R(g,0,0,60,2,'r'); R(g,0,0,2,42,'r'); R(g,58,0,2,42,'r'); R(g,0,40,60,2,'r')
+R(g,16,0,3,20,','); R(g,4,20,52,3,','); R(g,29,12,3,28,','); R(g,4,33,52,2,','); R(g,28,40,4,2,',')
+m.predio(24,3,12,9,'torreV','A Torre da Sentinela',30,ks=['torre4'],placa='')
+m.predio(6,8,9,6,'casaV','A Pousada do Orvalho',10,ks=['pousadaV'],placa='POUSADA'); R(g,10,14,1,6,',')
+m.predio(42,8,9,6,'casaV','A Loja de Cacos',46,ks=['lojaV'],placa='CACOS'); R(g,46,14,1,6,',')
+m.predio(6,26,8,6,'casaV','A casa do Nando',10,ks=['casaNando'],placa=''); m.predio(16,26,8,6,'casaV','Casa',None)
+m.predio(36,26,8,6,'casaV','Casa',None); m.predio(46,26,8,6,'casaV','Casa',None)
+arvores_v=[(4,4),(8,3),(21,5),(38,4),(54,4),(52,12),(56,16),(4,16),(22,16),(36,16),(26,24),(34,24),(4,37),(12,37),(20,37),(38,37),(46,37),(54,37),(24,30),(34,30)]
+for (x,y) in arvores_v: m.d('arvoreVidro',x,y)
+m.d('fonteV',38,17,2,2); m.d('marco',33,18); m.spot(33,18,'O Marco (salvar)',fn='marco4')
+m.saida(16,0,3,1,'As Clareiras de Reflexo',para='vidroB',chega=[31,40])
+m.saida(28,41,4,1,'A estrada (voltar ao reino)',ks=['voltaVidro5'])
+m.npc('ithrienV','ithrien',33,13,'ithrienV5',rot=[[33,13,'vigiar',900,'down']],ks=['torre4'],cond='ithrienV5')
+m.npc('guardaV1','elfoG',27,13,'guardaV5',rot=[[27,13,'vigiar',900,'down']])
+m.npc('guardaV2','elfoG',17,19,'guardaV5',rot=[[17,19,'vigiar',900,'down']])
+m.npc('semR1','elfoSR',12,21,'semRosto5',rot=[[12,21,'olhar',700,'down'],[20,21,'olhar',400,'left']],ks=['semR1'])
+m.npc('semR2','elfaSR',40,22,'semRosto5',rot=[[40,22,'olhar',700,'up']],ks=['semR2'])
+m.npc('semR3','elfoSR',52,21,'semRosto5',rot=[[52,21,'olhar',700,'left'],[52,33,'olhar',400,'up']],ks=['semR3'])
+m.npc('elfaV','elfaV',22,21,'elfos5',rot=[[22,21,'varrer',500,'right'],[26,33,'varrer',400,'left']])
+m.npc('criancaV','elfoC',36,34,'elfos5',rot=[[36,34,'brincar',300,'right'],[44,34,'brincar',300,'left']])
+m.npc('vendedorV','elfaV',46,15,'lojaV5',rot=[[46,15,'olhar',900,'down']],ks=['lojaV'])
+m.npc('nandoV','nandoA',10,33,'nandoV5',rot=[[10,33,'olhar',600,'down'],[16,34,'olhar',300,'right']],ks=['nandoV'],cond='nandoV5')
+m.fim('vidroA','Floresta de Vidro · a Vidraça','vidro',[30,38])
+
+m=M(64,44,';'); g=m.g
+R(g,0,0,64,2,'r'); R(g,0,0,2,44,'r'); R(g,62,0,2,44,'r'); R(g,0,42,64,2,'r'); R(g,30,42,3,2,',')
+R(g,2,22,60,2,'r')                                   # a grande parede de vidro: o norte só pelo espelho
+R(g,30,26,3,16,','); R(g,6,30,50,2,',')              # trilhas do sul
+for (x,y,w,h) in [(20,26,3,3),(44,34,4,2),(10,36,3,2),(52,26,2,3),(10,6,3,4),(28,12,6,2),(46,8,3,5)]: R(g,x,y,w,h,'r')
+R(g,36,36,8,4,'~'); R(g,40,4,4,3,'~')
+for (x,y) in [(4,26),(14,25),(26,25),(38,26),(48,26),(58,28),(4,40),(20,40),(46,40),(58,38),(6,4),(20,4),(34,3),(56,4),(16,16),(36,18),(56,18)]: m.d('arvoreVidro',x,y)
+m.spot(12,32,'A clareira do arqueiro',ks=['nando4']); m.d('alvoV',12,28)
+m.espelho('b1',40,24,'vidroB',40,19,'O espelho da parede')
+m.espelho('b2',24,19,'vidroB',24,26,'O espelho (voltar ao sul)')
+m.espelho('b3',52,3,'vidroC',7,28,'O espelho fundo (a Feira)')
+for i,(x,y) in enumerate([(50,38),(8,3),(34,6)]): m.d('cacoV',x,y,solid=False); m.spot(x,y,'Um caco que brilha',fn='caco5_'+str(i+1))
+m.d('bauTesouro',6,40); m.spot(6,40,'Um baú de vidro',fn='tesouro_vb1')
+m.d('bauTesouro',58,12); m.spot(58,12,'Um baú de vidro',fn='tesouro_vb2')
+m.d('marco',34,38); m.spot(34,38,'Marco (salvar)',fn='marco4')
+m.saida(30,43,3,1,'A Vidraça',para='vidroA',chega=[17,2])
+m.npc('nandoB','nandoA',12,31,'',rot=[[12,31,'olhar',900,'up']],ks=['nando4'],cond='nandoB5')
+m.npc('vb1','cervoV4',24,33,'',rot=[[24,33,'vigiar',200,'right'],[28,36,'vigiar',200,'left']],luta='cervosV4')
+m.npc('vb2','vespaV4',50,32,'',rot=[[50,32,'vigiar',200,'right'],[56,36,'vigiar',200,'left']],luta='vespasV4')
+m.npc('vb3','reflexoS4',30,10,'',rot=[[30,10,'vigiar',200,'right'],[36,8,'vigiar',200,'left']],luta='reflexosV4')
+m.npc('vb4','batedorV4',16,12,'',rot=[[16,12,'vigiar',200,'right'],[22,8,'vigiar',200,'left']],luta='batedoresV4')
+m.fim('vidroB','Floresta de Vidro · as Clareiras de Reflexo','vidro',[31,40])
+
+m=M(48,34,'r'); g=m.g
+R(g,3,3,42,28,',')
+for (x,y) in [(8,8),(14,8),(32,8),(38,8),(8,18),(14,18),(32,18),(38,18)]: m.d('bancaRosto',x,y,3,2)
+m.d('lustreV',22,14,4,3); m.d('fonteV',23,24,2,2,)
+m.espelho('c1',6,26,'vidroB',52,5,'O espelho (voltar às Clareiras)')
+m.espelho('c2',42,4,'vidroD',44,34,'O espelho do Salão',req='convite4')
+m.npc('madame','madameSR',24,7,'madame5',rot=[[24,7,'olhar',900,'down'],[20,7,'olhar',300,'right']],ks=['corte4'])
+m.npc('mascareiro','mascareiro',10,11,'mascara5',rot=[[10,11,'olhar',900,'down']],ks=['lojaRosto'])
+m.npc('fregues1','impostor',30,12,'feira5',rot=[[30,12,'olhar',500,'left'],[34,22,'olhar',400,'up']])
+m.npc('fregues2','impostor2',18,22,'feira5',rot=[[18,22,'olhar',500,'right'],[12,26,'olhar',400,'up']])
+m.npc('fregues3','impostor',36,26,'feira5',rot=[[36,26,'olhar',500,'left']])
+m.npc('guardaR1','guardaRosto',40,10,'guardaR5',rot=[[40,10,'vigiar',900,'left']])
+m.npc('guardaR2','guardaRosto',28,4,'guardaR5',rot=[[28,4,'vigiar',900,'down']])
+m.fim('vidroC','Floresta de Vidro · a Feira dos Rostos','vidroEsc',[7,28])
+
+m=M(56,40,'r'); g=m.g
+R(g,36,28,18,10,','); R(g,4,24,24,12,','); R(g,28,30,8,3,','); R(g,8,4,40,14,','); R(g,26,0,4,4,',')
+for (x,y,w,h) in [(40,31,2,4),(46,30,2,2),(12,28,2,4),(20,30,3,2),(16,8,2,6),(30,6,3,2),(38,12,4,2)]: R(g,x,y,w,h,'r')
+for (x,y) in [(38,29),(52,29),(52,36),(6,25),(26,25),(6,34),(10,5),(46,5),(46,16),(10,16)]: m.d('estatuaV',x,y)
+m.espelho('d1',50,29,'vidroC',42,6,'O espelho (voltar à Feira)')
+m.espelho('d2',14,25,'vidroD',12,16,'O espelho que mostra o norte')
+m.espelho('d3',20,15,'vidroD',20,27,'O espelho (voltar)')
+for i,(x,y) in enumerate([(6,33),(44,6)]): m.d('cacoV',x,y,solid=False); m.spot(x,y,'Um caco que brilha',fn='caco5_'+str(i+4))
+m.d('bauTesouro',52,36); m.spot(52,36,'Um baú de prata',fn='tesouro_vd1')
+m.d('bauTesouro',10,6); m.spot(10,6,'Um baú de prata',fn='tesouro_vd2')
+m.d('marco',31,31); m.spot(31,31,'Marco (salvar)',fn='marco4')
+m.saida(26,0,4,1,'O Trono dos Rostos',para='vidroE',chega=[18,20])
+m.npc('vd1','reflexoS4',44,33,'',rot=[[44,33,'vigiar',200,'right'],[50,34,'vigiar',200,'left']],luta='reflexosV4')
+m.npc('vd2','guardaRosto',16,31,'',rot=[[16,31,'vigiar',200,'right'],[24,28,'vigiar',200,'left']],luta='guardasR4')
+m.npc('vd3','reflexoS4',30,10,'',rot=[[30,10,'vigiar',200,'right'],[36,9,'vigiar',200,'left']],luta='reflexosV4b')
+m.npc('vd4','batedorV4',42,8,'',rot=[[42,8,'vigiar',200,'down'],[42,15,'vigiar',200,'up']],luta='batedoresV4')
+m.fim('vidroD','Floresta de Vidro · o Salão dos Espelhos','vidroEsc',[44,34])
+
+m=M(36,24,'r'); g=m.g
+R(g,3,2,30,20,','); R(g,16,22,4,2,',')
+m.predio(12,2,12,7,'tronoEsp','O Trono dos Rostos',18,ks=['trono4'],placa='')
+for (x,y) in [(5,4),(30,4),(5,12),(30,12),(5,18),(30,18)]: m.d('espelhoParede',x,y)
+for (x,y) in [(9,12),(26,12),(9,17),(26,17)]: m.d('estatuaV',x,y)
+m.saida(16,23,4,1,'O Salão dos Espelhos',para='vidroD',chega=[27,2])
+m.fim('vidroE','Floresta de Vidro · o Trono dos Rostos','vidroEsc',[18,20])
+
 # ======================= validação =======================
 def andavel(c): return c not in SOLID and c!='X'
 ok=True
@@ -646,11 +748,19 @@ for nome,d in MAPAS.items():
     assert all(len(r)==W for r in rows), nome
     sx,sy=d['chega']; assert andavel(rows[sy][sx]), (nome,'chegada',rows[sy][sx])
     vis={(sx,sy)}; q=collections.deque([(sx,sy)])
-    while q:
-        x,y=q.popleft()
-        for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):
-            a,b=x+dx,y+dy
-            if 0<=a<W and 0<=b<H and (a,b) not in vis and andavel(rows[b][a]): vis.add((a,b)); q.append((a,b))
+    for e in d.get('espelhos',[]):
+        if e['para']!=nome: assert andavel(MAPAS[e['para']]['rows'][e['ty']][e['tx']]) if e['para'] in MAPAS else True, (nome,'espelho',e)
+    while True:
+        while q:
+            x,y=q.popleft()
+            for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):
+                a,b=x+dx,y+dy
+                if 0<=a<W and 0<=b<H and (a,b) not in vis and andavel(rows[b][a]): vis.add((a,b)); q.append((a,b))
+        novo=False
+        for e in d.get('espelhos',[]):
+            if e['para']==nome and (e['x'],e['y']) in vis and (e['tx'],e['ty']) not in vis:
+                assert andavel(rows[e['ty']][e['tx']]),(nome,'espelho destino',e); vis.add((e['tx'],e['ty'])); q.append((e['tx'],e['ty'])); novo=True
+        if not novo: break
     def perto(x,y,w=1):
         for i in range(w):
             for dx,dy in ((0,1),(0,-1),(1,0),(-1,0),(0,0)):
@@ -676,7 +786,7 @@ open('/home/claude/rpg4/src/t4_reino_mapas.js','w').write('// gerado por rpg4/ma
 # prévia
 try:
     from PIL import Image, ImageDraw
-    COR={'h':(110,140,60),'v':(90,80,110),'B':(80,60,56),'L':(255,90,30),'T':(30,80,30),'k':(230,236,244),'g':(170,210,235),'q':(90,170,190),',':(150,144,160),';':(90,140,72),'t':(140,106,72),'p':(196,184,160),'=':(110,100,110),'.':(154,112,72),'~':(58,100,150),'#':(120,120,130),'X':(60,50,60),'r':(80,70,70),'W':(230,200,80),'s':(224,212,176)}
+    COR={'X':(60,50,60),'h':(110,140,60),'v':(90,80,110),'B':(80,60,56),'L':(255,90,30),'T':(30,80,30),'k':(230,236,244),'g':(170,210,235),'q':(90,170,190),',':(150,144,160),';':(90,140,72),'t':(140,106,72),'p':(196,184,160),'=':(110,100,110),'.':(154,112,72),'~':(58,100,150),'#':(120,120,130),'X':(60,50,60),'r':(80,70,70),'W':(230,200,80),'s':(224,212,176)}
     for nome,d in MAPAS.items():
         im=Image.new('RGB',(d['w']*6,d['h']*6)); dr=ImageDraw.Draw(im)
         for y,row in enumerate(d['rows']):

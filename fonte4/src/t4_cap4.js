@@ -68,7 +68,7 @@ function enguiaArt4(f, s) { const k = 'enguia4' + (f % 2) + (s || ''); if (A3[k]
   for (let i = 0; i < 4; i++) P.p(8 + i * 8, 10 + (i % 2) * 3, '#c8ffe0'); return A3[k] = P.outline().canvas(); }
 const atBeto4 = (x, y) => ({ x, y, img: t => escAm4('beto', 'cena', iaq('am_beto_frente', 0)) || fimH13(humano13('beto_t').f[0]) });
 const atSanta4 = (x, y) => ({ x, y, img: t => santaArt6(Math.floor(t / 40)) });
-const atMarola4 = (x, y) => ({ x, y, img: t => fimH13(humano13('marola').f[0]) });
+const atMarola4 = (x, y) => ({ x, y, img: t => escH5(humano13('marola').f[0], 54) });
 Object.assign(HUM13, {
   santa: { h: 47, skin: '#e0b090', hair: '#1a1a1a', hairStyle: 'longo', top: '#2a2a3a', bottom: '#2a2a3a', hat: '#e8e8ec' },
   marola: { h: 50, skin: '#a8704a', hair: '#8a2a1a', hairStyle: 'longo', top: '#8a2a2a', bottom: '#3a2a1a', hat: '#2a1a1a', coat: '#3a2a1a' },
@@ -140,7 +140,7 @@ Object.assign(LUTA4, {
   enguias4: { nm: 'Enguias de Água Parada', inimigos: ['enguiaP4', 'enguiaP4', 'afogadoP4'], bioma: 'pedreira', seed: 4505 }
 });
 { const _lp44 = lutaPatrulha4; lutaPatrulha4 = async function (id) { if (ehSal4()) { const _lv = lutaVila3; const m = CID12.ult[REINO4.grupo];
-    lutaVila3 = cfg => _lv(Object.assign({}, cfg, { costa: m !== 'grutasS', ally4: (G.flags.c4m4 || 0) >= 3 ? ['beto'] : null })); try { return await _lp44.apply(this, arguments); } finally { lutaVila3 = _lv; } } return _lp44.apply(this, arguments); }; }
+    lutaVila3 = cfg => _lv(Object.assign({}, cfg, { bgPerda: t => (m === 'grutasS' ? bgGruta4(t) : bgPraia4(t, 'tarde')), costa: m !== 'grutasS', ally4: (G.flags.c4m4 || 0) >= 3 ? ['beto'] : null })); try { return await _lp44.apply(this, arguments); } finally { lutaVila3 = _lv; } } return _lp44.apply(this, arguments); }; }
 // ---------- o BETO (aliado que você controla): a maré ----------
 function betoSpr4(t, s) { const L = IA3.am_beto_arena; if (L && L.length) return escAm4('beto', 'arena', L[Math.floor(t / 30) % 2]); return fimH13(humano13('beto_t').s[0]); }
 function betoUnid4() { const bau = (G.grupo3 || []).find(m => m.id === 'bau'), lv = (bau && bau.lv) || 100;
@@ -287,7 +287,7 @@ async function reencontroBeto4() {
   await say('* Ele levanta os olhos. Olha o desenho. Olha você. Olha o desenho de novo.', 'n');
   await say('...O Baú Mordedor.', 'beto');
   await say('* É a voz mais baixa que você já ouviu. Do jeito que era na quinta série, quando a professora pedia para ele ler em voz alta e ele lia para dentro.', 'n');
-  await say('Quinta série. Trabalho de português. "Invente um herói." — O André inventou o Baú Mordedor. Um baú que guardava as coisas de todo mundo e mordia quem mexesse. Eu desenhei. Ganhamos nota nove.', 'beto');
+  await say('Quinta série. Trabalho de português. "Invente um herói." — O ' + nomeTerra4() + ' inventou o Baú Mordedor. Um baú que guardava as coisas de todo mundo e mordia quem mexesse. Eu desenhei. Ganhamos nota nove.', 'beto');
   await say('Eu desenhei o Baú Mordedor em todo caderno. Da quinta série até o último ano. Em todo canto de página. — No dia do enterro, eu desenhei um no caixão. Por dentro. Com caneta. Ninguém viu.', 'beto');
   await say('* Você não consegue falar. A tampa treme. A Lume aperta a sua alça.', 'n');
   await say('Desenha o risco da fechadura de novo. Do jeito que você fazia. — Agora.', 'me');
