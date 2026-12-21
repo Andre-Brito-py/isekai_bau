@@ -506,3 +506,14 @@ let FALA_ESP5 = '';
 WHO.espelho5.portrait = () => { const L = IA3.es_l_rosto; if (!L || !L.length) return PORT4.esp5 || (PORT4.esp5 = rostoArt4(espelhoArt5(0, ''), 22, 4, 28)); const s = FALA_ESP5;
   let i = 0; if (/LINDO|Finalmente|Que lindo|AMIGO/.test(s)) i = 2; else if (/Ah\.|pena/i.test(s)) i = 6; else if (/!/.test(s)) i = 3; else if (/Adeus|negócio|NEGÓCIO/i.test(s)) i = 4; else if (/\?/.test(s)) i = 5;
   return iaq('es_l_rosto', Math.min(i, L.length - 1)); };
+// ---------- a ARTE DO NANDO ARAUTO (folha do usuário, t4_arte_arauto.js: am_nandoX_*) — pronta para o Cap. 6 ----------
+// Mesma altura do Nando em cena, mapa e luta. Use atNandoX5 nas cenas, nandoXSpr5 na luta e WHO.arauto para as falas.
+Object.assign(ALT_AM4.cena, { nandoX: ALT_AM4.cena.nando }); Object.assign(ALT_AM4.mapa, { nandoX: ALT_AM4.mapa.nando }); Object.assign(ALT_AM4.arena, { nandoX: ALT_AM4.arena.nando });
+AM4.nandoX = 'nandoX';
+const atNandoX5 = (x, y) => ({ x, y, img: t => escAm4('nandoX', 'cena', iaq('am_nandoX_frente', 0)) || escAm4('nando', 'cena', iaq('am_nando_frente', 0)) });
+function nandoXSpr5(t, s) { const L = IA3.am_nandoX_arena; if (L && L.length) return escAm4('nandoX', 'arena', L[Math.floor(t / 30) % 2]); return nandoSpr5(t, s); }
+let FALA_NX5 = '';
+{ const _sayX = say; say = function (text, who) { if (who === 'arauto') FALA_NX5 = text; return _sayX.apply(this, arguments); }; }
+WHO.arauto = { name: () => 'O Arauto', voice: () => sfx('blipLow', 300), col: '#c8b8e8', portrait: () => { const L = IA3.am_nandoX_rosto; if (!L || !L.length) return WHO.nando.portrait(); const s = FALA_NX5;
+  let i = 0; if (/chor|desculp|perdão|mãe/i.test(s)) i = 6; else if (/!/.test(s)) i = 4; else if (/\.\.\.|cansad|não sei/i.test(s)) i = 7; else if (/você|vocês/i.test(s)) i = 1; else if (/volta|casa|desfaz/i.test(s)) i = 5;
+  return L[Math.min(i, L.length - 1)]; } };
