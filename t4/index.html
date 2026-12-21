@@ -199,6 +199,10 @@
  FORMA FINAL DO BAÚ (pedido do usuário, 21/12): antes do fim do jogo o baú passa pela ÚLTIMA EVOLUÇÃO combinada (o SOPRO DA TAMPA,
    Cap. 11, uma forma por linha: Pandora, Bibliotecário, Dragão). QUANDO for acontecer, mandar o PROMPT de cada forma (todas as
    opções) ANTES de escrever o capítulo.
+ v35: REVISÃO DAS CRIATURAS (t4_criaturas4.js): todos os estados dos kits existem; atributo forte = MÁGICO se MAG base > ATQ
+   ou MAGICA_CRIA4 (sapoG4, salamandra4, sombraV4, vultoAreia4, foleFrio, enguiaP4). Corrigido: Fole Frio (kit mágico, conta
+   física) → mágico; Refração da Vespa-Prisma → física; básicos mágicos para Sapo-Gigante/Salamandra/Sombra/Vulto; kits novos
+   para caranguejoS4, enguiaP4, cervoV4, vespaV4 (eram capturáveis sem golpes); ficha do Viveiro = números da luta (cresceCriaB4).
  TIME (t4_time.js, pedido do usuário): o CAIO entra no grupo DE VEZ depois do Cap. 2 (caioTime4; membro 'caio', Formação,
    Luvas de Goleiro, Mordida/Uivo/Faro, Defesa de Goleiro no nível 108). Os outros amigos seguem aliados de capítulo.
  A NOITE DOS SEIS (pedido do usuário: "os amigos devem se reunir para falar com o baú"): abre o Cap. 6, ANTES do Conselho.
@@ -24750,7 +24754,7 @@ async function arquivar48(u) {
 // SAVE3 para 'renasci_t4_v1'). A herança é o SAVE INTEIRO da T3 ('renasci_t3_v1'), lido do mesmo aparelho/site: nomes,
 // criaturas, Guardados, a nação, as escolhas. Sem save da T3: o resumo de escolhas (nação, Ada, lembranças, Tiago, Caixa).
 // UM ANO DEPOIS da T3. Nível mínimo 100 (um ano de treino; quem vem sem save começa no 100).
-const VERSAO4 = 'v34';
+const VERSAO4 = 'v35';
 const SAVE_T3_4 = 'renasci_t3_v1';
 const temSaveT3_4 = () => { try { return !!localStorage.getItem(SAVE_T3_4); } catch (e) { return false; } };
 function lerSaveT3_4() { try { const s = localStorage.getItem(SAVE_T3_4); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
@@ -27256,16 +27260,52 @@ Object.assign(TEC3, {
   c4_olhos: { quem: 'vultoAreia4', cria: true, nm: 'Areia nos Olhos', ac: 3, pm: 0, rec: 0, alc: [1, 3], alvo: 'ini', d: 'x0,9 (mágico) e TONTO (40%).', run: async (u, o) => { await golpe(u, o, 0.9, true); if (o.hp > 0) aplicarEst3(o, 'tonto', 1, 40); } },
   c4_duna: { quem: 'vultoAreia4', cria: true, nm: 'Redemoinho', ac: 4, pm: 0, rec: 2, alvo: 'si', d: 'x0,6 (mágico) em todo inimigo a até 2 casas, e LENTO (50%).', run: async u => { for (const o of vivosC4('e').filter(o => ad(o, u) <= 2)) { await golpe(u, o, 0.6, true, true); if (o.hp > 0) aplicarEst3(o, 'lento', 1, 50); } } }
 });
+const MAGICA_CRIA4 = new Set(['sapoG4', 'salamandra4', 'sombraV4', 'vultoAreia4', 'foleFrio', 'enguiaP4']);
+const criaMagica4 = id => MAGICA_CRIA4.has(id) || ((INIM3[id] || {}).atkM || 0) > ((INIM3[id] || {}).atkF || 0);
 function cresceCria4(inv, c, u) {
-  const B = AR.u.find(o => o.id === 'bau' && o.lado === 'p') || u; if (!B || !inv) return;
+  const B = AR.u.find(o => o.id === 'bau' && o.lado === 'p') || u; if (!B || !inv) return; cresceCriaB4(inv, c, B, u); }
+function cresceCriaB4(inv, c, B, u) {
   const b = INIM3[c.id] || {}, tier = /4$/.test(c.id) ? 0.8 : 0.6, g = 0.7 + Math.min(c.lv || 1, 30) * 0.01, bat = c.batizado ? 1.3 : 1, dm = (u && u.fx && u.fx.domador) ? 1.2 : 1;
-  const top = Math.max(B.atkF || 0, B.atkM || 0), fis = ['sapoG4', 'salamandra4', 'sombraV4', 'vultoAreia4'].includes(c.id) ? false : (b.atkF || 0) >= (b.atkM || 0), f = tier * g * bat * dm, frac = inv.mhp ? inv.hp / inv.mhp : 1;
+  const top = Math.max(B.atkF || 0, B.atkM || 0), fis = !criaMagica4(c.id), f = tier * g * bat * dm, frac = inv.mhp ? inv.hp / inv.mhp : 1;
   inv.mhp = Math.round(B.mhp * f * 1.05); inv.hp = Math.max(1, Math.round(inv.mhp * frac));
   inv.atkF = Math.round(top * f * 1.05 * (fis ? 1 : 0.5)); inv.atkM = Math.round(top * f * 1.05 * (fis ? 0.5 : 1));
   inv.defF = Math.round((B.defF || 0) * tier * 1.1); inv.defM = Math.round((B.defM || 0) * tier * 1.1); inv.ten = Math.max(inv.ten || 0, Math.round((B.ten || 0) * 0.8)); inv.lv = Math.max(inv.lv || 1, B.lv || 1);
 }
 { const _so4 = soltar; soltar = async function (u) { const antes = new Set(AR.u); const r = await _so4.apply(this, arguments);
   try { for (const o of AR.u) if (!antes.has(o) && o.cria && o.lado === 'p') cresceCria4(o, o.cria, u); } catch (e) { } return r; }; }
+
+// ===== v35: REVISÃO DAS CRIATURAS (atributo de cada golpe, ataque básico, kits que faltavam, ficha do Viveiro) =====
+// Regra da T4: na luta cada criatura tem UM atributo forte (o outro vale metade): MÁGICO se a base dela tem MAG > ATQ (ou está
+// em MAGICA_CRIA4), senão FÍSICO. Os golpes e o ataque básico têm de usar esse atributo.
+// Achados: o Fole Frio era físico na conta mas todo o kit dele é mágico (Sopro Gelado, básico Sopro) → agora é MÁGICO; a
+// Refração da Vespa-Prisma (bicho físico) era mágica → agora física; Sapo-Gigante, Salamandra, Sombra do Vão e Vulto de Areia
+// (mágicos) não tinham ataque básico próprio e usavam a "Mordida" FÍSICA → ganharam básico mágico; Lobo, Urso e Javali
+// ganharam básico com nome; Caranguejo de Sal Velho, Enguia de Água Parada, Cervo de Vidro Velho e Vespa-Prisma Rainha (T4)
+// eram capturáveis SEM KIT → ganharam 2 golpes cada. A ficha do Viveiro agora mostra os números COMO ENTRAM NA LUTA.
+Object.assign(ARMA3, {
+  loboP4: { nm: 'Mordida', min: 1, max: 1, forma: 'unico', pow: 1.0 }, ursoG4: { nm: 'Garra', min: 1, max: 1, forma: 'unico', pow: 1.05 }, javaliP4: { nm: 'Presa', min: 1, max: 1, forma: 'unico', pow: 1.0 },
+  sapoG4: { nm: 'Cuspe de Lodo', min: 1, max: 3, forma: 'unico', pow: 0.95, mag: true }, salamandra4: { nm: 'Brasa', min: 1, max: 3, forma: 'unico', pow: 1.0, mag: true },
+  sombraV4: { nm: 'Toque do Vão', min: 1, max: 2, forma: 'unico', pow: 1.0, mag: true }, vultoAreia4: { nm: 'Areia Quente', min: 1, max: 3, forma: 'unico', pow: 0.95, mag: true },
+  caranguejoS4: { nm: 'Pinça', min: 1, max: 1, forma: 'unico', pow: 1.05 }, enguiaP4: { nm: 'Faísca', min: 1, max: 4, forma: 'unico', pow: 0.95, mag: true },
+  cervoV4: { nm: 'Chifrada', min: 1, max: 1, forma: 'unico', pow: 1.05 }, vespaV4: { nm: 'Ferrão', min: 1, max: 2, forma: 'unico', pow: 0.95 }
+});
+TEC3.c_refracao17.run = async (u, o) => { const t0 = TIPO3; TIPO3 = 'luz'; try { await golpe(u, o, 0.6); } finally { TIPO3 = t0; } if (o.hp > 0) aplicarEst3(o, 'tonto', 1, 50); };
+TEC3.c_refracao17.d = 'Luz quebrada no olho: x0,6 (físico, de luz) e TONTO (50%).';
+Object.assign(TEC3, {
+  c4_pincaSal: { quem: 'caranguejoS4', cria: true, nm: 'Pinça de Sal', ac: 3, pm: 0, rec: 0, alc: [1, 1], alvo: 'ini', d: 'x1,1 e QUEBRADO (45%): a pinça racha a defesa.', run: async (u, o) => { await golpe(u, o, 1.1); if (o.hp > 0) aplicarEst3(o, 'quebrado', 2, 45); } },
+  c4_carapacaS: { quem: 'caranguejoS4', cria: true, nm: 'Carapaça Velha', ac: 2, pm: 0, rec: 2, alvo: 'si', d: 'GUARDA em si e VELA nos aliados colados.', run: async u => { u.st.guarda = 1; for (const o of vivosC4('p').filter(o => o !== u && ad(o, u) <= 1)) aplicarEst3(o, 'vela', 1, 100, true); sfx('guard'); } },
+  c4_descarga: { quem: 'enguiaP4', cria: true, nm: 'Descarga', ac: 3, pm: 0, rec: 0, alc: [1, 4], alvo: 'ini', d: 'x1,0 (mágico) a até 4 casas, e TONTO (35%).', run: async (u, o) => { await comTipo14('faisca', () => golpe(u, o, 1.0, true)); if (o.hp > 0) aplicarEst3(o, 'tonto', 1, 35); } },
+  c4_aguaParada: { quem: 'enguiaP4', cria: true, nm: 'Água Parada', ac: 4, pm: 0, rec: 2, alvo: 'si', d: 'x0,6 (mágico) em todo inimigo a até 2 casas, e MOLHADO.', run: async u => { for (const o of vivosC4('e').filter(o => ad(o, u) <= 2)) { await golpe(u, o, 0.6, true, true); if (o.hp > 0) aplicarEst3(o, 'molhado', 2, 100, true); } } },
+  c4_galhadaV: { quem: 'cervoV4', cria: true, nm: 'Galhada de Cristal', ac: 3, pm: 0, rec: 0, alc: [1, 1], alvo: 'ini', d: 'x1,15 e pode DERRUBAR (35%).', run: async (u, o) => { await golpe(u, o, 1.15); if (o.hp > 0) aplicarEst3(o, 'caido', 1, 35); } },
+  c4_brilhoV: { quem: 'cervoV4', cria: true, nm: 'Brilho de Vidro', ac: 2, pm: 0, rec: 2, alvo: 'si', d: 'Aliados a até 2 casas curam 10% e perdem os estados ruins.', run: async u => { for (const o of vivosC4('p').filter(o => ad(o, u) <= 2)) { const h = Math.round(o.mhp * 0.1); o.hp = Math.min(o.mhp, o.hp + h); num(o, '+' + h, '#8aff9a'); for (const k of ['lento', 'tonto', 'azar', 'fraco', 'queimando', 'molhado', 'quebrado']) if (o.st) delete o.st[k]; } sfx('heal'); } },
+  c4_ferraoP: { quem: 'vespaV4', cria: true, nm: 'Ferrão-Prisma', ac: 3, pm: 0, rec: 0, alc: [1, 2], alvo: 'ini', d: 'x1,0 e AZAR (45%).', run: async (u, o) => { await golpe(u, o, 1.0); if (o.hp > 0) aplicarEst3(o, 'azar', 1, 45); } },
+  c4_enxameL: { quem: 'vespaV4', cria: true, nm: 'Enxame de Luz', ac: 4, pm: 0, rec: 2, alvo: 'si', d: 'x0,5 em todo inimigo a até 2 casas.', run: async u => { for (const o of vivosC4('e').filter(o => ad(o, u) <= 2)) await golpe(u, o, 0.5, false, true); } }
+});
+Object.assign(PAPEL_CRIA3, { caranguejoS4: 'Tanque físico: racha a defesa e protege', enguiaP4: 'Mágica: choque à distância e área', cervoV4: 'Físico: derruba e limpa os aliados', vespaV4: 'Físico: azar e área' });
+// a ficha do Viveiro mostra os números de DENTRO da luta (a mesma conta do cresceCria4)
+{ const _sc7 = statsCria7; statsCria7 = function (c) { const S = _sc7.apply(this, arguments); if (!G.flags || !G.flags.t4 || !c) return S;
+  try { const bau = G.grupo3.find(m => m.id === 'bau'); if (!bau) return S; const B = novaUnidade(Object.assign({}, bau), 'p', 0, 0), inv = Object.assign({}, S, { hp: S.mhp });
+    cresceCriaB4(inv, c, B, B); return Object.assign(S, { mhp: inv.mhp, atkF: inv.atkF, atkM: inv.atkM, defF: inv.defF, defM: inv.defM }); } catch (e) { return S; } }; }
 
 // ================= T4 v23: O OTÁVIO NA CAPITAL (o usuário: "onde está o Otávio? quero mais relevância dele na T4") =================
 // ROTINA POR HORA (mapas4.py): 7-12 estuda na porta do Observatório · 12-14 almoça na Pastelaria do Seu Ozório · 14-17 dá
