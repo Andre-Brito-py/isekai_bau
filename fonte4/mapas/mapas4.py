@@ -216,6 +216,7 @@ for p in m.pr:
     for yy in range(p['y']-1,p['y']+p['h']+1):
         for xx in range(p['x']-1,p['x']+p['w']+1):
             if 0<=yy<len(g) and 0<=xx<len(g[0]) and g[yy][xx]==';': g[yy][xx]=','
+m.spot(3,26,'O portão oeste (os Campos de Fora)',ks=['campos8'])
 m.fim('capital','A Capital','reino',[35,29])
 
 # ======================= O PORTO DO RIO (64x40) =======================
@@ -938,6 +939,49 @@ m.npc('pr2','livroM7',32,16,'',rot=[[32,16,'vigiar',200,'right'],[38,18,'vigiar'
 m.npc('pr3','tracaG7',12,28,'',rot=[[12,28,'vigiar',200,'right'],[6,25,'vigiar',200,'up']],luta='porao7')
 m.npc('pr4','livroM7',42,26,'',rot=[[42,26,'vigiar',200,'left'],[36,28,'vigiar',200,'right']],luta='livros7')
 m.fim('poroes7','Os Porões de Auren','arquivo7',[46,17])
+
+# ======================= CAP. 8 — A LEGIÃO DO BAÚ (a defesa da Capital) =======================
+# OS CAMPOS DE FORA: as fazendas a oeste do muro, por onde a Maré Branca vem. Gente parada no meio da colheita (SOPRAR);
+# batedores Prendidos de Ermo vigiando a estrada. No fim, a Ponte Velha e o Porta-Estandarte.
+m=M(64,40,';'); g=m.g
+R(g,0,0,64,1,'#'); R(g,0,39,64,1,'#'); R(g,0,0,1,40,'#'); R(g,63,0,1,40,'#'); R(g,63,18,1,4,','); R(g,0,18,1,4,',')
+trilha([(62,19),(44,19),(40,24),(26,24),(20,19),(1,19)])
+trilha([(40,24),(40,34)]); trilha([(26,24),(26,6)])
+for (x,y,w,h) in [(4,4,14,6),(30,4,10,8),(46,4,12,8),(4,27,14,8),(46,28,12,6)]: R(g,x,y,w,h,'t')
+for (x,y) in [(6,5),(10,5),(14,5),(32,6),(36,6),(48,5),(52,5),(56,5),(6,29),(10,29),(14,29),(48,30),(52,30)]: m.d('canteiro',x,y)
+m.predio(44,13,6,4,'celeiro','O celeiro dos Almeida',None); m.predio(30,13,6,5,'sobrado','A casa dos Almeida',None)
+m.predio(20,30,6,6,'moinho','O moinho parado',22,ks=['moinho8'],placa='')
+m.d('cerca',4,11,14,1); m.d('cerca',46,12,12,1,solid=False); m.d('cerca',4,26,14,1)
+for (x,y) in [(2,2),(20,2),(60,2),(2,36),(60,36),(34,36),(58,24),(22,12)]: m.d('arvore',x,y)
+m.d('marco',56,21); m.spot(56,21,'O Marco (salvar)',fn='marco4')
+m.d('bauTesouro',60,30); m.spot(60,30,'Uma caixa de sementes',fn='tesouro_cf1')
+m.d('bauTesouro',3,14); m.spot(3,14,'O cofre do moleiro',fn='tesouro_cf2')
+m.spot(26,6,'A torre de vigia velha',ks=['torre8'])
+m.saida(63,18,1,4,'A Capital (o portão oeste)',ks=['voltaCampos8'])
+m.saida(0,18,1,4,'A Ponte Velha',para='ponte8',chega=[40,13])
+for i,(p,x,y) in enumerate([('parado0',8,8),('parado1',12,30),('parado2',34,10),('parado3',50,10),('parado0',24,27),('parado1',52,31)]):
+    m.npc('par8_'+str(i),p,x,y,'',rot=[[x,y,'olhar',9999,'down']],ks=['soprar8_'+str(i)])
+m.npc('cf1','soldadoP8',36,19,'',rot=[[36,19,'vigiar',200,'right'],[48,19,'vigiar',200,'left']],luta='batedores8')
+m.npc('cf2','arqueiroP8',26,15,'',rot=[[26,15,'vigiar',200,'down'],[26,22,'vigiar',200,'up']],luta='arqueiros8')
+m.npc('cf3','soldadoP8',10,22,'',rot=[[10,22,'vigiar',200,'right'],[18,22,'vigiar',200,'left']],luta='batedores8b')
+m.npc('cf4','lanceiroP8',40,30,'',rot=[[40,30,'vigiar',200,'down'],[40,34,'vigiar',200,'up']],luta='lanceiros8')
+m.npc('cf5','arqueiroP8',52,25,'',rot=[[52,25,'vigiar',200,'right'],[58,27,'vigiar',200,'left']],luta='mista8')
+m.fim('campos8','Os Campos de Fora','campos8',[61,20])
+
+# A PONTE VELHA: o rio de fora do muro; do outro lado, a estrada branca por onde a Maré vem
+m=M(44,28,';'); g=m.g
+R(g,0,0,44,1,'#'); R(g,0,27,44,1,'#'); R(g,0,0,1,28,'#'); R(g,43,0,1,28,'#'); R(g,43,12,1,4,',')
+for y in range(1,27): R(g,17+int(round(math.sin(y/4))),y,7,1,'~')
+R(g,14,12,16,3,'.'); trilha([(30,13),(42,13)]); trilha([(2,13),(14,13)])
+for (x,y) in [(4,4),(8,22),(34,4),(38,22),(30,20),(4,18)]: m.d('arvore',x,y)
+m.d('estandartes6',6,9,3,2)
+m.d('marco',38,16); m.spot(38,16,'O Marco (salvar)',fn='marco4')
+m.spot(21,13,'O meio da ponte',ks=['estandarte8'])
+m.spot(3,13,'A estrada branca',ks=['horizonte8'])
+m.saida(43,12,1,4,'Os Campos de Fora',para='campos8',chega=[2,19])
+m.npc('pv1','lanceiroP8',34,9,'',rot=[[34,9,'vigiar',200,'right'],[40,9,'vigiar',200,'left']],luta='lanceiros8')
+m.npc('pv2','soldadoP8',34,19,'',rot=[[34,19,'vigiar',200,'right'],[40,19,'vigiar',200,'left']],luta='batedores8b')
+m.fim('ponte8','A Ponte Velha','campos8',[40,13])
 
 # ======================= validação =======================
 def andavel(c): return c not in SOLID and c!='X'

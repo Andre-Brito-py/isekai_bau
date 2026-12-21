@@ -22,7 +22,7 @@ const ESTRADAS4 = [['reino', 'norte'], ['reino', 'forja'], ['reino', 'auren'], [
 // onde a história continua: mapa e posição (ou null)
 function alvoHist4() {
   const H = histT4_4(); if (!H || !H.ks) return null;
-  const grupos = [REINO4.grupo || 'reino4'].concat(Object.keys(GRUPO12).filter(g => /4$/.test(g) && g !== REINO4.grupo));
+  const grupos = [REINO4.grupo || 'reino4'].concat(Object.keys(GRUPO12).filter(g => ehGrupo4(g) && g !== REINO4.grupo));
   for (const g of grupos) for (const mk of GRUPO12[g] || []) { const d = CIDADES12[mk]; if (!d) continue;
     for (const s of d.spots || []) if (s.ks && s.ks.some(q => H.ks.includes(q))) return { H, mapa: mk, g, x: s.x + (s.w || 1) / 2, y: s.y };
     for (const n of d.npcs || []) if (n.ks && n.ks.some(q => H.ks.includes(q))) return { H, mapa: mk, g, x: n.x + 0.5, y: n.y }; }

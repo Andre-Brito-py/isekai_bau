@@ -327,7 +327,7 @@ async function tinteiro7() {
   await say('Faltam dois. — O Nando e o Brann. A gente busca os dois.', 'duda');
   await say('* Lá longe, em Auren, numa janela parada, uma vela que não tremia há semanas treme uma vez. E em algum lugar, muito longe, um dragão de escamas de chumbo mexe um dedo, dormindo.', 'n');
   await fadeOut(30);
-  V.scene = 'card3'; await cartao3(['Fim do Capítulo 7', '', 'Próximo:', 'A Legião da Tampa'], { n: 220 });
+  V.scene = 'card3'; await cartao3(['Fim do Capítulo 7', '', 'Próximo:', 'A Legião do Baú'], { n: 220 });
   irPara4('campoR', 24, 22); G.humano3 = true;
 }
 // ---------- o Tinteiro LIBERTO animado: as letras soltas e a tinta são um EFEITO (a folha nova do usuário veio sem partículas) ----------
