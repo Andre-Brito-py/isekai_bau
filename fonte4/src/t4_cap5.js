@@ -497,3 +497,12 @@ async function trono5() {
   V.scene = 'card3'; await cartao3(['Fim do Capítulo 5', '', 'Próximo:', 'O Conselho das Oito Cadeiras'], { n: 220 });
   irPara4('vidroA', 30, 30); G.humano3 = true;
 }
+// ---------- a ARTE DO ESPELHO (folhas do usuário, t4_arte_espelho.js: es_s_* selado, es_l_* liberto) ----------
+// No Cap. 5 ele aparece LIBERTO (é livre). A forma selada fica guardada para quando ele for guardado (Cap. 10, se der).
+let FALA_ESP5 = '';
+{ const _sayE = say; say = function (text, who) { if (who === 'espelho5') FALA_ESP5 = text; return _sayE.apply(this, arguments); }; }
+{ const _ea5 = espelhoArt5; espelhoArt5 = function (f, s) { const L = IA3.es_l_frente; if (!L || !L.length) return _ea5.apply(this, arguments);
+  const c = iaq('es_l_exp', (Math.floor(f / 3) % 2) ? 6 : 5) || iaq('es_l_frente', 0); return escH5(c, 74); }; }
+WHO.espelho5.portrait = () => { const L = IA3.es_l_rosto; if (!L || !L.length) return PORT4.esp5 || (PORT4.esp5 = rostoArt4(espelhoArt5(0, ''), 22, 4, 28)); const s = FALA_ESP5;
+  let i = 0; if (/LINDO|Finalmente|Que lindo|AMIGO/.test(s)) i = 2; else if (/Ah\.|pena/i.test(s)) i = 6; else if (/!/.test(s)) i = 3; else if (/Adeus|negócio|NEGÓCIO/i.test(s)) i = 4; else if (/\?/.test(s)) i = 5;
+  return iaq('es_l_rosto', Math.min(i, L.length - 1)); };
