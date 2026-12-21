@@ -17,7 +17,7 @@ function entraCaio4() {
   const m = membroT3({ id: 'caio', lv, mhp: Math.round((R.mhp || 9000) * 0.98), mmp: 90, atk: Math.round((R.atkF || 200) * 1.02), mag: 60, def: Math.round((R.defF || 100) * 0.92), mdef: Math.round((R.defM || 70) * 0.9), spd: 18 });
   m.hp = m.mhp; m.mp = m.mmp; G3.push(m); try { darEquip3('luvasGoleiro4'); } catch (e) { }
 }
-{ const _r4c = reino4; reino4 = async function () {
+EVT4.push(async function () {  /* _r4c */
   const F = G.flags;
   if ((F.c2s4 || 0) >= 4 && !F.caioTime4) { F.caioTime4 = true; G.humano3 = true;
     cena3(t => bgNacao10(t, F.c10Band), so7([atorEu(110, 186), atorLume3(80, 186), atCaio4(150, 186)])); await fadeIn(14);
@@ -43,10 +43,10 @@ function entraCaio4() {
     entraCaio4(); sfx('item');
     await say('[O CAIO ENTROU NO TIME. Ele aparece na Formação (no Grêmio, ou no menu): escolha quem luta. Garras, MORDIDA DE GOLEIRO, UIVO DA RUA, FARO e, no nível 108, DEFESA DE GOLEIRO. Ele usa as roupas que a Rita usa; as LUVAS DE GOLEIRO estão na bolsa: equipe na Forja do Reino.]', 'sis');
     salvar3(); await fadeOut(14); }
-  return _r4c.apply(this, arguments); }; }
+  });
 
 // v16: o DUDA e o baú DE GENTE (o Duda conheceu o baú de baú, na oficina dele; a primeira vez que vê de gente é na Capital)
-{ const _r4d = reino4; reino4 = async function () {
+EVT4.push(async function () {  /* _r4d */
   const F = G.flags;
   if ((F.c3s4 || 0) >= 4 && !F.dudaGente4 && fase3() !== 'noite' && fase3() !== 'madrugada' && (REINO4.grupo || 'reino4') === 'reino4') { F.dudaGente4 = 1; G.humano3 = true;
     cena3(t => bgNacao10(t, F.c10Band), so7([atorEu(110, 186), atorLume3(80, 186), atCaio4(150, 186), atDuda4(196, 188)])); await fadeIn(14);
@@ -61,4 +61,4 @@ function entraCaio4() {
     await say('De baú tu tinha dobradiça torta. De gente tu tem joelho torto. Tu é um projeto, mano. Eu vou passar a vida te consertando.', 'duda');
     await say('Eu deixo. — Ele não deixa ninguém consertar nada. Ele deixa você.', 'lume');
     await fadeOut(14); }
-  return _r4d.apply(this, arguments); }; }
+  });

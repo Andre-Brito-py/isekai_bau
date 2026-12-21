@@ -121,6 +121,10 @@
    a tampa abre e ela sai de gente; o baú dá o NOME (urnaNome4, padrão "Cinza"; WHO.urnaL com os 11 rostos); "Chamar <nome>"
    no Invocar Guardado; cut-in do Velório com ela; ROTINA na Capital (hortas com o Musgo, praça, coreto, frente da Casa;
    noite no baú). Tom: triste, mansa, mil anos sendo coisa; aprende a ter boca; gosta de ouvir gente viva.
+ v26: EVENTOS DO REINO (EVT4, t4_reino.js) rodam a cada volta do laço — os embrulhos de reino4() só rodavam ao abrir o
+   jogo, então a cena da Urna liberta (e a do Duda, a do Caio, a cesta) não disparava voltando pela viagem. Toda cena nova
+   "quando o baú voltar à Capital" vai em EVT4.push(async () => {...}). Chamar a Urna agora PÕE A URNA NO CAMPO (unidade
+   urnaG por 3 rodadas, Velório na chegada, kit: Fogo dos Mortos, Cinza que Lembra, Vigília; cresce com o baú).
  TIME (t4_time.js, pedido do usuário): o CAIO entra no grupo DE VEZ depois do Cap. 2 (caioTime4; membro 'caio', Formação,
    Luvas de Goleiro, Mordida/Uivo/Faro, Defesa de Goleiro no nível 108). Os outros amigos seguem aliados de capítulo.
  A NOITE DOS SEIS (pedido do usuário: "os amigos devem se reunir para falar com o baú"): abre o Cap. 6, ANTES do Conselho.

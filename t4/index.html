@@ -126,6 +126,10 @@
    a tampa abre e ela sai de gente; o baú dá o NOME (urnaNome4, padrão "Cinza"; WHO.urnaL com os 11 rostos); "Chamar <nome>"
    no Invocar Guardado; cut-in do Velório com ela; ROTINA na Capital (hortas com o Musgo, praça, coreto, frente da Casa;
    noite no baú). Tom: triste, mansa, mil anos sendo coisa; aprende a ter boca; gosta de ouvir gente viva.
+ v26: EVENTOS DO REINO (EVT4, t4_reino.js) rodam a cada volta do laço — os embrulhos de reino4() só rodavam ao abrir o
+   jogo, então a cena da Urna liberta (e a do Duda, a do Caio, a cesta) não disparava voltando pela viagem. Toda cena nova
+   "quando o baú voltar à Capital" vai em EVT4.push(async () => {...}). Chamar a Urna agora PÕE A URNA NO CAMPO (unidade
+   urnaG por 3 rodadas, Velório na chegada, kit: Fogo dos Mortos, Cinza que Lembra, Vigília; cresce com o baú).
  TIME (t4_time.js, pedido do usuário): o CAIO entra no grupo DE VEZ depois do Cap. 2 (caioTime4; membro 'caio', Formação,
    Luvas de Goleiro, Mordida/Uivo/Faro, Defesa de Goleiro no nível 108). Os outros amigos seguem aliados de capítulo.
  A NOITE DOS SEIS (pedido do usuário: "os amigos devem se reunir para falar com o baú"): abre o Cap. 6, ANTES do Conselho.
@@ -24677,7 +24681,7 @@ async function arquivar48(u) {
 // SAVE3 para 'renasci_t4_v1'). A herança é o SAVE INTEIRO da T3 ('renasci_t3_v1'), lido do mesmo aparelho/site: nomes,
 // criaturas, Guardados, a nação, as escolhas. Sem save da T3: o resumo de escolhas (nação, Ada, lembranças, Tiago, Caixa).
 // UM ANO DEPOIS da T3. Nível mínimo 100 (um ano de treino; quem vem sem save começa no 100).
-const VERSAO4 = 'v25';
+const VERSAO4 = 'v26';
 const SAVE_T3_4 = 'renasci_t3_v1';
 const temSaveT3_4 = () => { try { return !!localStorage.getItem(SAVE_T3_4); } catch (e) { return false; } };
 function lerSaveT3_4() { try { const s = localStorage.getItem(SAVE_T3_4); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
@@ -25052,9 +25056,13 @@ function opsReino4() {
 }
 // o laço vale para qualquer região (o reino, o Norte...): REINO4.grupo diz em qual grupo de mapas o baú está
 const grupoDe4 = mapa => Object.keys(GRUPO12).find(g => /4$/.test(g) && GRUPO12[g].includes(mapa)) || 'reino4';
+// v26: EVENTOS do reino rodam a CADA volta do laço (antes eram embrulhos de reino4() e só rodavam ao abrir o jogo / depois de
+// cenas grandes; por isso a cena da Urna liberta não aparecia ao voltar pela viagem). Cada um checa a própria condição.
+const EVT4 = [];
 async function reino4() {
   for (;;) {
     G.humano3 = fase3() !== 'noite' && fase3() !== 'madrugada';
+    for (const ev of EVT4) { try { await ev(); } catch (e) { console.error('evento4', e); } }
     const grupo = REINO4.grupo || 'reino4', ops = opsReino4().concat(typeof opsRegiao4 === 'function' ? opsRegiao4(grupo) : []); REINO4.anda = true; let i;
     try { CID12.ativo = true; i = await cidade12(grupo, ops); } finally { CID12.ativo = false; REINO4.anda = false; }
     if (i == null || i < 0) continue;
@@ -26381,10 +26389,30 @@ async function nomeiaUrna4() {
   await say('[' + nm.toUpperCase() + ' agora anda pela Capital de dia (hortas, praça, coreto, a frente da Casa). No Invocar Guardado, ela vem de gente.]', 'sis');
   await fadeOut(14);
 }
-{ const _r4u = reino4; reino4 = async function () { const F = G.flags;
+EVT4.push(async function () {  /* _r4u */ const F = G.flags;
   if (F.urna4 === 'guardada' && !F.urnaNome4 && (REINO4.grupo || 'reino4') === 'reino4') await nomeiaUrna4();
-  return _r4u.apply(this, arguments); }; }
+  });
 { const T = TEC3.chamarUrna4; if (T) Object.defineProperty(T, 'nm', { get() { return G.flags.urnaNome4 ? 'Chamar ' + G.flags.urnaNome4 : 'Chamar a Urna'; }, configurable: true }); }
+// v26 ("em Invocar Guardado aparece só 'a Urna' e ela não é invocada"): ela SAI DA TAMPA de verdade — uma unidade no campo
+// por 3 rodadas (de gente se tiver nome, selada se não), com o Velório na chegada e um kit próprio. Cresce com o baú (v20).
+TEC3.chamarUrna4.run = async (u) => {
+  if (AR.u.some(o => o.id === 'urnaG' && o.hp > 0)) { falaArena('Ela já está aqui.'); return; }
+  const [x, y] = livrePerto3(u.x, u.y), lv = u.lv || 100, lib = urnaLiberta4(), nm = lib ? G.flags.urnaNome4 : 'A Urna';
+  const A = novaUnidade({ id: 'urnaG', nome: nm, lv, mhp: 2600 + lv * 24, mmp: 0, atkF: 60, atkM: 160 + lv * 1.6, defF: 70, defM: 110, vel: 12, ten: 40, des: 12, dom: 0, ps: 3,
+    spr: (t, s) => { const pre = lib ? 'un_l_' : 'un_s_'; const c = s === 'atk' ? unF4(pre + 'arena', 1) : s === 'hit' ? unF4(pre + 'arena', 3) : unF4(pre + 'frente', Math.floor(t / 20) % 4); return escUn4(c, s === 'atk' || s === 'hit' ? 60 : 54); },
+    invocada: true, guardado: true, ia: null }, 'p', x, y);
+  A.dura = 3; AR.u.push(A); AR.fila.unshift(A);
+  sfx('door'); await wait(8); if (typeof corteSuper3 === 'function') await corteSuper3(u, lib ? nm.toUpperCase() + ' SAI DA TAMPA' : 'A URNA SAI DA TAMPA');
+  poeira3(cx3(x), pyc(x, y) - 10, 30, '#ffb070', { v: 1.4 }); await velorio4(true);
+  falaArena(nm + ': "' + (lib ? 'Os meus mortos vieram ajudar os seus vivos."' : '..."')); await wait(16);
+};
+Object.defineProperty(TEC3.chamarUrna4, 'd', { get() { return 'GUARDADA. ' + (urnaLiberta4() ? G.flags.urnaNome4 : 'A Urna') + ' sai da tampa por 3 rodadas e começa com o VELÓRIO (todo inimigo queima; todo aliado cura 25% e perde os estados ruins). Depois age com o kit dela. 1 vez por luta.'; }, configurable: true });
+const vivosU4 = l => AR.u.filter(o => o.hp > 0 && (l === 'e' ? o.lado === 'e' : o.lado === 'p'));
+Object.assign(TEC3, {
+  u_fogo4: { quem: 'urnaG', cria: true, nm: 'Fogo dos Mortos', ac: 3, pm: 0, rec: 0, alc: [1, 4], alvo: 'ini', d: 'x1,15 (mágico) a até 4 casas, e QUEIMANDO (70%).', run: async (u, o) => { await golpe(u, o, 1.15, true); if (o.hp > 0) aplicarEst3(o, 'queimando', 2, 70); } },
+  u_cinza4: { quem: 'urnaG', cria: true, nm: 'Cinza que Lembra', ac: 3, pm: 0, rec: 1, alc: [1, 4], alvo: 'ali', d: 'Cura 22% de um aliado e tira os estados ruins.', run: async (u, o) => { const h = Math.round(o.mhp * 0.22); o.hp = Math.min(o.mhp, o.hp + h); limparEst3(o); num(o, '+' + h, '#8aff9a'); sfx('heal'); } },
+  u_vigilia4: { quem: 'urnaG', cria: true, nm: 'Vigília', ac: 2, pm: 0, rec: 2, alvo: 'si', d: 'Todo aliado a até 2 casas ganha VELA (o próximo golpe sai pela metade).', run: async u => { for (const o of vivosU4('p').filter(o => ad(o, u) <= 2)) aplicarEst3(o, 'vela', 1, 100, true); sfx('guard'); falaArena('As brasas com rosto ficam de pé em volta de vocês.'); } }
+});
 
 // ================= T4: AS CONSTRUÇÕES DO REINO, ELABORADAS (pedido do usuário) =================
 // "a casa do baú está bem diferente do jogo T3, está muito simples, igual todo o reino; as construções não estão elaboradas".
@@ -27013,10 +27041,10 @@ lojaReino4 = async function (qual) {
 };
 if (typeof SERV5 !== 'undefined') SERV5.madamePavio = async () => lojaReino4('pavio');
 // um presente para começar (uma vez): a cesta da Dona Fia na porta da Casa do Baú
-{ const _r4k = reino4; reino4 = async function () {
+EVT4.push(async function () {  /* _r4k */
   if (G.flags && G.flags.t4 && !G.flags.kitItens4 && (G.flags.c4s || 0) >= 1) { G.flags.kitItens4 = 1; const I = itens3(); for (const [k, n] of [['gole4', 3], ['cha4', 2], ['pimenta4', 1], ['bombaP4', 2], ['velaB4', 1]]) I[k] = (I[k] || 0) + n;
     try { await say('* Na porta da Casa do Baú, uma cesta com um bilhete torto: "Coisa nova na Botica. Prova. Se não prestar, devolve. Não devolve. — Fia." [3 Goles de Âmbar, 2 Chás de Arruda, 1 Pimenta do Afonso, 2 Bombas de Pimenta, 1 Vela de Bolso]'); } catch (e) { } }
-  return _r4k.apply(this, arguments); }; }
+  });
 
 // ================= T4 v21: OS GUARDADOS NO REINO + O GRIMÓRIO E A PESQUISA DE FUSÕES (pedidos do usuário) =================
 // 1) "adicione a mesma rotina que os guardados tinham no reino na T3": na CAPITAL, com a agenda da T3 (t3_guardados25):
@@ -27207,7 +27235,7 @@ function ajusteGaia4() {
 { const _a3g = arena3; arena3 = function (cfg) { ajusteGaia4(); const r = _a3g.apply(this, arguments);
   try { if (AR) for (const u of AR.u) if (u.id === 'filhote' && u.lado === 'p') { const m = (G.grupo3 || []).find(q => q.id === 'filhote'); if (m && u.mhp > m.mhp) { u.mhp = m.mhp; u.hp = Math.min(u.hp, u.mhp); } } } catch (e) { }
   return r; }; }
-{ const _r4g = reino4; reino4 = async function () { ajusteGaia4(); return _r4g.apply(this, arguments); }; }
+EVT4.push(async function () {  /* _r4g */ ajusteGaia4(); });
 { const _ip4 = irPara4; irPara4 = function (mapa, x, y) {
   try { const d = CIDADES12[mapa]; if (d) { const sol = (a, b) => a < 0 || b < 0 || a >= d.w || b >= d.h || SOLIDO12.has((d.rows[b] || '')[a]);
     if (sol(x, y)) { const vis = new Set([x + ',' + y]), q = [[x, y]]; while (q.length) { const [a, b] = q.shift(); if (!sol(a, b)) { x = a; y = b; break; }
@@ -27276,7 +27304,8 @@ const VISTA4 = { lobos: 6, lobosP3: 6, cacador: 6 };
 const PAPEL_G4 = {
   ampulhetaG: { hp: 0.9, f: 0.55, m: 1.1, df: 0.9, dm: 1.0 },
   sinoG: { hp: 1.25, f: 1.15, m: 0.4, df: 1.15, dm: 0.9 },
-  caixaG: { hp: 0.8, f: 0.45, m: 1.15, df: 0.8, dm: 1.05 }
+  caixaG: { hp: 0.8, f: 0.45, m: 1.15, df: 0.8, dm: 1.05 },
+  urnaG: { hp: 0.95, f: 0.4, m: 1.1, df: 0.9, dm: 1.1 }
 };
 function cresceGuardado4(g, B) {
   const P = PAPEL_G4[g.id] || { hp: 0.9, f: 0.8, m: 0.8, df: 0.95, dm: 0.95 }, top = Math.max(B.atkF || 0, B.atkM || 0);
@@ -27293,7 +27322,7 @@ function cresceGuardado4(g, B) {
 //    nome a ela) sempre pode chamá-la. Arruma saves que vieram da T3 com essas marcas tortas.
 function arrumaAmp4() { const F = G.flags; if (!F) return; if (F.t4) F.c7Sep = false; if (F.c5Fim3 || F.nomeAmp3) F.c5Amp3 = true; }
 { const _a3a = arena3; arena3 = function () { arrumaAmp4(); return _a3a.apply(this, arguments); }; }
-{ const _r4a = reino4; reino4 = async function () { arrumaAmp4(); return _r4a.apply(this, arguments); }; }
+EVT4.push(async function () {  /* _r4a */ arrumaAmp4(); });
 
 // ================= T4: o CAIO entra no time de vez =================
 // Pedido do usuário: "pense em pelo menos um personagem para entrar no time". O Caio (Cap. 2) passa a ser membro do grupo
@@ -27314,7 +27343,7 @@ function entraCaio4() {
   const m = membroT3({ id: 'caio', lv, mhp: Math.round((R.mhp || 9000) * 0.98), mmp: 90, atk: Math.round((R.atkF || 200) * 1.02), mag: 60, def: Math.round((R.defF || 100) * 0.92), mdef: Math.round((R.defM || 70) * 0.9), spd: 18 });
   m.hp = m.mhp; m.mp = m.mmp; G3.push(m); try { darEquip3('luvasGoleiro4'); } catch (e) { }
 }
-{ const _r4c = reino4; reino4 = async function () {
+EVT4.push(async function () {  /* _r4c */
   const F = G.flags;
   if ((F.c2s4 || 0) >= 4 && !F.caioTime4) { F.caioTime4 = true; G.humano3 = true;
     cena3(t => bgNacao10(t, F.c10Band), so7([atorEu(110, 186), atorLume3(80, 186), atCaio4(150, 186)])); await fadeIn(14);
@@ -27340,10 +27369,10 @@ function entraCaio4() {
     entraCaio4(); sfx('item');
     await say('[O CAIO ENTROU NO TIME. Ele aparece na Formação (no Grêmio, ou no menu): escolha quem luta. Garras, MORDIDA DE GOLEIRO, UIVO DA RUA, FARO e, no nível 108, DEFESA DE GOLEIRO. Ele usa as roupas que a Rita usa; as LUVAS DE GOLEIRO estão na bolsa: equipe na Forja do Reino.]', 'sis');
     salvar3(); await fadeOut(14); }
-  return _r4c.apply(this, arguments); }; }
+  });
 
 // v16: o DUDA e o baú DE GENTE (o Duda conheceu o baú de baú, na oficina dele; a primeira vez que vê de gente é na Capital)
-{ const _r4d = reino4; reino4 = async function () {
+EVT4.push(async function () {  /* _r4d */
   const F = G.flags;
   if ((F.c3s4 || 0) >= 4 && !F.dudaGente4 && fase3() !== 'noite' && fase3() !== 'madrugada' && (REINO4.grupo || 'reino4') === 'reino4') { F.dudaGente4 = 1; G.humano3 = true;
     cena3(t => bgNacao10(t, F.c10Band), so7([atorEu(110, 186), atorLume3(80, 186), atCaio4(150, 186), atDuda4(196, 188)])); await fadeIn(14);
@@ -27358,7 +27387,7 @@ function entraCaio4() {
     await say('De baú tu tinha dobradiça torta. De gente tu tem joelho torto. Tu é um projeto, mano. Eu vou passar a vida te consertando.', 'duda');
     await say('Eu deixo. — Ele não deixa ninguém consertar nada. Ele deixa você.', 'lume');
     await fadeOut(14); }
-  return _r4d.apply(this, arguments); }; }
+  });
 
 boot4();
 </script>

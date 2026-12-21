@@ -12,7 +12,7 @@ function ajusteGaia4() {
 { const _a3g = arena3; arena3 = function (cfg) { ajusteGaia4(); const r = _a3g.apply(this, arguments);
   try { if (AR) for (const u of AR.u) if (u.id === 'filhote' && u.lado === 'p') { const m = (G.grupo3 || []).find(q => q.id === 'filhote'); if (m && u.mhp > m.mhp) { u.mhp = m.mhp; u.hp = Math.min(u.hp, u.mhp); } } } catch (e) { }
   return r; }; }
-{ const _r4g = reino4; reino4 = async function () { ajusteGaia4(); return _r4g.apply(this, arguments); }; }
+EVT4.push(async function () {  /* _r4g */ ajusteGaia4(); });
 { const _ip4 = irPara4; irPara4 = function (mapa, x, y) {
   try { const d = CIDADES12[mapa]; if (d) { const sol = (a, b) => a < 0 || b < 0 || a >= d.w || b >= d.h || SOLIDO12.has((d.rows[b] || '')[a]);
     if (sol(x, y)) { const vis = new Set([x + ',' + y]), q = [[x, y]]; while (q.length) { const [a, b] = q.shift(); if (!sol(a, b)) { x = a; y = b; break; }
@@ -81,7 +81,8 @@ const VISTA4 = { lobos: 6, lobosP3: 6, cacador: 6 };
 const PAPEL_G4 = {
   ampulhetaG: { hp: 0.9, f: 0.55, m: 1.1, df: 0.9, dm: 1.0 },
   sinoG: { hp: 1.25, f: 1.15, m: 0.4, df: 1.15, dm: 0.9 },
-  caixaG: { hp: 0.8, f: 0.45, m: 1.15, df: 0.8, dm: 1.05 }
+  caixaG: { hp: 0.8, f: 0.45, m: 1.15, df: 0.8, dm: 1.05 },
+  urnaG: { hp: 0.95, f: 0.4, m: 1.1, df: 0.9, dm: 1.1 }
 };
 function cresceGuardado4(g, B) {
   const P = PAPEL_G4[g.id] || { hp: 0.9, f: 0.8, m: 0.8, df: 0.95, dm: 0.95 }, top = Math.max(B.atkF || 0, B.atkM || 0);
@@ -98,4 +99,4 @@ function cresceGuardado4(g, B) {
 //    nome a ela) sempre pode chamá-la. Arruma saves que vieram da T3 com essas marcas tortas.
 function arrumaAmp4() { const F = G.flags; if (!F) return; if (F.t4) F.c7Sep = false; if (F.c5Fim3 || F.nomeAmp3) F.c5Amp3 = true; }
 { const _a3a = arena3; arena3 = function () { arrumaAmp4(); return _a3a.apply(this, arguments); }; }
-{ const _r4a = reino4; reino4 = async function () { arrumaAmp4(); return _r4a.apply(this, arguments); }; }
+EVT4.push(async function () {  /* _r4a */ arrumaAmp4(); });

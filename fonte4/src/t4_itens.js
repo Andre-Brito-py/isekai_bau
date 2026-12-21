@@ -104,7 +104,7 @@ lojaReino4 = async function (qual) {
 };
 if (typeof SERV5 !== 'undefined') SERV5.madamePavio = async () => lojaReino4('pavio');
 // um presente para começar (uma vez): a cesta da Dona Fia na porta da Casa do Baú
-{ const _r4k = reino4; reino4 = async function () {
+EVT4.push(async function () {  /* _r4k */
   if (G.flags && G.flags.t4 && !G.flags.kitItens4 && (G.flags.c4s || 0) >= 1) { G.flags.kitItens4 = 1; const I = itens3(); for (const [k, n] of [['gole4', 3], ['cha4', 2], ['pimenta4', 1], ['bombaP4', 2], ['velaB4', 1]]) I[k] = (I[k] || 0) + n;
     try { await say('* Na porta da Casa do Baú, uma cesta com um bilhete torto: "Coisa nova na Botica. Prova. Se não prestar, devolve. Não devolve. — Fia." [3 Goles de Âmbar, 2 Chás de Arruda, 1 Pimenta do Afonso, 2 Bombas de Pimenta, 1 Vela de Bolso]'); } catch (e) { } }
-  return _r4k.apply(this, arguments); }; }
+  });

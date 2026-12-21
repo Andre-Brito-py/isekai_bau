@@ -48,7 +48,27 @@ async function nomeiaUrna4() {
   await say('[' + nm.toUpperCase() + ' agora anda pela Capital de dia (hortas, praça, coreto, a frente da Casa). No Invocar Guardado, ela vem de gente.]', 'sis');
   await fadeOut(14);
 }
-{ const _r4u = reino4; reino4 = async function () { const F = G.flags;
+EVT4.push(async function () {  /* _r4u */ const F = G.flags;
   if (F.urna4 === 'guardada' && !F.urnaNome4 && (REINO4.grupo || 'reino4') === 'reino4') await nomeiaUrna4();
-  return _r4u.apply(this, arguments); }; }
+  });
 { const T = TEC3.chamarUrna4; if (T) Object.defineProperty(T, 'nm', { get() { return G.flags.urnaNome4 ? 'Chamar ' + G.flags.urnaNome4 : 'Chamar a Urna'; }, configurable: true }); }
+// v26 ("em Invocar Guardado aparece só 'a Urna' e ela não é invocada"): ela SAI DA TAMPA de verdade — uma unidade no campo
+// por 3 rodadas (de gente se tiver nome, selada se não), com o Velório na chegada e um kit próprio. Cresce com o baú (v20).
+TEC3.chamarUrna4.run = async (u) => {
+  if (AR.u.some(o => o.id === 'urnaG' && o.hp > 0)) { falaArena('Ela já está aqui.'); return; }
+  const [x, y] = livrePerto3(u.x, u.y), lv = u.lv || 100, lib = urnaLiberta4(), nm = lib ? G.flags.urnaNome4 : 'A Urna';
+  const A = novaUnidade({ id: 'urnaG', nome: nm, lv, mhp: 2600 + lv * 24, mmp: 0, atkF: 60, atkM: 160 + lv * 1.6, defF: 70, defM: 110, vel: 12, ten: 40, des: 12, dom: 0, ps: 3,
+    spr: (t, s) => { const pre = lib ? 'un_l_' : 'un_s_'; const c = s === 'atk' ? unF4(pre + 'arena', 1) : s === 'hit' ? unF4(pre + 'arena', 3) : unF4(pre + 'frente', Math.floor(t / 20) % 4); return escUn4(c, s === 'atk' || s === 'hit' ? 60 : 54); },
+    invocada: true, guardado: true, ia: null }, 'p', x, y);
+  A.dura = 3; AR.u.push(A); AR.fila.unshift(A);
+  sfx('door'); await wait(8); if (typeof corteSuper3 === 'function') await corteSuper3(u, lib ? nm.toUpperCase() + ' SAI DA TAMPA' : 'A URNA SAI DA TAMPA');
+  poeira3(cx3(x), pyc(x, y) - 10, 30, '#ffb070', { v: 1.4 }); await velorio4(true);
+  falaArena(nm + ': "' + (lib ? 'Os meus mortos vieram ajudar os seus vivos."' : '..."')); await wait(16);
+};
+Object.defineProperty(TEC3.chamarUrna4, 'd', { get() { return 'GUARDADA. ' + (urnaLiberta4() ? G.flags.urnaNome4 : 'A Urna') + ' sai da tampa por 3 rodadas e começa com o VELÓRIO (todo inimigo queima; todo aliado cura 25% e perde os estados ruins). Depois age com o kit dela. 1 vez por luta.'; }, configurable: true });
+const vivosU4 = l => AR.u.filter(o => o.hp > 0 && (l === 'e' ? o.lado === 'e' : o.lado === 'p'));
+Object.assign(TEC3, {
+  u_fogo4: { quem: 'urnaG', cria: true, nm: 'Fogo dos Mortos', ac: 3, pm: 0, rec: 0, alc: [1, 4], alvo: 'ini', d: 'x1,15 (mágico) a até 4 casas, e QUEIMANDO (70%).', run: async (u, o) => { await golpe(u, o, 1.15, true); if (o.hp > 0) aplicarEst3(o, 'queimando', 2, 70); } },
+  u_cinza4: { quem: 'urnaG', cria: true, nm: 'Cinza que Lembra', ac: 3, pm: 0, rec: 1, alc: [1, 4], alvo: 'ali', d: 'Cura 22% de um aliado e tira os estados ruins.', run: async (u, o) => { const h = Math.round(o.mhp * 0.22); o.hp = Math.min(o.mhp, o.hp + h); limparEst3(o); num(o, '+' + h, '#8aff9a'); sfx('heal'); } },
+  u_vigilia4: { quem: 'urnaG', cria: true, nm: 'Vigília', ac: 2, pm: 0, rec: 2, alvo: 'si', d: 'Todo aliado a até 2 casas ganha VELA (o próximo golpe sai pela metade).', run: async u => { for (const o of vivosU4('p').filter(o => ad(o, u) <= 2)) aplicarEst3(o, 'vela', 1, 100, true); sfx('guard'); falaArena('As brasas com rosto ficam de pé em volta de vocês.'); } }
+});

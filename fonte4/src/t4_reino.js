@@ -224,9 +224,13 @@ function opsReino4() {
 }
 // o laço vale para qualquer região (o reino, o Norte...): REINO4.grupo diz em qual grupo de mapas o baú está
 const grupoDe4 = mapa => Object.keys(GRUPO12).find(g => /4$/.test(g) && GRUPO12[g].includes(mapa)) || 'reino4';
+// v26: EVENTOS do reino rodam a CADA volta do laço (antes eram embrulhos de reino4() e só rodavam ao abrir o jogo / depois de
+// cenas grandes; por isso a cena da Urna liberta não aparecia ao voltar pela viagem). Cada um checa a própria condição.
+const EVT4 = [];
 async function reino4() {
   for (;;) {
     G.humano3 = fase3() !== 'noite' && fase3() !== 'madrugada';
+    for (const ev of EVT4) { try { await ev(); } catch (e) { console.error('evento4', e); } }
     const grupo = REINO4.grupo || 'reino4', ops = opsReino4().concat(typeof opsRegiao4 === 'function' ? opsRegiao4(grupo) : []); REINO4.anda = true; let i;
     try { CID12.ativo = true; i = await cidade12(grupo, ops); } finally { CID12.ativo = false; REINO4.anda = false; }
     if (i == null || i < 0) continue;
