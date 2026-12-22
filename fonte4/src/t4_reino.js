@@ -224,7 +224,7 @@ function opsReino4() {
 }
 // o laço vale para qualquer região (o reino, o Norte...): REINO4.grupo diz em qual grupo de mapas o baú está
 // v39: os grupos dos capítulos novos (arquivo7, campos8) não terminam em 4: antes o Arquivo caía em 'reino4' (sem NINAR, sem o Rafa nas patrulhas)
-const GRUPOS_T4X = ['arquivo7', 'campos8'];
+const GRUPOS_T4X = ['arquivo7', 'campos8', 'ceu9'];
 const ehGrupo4 = g => /4$/.test(g) || GRUPOS_T4X.includes(g);
 const grupoDe4 = mapa => Object.keys(GRUPO12).find(g => ehGrupo4(g) && GRUPO12[g].includes(mapa)) || 'reino4';
 // v26: EVENTOS do reino rodam a CADA volta do laço (antes eram embrulhos de reino4() e só rodavam ao abrir o jogo / depois de

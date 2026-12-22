@@ -27,12 +27,14 @@ Object.assign(TEC3, {
   c4_olhos: { quem: 'vultoAreia4', cria: true, nm: 'Areia nos Olhos', ac: 3, pm: 0, rec: 0, alc: [1, 3], alvo: 'ini', d: 'x0,9 (mágico) e TONTO (40%).', run: async (u, o) => { await golpe(u, o, 0.9, true); if (o.hp > 0) aplicarEst3(o, 'tonto', 1, 40); } },
   c4_duna: { quem: 'vultoAreia4', cria: true, nm: 'Redemoinho', ac: 4, pm: 0, rec: 2, alvo: 'si', d: 'x0,6 (mágico) em todo inimigo a até 2 casas, e LENTO (50%).', run: async u => { for (const o of vivosC4('e').filter(o => ad(o, u) <= 2)) { await golpe(u, o, 0.6, true, true); if (o.hp > 0) aplicarEst3(o, 'lento', 1, 50); } } }
 });
+// v40: bichos da T4 cujo id não termina em 4 (Cap. 7 em diante) crescem como bichos da T4 (antes cresciam como os da T3)
+const CRIA_T4X = new Set(['tracaG7', 'livroM7']);
 const MAGICA_CRIA4 = new Set(['sapoG4', 'salamandra4', 'sombraV4', 'vultoAreia4', 'foleFrio', 'enguiaP4']);
 const criaMagica4 = id => MAGICA_CRIA4.has(id) || ((INIM3[id] || {}).atkM || 0) > ((INIM3[id] || {}).atkF || 0);
 function cresceCria4(inv, c, u) {
   const B = AR.u.find(o => o.id === 'bau' && o.lado === 'p') || u; if (!B || !inv) return; cresceCriaB4(inv, c, B, u); }
 function cresceCriaB4(inv, c, B, u) {
-  const b = INIM3[c.id] || {}, tier = /4$/.test(c.id) ? 0.8 : 0.6, g = 0.7 + Math.min(c.lv || 1, 30) * 0.01, bat = c.batizado ? 1.3 : 1, dm = (u && u.fx && u.fx.domador) ? 1.2 : 1;
+  const b = INIM3[c.id] || {}, tier = (/4$/.test(c.id) || CRIA_T4X.has(c.id)) ? 0.8 : 0.6, g = 0.7 + Math.min(c.lv || 1, 30) * 0.01, bat = c.batizado ? 1.3 : 1, dm = (u && u.fx && u.fx.domador) ? 1.2 : 1;
   const top = Math.max(B.atkF || 0, B.atkM || 0), fis = !criaMagica4(c.id), f = tier * g * bat * dm, frac = inv.mhp ? inv.hp / inv.mhp : 1;
   inv.mhp = Math.round(B.mhp * f * 1.05); inv.hp = Math.max(1, Math.round(inv.mhp * frac));
   inv.atkF = Math.round(top * f * 1.05 * (fis ? 1 : 0.5)); inv.atkM = Math.round(top * f * 1.05 * (fis ? 0.5 : 1));

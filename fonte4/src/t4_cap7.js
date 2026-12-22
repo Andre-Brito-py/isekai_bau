@@ -166,7 +166,7 @@ for (const i of [1, 2, 3]) FN12['ficha7_' + i] = async () => { const F = G.flags
 FN12.tesouro_ab1 = async () => tesouro4(52, 4, { certidao7: 2, frasco: 1 }, 600, 'Um baú de arquivo com etiqueta "DOCUMENTOS PERIGOSOS": duas Certidões Falsas e um frasco.');
 FN12.tesouro_ad1 = async () => tesouro4(44, 4, { plumaA4: 1, tintaF4: 1 }, 900, 'Uma gaveta trancada da Sala dos Nomes: uma Pena de Âmbar, uma Tinta Forte e o pagamento de um nome que nunca foi buscado.');
 FN12.tesouro_po1 = async () => tesouro4(4, 30, { gole4: 3, orvalho5: 1 }, 500, 'Um cofre afogado nos Porões: três goles e uma poção de orvalho, secos por milagre.');
-FN12.tesouro_po2 = async () => tesouro4(44, 4, { bombaP4: 2, velaB4: 2 }, 800, 'Um baú de contrabando de Corvalha, com o selo do Cartório: bombas e velas.');
+FN12.tesouro_po2 = async () => tesouro4(45, 4, { bombaP4: 2, velaB4: 2 }, 800, 'Um baú de contrabando de Corvalha, com o selo do Cartório: bombas e velas.');
 { const _ur8 = usarRegiao4; usarRegiao4 = async function (k) {
   const F = G.flags;
   switch (k) {

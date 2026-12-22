@@ -51,7 +51,11 @@ class M:
         s.d('espelhoV',x,y); o=dict(id=id,x=x,y=y+1,para=para,tx=tx,ty=ty)
         if req: o['req']=req
         s.__dict__.setdefault('esp',[]).append(o); s.spot(x,y+1,nome,ks=['esp5_'+id])
+    def vento(s,id,x,y,para,tx,ty,nome='Uma corrente de vento parada'):
+        s.d('corrente9',x,y,solid=False); o=dict(id=id,x=x,y=y,para=para,tx=tx,ty=ty)
+        s.__dict__.setdefault('vt',[]).append(o); s.spot(x,y,nome,ks=['vento9_'+id])
     def fim(s,nome,nm,tema,chega,**kw):
+        if getattr(s,'vt',None): kw['ventos']=s.vt
         if getattr(s,'esp',None): kw['espelhos']=s.esp
         d=dict(nm=nm,tema=tema,pr=s.pr,deco=s.deco,spots=s.spots,saidas=s.saidas,npcs=s.npcs,chega=chega); d.update(kw); fim(nome,s.g,d)
 
@@ -983,6 +987,63 @@ m.npc('pv1','lanceiroP8',34,9,'',rot=[[34,9,'vigiar',200,'right'],[40,9,'vigiar'
 m.npc('pv2','soldadoP8',34,19,'',rot=[[34,19,'vigiar',200,'right'],[40,19,'vigiar',200,'left']],luta='batedores8b')
 m.fim('ponte8','A Ponte Velha','campos8',[40,13])
 
+# ======================= CAP. 9 — O CÉU FECHADO (as ilhas de nuvem do Norte e a torre da Gaiola) =======================
+# O céu é '~' (não se anda); as ilhas são nuvem firme (',' e ';'). As CORRENTES DE VENTO pararam: SOPRAR uma corrente
+# faz ela voltar a correr e leva você até o outro lado (m.vento; o validador segue as correntes como segue os espelhos).
+def ilha(g,cx,cy,rx,ry,ch=','):
+    for y in range(cy-ry,cy+ry+1):
+        for x in range(cx-rx,cx+rx+1):
+            if ((x-cx)/(rx+0.5))**2+((y-cy)/(ry+0.5))**2<=1 and 0<=y<len(g) and 0<=x<len(g[0]): g[y][x]=ch
+m=M(48,32,'~'); g=m.g
+ilha(g,24,17,17,10); ilha(g,24,17,12,6,';'); ilha(g,40,8,5,3); R(g,34,10,4,2,'.')
+for (x,y) in [(14,12),(32,22),(20,24),(28,11),(42,7)]: m.d('nuvem9',x,y,solid=False)
+m.d('cataVento9',18,14); m.d('estatua',30,13)
+m.spot(10,17,'A Gaia (voar)',ks=['voar9'])
+m.d('marco',27,20); m.spot(27,20,'O Marco (salvar)',fn='marco4')
+m.d('bauTesouro',43,8); m.spot(43,8,'Um baú preso na nuvem',fn='tesouro_ca1')
+m.vento('a1',38,17,'ceuB',8,20,'Uma corrente de vento parada (leste)')
+for i,(x,y) in enumerate([(16,20),(26,14),(34,20)]): m.npc('ave9_'+str(i),'aveParada9',x,y,'',rot=[[x,y,'olhar',9999,'down']],ks=['soprar9_'+str(i)])
+m.npc('ca1','aveP9',20,17,'',rot=[[20,17,'vigiar',200,'right'],[30,17,'vigiar',200,'left']],luta='andorinhas9')
+m.npc('ca2','gradeViva9',32,24,'',rot=[[32,24,'vigiar',200,'right'],[36,20,'vigiar',200,'up']],luta='grades9')
+m.fim('ceuA','O Céu do Norte · a Ilha do Pouso','ceu9',[12,17])
+
+m=M(60,40,'~'); g=m.g
+ilha(g,8,20,7,6); ilha(g,28,10,8,5); ilha(g,28,30,9,6); ilha(g,51,20,8,8); ilha(g,28,30,5,3,';'); ilha(g,51,20,4,4,';')
+R(g,11,25,13,2,'.')
+for (x,y) in [(5,16),(30,8),(24,33),(52,15),(46,24)]: m.d('nuvem9',x,y,solid=False)
+m.d('cataVento9',26,27); m.d('cataVento9',30,9)
+m.d('marco',6,23); m.spot(6,23,'O Marco (salvar)',fn='marco4')
+m.d('bauTesouro',33,8); m.spot(33,8,'Um baú de penas',fn='tesouro_cb1')
+m.d('bauTesouro',22,33); m.spot(22,33,'Um baú de pedra-vento',fn='tesouro_cb2')
+m.vento('a1r',3,20,'ceuA',36,17,'A corrente de volta (a Ilha do Pouso)')
+m.vento('b1',12,16,'ceuB',22,11,'Uma corrente de vento parada (norte)')
+m.vento('b1r',21,10,'ceuB',11,17,'A corrente de volta')
+m.vento('b2',35,11,'ceuB',45,17,'Uma corrente de vento parada (a ilha da torre)')
+m.vento('b3',36,30,'ceuB',45,23,'A corrente grande (a ilha da torre)')
+m.vento('b4',44,20,'ceuB',13,20,'A corrente de volta (a ilha da chegada)')
+m.saida(50,12,3,1,'A Torre da Gaiola',para='torre9',chega=[20,36])
+m.spot(34,30,'O ninho no fim da ilha',ks=['aveTrovao9'])
+for i,(x,y) in enumerate([(26,12),(24,29),(32,32)]): m.npc('ave9_'+str(i+3),'aveParada9',x,y,'',rot=[[x,y,'olhar',9999,'down']],ks=['soprar9_'+str(i+3)])
+m.npc('cb1','aveP9',28,8,'',rot=[[28,8,'vigiar',200,'right'],[33,11,'vigiar',200,'left']],luta='andorinhas9b')
+m.npc('cb2','nuvemP9',26,31,'',rot=[[26,31,'vigiar',200,'right'],[31,28,'vigiar',200,'left']],luta='nuvens9')
+m.npc('cb3','gradeViva9',52,25,'',rot=[[52,25,'vigiar',200,'left'],[48,22,'vigiar',200,'up']],luta='grades9b')
+m.npc('cb4','nuvemP9',54,23,'',rot=[[54,23,'vigiar',200,'up'],[54,17,'vigiar',200,'down']],luta='mista9')
+m.fim('ceuB','O Céu do Norte · as Ilhas Soltas','ceu9',[8,20])
+
+# A TORRE DA GAIOLA: uma escada em zigue-zague no ar, presa por correntes, até a plataforma do topo
+m=M(40,40,'~'); g=m.g
+R(g,8,34,24,3,','); R(g,18,37,4,3,','); R(g,27,24,5,10,','); R(g,8,24,24,2,','); R(g,8,14,5,10,','); R(g,8,14,24,2,','); R(g,27,6,5,8,','); R(g,8,2,24,4,',')
+for (x,y) in [(16,30),(22,20),(18,10)]: m.d('nuvem9',x,y,solid=False)
+m.d('marco',29,27); m.spot(29,27,'O Marco (salvar)',fn='marco4')
+m.d('bauTesouro',9,17); m.spot(10,18,'Um cofre de latão',fn='tesouro_tg1')
+m.d('gaiola9',16,1,8,3)
+m.spot(20,4,'O topo da torre',ks=['sino9','gaiola9'])
+m.saida(18,39,4,1,'As Ilhas Soltas',para='ceuB',chega=[51,13])
+m.npc('tg1','gradeViva9',28,33,'',rot=[[28,33,'vigiar',200,'left'],[30,26,'vigiar',200,'down']],luta='grades9b')
+m.npc('tg2','aveP9',10,22,'',rot=[[10,22,'vigiar',200,'up'],[10,16,'vigiar',200,'down']],luta='andorinhas9b')
+m.npc('tg3','nuvemP9',29,12,'',rot=[[29,12,'vigiar',200,'down'],[29,8,'vigiar',200,'up']],luta='mista9')
+m.fim('torre9','O Céu do Norte · a Torre da Gaiola','ceu9',[20,35])
+
 # ======================= validação =======================
 def andavel(c): return c not in SOLID and c!='X'
 ok=True
@@ -991,7 +1052,7 @@ for nome,d in MAPAS.items():
     assert all(len(r)==W for r in rows), nome
     sx,sy=d['chega']; assert andavel(rows[sy][sx]), (nome,'chegada',rows[sy][sx])
     vis={(sx,sy)}; q=collections.deque([(sx,sy)])
-    for e in d.get('espelhos',[]):
+    for e in d.get('espelhos',[])+d.get('ventos',[]):
         if e['para']!=nome: assert andavel(MAPAS[e['para']]['rows'][e['ty']][e['tx']]) if e['para'] in MAPAS else True, (nome,'espelho',e)
     while True:
         while q:
@@ -1000,7 +1061,7 @@ for nome,d in MAPAS.items():
                 a,b=x+dx,y+dy
                 if 0<=a<W and 0<=b<H and (a,b) not in vis and andavel(rows[b][a]): vis.add((a,b)); q.append((a,b))
         novo=False
-        for e in d.get('espelhos',[]):
+        for e in d.get('espelhos',[])+d.get('ventos',[]):
             if e['para']==nome and (e['x'],e['y']) in vis and (e['tx'],e['ty']) not in vis:
                 assert andavel(rows[e['ty']][e['tx']]),(nome,'espelho destino',e); vis.add((e['tx'],e['ty'])); q.append((e['tx'],e['ty'])); novo=True
         if not novo: break
