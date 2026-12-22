@@ -11,7 +11,7 @@
 // 40% e o Soprar devolve a voz; o Sino VOLTA para o baú) · 4 a GAIOLA: gaiola9 'guardada' (nome; "Chamar <nome>" no Invocar
 // Guardado; golpe-lenda CÉU FECHADO) | 'solta' (ela vai fundar os Ventaneiros nas ilhas de nuvem; volta no Cap. 11); o SOPRO
 // DO VÃO aparece, antigo e cansado: "Você é o último." · 5 fim (próximo: A Pele Velha).
-// Arte: a Gaiola é PROVISÓRIA em código até as folhas do usuário (prompts enviados: selada e liberta; chaves ga_s_* / ga_l_*).
+// Arte da Gaiola: folhas do usuário (v41; arte/gaiola/extrai_gaiola.py -> t4_arte_gaiola.js, ga_s_* selada e ga_l_* liberta).
 GRUPO12.ceu9 = ['ceuA', 'ceuB', 'torre9'];
 TEMA12.ceu9 = { base: ',', cor: { ',': '#e4ecf6', ';': '#cddcee', '~': '#7aa8dc', '.': '#9a7048', 'X': '#6a7a9a', 'W': '#e4ecf6', '#': '#a8b8d0', 't': '#c8d4e4' } };
 const c9 = () => G.flags.c9m4 || 0;
@@ -43,7 +43,7 @@ function nuvemArt9(f, parada) {   // a NUVEM PARADA: uma nuvenzinha de cara embu
   P.rect(15, 15, 2, 2, '#3a4a6a'); P.rect(24, 15, 2, 2, '#3a4a6a'); P.rect(18, 20 + b, 5, 1, '#3a4a6a'); P.rect(12, 12, 4, 1, '#3a4a6a'); P.rect(25, 12, 4, 1, '#3a4a6a');
   for (let i = 0; i < 4; i++) P.rect(9 + i * 7, 27, 1, 2 + ((i + b) % 2), '#8ab0e0'); return A3[k] = P.outline('#8a9ab4').canvas(); }
 function gaiolaArt9(f, aberta) {   // A GAIOLA SELADA (provisória): cúpula de latão esverdeado, vento preso com dois olhos, cadeado com selo
-  if (!aberta && iaOk9('ga_s_frente')) return escH5(iaq('ga_s_frente', f % 4), 70);
+  if (iaOk9('ga_s_frente')) { const c = escH5(iaq('ga_s_frente', aberta ? 0 : f % 4), 70); if (!aberta) return c; return c._vaz9 || (c._vaz9 = tint4(c, '#5a5a4a', 0.5)); }   // aberta = a gaiola vazia, sem o vento dentro
   const k = 'gai9' + (f % 4) + (aberta ? 'a' : ''); if (A3[k]) return A3[k]; const P = new Pix(48, 70), L = ramp('#7a8a5a'), V = ramp('#b8d4f0');
   if (!aberta) { for (let i = 0; i < 14; i++) { const a = (i / 14) * 6.28 + f * 0.4; P.rect(24 + Math.cos(a) * (6 + i % 5), 38 + Math.sin(a) * (8 + i % 6), 3, 2, V[i % 3]); } P.rect(19, 34, 3, 3, '#e8f8ff'); P.rect(27, 34, 3, 3, '#e8f8ff'); P.rect(20, 35, 1, 1, '#2a4a7a'); P.rect(28, 35, 1, 1, '#2a4a7a'); }
   P.ball(24, 18, 18, 12, L, { amb: 0.5 }); P.rect(6, 18, 36, 3, L[2]); for (let i = 0; i < 9; i++) P.rect(7 + i * 4, 20, 2, 40, L[i % 2 ? 1 : 2]); P.rect(4, 58, 40, 5, L[1]); P.rect(6, 63, 4, 5, L[2]); P.rect(38, 63, 4, 5, L[2]);
@@ -79,8 +79,15 @@ const atGaiola9 = (x, y) => ({ x, y, img: t => gaiolaArt9(Math.floor(t / 30), fa
 const atGaiolaL9 = (x, y) => ({ x, y, img: t => gaiolaLibArt9(Math.floor(t / 26)) });
 const atSinoM9 = (x, y) => ({ x, y, img: t => sinoMudoArt9(t) });
 const atSino9 = (x, y) => ({ x, y, img: t => { try { return sinoArt11(t, '', false) || mk(8, 8); } catch (e) { return mk(8, 8); } } });
-WHO.gaiola9 = { name: () => (G.flags.gaiolaNome9 || 'A Gaiola'), voice: () => sfx('blipTri', 880), col: '#d8ecff', edge: '#5a8ad0',
-  portrait: () => (iaOk9('ga_l_rosto') ? iaq('ga_l_rosto', 0) : iaOk9('ga_s_rosto') ? iaq('ga_s_rosto', 0) : retratoDe3('gaiola9', () => gaiolaArt9(0, false), 8, 22)) };
+// o retrato muda com a fala (folhas do usuário: 8 rostos de cada forma). Selada: neutra, triste, brava, assustada, curiosa,
+// esperançosa, cansada, olhos fechados. Liberta: neutra, sorriso, brava, assustada, triste, rindo, desconfiada, olhos fechados.
+let FALA_GA9 = '';
+{ const _sayG = say; say = function (text, who) { if (who === 'gaiola9') FALA_GA9 = text; return _sayG.apply(this, arguments); }; }
+function rostoGa9() { const s = FALA_GA9 || '', lib = !!G.flags.gaiola9;
+  if (lib && iaOk9('ga_l_rosto')) { let i = 0; if (/acaba|sabia|Que bom|venho/.test(s)) i = 1; else if (/Ele tenta|Ninguém prende/.test(s)) i = 2; else if (/\?/.test(s)) i = 6; else if (/mil anos|Mil anos/.test(s)) i = 4; else if (/VENTANEIROS|rindo|Tem vento/.test(s)) i = 5; return iaq('ga_l_rosto', i); }
+  if (iaOk9('ga_s_rosto')) { let i = 0; if (/Ninguém nunca|menos o meu|inveja/.test(s)) i = 1; else if (/Ermo|Ele tenta/.test(s)) i = 2; else if (/Tem céu|\?/.test(s)) i = 4; else if (/O céu\. Só o céu|Então eu vou/.test(s)) i = 5; else if (/Mil anos|mil anos/.test(s)) i = 6; return iaq('ga_s_rosto', i); }
+  return retratoDe3('gaiola9', () => gaiolaArt9(0, false), 8, 22); }
+WHO.gaiola9 = { name: () => (G.flags.gaiolaNome9 || 'A Gaiola'), voice: () => sfx('blipTri', 880), col: '#d8ecff', edge: '#5a8ad0', portrait: () => rostoGa9() };
 WHO.soproVao9 = { name: () => 'O Sopro do Vão', voice: () => sfx('blipLow', 90), col: '#c8c0ff', edge: '#3a2a8a' };
 // decorações dos mapas do céu
 { const _da9 = decoArt12; decoArt12 = function (o, t, noite) {
