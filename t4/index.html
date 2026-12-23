@@ -24844,7 +24844,7 @@ async function arquivar48(u) {
 // SAVE3 para 'renasci_t4_v1'). A herança é o SAVE INTEIRO da T3 ('renasci_t3_v1'), lido do mesmo aparelho/site: nomes,
 // criaturas, Guardados, a nação, as escolhas. Sem save da T3: o resumo de escolhas (nação, Ada, lembranças, Tiago, Caixa).
 // UM ANO DEPOIS da T3. Nível mínimo 100 (um ano de treino; quem vem sem save começa no 100).
-const VERSAO4 = 'v41';
+const VERSAO4 = 'v42';
 const SAVE_T3_4 = 'renasci_t3_v1';
 const temSaveT3_4 = () => { try { return !!localStorage.getItem(SAVE_T3_4); } catch (e) { return false; } };
 function lerSaveT3_4() { try { const s = localStorage.getItem(SAVE_T3_4); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
@@ -27709,7 +27709,9 @@ async function navioVolta4() { const F = G.flags; const q = await choose('* O na
   if (s === 0) return { nm: 'O mar calado', d: 'O mar de Salgema parou de cantar. O Duda perguntou pelo Beto. O navio do reino sai da ponta do cais do Porto do Rio.', onde: 'A ponta do cais (Porto do Rio)', ks: ['cais'], run: navioIda4 };
   if (s === 1) return { nm: 'A Santa que não dorme', d: 'A Irmã Celeste não dorme há semanas. Ela sabe onde está o Beto.', onde: 'O Santuário de Concha (Salgema)', ks: ['santa4'], run: santaAcordada4 };
   if (s === 2) return { nm: 'O menino do mar', d: 'O Beto foi ouvir o mar na Praia do Caderno, a praia onde viveu sozinho um ano, e não voltou.', onde: 'A cabana na Praia do Caderno (oeste de Salgema)', ks: ['cabanaBeto'], run: reencontroBeto4 };
-  if (s === 3) return { nm: 'O coração do Sopro', d: 'O Sopro do Sal está doente lá embaixo, nas Grutas do Sal. Baixe a maré com o Beto e desça.', onde: 'O Coração do Sopro (Grutas do Sal, sudoeste)', ks: ['sopro4'], run: coracaoSopro4 };
+  if (s === 3) { const alta = estMare4('grutasS') === 'alta';   // v42: com a maré alta nas grutas, o objetivo aponta para a PEDRA DA MARÉ do salão (antes só dizia "baixe a maré")
+    if (alta) return { nm: 'O coração do Sopro', d: 'O Sopro do Sal está doente lá embaixo, nas Grutas do Sal. A água corta o caminho: use a PEDRA DA MARÉ do salão das grutas para baixar a maré.', onde: 'A pedra da maré (Grutas do Sal, o salão a leste da água)', ks: ['mare4', 'sopro4'], run: async () => (ULTK5 === 'sopro4' ? coracaoSopro4() : pedraMare4()) };
+    return { nm: 'O coração do Sopro', d: 'O Sopro do Sal está doente lá embaixo, nas Grutas do Sal. A maré está baixa: desça.', onde: 'O Coração do Sopro (Grutas do Sal, sudoeste)', ks: ['sopro4'], run: coracaoSopro4 }; }
   if (s === 4) return { nm: 'Os piratas do Recife', d: 'A frota parada do Oeste vem buscar o Sopro. Só os piratas da Capitã Marola conhecem o caminho por fora.', onde: 'O Recife (pelas Grutas, saída noroeste)', ks: ['marola4'], run: piratas4 };
   if (s === 5) return { nm: 'O Oeste Parado', d: 'A frota sem ninguém dentro está no oeste. O navio do reino sai da Capitania de Salgema.', onde: 'A Capitania (Salgema)', ks: ['capitania4'], run: oeste4 };
   return null; }; }
