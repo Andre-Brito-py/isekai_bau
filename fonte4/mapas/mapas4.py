@@ -612,7 +612,7 @@ for x in range(2,52):
     if (x*7)%11<3: g[4][x]='r'
 m.predio(8,6,7,5,'estaleiro','A cabana de madeira de barco',11,ks=['cabanaBeto'],placa='')
 R(g,10,11,3,1,'s')
-m.d('pedraMare',24,17); m.spot(24,18,'A pedra da maré',ks=['mare4'])
+m.d('pedraMare',24,17); m.spot(24,17,'A pedra da maré',ks=['mare4'])
 for i,(x,y) in enumerate([(30,9),(40,12),(18,14)]): m.d('desenhoAreia',x,y,solid=False); m.spot(x,y,'Um desenho na areia',fn='desenho4_'+str(i+1))
 m.d('bauTesouro',20,24); m.spot(20,24,'Um baú meio enterrado',fn='tesouro_pc1')
 m.d('poca',12,24,solid=False); m.d('poca',34,23,solid=False); m.d('poca',44,25,solid=False)
@@ -631,7 +631,7 @@ R(g,16,11,4,6,'B'); R(g,19,14,8,3,'B')               # ligação norte
 R(g,6,22,20,10,'B')                                 # o Coração do Sopro (sudoeste)
 R(g,20,17,8,6,'B')                                  # ligação sul
 for (x,y) in [(29,14),(35,19),(12,7),(22,6),(10,26),(20,29)]: g[y][x]='r'
-m.d('pedraMare',33,13); m.spot(33,14,'A pedra da maré',ks=['mare4'])
+m.d('pedraMare',33,13); m.spot(33,13,'A pedra da maré',ks=['mare4'])
 m.predio(10,23,8,4,'coracaoSopro','O Coração do Sopro',14,ks=['sopro4'],placa='')
 m.d('bauTesouro',44,15); m.spot(44,15,'Um baú de naufrágio',fn='tesouro_gs1')
 m.d('bauTesouro',24,30); m.spot(24,30,'Um baú de naufrágio',fn='tesouro_gs2')
@@ -1035,7 +1035,7 @@ m=M(40,40,'~'); g=m.g
 R(g,8,34,24,3,','); R(g,18,37,4,3,','); R(g,27,24,5,10,','); R(g,8,24,24,2,','); R(g,8,14,5,10,','); R(g,8,14,24,2,','); R(g,27,6,5,8,','); R(g,8,2,24,4,',')
 for (x,y) in [(16,30),(22,20),(18,10)]: m.d('nuvem9',x,y,solid=False)
 m.d('marco',29,27); m.spot(29,27,'O Marco (salvar)',fn='marco4')
-m.d('bauTesouro',9,17); m.spot(10,18,'Um cofre de latão',fn='tesouro_tg1')
+m.d('bauTesouro',9,17); m.spot(9,17,'Um cofre de latão',fn='tesouro_tg1')
 m.d('gaiola9',16,1,8,3)
 m.spot(20,4,'O topo da torre',ks=['sino9','gaiola9'])
 m.saida(18,39,4,1,'As Ilhas Soltas',para='ceuB',chega=[51,13])
